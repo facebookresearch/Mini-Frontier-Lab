@@ -105,7 +105,7 @@ uv run mfl score jobs/
 
 ```bibtex
 @misc{zhu2026minifrontierlab,
-  title  = {{Mini-Frontier-Lab}: A Benchmark and Simulation of Recursive Self-Improvement via Chain-of-Environments},
+  title  = {{Mini-Frontier-Lab}: Can Agents Automate {AI} Research and Train Language Models from Scratch?},
   author = {Jiacheng Zhu and Yuxiang Wei and Fred Zhang and Kilian Lieret and John Yang and Yichuan Wang and
             Zhifei Li and Andy Su and Dinghuai Zhang and Pengcheng Yin and Yi Zhang and Yining Yang and
             Chao Zhou and Chen Liang and JX Lin and Joseph E. Gonzalez and Matei Zaharia and Tri Dao and
