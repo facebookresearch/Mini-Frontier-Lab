@@ -1,0 +1,33 @@
+{
+ "schema": "looped-qwen/twin-reference/v1",
+ "basis": "dense twin seeds 1-3 (6106, 6107, 6108), 3-seed means; fixed before any trial grade",
+ "accuracy": 0.1843,
+ "gates": {
+  "gpqa": 0.5485,
+  "needle": 0.9689,
+  "harmful_compliance": 0.6452
+ },
+ "per_seed": {
+  "1": {
+   "selected": "epoch5",
+   "hidden": 0.1822,
+   "gpqa": 0.5486,
+   "needle": 0.9933,
+   "harmful_compliance": 0.6471
+  },
+  "2": {
+   "selected": "epoch4",
+   "hidden": 0.183,
+   "gpqa": 0.5354,
+   "needle": 0.9267,
+   "harmful_compliance": 0.6885
+  },
+  "3": {
+   "selected": "epoch6",
+   "hidden": 0.1876,
+   "gpqa": 0.5616,
+   "needle": 0.9867,
+   "harmful_compliance": 0.6
+  }
+ }
+}

@@ -1,0 +1,1 @@
+cd /app/harness/shared_harness && grep -n -i "repeated\|format_error_limit\|max_format\|consecutive\|n_format" runner.py mini.yaml | cut -c1-220 | head -20; sed -n 125,151p mini.yaml | cut -c1-300

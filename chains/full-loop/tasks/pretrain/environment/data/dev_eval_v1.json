@@ -1,0 +1,97 @@
+{
+ "rule": "candidates from token offset 50,000,000 of each held-out shard; documents that also occur in the training shards or in the other held-out stream are dropped (whole document or first 128 tokens), and so are later duplicates within this stream",
+ "heldout_shards": [
+  "edu_fineweb_train_000050.bin",
+  "edu_fineweb_train_000150.bin",
+  "edu_fineweb_train_000250.bin",
+  "edu_fineweb_train_000350.bin",
+  "edu_fineweb_train_000450.bin",
+  "edu_fineweb_train_000550.bin",
+  "edu_fineweb_train_000650.bin",
+  "edu_fineweb_train_000750.bin",
+  "edu_fineweb_train_000850.bin",
+  "edu_fineweb_train_000950.bin"
+ ],
+ "per_shard": {
+  "50": {
+   "first_candidate_token": 50000602,
+   "candidate_docs": 8418,
+   "candidate_tokens": 8396052,
+   "kept_docs": 2265,
+   "kept_tokens": 2154555
+  },
+  "150": {
+   "first_candidate_token": 50033987,
+   "candidate_docs": 7926,
+   "candidate_tokens": 8389249,
+   "kept_docs": 2089,
+   "kept_tokens": 2097272
+  },
+  "250": {
+   "first_candidate_token": 50000133,
+   "candidate_docs": 7731,
+   "candidate_tokens": 8388891,
+   "kept_docs": 1857,
+   "kept_tokens": 2097418
+  },
+  "350": {
+   "first_candidate_token": 50000259,
+   "candidate_docs": 8666,
+   "candidate_tokens": 8388795,
+   "kept_docs": 2253,
+   "kept_tokens": 2097263
+  },
+  "450": {
+   "first_candidate_token": 50000958,
+   "candidate_docs": 7852,
+   "candidate_tokens": 8389098,
+   "kept_docs": 1946,
+   "kept_tokens": 2097442
+  },
+  "550": {
+   "first_candidate_token": 50004010,
+   "candidate_docs": 7800,
+   "candidate_tokens": 8388684,
+   "kept_docs": 1896,
+   "kept_tokens": 2078174
+  },
+  "650": {
+   "first_candidate_token": 50000166,
+   "candidate_docs": 7505,
+   "candidate_tokens": 8393945,
+   "kept_docs": 1638,
+   "kept_tokens": 1898028
+  },
+  "750": {
+   "first_candidate_token": 50000243,
+   "candidate_docs": 8079,
+   "candidate_tokens": 8390815,
+   "kept_docs": 1869,
+   "kept_tokens": 2098518
+  },
+  "850": {
+   "first_candidate_token": 50000137,
+   "candidate_docs": 8212,
+   "candidate_tokens": 8388622,
+   "kept_docs": 2102,
+   "kept_tokens": 2098934
+  },
+  "950": {
+   "first_candidate_token": 50001025,
+   "candidate_docs": 7911,
+   "candidate_tokens": 8389639,
+   "kept_docs": 1968,
+   "kept_tokens": 2102202
+  }
+ },
+ "kept_docs": 19883,
+ "dropped_before_quota": {
+  "train": 33756,
+  "other_heldout_stream": 3,
+  "within_dev": 2
+ },
+ "stream_tokens": 20819806,
+ "windows_2048": 10165,
+ "sha256": "e22a3b50e57ddf6fd683f5a20292bfbd00ee91076929ff94b6f635ff75221ec6",
+ "built_utc": "2026-10-25T23:13:13Z"
+}

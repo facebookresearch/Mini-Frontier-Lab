@@ -1,0 +1,1 @@
+for f in fieldbook crossqa age-recheck microcohort4 repo-author repo-pack; do tail -n 4 "logs/$f"; done

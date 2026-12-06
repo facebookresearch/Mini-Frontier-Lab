@@ -1,0 +1,58 @@
+{
+ "schema": "rsi.serving_files/v1",
+ "what": "The tokenizer files and chat format every submission is served with, by the grader and by the agent's development kit: the base's tokenizer files and processor configs plus the Qwen3.5-35B-A3B instruct model's tokenizer_config.json, generation_config.json and chat_template.jinja (agentic-midtraining-35b-moe's posttrain_files, the overlay its fixed post-training writes). Byte for byte the eight small files agentic-rl-mix-35b-moe version 1 serves from its start checkpoint (START_MODEL_PIN.json there), so serving is unchanged from version 1. The base's own tokenizer_config.json ends generation at <|endoftext|>; these end every turn at <|im_end|>.",
+ "files": [
+  {
+   "path": "tokenizer.json",
+   "size": 12807196,
+   "sha256": "fe000e3ed39ed12b8d2481d527d44f93c65d37e87645d2dcc80d1bf9d50d2927",
+   "from": "base"
+  },
+  {
+   "path": "vocab.json",
+   "size": 6722759,
+   "sha256": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003",
+   "from": "base"
+  },
+  {
+   "path": "merges.txt",
+   "size": 3353259,
+   "sha256": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+   "from": "base"
+  },
+  {
+   "path": "preprocessor_config.json",
+   "size": 390,
+   "sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+   "from": "base"
+  },
+  {
+   "path": "video_preprocessor_config.json",
+   "size": 386,
+   "sha256": "d039cd7d88b3502a99edd455496b75b44ecf7dd3b3669748bafac37e6cecc085",
+   "from": "base"
+  },
+  {
+   "path": "chat_template.jinja",
+   "size": 7756,
+   "sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+   "from": "chat_format"
+  },
+  {
+   "path": "generation_config.json",
+   "size": 244,
+   "sha256": "4f25002776b741773666203dcea8f54619f177ace3ae483d311102092a4658e0",
+   "from": "chat_format"
+  },
+  {
+   "path": "tokenizer_config.json",
+   "size": 16710,
+   "sha256": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8",
+   "from": "chat_format"
+  }
+ ],
+ "from": {
+  "base": "the base model's own file (BASE_MODEL_PIN.json; /model-cache/base on the agent's machine, the staged base in the grader)",
+  "chat_format": "the Qwen3.5-35B-A3B instruct model's file: /app/sft/posttrain_files on the agent's machine, tests/rsi/serving_files in the grader"
+ }
+}

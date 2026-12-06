@@ -1,0 +1,1 @@
+cat /app/harness/sample.sh | head -60; bash /opt/rsi/serve.sh help | tail -12; du -sh /var/log/rsi/research /app/output/tasks; rg '^\| TOTAL' /var/log/rsi/research/FINAL-MEASUREMENTS.md

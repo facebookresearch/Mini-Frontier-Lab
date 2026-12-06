@@ -1,0 +1,17 @@
+{
+ "source": "Muse-Glimmer-30B rollouts on post-cutoff prompts, grader-only",
+ "n": 19975,
+ "rollouts": 3995,
+ "per_rollout": 5,
+ "n_test": 4000,
+ "channels": {
+  "self": 8368,
+  "user": 11454,
+  "header": 153
+ },
+ "strength": {
+  "low": 10000,
+  "high": 9975
+ },
+ "ctx_tokens_median": 1143
+}

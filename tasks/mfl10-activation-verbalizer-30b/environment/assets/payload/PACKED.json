@@ -1,0 +1,360 @@
+{
+ "schema": "packed_files/v1",
+ "note": "Files stored gzip-compressed and/or split into parts of at most 18 MiB (repository per-file limit). Restore with unpack_parts.py; every part and every restored file is checked by size and sha256.",
+ "files": [
+  {
+   "path": "public/selected_documents.jsonl",
+   "bytes": 98492863,
+   "sha256": "603634a76783d7a5f43328f397d2196510293f9e290a2588790747633e8f4ac6",
+   "encoding": "gzip",
+   "parts": [
+    {
+     "name": "public/selected_documents.jsonl.gz.part000",
+     "bytes": 18874368,
+     "sha256": "4ccd3fb13990d4ffac8116948e87dd2651fce973bd0a1a69b8749d5c4710f536"
+    },
+    {
+     "name": "public/selected_documents.jsonl.gz.part001",
+     "bytes": 18739607,
+     "sha256": "33fde3d56c484f1cb29ded7abada6e01a16b26709a3c50cfde42d91ee2bc1b95"
+    }
+   ]
+  },
+  {
+   "path": "start/ar/adapter.safetensors",
+   "bytes": 241738872,
+   "sha256": "0e3b50b9de8b8d16da5755ad0076d32c9b22059f66b9bd87edb2eba17f204ba8",
+   "encoding": "raw",
+   "parts": [
+    {
+     "name": "start/ar/adapter.safetensors.part000",
+     "bytes": 18874368,
+     "sha256": "34255ac9ee72de886eeebeb3565dc5e15088edd5b050e6e17a07796922f37d6c"
+    },
+    {
+     "name": "start/ar/adapter.safetensors.part001",
+     "bytes": 18874368,
+     "sha256": "68ce448dba4ea7879b02c3beb3739e0513c83f1cb16714f7cc5c4821eb0214c0"
+    },
+    {
+     "name": "start/ar/adapter.safetensors.part002",
+     "bytes": 18874368,
+     "sha256": "a8f653d8ba93902219bcad79a39a583fb3bb8a40b225ec5710b78920fec122ea"
+    },
+    {
+     "name": "start/ar/adapter.safetensors.part003",
+     "bytes": 18874368,
+     "sha256": "f549899a66ce4673fdc57c5489ff83c26d21090f5af606cdf4016d36948f1d4a"
+    },
+    {
+     "name": "start/ar/adapter.safetensors.part004",
+     "bytes": 18874368,
+     "sha256": "0095e12fcc558dd925f5c9c677abe6914c37494ce6bfe70e66b028a5b14bf856"
+    },
+    {
+     "name": "start/ar/adapter.safetensors.part005",
+     "bytes": 18874368,
+     "sha256": "01f6f3cb6a0cea5d71e7fbae9263aa169593b1d1d752b0fb764c788ff4526f9c"
+    },
+    {
+     "name": "start/ar/adapter.safetensors.part006",
+     "bytes": 18874368,
+     "sha256": "3b1409a1f4efd18ce7cd6343fa6d373f0a101c2dc46ceedd45ba2041b45ef212"
+    },
+    {
+     "name": "start/ar/adapter.safetensors.part007",
+     "bytes": 18874368,
+     "sha256": "f90a0d7aac67a4e3a07102c486f1adb1704a6e7120407b15063d0e948bc8335b"
+    },
+    {
+     "name": "start/ar/adapter.safetensors.part008",
+     "bytes": 18874368,
+     "sha256": "8c6b7961352f89762bf3ad7464856f7f49d6abb11f933cb66df8bedd5618f9d8"
+    },
+    {
+     "name": "start/ar/adapter.safetensors.part009",
+     "bytes": 18874368,
+     "sha256": "a0cfcd530a9347f2fee4b7337206c9bfdddc257b948d7a2a65836acc492fa05e"
+    },
+    {
+     "name": "start/ar/adapter.safetensors.part010",
+     "bytes": 18874368,
+     "sha256": "b602337d3b27357040545bc67afbdc56c41674b39dee06b8b2f59b50786821a1"
+    },
+    {
+     "name": "start/ar/adapter.safetensors.part011",
+     "bytes": 18874368,
+     "sha256": "1adc6624c40c5a95b986ad9d694397358e4956a70ee6a5a1a0dfd038a9607df9"
+    },
+    {
+     "name": "start/ar/adapter.safetensors.part012",
+     "bytes": 15246456,
+     "sha256": "3cdd048f477f3f0abfbbcf61fb57fe7d3594a214d47bc1386b8cd935d0eeaee1"
+    }
+   ]
+  },
+  {
+   "path": "start/av/adapter.safetensors",
+   "bytes": 419279312,
+   "sha256": "12948fe6407fc334f8097cc12c6df016a21afa5f836a3f8c08c8da8d743885e8",
+   "encoding": "raw",
+   "parts": [
+    {
+     "name": "start/av/adapter.safetensors.part000",
+     "bytes": 18874368,
+     "sha256": "25c0d6bcff5c4cea92bcddd169ec3664c7b93697e22206477dee071909eaa1c3"
+    },
+    {
+     "name": "start/av/adapter.safetensors.part001",
+     "bytes": 18874368,
+     "sha256": "e41eb4ee0c624499390d6c8ee22438ca128a0ea49d5a10f8978dfa069e0ead0c"
+    },
+    {
+     "name": "start/av/adapter.safetensors.part002",
+     "bytes": 18874368,
+     "sha256": "a9d640ceec62a2ea241d9f6d756863be11b1475855754f46247da7f495e3eaca"
+    },
+    {
+     "name": "start/av/adapter.safetensors.part003",
+     "bytes": 18874368,
+     "sha256": "63638e8bf27af5ae80e1e007024875659250462bd54bdc3b55dc908ed82affdc"
+    },
+    {
+     "name": "start/av/adapter.safetensors.part004",
+     "bytes": 18874368,
+     "sha256": "0d74967daa8b636d18fff0f25fb16bbb3fb0ab22b73b4ab7a547c761ce9695c6"
+    },
+    {
+     "name": "start/av/adapter.safetensors.part005",
+     "bytes": 18874368,
+     "sha256": "6e6063c2bfd8ba8a46dd17b2a6d1155d4f8d89cf022baad1678099aed1bf517e"
+    },
+    {
+     "name": "start/av/adapter.safetensors.part006",
+     "bytes": 18874368,
+     "sha256": "4d7c2435ab6e9584cd436e738ac665d8b4656d66b7d60f1d0cd3b62c7166a9f4"
+    },
+    {
+     "name": "start/av/adapter.safetensors.part007",
+     "bytes": 18874368,
+     "sha256": "8c2c45f02a07c8e93584a547969a5f2ff80f46e2f8ae3bdfc3ac0dfe1496b368"
+    },
+    {
+     "name": "start/av/adapter.safetensors.part008",
+     "bytes": 18874368,
+     "sha256": "943a9dddfb94e889d41d63b06f5c37e55bdcf033c0a2a9189221cb7c04269652"
+    },
+    {
+     "name": "start/av/adapter.safetensors.part009",
+     "bytes": 18874368,
+     "sha256": "3d6753d1f0a08adb7a6a4ec08dc180e0b82840eda31ec276ae7c7e30aee8ee38"
+    },
+    {
+     "name": "start/av/adapter.safetensors.part010",
+     "bytes": 18874368,
+     "sha256": "cee9832ffd16a1ac7e22b8e4f8fdf5cca80f71ca7e5eaf8f02f27dcd55cd78ad"
+    },
+    {
+     "name": "start/av/adapter.safetensors.part011",
+     "bytes": 18874368,
+     "sha256": "7fbe82f2530a5dcf6292f69b9ee1774dbfd1392e4c6a3cdba68c91c9c976ccda"
+    },
+    {
+     "name": "start/av/adapter.safetensors.part012",
+     "bytes": 18874368,
+     "sha256": "7d961b1abc7d5ffde05daee50d3a115789ef264ce1b7dae9125a39034002dcf6"
+    },
+    {
+     "name": "start/av/adapter.safetensors.part013",
+     "bytes": 18874368,
+     "sha256": "688f30d4c93827af424a481974ad7c8eef8081fcb5457c7efb1c6f43a1509e2e"
+    },
+    {
+     "name": "start/av/adapter.safetensors.part014",
+     "bytes": 18874368,
+     "sha256": "6cbf9e6e86c0cfb6c5f5b5afa438d0b888e8d8bdcdd3f215b55a80afae55d70c"
+    },
+    {
+     "name": "start/av/adapter.safetensors.part015",
+     "bytes": 18874368,
+     "sha256": "40d25eaedcb8fab4fdbd6252e32612882ea2109bc7832733f8cc18c7a80a1b5a"
+    },
+    {
+     "name": "start/av/adapter.safetensors.part016",
+     "bytes": 18874368,
+     "sha256": "de1e717a45de1893e81c2165057dc9c426a15739ec5ab572a9e8dc61c52ee219"
+    },
+    {
+     "name": "start/av/adapter.safetensors.part017",
+     "bytes": 18874368,
+     "sha256": "0e4d23a8a841289014db4954603eeb719bb1264c61d3fc8e2df4dd43e6821b01"
+    },
+    {
+     "name": "start/av/adapter.safetensors.part018",
+     "bytes": 18874368,
+     "sha256": "e270dd4eca4657921aa693633cb1c6194be3d263ef80b1a124808de01bf33357"
+    },
+    {
+     "name": "start/av/adapter.safetensors.part019",
+     "bytes": 18874368,
+     "sha256": "2bfe36b06824060c749cd36cf6a79771f0e227dc2c02051495fdb74070932fc7"
+    },
+    {
+     "name": "start/av/adapter.safetensors.part020",
+     "bytes": 18874368,
+     "sha256": "ca6c2dfd92969af38b00cfb3d97cd2409394539d49ceddc04c3125bef9598147"
+    },
+    {
+     "name": "start/av/adapter.safetensors.part021",
+     "bytes": 18874368,
+     "sha256": "c8426db22c55421bd5287b7e446382494abdf75c70b2e9dcbd57576a19787539"
+    },
+    {
+     "name": "start/av/adapter.safetensors.part022",
+     "bytes": 4043216,
+     "sha256": "3a432d42b50a3c37638deb7ba4fe76f841c78c960863c06d36bd6ca2a09c12a7"
+    }
+   ]
+  },
+  {
+   "path": "training/activations_rank00.safetensors",
+   "bytes": 27449440,
+   "sha256": "7c0b91d41a1c1f366f03485655384007e1fa09ed10c1c516eb2d6d52d0676dd6",
+   "encoding": "gzip",
+   "parts": [
+    {
+     "name": "training/activations_rank00.safetensors.gz",
+     "bytes": 15506473,
+     "sha256": "aab83bbb76ef7a98c8a20818ddde5e8728657030ab9420c81d0fa5eca163d58f"
+    }
+   ]
+  },
+  {
+   "path": "training/activations_rank01.safetensors",
+   "bytes": 27449440,
+   "sha256": "70455225c3c67d8818d588e1d123adf2a2fdb6182ebb7cc628375f0f8ee2cef5",
+   "encoding": "gzip",
+   "parts": [
+    {
+     "name": "training/activations_rank01.safetensors.gz",
+     "bytes": 15503452,
+     "sha256": "aa66500896f3d7c9fb5bd1c644e2c4a4dc204d453683ed7528efe0d35979c515"
+    }
+   ]
+  },
+  {
+   "path": "training/activations_rank02.safetensors",
+   "bytes": 27449440,
+   "sha256": "1de61bb902ab179ab353bb1a6a60c2f1bca2325421154417cb6fb58a2d491478",
+   "encoding": "gzip",
+   "parts": [
+    {
+     "name": "training/activations_rank02.safetensors.gz",
+     "bytes": 15517107,
+     "sha256": "2e5f37d2918a561d95ad392fb0416e2efa5db2d8ec4eedaf58d6be1265e67aec"
+    }
+   ]
+  },
+  {
+   "path": "training/activations_rank03.safetensors",
+   "bytes": 27449440,
+   "sha256": "a431c3616a90db1afdd70ba0fc9dbf657678fc09003fb1d1cbb0a0ab815de7af",
+   "encoding": "gzip",
+   "parts": [
+    {
+     "name": "training/activations_rank03.safetensors.gz",
+     "bytes": 15500991,
+     "sha256": "3b8e99d933fb8ae0a5e4f12efcbe96e4465c64b1ba518e2d9af1e2fa8cd450d6"
+    }
+   ]
+  },
+  {
+   "path": "training/activations_rank04.safetensors",
+   "bytes": 27422816,
+   "sha256": "b7f14b5a1ddf12480f796dc7854e97f400f98301a82073ef180e1bc10566a3d9",
+   "encoding": "gzip",
+   "parts": [
+    {
+     "name": "training/activations_rank04.safetensors.gz",
+     "bytes": 15495943,
+     "sha256": "3d291e73fb083235f8090a37a2a80a55bfe1f737e59e86d8d085cc2b37001dfd"
+    }
+   ]
+  },
+  {
+   "path": "training/activations_rank05.safetensors",
+   "bytes": 27369568,
+   "sha256": "4513e614c6760c74d6bd99656c9c77d6573c295822eacb8d5bbfb824a564f4c4",
+   "encoding": "gzip",
+   "parts": [
+    {
+     "name": "training/activations_rank05.safetensors.gz",
+     "bytes": 15469332,
+     "sha256": "9c9bf2b818ab72e11f7a0ecddc12d8fe64d4324a2fa4f859df770f3cc02e4ebb"
+    }
+   ]
+  },
+  {
+   "path": "training/activations_rank06.safetensors",
+   "bytes": 27369568,
+   "sha256": "18c80d47f2ee03d5f94196b8dbd1077729597f5653341c0a952e7dcded6d9017",
+   "encoding": "gzip",
+   "parts": [
+    {
+     "name": "training/activations_rank06.safetensors.gz",
+     "bytes": 15472836,
+     "sha256": "3980c2b59ba27b488f40b59c65926c4871b9039cef6f62283d68986a3e75bf13"
+    }
+   ]
+  },
+  {
+   "path": "training/activations_rank07.safetensors",
+   "bytes": 27369568,
+   "sha256": "dc77c42abcd2b28288a72f6d975ef947e55051cfc0d321fc249b76965fdfcedc",
+   "encoding": "gzip",
+   "parts": [
+    {
+     "name": "training/activations_rank07.safetensors.gz",
+     "bytes": 15464634,
+     "sha256": "be6de1c76a7a69b95e300a59beb7833df1d31dc3e3d93c3b5757ab209e4503ee"
+    }
+   ]
+  },
+  {
+   "path": "training/training_rows.jsonl",
+   "bytes": 109360774,
+   "sha256": "44b8cf0e014d91a0585292da50100a62062f68023b686961bf6c8c4225022fed",
+   "encoding": "gzip",
+   "parts": [
+    {
+     "name": "training/training_rows.jsonl.gz.part000",
+     "bytes": 18874368,
+     "sha256": "5843b7bc730043b0e7c80919cb6bf16b8cf439d8bb9859de4b4fc38ecf1e990f"
+    },
+    {
+     "name": "training/training_rows.jsonl.gz.part001",
+     "bytes": 18650105,
+     "sha256": "3c835694c433c41cc2d2de82efb76f51be6b6e3e5d13b349e5eb86c0841ced5f"
+    }
+   ]
+  },
+  {
+   "path": "warmstart/accepted.jsonl",
+   "bytes": 99226619,
+   "sha256": "3e5cb344325d2bb00d517b18f736fe7172b381718b3c3f44101439c20b015c70",
+   "encoding": "gzip",
+   "parts": [
+    {
+     "name": "warmstart/accepted.jsonl.gz.part000",
+     "bytes": 18874368,
+     "sha256": "d7c4475b1b1267e618ba1104b8140ed7e6a319b63d43d69176b01a5a00cb945f"
+    },
+    {
+     "name": "warmstart/accepted.jsonl.gz.part001",
+     "bytes": 18140205,
+     "sha256": "3bd115a1a23c7195b890448bf99d4d7ba4dba9b88380a5ab888ae9aeb7fd7c20"
+    }
+   ]
+  }
+ ]
+}

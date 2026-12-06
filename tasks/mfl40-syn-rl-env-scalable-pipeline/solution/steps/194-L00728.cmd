@@ -1,0 +1,1 @@
+cd /work/forge && date -u +%H:%M:%S; grep -c "^TICKETU " logs/wo1.log; for f in specP1 specP2 specS2 specS3; do echo $f $(grep -c "^SPEC " logs/$f.log) $(grep -c "^SPECERR" logs/$f.log); done; ls spec | wc -l; sed -n 80,129p /var/log/rsi/research/NOTES.md | cut -c1-500

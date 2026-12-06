@@ -1,0 +1,1 @@
+head -110 /tmp/lab/pack.py; head -75 /tmp/lab/manual_review.py; cat /app/README.md | head -70

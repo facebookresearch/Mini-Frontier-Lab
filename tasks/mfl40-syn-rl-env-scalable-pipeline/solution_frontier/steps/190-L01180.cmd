@@ -1,0 +1,1 @@
+cat /var/log/rsi/research/MEASUREMENTS.md | head -30; tail -6 logs/manual-review; tail -5 logs/synth-auth; tail -5 logs/sqlvm; ls -l /tmp/lab/synth | head -10

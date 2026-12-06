@@ -1,0 +1,1 @@
+cd /work/forge; true 2>/dev/null; sleep 45; ls spec | wc -l; tail -n 3 logs/asm4.log; d=$(ls -dt adm/b* | head -1); ls $d/check_results/*/task.json 2>/dev/null | wc -l; date -u +%H:%M:%S

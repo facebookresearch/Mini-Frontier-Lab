@@ -1,0 +1,1 @@
+cd /work/forge && grep -n "wr(dst / 'instruction.md'" finalize.py && grep -n "def build_all" -A 12 assemble.py | head -30 && grep -n "chosen, dropped = select" assemble.py

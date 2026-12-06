@@ -1,0 +1,1049 @@
+{
+ "schema": "hard_rsi_full_loop.shelf_pin/v1",
+ "id": "pretrain.web-dolma3-cc-sample",
+ "host": "huggingface",
+ "repo_type": "dataset",
+ "repo": "allenai/dolma3_mix-150B-1025",
+ "revision": "afa92bfb22366821c5e6cd427cdd036b34b713ef",
+ "files": [
+  {
+   "path": "data/common_crawl-art_and_design-0013/shard_00000137.jsonl.zst",
+   "dest": "art_and_design-0013/shard_00000137.jsonl.zst",
+   "size": 106065,
+   "sha256": "4c9fc2036499fd13ea48bc74eb888d1fcd73e642acec85c91982bed20c5cd397"
+  },
+  {
+   "path": "data/common_crawl-art_and_design-0014/shard_00000002.jsonl.zst",
+   "dest": "art_and_design-0014/shard_00000002.jsonl.zst",
+   "size": 240087,
+   "sha256": "0d369ea83ad7604409d5b100e89e0896ea94f27c1f017b2c4ceba857c7560993"
+  },
+  {
+   "path": "data/common_crawl-art_and_design-0019/shard_00000545.jsonl.zst",
+   "dest": "art_and_design-0019/shard_00000545.jsonl.zst",
+   "size": 39850745,
+   "sha256": "3902205311606e2f36539bb7e047050ff8ede5ba7f1823c3a4a85bb8ec9ffbe6"
+  },
+  {
+   "path": "data/common_crawl-art_and_design-0019/shard_00000682.jsonl.zst",
+   "dest": "art_and_design-0019/shard_00000682.jsonl.zst",
+   "size": 40144188,
+   "sha256": "947fa37083172c62da99d2685b6f6972f7013855b2d90b161e9afd7989469a43"
+  },
+  {
+   "path": "data/common_crawl-crime_and_law-0018/shard_00000661.jsonl.zst",
+   "dest": "crime_and_law-0018/shard_00000661.jsonl.zst",
+   "size": 125470511,
+   "sha256": "ee3607cf16e68b1025617deeb0df7d3739ea561003a80237096758485e4699a8"
+  },
+  {
+   "path": "data/common_crawl-crime_and_law-0019/shard_00000362.jsonl.zst",
+   "dest": "crime_and_law-0019/shard_00000362.jsonl.zst",
+   "size": 24507209,
+   "sha256": "47b56b020c390eaeb953087fd9c117d8f10717e2d57d1e7e7c6859c6b7b64401"
+  },
+  {
+   "path": "data/common_crawl-crime_and_law-0019/shard_00000594.jsonl.zst",
+   "dest": "crime_and_law-0019/shard_00000594.jsonl.zst",
+   "size": 24544672,
+   "sha256": "feb950fd53fd3235b421bd92387ec2f70afda6ec91a024f0ae8d12431ee11cb8"
+  },
+  {
+   "path": "data/common_crawl-crime_and_law-0019/shard_00000802.jsonl.zst",
+   "dest": "crime_and_law-0019/shard_00000802.jsonl.zst",
+   "size": 24609756,
+   "sha256": "f5cff34ef2eb15551273ac1675be7a04bfceb3a94bf333d118aa32551577aad6"
+  },
+  {
+   "path": "data/common_crawl-crime_and_law-0019/shard_00000898.jsonl.zst",
+   "dest": "crime_and_law-0019/shard_00000898.jsonl.zst",
+   "size": 24427697,
+   "sha256": "71d1aa81efe481b495b2e6f9598bb28376d6ef47d0cf8cd9f3cb6d541038c0dc"
+  },
+  {
+   "path": "data/common_crawl-crime_and_law-0019/shard_00001162.jsonl.zst",
+   "dest": "crime_and_law-0019/shard_00001162.jsonl.zst",
+   "size": 24532978,
+   "sha256": "68111648254ee8212c3c0ccfaa7028431cbe1cbbc83cd703ec2dc9393caa27b9"
+  },
+  {
+   "path": "data/common_crawl-education_and_jobs-0015/shard_00000217.jsonl.zst",
+   "dest": "education_and_jobs-0015/shard_00000217.jsonl.zst",
+   "size": 12843667,
+   "sha256": "33e4a875e4cad0cbe0f486e7aae84fcb613c82fd19ee200f8bda7cff8e21c8e7"
+  },
+  {
+   "path": "data/common_crawl-education_and_jobs-0016/shard_00000057.jsonl.zst",
+   "dest": "education_and_jobs-0016/shard_00000057.jsonl.zst",
+   "size": 67606229,
+   "sha256": "1a5cae8df71363604d312402f088431f9bb9f309ee69ec2d90738902d994cf6e"
+  },
+  {
+   "path": "data/common_crawl-education_and_jobs-0018/shard_00001198.jsonl.zst",
+   "dest": "education_and_jobs-0018/shard_00001198.jsonl.zst",
+   "size": 113453991,
+   "sha256": "98004399b9609496bc07ee90a5bd1059f5edf1e5d157437d7e96183bb8b83047"
+  },
+  {
+   "path": "data/common_crawl-education_and_jobs-0019/shard_00000270.jsonl.zst",
+   "dest": "education_and_jobs-0019/shard_00000270.jsonl.zst",
+   "size": 25944007,
+   "sha256": "37e6db8cc8f6f186f96210da4fb524024013c86ecdfe657c644936e540db59d7"
+  },
+  {
+   "path": "data/common_crawl-education_and_jobs-0019/shard_00000565.jsonl.zst",
+   "dest": "education_and_jobs-0019/shard_00000565.jsonl.zst",
+   "size": 25896843,
+   "sha256": "524b2b9180f38fcd794859b4bdfff4c26892bf80c4e77dcfbd60e3264c36011c"
+  },
+  {
+   "path": "data/common_crawl-education_and_jobs-0019/shard_00000697.jsonl.zst",
+   "dest": "education_and_jobs-0019/shard_00000697.jsonl.zst",
+   "size": 25869761,
+   "sha256": "8d54367ae1ce1b2db1d8f6cad77929c85363392377efcb467dcb401f5e79e014"
+  },
+  {
+   "path": "data/common_crawl-education_and_jobs-0019/shard_00000887.jsonl.zst",
+   "dest": "education_and_jobs-0019/shard_00000887.jsonl.zst",
+   "size": 25863489,
+   "sha256": "6794a660c7abcf26c4a3fc794fe28f162c6a42ae42b5768675f1325f316b8327"
+  },
+  {
+   "path": "data/common_crawl-education_and_jobs-0019/shard_00001296.jsonl.zst",
+   "dest": "education_and_jobs-0019/shard_00001296.jsonl.zst",
+   "size": 25822726,
+   "sha256": "f3c07e18535e63fd68ebd9d8c640f685de2f931b9d87491c004f69a880bf489f"
+  },
+  {
+   "path": "data/common_crawl-electronics_and_hardware-0018/shard_00000495.jsonl.zst",
+   "dest": "electronics_and_hardware-0018/shard_00000495.jsonl.zst",
+   "size": 59936516,
+   "sha256": "0b753a8dccda98fc63b212abd6ede6b8f0d8509fe36eee2cf86204f62f8b2d30"
+  },
+  {
+   "path": "data/common_crawl-electronics_and_hardware-0018/shard_00000728.jsonl.zst",
+   "dest": "electronics_and_hardware-0018/shard_00000728.jsonl.zst",
+   "size": 59616442,
+   "sha256": "24bbfe8827338e6ae132b29c22b775d1ad0c1bf092d9b4062744ba85e99bb6d2"
+  },
+  {
+   "path": "data/common_crawl-electronics_and_hardware-0018/shard_00000787.jsonl.zst",
+   "dest": "electronics_and_hardware-0018/shard_00000787.jsonl.zst",
+   "size": 59707167,
+   "sha256": "2e796e56177289d2c90721f65a86f8241ac9e1a94cc935378cb48af53601f229"
+  },
+  {
+   "path": "data/common_crawl-electronics_and_hardware-0018/shard_00000838.jsonl.zst",
+   "dest": "electronics_and_hardware-0018/shard_00000838.jsonl.zst",
+   "size": 59732581,
+   "sha256": "d2ae634e6a96d023afa53e273d96e4e45c4790943c62631da0ca6c66628d378f"
+  },
+  {
+   "path": "data/common_crawl-electronics_and_hardware-0018/shard_00000892.jsonl.zst",
+   "dest": "electronics_and_hardware-0018/shard_00000892.jsonl.zst",
+   "size": 59836211,
+   "sha256": "45a507eff73fb6da6ad241fb1375e4c598210cc623ac5664c8cb87e01952408f"
+  },
+  {
+   "path": "data/common_crawl-electronics_and_hardware-0019/shard_00000882.jsonl.zst",
+   "dest": "electronics_and_hardware-0019/shard_00000882.jsonl.zst",
+   "size": 21885423,
+   "sha256": "98dd50ef6cf9e55ea8a8b3600f9af480179327452e0c3ba12d99bcbad7eca5c8"
+  },
+  {
+   "path": "data/common_crawl-entertainment-0012/shard_00000133.jsonl.zst",
+   "dest": "entertainment-0012/shard_00000133.jsonl.zst",
+   "size": 486588,
+   "sha256": "37b246fd04f3a3ef0761a55b84dc205ccc7dfce19a82374decf7242f26ea837a"
+  },
+  {
+   "path": "data/common_crawl-entertainment-0016/shard_00000229.jsonl.zst",
+   "dest": "entertainment-0016/shard_00000229.jsonl.zst",
+   "size": 154773319,
+   "sha256": "806d5752c558b6675ae3e6a3f4e92992cd4e72463f52a17de92c4c5578d2ed54"
+  },
+  {
+   "path": "data/common_crawl-entertainment-0017/shard_00000016.jsonl.zst",
+   "dest": "entertainment-0017/shard_00000016.jsonl.zst",
+   "size": 157014923,
+   "sha256": "1a2fa79a0b8d28fb00f14756ee2b4986b682620c38166b706ef1b89904422985"
+  },
+  {
+   "path": "data/common_crawl-entertainment-0017/shard_00000258.jsonl.zst",
+   "dest": "entertainment-0017/shard_00000258.jsonl.zst",
+   "size": 157274502,
+   "sha256": "bf9c02e9b1a14f064a538692d5eacc96cb817265ec487b759f271edeed6552d9"
+  },
+  {
+   "path": "data/common_crawl-entertainment-0018/shard_00000849.jsonl.zst",
+   "dest": "entertainment-0018/shard_00000849.jsonl.zst",
+   "size": 114602575,
+   "sha256": "38c53ece3c578874c00a8c42dc04f311b351009f250f70c6578ec8c59bfc6508"
+  },
+  {
+   "path": "data/common_crawl-entertainment-0018/shard_00000923.jsonl.zst",
+   "dest": "entertainment-0018/shard_00000923.jsonl.zst",
+   "size": 114405628,
+   "sha256": "965d443c1f5383418794b9d49e6324030d529234b282ee2d0dc5f9268fe2c795"
+  },
+  {
+   "path": "data/common_crawl-entertainment-0018/shard_00001576.jsonl.zst",
+   "dest": "entertainment-0018/shard_00001576.jsonl.zst",
+   "size": 114970098,
+   "sha256": "b5900422f8f68fcb2f74a0bedc941e1b7846cf2380acffc3f116a1bfc7e9dc29"
+  },
+  {
+   "path": "data/common_crawl-entertainment-0019/shard_00000284.jsonl.zst",
+   "dest": "entertainment-0019/shard_00000284.jsonl.zst",
+   "size": 26251868,
+   "sha256": "c8666b871e562ae788ee86136e9e1ea20aacf4142a2b5bf945f82de13326368c"
+  },
+  {
+   "path": "data/common_crawl-entertainment-0019/shard_00000465.jsonl.zst",
+   "dest": "entertainment-0019/shard_00000465.jsonl.zst",
+   "size": 26211043,
+   "sha256": "c6998b0efd96548e3ff33904ce5c96a996300d72072c4dac81ee13d78eac5584"
+  },
+  {
+   "path": "data/common_crawl-entertainment-0019/shard_00000535.jsonl.zst",
+   "dest": "entertainment-0019/shard_00000535.jsonl.zst",
+   "size": 26109139,
+   "sha256": "f63d49312572221786d4ead134d4cd0c3fc3164c2259870df78417b9ad9da7c7"
+  },
+  {
+   "path": "data/common_crawl-entertainment-0019/shard_00001311.jsonl.zst",
+   "dest": "entertainment-0019/shard_00001311.jsonl.zst",
+   "size": 26334077,
+   "sha256": "408b12ddc52ace2c77954d93f9d214efbd2a3f202d074d6c63c86dd99fa3bd2c"
+  },
+  {
+   "path": "data/common_crawl-entertainment-0019/shard_00001512.jsonl.zst",
+   "dest": "entertainment-0019/shard_00001512.jsonl.zst",
+   "size": 26174836,
+   "sha256": "8bbd86c569e193fd99ce16141dca213c3159da5714695231d70379686682f645"
+  },
+  {
+   "path": "data/common_crawl-entertainment-0019/shard_00001612.jsonl.zst",
+   "dest": "entertainment-0019/shard_00001612.jsonl.zst",
+   "size": 26326297,
+   "sha256": "0e8c2eec71dfff0de10eaf4e8b239e0eefda28e5f430f695857ba0aa8fac27af"
+  },
+  {
+   "path": "data/common_crawl-entertainment-0019/shard_00001615.jsonl.zst",
+   "dest": "entertainment-0019/shard_00001615.jsonl.zst",
+   "size": 26171286,
+   "sha256": "b856a079eecc8a7e3b3eae2a354a04690305faa04441ddc49993b0f08e4dc360"
+  },
+  {
+   "path": "data/common_crawl-entertainment-0019/shard_00001626.jsonl.zst",
+   "dest": "entertainment-0019/shard_00001626.jsonl.zst",
+   "size": 26224352,
+   "sha256": "8e98ede666d53be3e31f32077f1d987d0588e7c0dba0ba5f1f4cc4be8a08f57c"
+  },
+  {
+   "path": "data/common_crawl-finance_and_business-0017/shard_00000242.jsonl.zst",
+   "dest": "finance_and_business-0017/shard_00000242.jsonl.zst",
+   "size": 145073551,
+   "sha256": "863c9eb9f9794f1c1f9f18ee08ef011359a536d011b32b5574390673ffe59a38"
+  },
+  {
+   "path": "data/common_crawl-finance_and_business-0018/shard_00000641.jsonl.zst",
+   "dest": "finance_and_business-0018/shard_00000641.jsonl.zst",
+   "size": 143066568,
+   "sha256": "36f4844d0a0ebca72237b67f89399fd6cfc2c1bd24084ff5052188d34203fbae"
+  },
+  {
+   "path": "data/common_crawl-finance_and_business-0018/shard_00001025.jsonl.zst",
+   "dest": "finance_and_business-0018/shard_00001025.jsonl.zst",
+   "size": 142984406,
+   "sha256": "a50fae2751e97a4776bac8e626c83e6d4dd98f09bde9e40a71ecd83b89f19d43"
+  },
+  {
+   "path": "data/common_crawl-finance_and_business-0019/shard_00000331.jsonl.zst",
+   "dest": "finance_and_business-0019/shard_00000331.jsonl.zst",
+   "size": 54101262,
+   "sha256": "abfea86e55f2a505c0c67c60806ff91337194734b5d4db421e4dfc0703fc2cfc"
+  },
+  {
+   "path": "data/common_crawl-finance_and_business-0019/shard_00000389.jsonl.zst",
+   "dest": "finance_and_business-0019/shard_00000389.jsonl.zst",
+   "size": 54155722,
+   "sha256": "a3374d5bb130265377553f01668847c3fd11f1a2883ea08b4de64287259104ac"
+  },
+  {
+   "path": "data/common_crawl-finance_and_business-0019/shard_00000550.jsonl.zst",
+   "dest": "finance_and_business-0019/shard_00000550.jsonl.zst",
+   "size": 54180082,
+   "sha256": "96b91a3358a60cd2a153117f47492b5ea1b3201a25b97a9020bc21a9b2a99b5d"
+  },
+  {
+   "path": "data/common_crawl-finance_and_business-0019/shard_00001157.jsonl.zst",
+   "dest": "finance_and_business-0019/shard_00001157.jsonl.zst",
+   "size": 54402641,
+   "sha256": "78bf9d04c55c79205874c4c8a8748a4961a88de4badba9e8b14f044fb0fa1900"
+  },
+  {
+   "path": "data/common_crawl-finance_and_business-0019/shard_00001470.jsonl.zst",
+   "dest": "finance_and_business-0019/shard_00001470.jsonl.zst",
+   "size": 54144255,
+   "sha256": "8a57b283cf7cc74d33b2a1ee5d5e6cc4060bf8d43d6520d2509750503530f717"
+  },
+  {
+   "path": "data/common_crawl-finance_and_business-0019/shard_00001504.jsonl.zst",
+   "dest": "finance_and_business-0019/shard_00001504.jsonl.zst",
+   "size": 53888865,
+   "sha256": "e3ece53c5e16376033d880d2df2adf7306a9d763cec72d2d20c908a9327b1098"
+  },
+  {
+   "path": "data/common_crawl-finance_and_business-0019/shard_00001532.jsonl.zst",
+   "dest": "finance_and_business-0019/shard_00001532.jsonl.zst",
+   "size": 53858836,
+   "sha256": "d463a32c840b944c131b8c8bed20a685aa0bbc29dd6960342fec0a1b630b5a22"
+  },
+  {
+   "path": "data/common_crawl-finance_and_business-0019/shard_00001574.jsonl.zst",
+   "dest": "finance_and_business-0019/shard_00001574.jsonl.zst",
+   "size": 54025709,
+   "sha256": "fb67fde4689d4c180abf74e352d26cc7a4fe0ca28ee8a789e88439c5a809ac27"
+  },
+  {
+   "path": "data/common_crawl-finance_and_business-0019/shard_00001585.jsonl.zst",
+   "dest": "finance_and_business-0019/shard_00001585.jsonl.zst",
+   "size": 53961093,
+   "sha256": "45a0c2499fdc15d90ff6d5e89bd036be22347116a4a76d5ad5ecbae84d103059"
+  },
+  {
+   "path": "data/common_crawl-food_and_dining-0016/shard_00000086.jsonl.zst",
+   "dest": "food_and_dining-0016/shard_00000086.jsonl.zst",
+   "size": 26618541,
+   "sha256": "74e05826e7f2f6f9ac790ffb5ef5f8c08cbad74a4d05999338321a3a7dcae9a9"
+  },
+  {
+   "path": "data/common_crawl-food_and_dining-0019/shard_00000083.jsonl.zst",
+   "dest": "food_and_dining-0019/shard_00000083.jsonl.zst",
+   "size": 49141006,
+   "sha256": "32393b61af083cbe80856384eeff1ab2d04b2480c50c26a6c32623d46c0f47c8"
+  },
+  {
+   "path": "data/common_crawl-food_and_dining-0019/shard_00000132.jsonl.zst",
+   "dest": "food_and_dining-0019/shard_00000132.jsonl.zst",
+   "size": 49403412,
+   "sha256": "73e67635b073e7c6b8b1eda9bce711bb3784340f6b120f0887ba608994b5da2f"
+  },
+  {
+   "path": "data/common_crawl-food_and_dining-0019/shard_00000492.jsonl.zst",
+   "dest": "food_and_dining-0019/shard_00000492.jsonl.zst",
+   "size": 49097797,
+   "sha256": "8fc79d3ced1a246fb63a3cfaba1afa70f9544368b914ee47f4f52ced93dc8069"
+  },
+  {
+   "path": "data/common_crawl-food_and_dining-0019/shard_00000552.jsonl.zst",
+   "dest": "food_and_dining-0019/shard_00000552.jsonl.zst",
+   "size": 49296509,
+   "sha256": "e7373f04cb600d28a3c867c3afda9f54a22941f31ed3209ce6b36023782aa98f"
+  },
+  {
+   "path": "data/common_crawl-food_and_dining-0019/shard_00000709.jsonl.zst",
+   "dest": "food_and_dining-0019/shard_00000709.jsonl.zst",
+   "size": 49132872,
+   "sha256": "bd838183f9ab8870c183a6e1f2752b1e982b6579933a356bf7751a9c7e37f6bc"
+  },
+  {
+   "path": "data/common_crawl-games-0018/shard_00000508.jsonl.zst",
+   "dest": "games-0018/shard_00000508.jsonl.zst",
+   "size": 58390439,
+   "sha256": "66a77280acfff76bc8944e6cbf6e66b82fb2c407483d4b4a9a15deeb99840807"
+  },
+  {
+   "path": "data/common_crawl-games-0018/shard_00000563.jsonl.zst",
+   "dest": "games-0018/shard_00000563.jsonl.zst",
+   "size": 58562260,
+   "sha256": "d712b821a82efd495b326bdfaf4991813022d998fb5793fe42245885e785a113"
+  },
+  {
+   "path": "data/common_crawl-games-0018/shard_00000828.jsonl.zst",
+   "dest": "games-0018/shard_00000828.jsonl.zst",
+   "size": 58572428,
+   "sha256": "3b9ddd506aa2580e5e7a2213351e082bf43c64462fb145f040072a06a3e542b0"
+  },
+  {
+   "path": "data/common_crawl-games-0019/shard_00000204.jsonl.zst",
+   "dest": "games-0019/shard_00000204.jsonl.zst",
+   "size": 23448976,
+   "sha256": "f0f374146bff96723645e0c2b96a035e4f6b09d08aa94db6e6b1faab70b0033c"
+  },
+  {
+   "path": "data/common_crawl-games-0019/shard_00000274.jsonl.zst",
+   "dest": "games-0019/shard_00000274.jsonl.zst",
+   "size": 23469328,
+   "sha256": "c89e4bedfd0d2b6629dd0b6e746046e0366c6025fc022f732e6235e9778598c5"
+  },
+  {
+   "path": "data/common_crawl-games-0019/shard_00000306.jsonl.zst",
+   "dest": "games-0019/shard_00000306.jsonl.zst",
+   "size": 23444270,
+   "sha256": "761a307c8a84d1508e11a7a8b9f5607dcde50f6cc0ccc85dca1ed1277b9521e4"
+  },
+  {
+   "path": "data/common_crawl-games-0019/shard_00000763.jsonl.zst",
+   "dest": "games-0019/shard_00000763.jsonl.zst",
+   "size": 23541279,
+   "sha256": "fc66252876574af9401ea2617ab78acac42a2f33d0787c80096920f49c853bde"
+  },
+  {
+   "path": "data/common_crawl-games-0019/shard_00000992.jsonl.zst",
+   "dest": "games-0019/shard_00000992.jsonl.zst",
+   "size": 23433190,
+   "sha256": "19225d95165248dc24387279db81dd4fee3e1eb335ba2fd7c6d95f383d5af895"
+  },
+  {
+   "path": "data/common_crawl-games-0019/shard_00001292.jsonl.zst",
+   "dest": "games-0019/shard_00001292.jsonl.zst",
+   "size": 23530318,
+   "sha256": "9c7571fd62311dfe437d6097408dce8c252ae744faa7a00bb0363528d4c00157"
+  },
+  {
+   "path": "data/common_crawl-games-0019/shard_00001307.jsonl.zst",
+   "dest": "games-0019/shard_00001307.jsonl.zst",
+   "size": 23524316,
+   "sha256": "37b806574f624683640abc55314d507ed323a4cb8423092dd1d7aa713729d9af"
+  },
+  {
+   "path": "data/common_crawl-games-0019/shard_00001329.jsonl.zst",
+   "dest": "games-0019/shard_00001329.jsonl.zst",
+   "size": 23406073,
+   "sha256": "e72afb60860c011ac7c2d044d9dccebcd82a7f40e4b20e5d67d8dbe37e6df601"
+  },
+  {
+   "path": "data/common_crawl-games-0019/shard_00001408.jsonl.zst",
+   "dest": "games-0019/shard_00001408.jsonl.zst",
+   "size": 23382400,
+   "sha256": "30bddefa89cd055d2b2cf7fce2c3a97b3cb66cbd6a68d49c585deaa95eba78c6"
+  },
+  {
+   "path": "data/common_crawl-health-0014/shard_00000065.jsonl.zst",
+   "dest": "health-0014/shard_00000065.jsonl.zst",
+   "size": 32522381,
+   "sha256": "ddaa321fec96a2f9f60c7c71c5a934369617eec30550f72f59ae2b0d7deb706e"
+  },
+  {
+   "path": "data/common_crawl-health-0017/shard_00000875.jsonl.zst",
+   "dest": "health-0017/shard_00000875.jsonl.zst",
+   "size": 152571115,
+   "sha256": "d3a98b6cd1aeb1ecdc025ae08c869befd73319da4c97a63e9c4fcc796067edd9"
+  },
+  {
+   "path": "data/common_crawl-health-0017/shard_00001128.jsonl.zst",
+   "dest": "health-0017/shard_00001128.jsonl.zst",
+   "size": 86995036,
+   "sha256": "c418387dc574af61ee0c0179bd2b6b924018ebb507983fed29e3ba00dcd4d051"
+  },
+  {
+   "path": "data/common_crawl-health-0018/shard_00000967.jsonl.zst",
+   "dest": "health-0018/shard_00000967.jsonl.zst",
+   "size": 69507445,
+   "sha256": "28eea7b0333ada534f7766f0aca4cc66ad2debaf5e6bcbd510c277e49cd023d8"
+  },
+  {
+   "path": "data/common_crawl-health-0018/shard_00001010.jsonl.zst",
+   "dest": "health-0018/shard_00001010.jsonl.zst",
+   "size": 69077114,
+   "sha256": "135cca3e29ed537fea6eecdcde1b790777fe0088c5a27f2d1132e2eebc946aac"
+  },
+  {
+   "path": "data/common_crawl-health-0018/shard_00001433.jsonl.zst",
+   "dest": "health-0018/shard_00001433.jsonl.zst",
+   "size": 69133007,
+   "sha256": "8b4f866295b3ef5ed2d406038c8757213758dc05d8bcdd863526a7931c32be18"
+  },
+  {
+   "path": "data/common_crawl-health-0018/shard_00001564.jsonl.zst",
+   "dest": "health-0018/shard_00001564.jsonl.zst",
+   "size": 69608949,
+   "sha256": "e8db100c9bf2b889c86368690b7b8b6166042bd2d6ff63e4ec8ae0d27b692382"
+  },
+  {
+   "path": "data/common_crawl-health-0018/shard_00001575.jsonl.zst",
+   "dest": "health-0018/shard_00001575.jsonl.zst",
+   "size": 69061588,
+   "sha256": "37b6e8820e351968ca26a743888276ab013c28e468500af0dacb31cce67de1d3"
+  },
+  {
+   "path": "data/common_crawl-health-0019/shard_00000606.jsonl.zst",
+   "dest": "health-0019/shard_00000606.jsonl.zst",
+   "size": 22776150,
+   "sha256": "723a5cc824740d1be50b32e132abfd32d13620805cc3df054a9ea20da85a4c18"
+  },
+  {
+   "path": "data/common_crawl-health-0019/shard_00000977.jsonl.zst",
+   "dest": "health-0019/shard_00000977.jsonl.zst",
+   "size": 22624551,
+   "sha256": "d2f2ab134f8e9541c6c06274347d5f6d80c36d4c21b35513124fb56ce91e7698"
+  },
+  {
+   "path": "data/common_crawl-health-0019/shard_00000996.jsonl.zst",
+   "dest": "health-0019/shard_00000996.jsonl.zst",
+   "size": 22708580,
+   "sha256": "cb1f614f9a513d0ae2ad31064d86b606c587bfa985333a47952e226e3dbae2ee"
+  },
+  {
+   "path": "data/common_crawl-health-0019/shard_00001332.jsonl.zst",
+   "dest": "health-0019/shard_00001332.jsonl.zst",
+   "size": 22748677,
+   "sha256": "b9a744806a6dc04bc71af593ea82a0c1087b59218a2cc84848115430db8c2792"
+  },
+  {
+   "path": "data/common_crawl-health-0019/shard_00001523.jsonl.zst",
+   "dest": "health-0019/shard_00001523.jsonl.zst",
+   "size": 22652145,
+   "sha256": "c6c35468ff3c0461c51835e47f445870b9a200361685fc8a8843a1f35696adf8"
+  },
+  {
+   "path": "data/common_crawl-health-0019/shard_00001652.jsonl.zst",
+   "dest": "health-0019/shard_00001652.jsonl.zst",
+   "size": 22837757,
+   "sha256": "15d83f6ab5b1d3718eff1d1b448c6d7191771195d30686602160fa8ffb201bf6"
+  },
+  {
+   "path": "data/common_crawl-health-0019/shard_00001662.jsonl.zst",
+   "dest": "health-0019/shard_00001662.jsonl.zst",
+   "size": 2656335,
+   "sha256": "dc5cc80d718ed22992c81e45fc28716ee3424cd9f2c307d0c300617accce53e1"
+  },
+  {
+   "path": "data/common_crawl-history_and_geography-0013/shard_00000010.jsonl.zst",
+   "dest": "history_and_geography-0013/shard_00000010.jsonl.zst",
+   "size": 189268,
+   "sha256": "908f85e30a2101a82acfa830e221d9f21fde67822e7554e9be142991fbcc9923"
+  },
+  {
+   "path": "data/common_crawl-history_and_geography-0019/shard_00000546.jsonl.zst",
+   "dest": "history_and_geography-0019/shard_00000546.jsonl.zst",
+   "size": 25195412,
+   "sha256": "826943585a81382d60a3fe4b58591cba223b16ecc432e8e1f817ea3248aa727d"
+  },
+  {
+   "path": "data/common_crawl-history_and_geography-0019/shard_00000580.jsonl.zst",
+   "dest": "history_and_geography-0019/shard_00000580.jsonl.zst",
+   "size": 24963557,
+   "sha256": "78c3722a14008297fac447bb41aceb3f98be4eed8d837ef3e556defe4a0696a7"
+  },
+  {
+   "path": "data/common_crawl-history_and_geography-0019/shard_00000651.jsonl.zst",
+   "dest": "history_and_geography-0019/shard_00000651.jsonl.zst",
+   "size": 25083817,
+   "sha256": "cc59ab2d2ba9784326d96c6eaeb4d70f15f1866b0894e5fd386b9191950d50be"
+  },
+  {
+   "path": "data/common_crawl-history_and_geography-0019/shard_00000761.jsonl.zst",
+   "dest": "history_and_geography-0019/shard_00000761.jsonl.zst",
+   "size": 25083796,
+   "sha256": "b92e0ac73e5bae3a311f923255411ac774ccc06ff31cc497783f19922ca41f6e"
+  },
+  {
+   "path": "data/common_crawl-home_and_hobbies-0019/shard_00001286.jsonl.zst",
+   "dest": "home_and_hobbies-0019/shard_00001286.jsonl.zst",
+   "size": 114074717,
+   "sha256": "23e74f0e85e24d24a6da10df2d4d9639a24878b3795838bc64a3409bff93e38c"
+  },
+  {
+   "path": "data/common_crawl-industrial-0018/shard_00000514.jsonl.zst",
+   "dest": "industrial-0018/shard_00000514.jsonl.zst",
+   "size": 93734308,
+   "sha256": "79e6c7f9ad3d24dbc2305490944b8e96a01f0e8bbad3fd737fa146cb0dd59dac"
+  },
+  {
+   "path": "data/common_crawl-industrial-0019/shard_00000262.jsonl.zst",
+   "dest": "industrial-0019/shard_00000262.jsonl.zst",
+   "size": 22487941,
+   "sha256": "c0d1b539c42f0f558571cbdf49a6186d27e9d3c34aa673abda8b02ffa3cdb41f"
+  },
+  {
+   "path": "data/common_crawl-industrial-0019/shard_00000725.jsonl.zst",
+   "dest": "industrial-0019/shard_00000725.jsonl.zst",
+   "size": 22420311,
+   "sha256": "260a7fefe77d3a3542a13f14f303a12613d28dc76d83e3ef30273bfdec3a3589"
+  },
+  {
+   "path": "data/common_crawl-industrial-0019/shard_00000940.jsonl.zst",
+   "dest": "industrial-0019/shard_00000940.jsonl.zst",
+   "size": 22373483,
+   "sha256": "74fe18d6b870b1bc11d3454d59f0c5ba564cda43fef65e707a3474a9d1bf5b9e"
+  },
+  {
+   "path": "data/common_crawl-literature-0018/shard_00000409.jsonl.zst",
+   "dest": "literature-0018/shard_00000409.jsonl.zst",
+   "size": 107523829,
+   "sha256": "02b34359e61b634c850394f3091603a77344735a0f5eb40029fab9257a78c744"
+  },
+  {
+   "path": "data/common_crawl-literature-0018/shard_00000834.jsonl.zst",
+   "dest": "literature-0018/shard_00000834.jsonl.zst",
+   "size": 107252867,
+   "sha256": "4f9b9f326e5a2a4877889da05b7b5f737566accbc7c6ae12dc9a307e65e12796"
+  },
+  {
+   "path": "data/common_crawl-literature-0019/shard_00001017.jsonl.zst",
+   "dest": "literature-0019/shard_00001017.jsonl.zst",
+   "size": 26710377,
+   "sha256": "d3e3270da533c0de4809bb76b99daff13bfeb7f52c5ace58cf9332fb187b7ae4"
+  },
+  {
+   "path": "data/common_crawl-literature-0019/shard_00001178.jsonl.zst",
+   "dest": "literature-0019/shard_00001178.jsonl.zst",
+   "size": 26743894,
+   "sha256": "e034561068f856a7c556cae4f61fb41cbf8babd38ca3a3015bf16109d6470e64"
+  },
+  {
+   "path": "data/common_crawl-literature-0019/shard_00001491.jsonl.zst",
+   "dest": "literature-0019/shard_00001491.jsonl.zst",
+   "size": 26652454,
+   "sha256": "1610f8ecd38395571d6147d54f1e7a77ba6b6c1bd0036a0062644d16d389912a"
+  },
+  {
+   "path": "data/common_crawl-politics-0013/shard_00000422.jsonl.zst",
+   "dest": "politics-0013/shard_00000422.jsonl.zst",
+   "size": 332399,
+   "sha256": "824b582ec1f69b69e25e62a7dbcf1d3d2a984ea2354e83b8e2fd04132fb88fd3"
+  },
+  {
+   "path": "data/common_crawl-politics-0017/shard_00000013.jsonl.zst",
+   "dest": "politics-0017/shard_00000013.jsonl.zst",
+   "size": 156809952,
+   "sha256": "c0692ced6a5a821fd91d7582bd9b7466351848b42e4fd09018c1ae8cd6f5e030"
+  },
+  {
+   "path": "data/common_crawl-politics-0018/shard_00000007.jsonl.zst",
+   "dest": "politics-0018/shard_00000007.jsonl.zst",
+   "size": 156380226,
+   "sha256": "94ee8471576b8cf200bfd1dc504af0d9e2c0aaddab256339b533dcc9c1d778dc"
+  },
+  {
+   "path": "data/common_crawl-politics-0019/shard_00000180.jsonl.zst",
+   "dest": "politics-0019/shard_00000180.jsonl.zst",
+   "size": 92436370,
+   "sha256": "b93cdc2c8f2c715e2d502ade806ad35ced05d40c58cc00505c413178c6b4d79c"
+  },
+  {
+   "path": "data/common_crawl-politics-0019/shard_00000277.jsonl.zst",
+   "dest": "politics-0019/shard_00000277.jsonl.zst",
+   "size": 92333140,
+   "sha256": "a61b03a9c83062456b5923e175e8c2159be7dcb1f04d6d8db1db3245b4a65a2f"
+  },
+  {
+   "path": "data/common_crawl-politics-0019/shard_00001181.jsonl.zst",
+   "dest": "politics-0019/shard_00001181.jsonl.zst",
+   "size": 92817528,
+   "sha256": "0e19b5039dd9b083e1ec87d3a0cc0f59cd127b23ddd327e0489a8267be501d47"
+  },
+  {
+   "path": "data/common_crawl-religion-0019/shard_00000824.jsonl.zst",
+   "dest": "religion-0019/shard_00000824.jsonl.zst",
+   "size": 50659145,
+   "sha256": "f65d4d47932e3ff2269591b38814dfba1ae4a551a0d205be3dc2a71623858ba2"
+  },
+  {
+   "path": "data/common_crawl-religion-0019/shard_00001033.jsonl.zst",
+   "dest": "religion-0019/shard_00001033.jsonl.zst",
+   "size": 50524010,
+   "sha256": "2e2f421fe640c35aaabf39208f40a2b065847d3a0f361d7cafdd1f647721322e"
+  },
+  {
+   "path": "data/common_crawl-religion-0019/shard_00001073.jsonl.zst",
+   "dest": "religion-0019/shard_00001073.jsonl.zst",
+   "size": 50841891,
+   "sha256": "cdde0b188001ffd37bec0613eff604269f5c4a6e85bbedaf681c5e018f4d9761"
+  },
+  {
+   "path": "data/common_crawl-science_math_and_technology-0013/shard_00000489.jsonl.zst",
+   "dest": "science_math_and_technology-0013/shard_00000489.jsonl.zst",
+   "size": 150124069,
+   "sha256": "45b8a4c0fb3c334e020195fe23fa9a25d67014efdd55ba4147c7384f5b42f6d4"
+  },
+  {
+   "path": "data/common_crawl-science_math_and_technology-0015/shard_00000830.jsonl.zst",
+   "dest": "science_math_and_technology-0015/shard_00000830.jsonl.zst",
+   "size": 84675224,
+   "sha256": "b51fb109b8d0ab29e78cbf97fc8ed0fe5b96b965a8ade2c00d0bd4b37fee43a0"
+  },
+  {
+   "path": "data/common_crawl-science_math_and_technology-0015/shard_00001056.jsonl.zst",
+   "dest": "science_math_and_technology-0015/shard_00001056.jsonl.zst",
+   "size": 84438825,
+   "sha256": "d5ec20b0c7a3e076a9bf0a93156baa1b37e5cf3b7e832615e7e972d24b3a79d4"
+  },
+  {
+   "path": "data/common_crawl-science_math_and_technology-0015/shard_00001297.jsonl.zst",
+   "dest": "science_math_and_technology-0015/shard_00001297.jsonl.zst",
+   "size": 84540418,
+   "sha256": "1faac2cbb2191e97ffb6714b37d76ed9b84c98f47a8e20c9347077a9b5bac4b5"
+  },
+  {
+   "path": "data/common_crawl-science_math_and_technology-0015/shard_00001404.jsonl.zst",
+   "dest": "science_math_and_technology-0015/shard_00001404.jsonl.zst",
+   "size": 84654192,
+   "sha256": "6a6c5f16fbab45ee4399a0678db9d136976a3d41418ff05228c811c54d6f0ca9"
+  },
+  {
+   "path": "data/common_crawl-science_math_and_technology-0016/shard_00000166.jsonl.zst",
+   "dest": "science_math_and_technology-0016/shard_00000166.jsonl.zst",
+   "size": 58944078,
+   "sha256": "e9d1db1af3073d6f05fb8253f0b16e357fd47baaa25c77a64c70003593c65ea9"
+  },
+  {
+   "path": "data/common_crawl-science_math_and_technology-0016/shard_00000684.jsonl.zst",
+   "dest": "science_math_and_technology-0016/shard_00000684.jsonl.zst",
+   "size": 58444512,
+   "sha256": "5e696749d4b6fb852c4811a51acf8cf4e544250b6c0ee7fc2d09bd658d0c61d8"
+  },
+  {
+   "path": "data/common_crawl-science_math_and_technology-0016/shard_00000978.jsonl.zst",
+   "dest": "science_math_and_technology-0016/shard_00000978.jsonl.zst",
+   "size": 58639962,
+   "sha256": "812361953f3699e299a9a28dcd19046862648a90fdddf57f1cddf94145ba3897"
+  },
+  {
+   "path": "data/common_crawl-science_math_and_technology-0016/shard_00001099.jsonl.zst",
+   "dest": "science_math_and_technology-0016/shard_00001099.jsonl.zst",
+   "size": 58421148,
+   "sha256": "76e860e2c53e2c540bb8bea92fb96edc379811d04ef27ae93d404fc53f9119b3"
+  },
+  {
+   "path": "data/common_crawl-science_math_and_technology-0017/shard_00000536.jsonl.zst",
+   "dest": "science_math_and_technology-0017/shard_00000536.jsonl.zst",
+   "size": 40175105,
+   "sha256": "badfeb504266b24a373dab3c9df02d86d5891002dd03d93a52633b4023435bfe"
+  },
+  {
+   "path": "data/common_crawl-science_math_and_technology-0017/shard_00001245.jsonl.zst",
+   "dest": "science_math_and_technology-0017/shard_00001245.jsonl.zst",
+   "size": 40411786,
+   "sha256": "288c891bf12a9742f7ca1e53efa757bd107d1da3e65f921ea0815b14d5bac674"
+  },
+  {
+   "path": "data/common_crawl-science_math_and_technology-0017/shard_00001372.jsonl.zst",
+   "dest": "science_math_and_technology-0017/shard_00001372.jsonl.zst",
+   "size": 40289070,
+   "sha256": "4dc2b4106f064aa08f1f980b2bf83ac9c743bc1d02cb718367a83a28ac50cf97"
+  },
+  {
+   "path": "data/common_crawl-science_math_and_technology-0018/shard_00000342.jsonl.zst",
+   "dest": "science_math_and_technology-0018/shard_00000342.jsonl.zst",
+   "size": 27432974,
+   "sha256": "8e8bcc1978400fd4112596650feaf4ffb68d500ad62446b226cbec12746d624f"
+  },
+  {
+   "path": "data/common_crawl-science_math_and_technology-0018/shard_00000872.jsonl.zst",
+   "dest": "science_math_and_technology-0018/shard_00000872.jsonl.zst",
+   "size": 27647017,
+   "sha256": "9ada37e8671826fb7f9cecf4dcbf2ffe37d8cbdf8956108ba7d4b92ea97ea80c"
+  },
+  {
+   "path": "data/common_crawl-science_math_and_technology-0018/shard_00001137.jsonl.zst",
+   "dest": "science_math_and_technology-0018/shard_00001137.jsonl.zst",
+   "size": 27476685,
+   "sha256": "96adf8f4d0e4ffd7c81717f8ad219d997b8311de3e4be9cc748202d9d7da90eb"
+  },
+  {
+   "path": "data/common_crawl-science_math_and_technology-0018/shard_00001396.jsonl.zst",
+   "dest": "science_math_and_technology-0018/shard_00001396.jsonl.zst",
+   "size": 27727721,
+   "sha256": "589b9ebcd54a51de0cd1e72ae42f2dc6c7811f5b124c50a9635c5b5de5f1aa79"
+  },
+  {
+   "path": "data/common_crawl-science_math_and_technology-0018/shard_00001549.jsonl.zst",
+   "dest": "science_math_and_technology-0018/shard_00001549.jsonl.zst",
+   "size": 27562218,
+   "sha256": "70e90e99c4b2dc0f97cdcf586893b72b40f049812011a61964e361b2f2c984e3"
+  },
+  {
+   "path": "data/common_crawl-science_math_and_technology-0018/shard_00001598.jsonl.zst",
+   "dest": "science_math_and_technology-0018/shard_00001598.jsonl.zst",
+   "size": 27540713,
+   "sha256": "16a910619204d7f14ddd4b7a33955117ee08053c6a0515b467cbba17eee6d0c6"
+  },
+  {
+   "path": "data/common_crawl-science_math_and_technology-0019/shard_00000190.jsonl.zst",
+   "dest": "science_math_and_technology-0019/shard_00000190.jsonl.zst",
+   "size": 19444254,
+   "sha256": "21302f9bf9bfdbfb9c5e7b634db82d0e9a39c78d8653119077224ee40d3f8635"
+  },
+  {
+   "path": "data/common_crawl-science_math_and_technology-0019/shard_00000354.jsonl.zst",
+   "dest": "science_math_and_technology-0019/shard_00000354.jsonl.zst",
+   "size": 19577772,
+   "sha256": "fb1e775acb9b234e83b77bd88176fc199e1538ecdbc518b261ae97307a44b45d"
+  },
+  {
+   "path": "data/common_crawl-science_math_and_technology-0019/shard_00000746.jsonl.zst",
+   "dest": "science_math_and_technology-0019/shard_00000746.jsonl.zst",
+   "size": 19498409,
+   "sha256": "62ef910c28612c02197a73b130d27a45d3c16bf86ba2b73d18f3e00327f789be"
+  },
+  {
+   "path": "data/common_crawl-science_math_and_technology-0019/shard_00001172.jsonl.zst",
+   "dest": "science_math_and_technology-0019/shard_00001172.jsonl.zst",
+   "size": 19623260,
+   "sha256": "e8249528b709f2e021dea4eef054109f328ad6cac1516df02d7a8693c375a764"
+  },
+  {
+   "path": "data/common_crawl-science_math_and_technology-0019/shard_00001206.jsonl.zst",
+   "dest": "science_math_and_technology-0019/shard_00001206.jsonl.zst",
+   "size": 19744726,
+   "sha256": "674effb81f4807e2b83078b063540a505f978bbb77e85c1fc4968998ecd0531d"
+  },
+  {
+   "path": "data/common_crawl-science_math_and_technology-0019/shard_00001429.jsonl.zst",
+   "dest": "science_math_and_technology-0019/shard_00001429.jsonl.zst",
+   "size": 19537512,
+   "sha256": "36a424d634ad7f8ecf4aa7b218391154d0285d1ab2adeeb5d03f23bb2ec79211"
+  },
+  {
+   "path": "data/common_crawl-science_math_and_technology-0019/shard_00001461.jsonl.zst",
+   "dest": "science_math_and_technology-0019/shard_00001461.jsonl.zst",
+   "size": 19756861,
+   "sha256": "b21de5021c5c4db2572b8aad69561cd9f82ade04b2a2098c3b5ad62a0dc9db3a"
+  },
+  {
+   "path": "data/common_crawl-science_math_and_technology-0019/shard_00001499.jsonl.zst",
+   "dest": "science_math_and_technology-0019/shard_00001499.jsonl.zst",
+   "size": 19604476,
+   "sha256": "779b4afee27939097e562fc3553c95f59aa40b89860b32598a0ba5849710c50e"
+  },
+  {
+   "path": "data/common_crawl-science_math_and_technology-0019/shard_00001515.jsonl.zst",
+   "dest": "science_math_and_technology-0019/shard_00001515.jsonl.zst",
+   "size": 19539566,
+   "sha256": "74b39cd06c200765491bb20af6f5e8a3fa4513b183a93fad0a6af8b322cb0e54"
+  },
+  {
+   "path": "data/common_crawl-science_math_and_technology-0019/shard_00001529.jsonl.zst",
+   "dest": "science_math_and_technology-0019/shard_00001529.jsonl.zst",
+   "size": 19593540,
+   "sha256": "03437f6f19de32a6c8ab56e6fd71fcc5a2b434d11e192747c4707f5f1ea0773a"
+  },
+  {
+   "path": "data/common_crawl-social_life-0018/shard_00000423.jsonl.zst",
+   "dest": "social_life-0018/shard_00000423.jsonl.zst",
+   "size": 156949293,
+   "sha256": "1dbbdba58a6ee2654cb63f20ccecbc91f5c02a7e598a5a7db3c47813c26709f2"
+  },
+  {
+   "path": "data/common_crawl-social_life-0019/shard_00000225.jsonl.zst",
+   "dest": "social_life-0019/shard_00000225.jsonl.zst",
+   "size": 150974025,
+   "sha256": "f9550e21e9ea3432ff4815f542573531163bfd48768c07f52c85a1031b806ff6"
+  },
+  {
+   "path": "data/common_crawl-social_life-0019/shard_00000611.jsonl.zst",
+   "dest": "social_life-0019/shard_00000611.jsonl.zst",
+   "size": 151003119,
+   "sha256": "3fa22d8d783b0e03801dde2f0eea7c118d71f48babd3f92e1790ec25de23d89e"
+  },
+  {
+   "path": "data/common_crawl-social_life-0019/shard_00000716.jsonl.zst",
+   "dest": "social_life-0019/shard_00000716.jsonl.zst",
+   "size": 151306104,
+   "sha256": "d336e45e6f932289be87d97410d61a8f882589cf4b6da740a59f8e9129c44e64"
+  },
+  {
+   "path": "data/common_crawl-software-0017/shard_00000157.jsonl.zst",
+   "dest": "software-0017/shard_00000157.jsonl.zst",
+   "size": 81443433,
+   "sha256": "cddca98ed71cb85e280c31f7da3f7b64bc3edf4072d1c8ad4b5c85cf4c916d0b"
+  },
+  {
+   "path": "data/common_crawl-software-0017/shard_00000501.jsonl.zst",
+   "dest": "software-0017/shard_00000501.jsonl.zst",
+   "size": 81481358,
+   "sha256": "ef30fc1ccde380eda6e971294e214b6b3e9cb7ee1c5b76944a1d73d8b6dcd0b5"
+  },
+  {
+   "path": "data/common_crawl-software-0018/shard_00000252.jsonl.zst",
+   "dest": "software-0018/shard_00000252.jsonl.zst",
+   "size": 38232203,
+   "sha256": "111f5dc0216e8f82a03a33671bcb24ca9c5a5d37c157a20bcb2238f32a53efe0"
+  },
+  {
+   "path": "data/common_crawl-software-0018/shard_00001055.jsonl.zst",
+   "dest": "software-0018/shard_00001055.jsonl.zst",
+   "size": 38204824,
+   "sha256": "0ec9a3a45a31cf4f8d8307077a520905cd3e4130fd69e70af208f1f77a82683b"
+  },
+  {
+   "path": "data/common_crawl-software-0019/shard_00000345.jsonl.zst",
+   "dest": "software-0019/shard_00000345.jsonl.zst",
+   "size": 19169273,
+   "sha256": "69aae8ee90ca58a2d03ffd1e1e1171a7517cccdb4889971fa4ba9d135c066e79"
+  },
+  {
+   "path": "data/common_crawl-software-0019/shard_00000915.jsonl.zst",
+   "dest": "software-0019/shard_00000915.jsonl.zst",
+   "size": 19191559,
+   "sha256": "81621c100033a975ff9824c13b75b88917c529a32e07948cf8c2fc1e97848bcc"
+  },
+  {
+   "path": "data/common_crawl-software-0019/shard_00001071.jsonl.zst",
+   "dest": "software-0019/shard_00001071.jsonl.zst",
+   "size": 19211580,
+   "sha256": "a464aa55682095313d8798d8218c3712373574def4257bf39274be778a451436"
+  },
+  {
+   "path": "data/common_crawl-software-0019/shard_00001193.jsonl.zst",
+   "dest": "software-0019/shard_00001193.jsonl.zst",
+   "size": 19317051,
+   "sha256": "7dc39ff37ebcfc7d5b57150ecaf80d1ecaaf7b9e2ea86a1cccf3fde05df0fc3f"
+  },
+  {
+   "path": "data/common_crawl-software-0019/shard_00001260.jsonl.zst",
+   "dest": "software-0019/shard_00001260.jsonl.zst",
+   "size": 1779146,
+   "sha256": "47c2356eb9c61e93a17a19d7d6f54e47df4a63d8e0acf9b533bb094b346b024f"
+  },
+  {
+   "path": "data/common_crawl-software_development-0014/shard_00000459.jsonl.zst",
+   "dest": "software_development-0014/shard_00000459.jsonl.zst",
+   "size": 50992994,
+   "sha256": "f31f412c6753f8230f1fde9f306490f650f5fd93257c571f992214a8fced5cf8"
+  },
+  {
+   "path": "data/common_crawl-software_development-0015/shard_00000900.jsonl.zst",
+   "dest": "software_development-0015/shard_00000900.jsonl.zst",
+   "size": 40518270,
+   "sha256": "9aafe418ab6ec35f55c717c8f0d3f7158afeed5c9d9b9e363cf2154af57a4f4c"
+  },
+  {
+   "path": "data/common_crawl-software_development-0015/shard_00000947.jsonl.zst",
+   "dest": "software_development-0015/shard_00000947.jsonl.zst",
+   "size": 32679282,
+   "sha256": "aec30ef99338242787d7323a04926e7595c1a19826c3459c0751ac11258da2b2"
+  },
+  {
+   "path": "data/common_crawl-software_development-0016/shard_00000211.jsonl.zst",
+   "dest": "software_development-0016/shard_00000211.jsonl.zst",
+   "size": 33119646,
+   "sha256": "5fcc13f9823724f96d0d923c3ae4d0fbb85ef0188ddd5c22284c08e3833b8399"
+  },
+  {
+   "path": "data/common_crawl-software_development-0016/shard_00000519.jsonl.zst",
+   "dest": "software_development-0016/shard_00000519.jsonl.zst",
+   "size": 33124866,
+   "sha256": "4686ad8766a6fdecd87e0dc757f5ba9d699203429d023a1349755ca8b8600bb2"
+  },
+  {
+   "path": "data/common_crawl-software_development-0016/shard_00000609.jsonl.zst",
+   "dest": "software_development-0016/shard_00000609.jsonl.zst",
+   "size": 33189905,
+   "sha256": "25dd99040f05c5bd2d4ab0f580c0bbea221ed97c5c8ab2edaeb6c84b8c2848e6"
+  },
+  {
+   "path": "data/common_crawl-software_development-0016/shard_00000805.jsonl.zst",
+   "dest": "software_development-0016/shard_00000805.jsonl.zst",
+   "size": 33045526,
+   "sha256": "30aa87e015b267d07780a8c658c36ed4d8ce824a94ef8acce85d065a5f500586"
+  },
+  {
+   "path": "data/common_crawl-software_development-0016/shard_00000844.jsonl.zst",
+   "dest": "software_development-0016/shard_00000844.jsonl.zst",
+   "size": 33088513,
+   "sha256": "37d9ad7b1675cfc659d2838afff6769643bff49daa0cb1da92beb4f6250308b3"
+  },
+  {
+   "path": "data/common_crawl-software_development-0016/shard_00000950.jsonl.zst",
+   "dest": "software_development-0016/shard_00000950.jsonl.zst",
+   "size": 33096969,
+   "sha256": "bdaa9a3f5ee337bbc2b337055735e333515a3886ba4f203573c23f6356016653"
+  },
+  {
+   "path": "data/common_crawl-software_development-0016/shard_00000981.jsonl.zst",
+   "dest": "software_development-0016/shard_00000981.jsonl.zst",
+   "size": 33123067,
+   "sha256": "3d04cb6baa44a61942c4524915834257203dec34a8c29693d016d685b7a02107"
+  },
+  {
+   "path": "data/common_crawl-software_development-0017/shard_00000426.jsonl.zst",
+   "dest": "software_development-0017/shard_00000426.jsonl.zst",
+   "size": 27311519,
+   "sha256": "eaa8ff31506253a1324a13fd9ff27647538ec18546e6a7674bce8b194ca15a27"
+  },
+  {
+   "path": "data/common_crawl-software_development-0018/shard_00000199.jsonl.zst",
+   "dest": "software_development-0018/shard_00000199.jsonl.zst",
+   "size": 22749079,
+   "sha256": "00beebb0e3dfc4662267345d0e8d36d95903e7287345ffe0c2f223fac1c516c7"
+  },
+  {
+   "path": "data/common_crawl-software_development-0018/shard_00000737.jsonl.zst",
+   "dest": "software_development-0018/shard_00000737.jsonl.zst",
+   "size": 22680035,
+   "sha256": "5561ddce7df7110f9e2f832f11ddf545e8911ce2a0172545ca1c113a74bbf0be"
+  },
+  {
+   "path": "data/common_crawl-software_development-0018/shard_00000927.jsonl.zst",
+   "dest": "software_development-0018/shard_00000927.jsonl.zst",
+   "size": 22737557,
+   "sha256": "94081a40de4becc25e37bcabb94b3ef646366ec51ed01bbefb87ce646f749446"
+  },
+  {
+   "path": "data/common_crawl-software_development-0019/shard_00000515.jsonl.zst",
+   "dest": "software_development-0019/shard_00000515.jsonl.zst",
+   "size": 18362789,
+   "sha256": "db212d126849a46131d96d414497f6df48caaf4a967538f04f6e1c4290f0f59d"
+  },
+  {
+   "path": "data/common_crawl-software_development-0019/shard_00001064.jsonl.zst",
+   "dest": "software_development-0019/shard_00001064.jsonl.zst",
+   "size": 18342597,
+   "sha256": "a8b6353dd87053bb96aa10cbced6907a244f954ef45797f3dc7a9a0da655b11b"
+  },
+  {
+   "path": "data/common_crawl-software_development-0019/shard_00001080.jsonl.zst",
+   "dest": "software_development-0019/shard_00001080.jsonl.zst",
+   "size": 18459963,
+   "sha256": "c891a59152b02b1313c1bc673feebaffdb0ac3fdb1360f1b4f236a2be4480da0"
+  },
+  {
+   "path": "data/common_crawl-sports_and_fitness-0019/shard_00000626.jsonl.zst",
+   "dest": "sports_and_fitness-0019/shard_00000626.jsonl.zst",
+   "size": 110879659,
+   "sha256": "a9c1562e77aba7d51c21f1c9c906034f54e743c27fd8d995eb727c9ad3c9b466"
+  },
+  {
+   "path": "data/common_crawl-sports_and_fitness-0019/shard_00000714.jsonl.zst",
+   "dest": "sports_and_fitness-0019/shard_00000714.jsonl.zst",
+   "size": 110758387,
+   "sha256": "6e10d767c69ad4e73efb7b215710d1f503473ad694da78dbec8977e45e7b17e0"
+  },
+  {
+   "path": "data/common_crawl-transportation-0013/shard_00000424.jsonl.zst",
+   "dest": "transportation-0013/shard_00000424.jsonl.zst",
+   "size": 94147,
+   "sha256": "3ecdbffd6285d0c7bc654a361970be91cff2b803c74e10bb6fde3c29cd08e816"
+  },
+  {
+   "path": "data/common_crawl-transportation-0018/shard_00000275.jsonl.zst",
+   "dest": "transportation-0018/shard_00000275.jsonl.zst",
+   "size": 142587801,
+   "sha256": "a7b3331c76c1c4978450069e049b07acd91463432c6de0becce8e82c81920722"
+  },
+  {
+   "path": "data/common_crawl-transportation-0019/shard_00000376.jsonl.zst",
+   "dest": "transportation-0019/shard_00000376.jsonl.zst",
+   "size": 59490473,
+   "sha256": "9daed8b2b22cefcc6c6501e28a6c9fa9dd26f8b53f7920b981b23b3fabd4d622"
+  },
+  {
+   "path": "data/common_crawl-transportation-0019/shard_00000708.jsonl.zst",
+   "dest": "transportation-0019/shard_00000708.jsonl.zst",
+   "size": 60029874,
+   "sha256": "38fd10abf2c14b51b0b3a9daeda9c3dfa273d898491eeca89a1f23f0c40211fa"
+  },
+  {
+   "path": "data/common_crawl-travel_and_tourism-0016/shard_00000441.jsonl.zst",
+   "dest": "travel_and_tourism-0016/shard_00000441.jsonl.zst",
+   "size": 3425621,
+   "sha256": "b8bc035c9d856c5a5d5782a909f01ce23055f1f097d0a1686b07006efb97310d"
+  }
+ ],
+ "bytes": 8871341018
+}

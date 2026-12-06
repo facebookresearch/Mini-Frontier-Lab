@@ -1,0 +1,1 @@
+cat /app/context/CONTEXT.md

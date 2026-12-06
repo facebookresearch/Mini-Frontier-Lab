@@ -1,0 +1,1 @@
+cd /work/forge && ls samp/s0/run/snmp-community-deferred--seed-1/ 2>/dev/null | head; for s in 1 2 3 4; do d=samp/s0/run/snmp-community-deferred--seed-$s; f=$(ls $d/*.json 2>/dev/null | head -3 | tr '\n' ' '); echo "$s: $f"; done; grep -c "^SED " logs/sed1.log; grep -c SEDERR logs/sed1.log; date

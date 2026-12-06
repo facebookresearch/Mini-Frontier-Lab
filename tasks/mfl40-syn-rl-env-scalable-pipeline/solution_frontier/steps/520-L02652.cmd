@@ -1,0 +1,1 @@
+cat /tmp/lab/cand/rope-graphemes-portable/environment/work/EXAMPLE.md | sed -n '84,110p'; cat /tmp/lab/cand/decimal-accumulator-portable/environment/work/FIELD_GUIDE.md | head -13; rg -n 'len\(sys.argv\)|argparse|len\(args\)' /tmp/lab/cand/decimal-accumulator-portable/solution/portable.py | tail -9

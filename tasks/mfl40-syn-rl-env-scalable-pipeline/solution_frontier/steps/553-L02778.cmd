@@ -1,0 +1,1 @@
+docker ps --format '{{.Names}} {{.Status}}' | head -18; docker ps -q | wc -l; rg -n 'def artifact|def .*extract|def entry' learner_diff.py blind.py; sed -n '1,68p' learner_diff.py

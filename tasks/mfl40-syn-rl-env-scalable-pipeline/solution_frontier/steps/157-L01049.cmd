@@ -1,0 +1,1 @@
+cat /app/substrate/bases.txt; rg -i 'iverilog|verilator|wabt|yosys|luajit|lua5|sqlite|busybox|mawk|gawk|ghc|rustc|make |ocaml|bison|flex|nlohmann|imagemagick|ffmpeg|octave|libxml2|bc |binutils|z3' /app/substrate/apt_packages.txt | head -115

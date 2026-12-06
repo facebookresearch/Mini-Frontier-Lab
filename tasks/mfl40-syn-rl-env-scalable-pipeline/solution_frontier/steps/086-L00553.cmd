@@ -1,0 +1,1 @@
+date -u; cat /var/log/rsi/research/MEASUREMENTS.md | head -16; ls /tmp/lab/manual/raw | wc -l; rg 'qwen|export' /app/harness/shared_harness/runner.py | rg 'artifact|file' | head -10; ls /tmp/lab/raw | wc -l; ls /tmp/lab/err | wc -l; tail -3 /tmp/lab/logs/pack | cut -c1-155

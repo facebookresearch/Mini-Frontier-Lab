@@ -1,0 +1,12 @@
+{
+ "schema": "sftdata.render/v1",
+ "data_sha256": "395190cb82461ee8be3412c61ea6bb37f4828a31c0ddc47c4e2ff80fc3e379a6",
+ "template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+ "seq_cap": 65536,
+ "token_cap": 120000000,
+ "rows_admitted": 662,
+ "rows_rejected": {},
+ "sequences": 700,
+ "tokens_total": 14056994,
+ "tokens_trained": 4562884
+}

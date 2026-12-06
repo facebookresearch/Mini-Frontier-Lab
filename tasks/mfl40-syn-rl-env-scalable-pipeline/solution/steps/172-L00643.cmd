@@ -1,0 +1,1 @@
+sed -n 52,72p /app/harness/sample.sh | cut -c1-420

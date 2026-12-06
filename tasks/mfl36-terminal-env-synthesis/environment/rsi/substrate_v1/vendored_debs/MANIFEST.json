@@ -1,0 +1,20 @@
+{
+ "why": "pinned versions superseded upstream: 6 found Nov 4 15:27 PST (primary 404); 9 more found Nov 4 23:36 PST no longer listed in the current Packages indexes (CDN edges may still serve them; Daytona got 404 + snapshot 503 for libmagickcore-6.q16-6-extra)",
+ "sha256": {
+  "bind9-dnsutils_9.18.39-0ubuntu0.24.04.8_amd64.deb": "74802756c2dd1e0206fe85af0b07ca491e2ae420c35b435328855aa87bb08486",
+  "bind9-host_9.18.39-0ubuntu0.24.04.8_amd64.deb": "8d7038604df3a435523e57355ad7c5a5cd328a4a2a5ddbaca546552bc62651c9",
+  "bind9-libs_9.18.39-0ubuntu0.24.04.8_amd64.deb": "afc516f760866029713b5fe97b8a725ea83b68cba4ae4f0e3773906ce50278af",
+  "dnsutils_9.18.39-0ubuntu0.24.04.8_all.deb": "ef4f1b4b6b5bccf3a8a921f320d173e52e15ab3eea09bbbdc3cb33036eb1a496",
+  "haproxy_2.8.30-0ubuntu0.24.04.1_amd64.deb": "5fd1e4206106a0b9ecd356f46d69d516274bcb0553f74450b34cb1d0622958a6",
+  "imagemagick-6-common_6.9.11.60+dfsg-1.6+deb12u14_all.deb": "ec8002f77e8482aa86642fdb7d509f218db1a32f875c65b743df03800e3c2d2a",
+  "imagemagick-6.q16_6.9.11.60+dfsg-1.6+deb12u14_amd64.deb": "dbe52cf7ab00e38855db47ed6fde92ce6a663f39fc0d8c321125da936f8e7942",
+  "imagemagick_6.9.11.60+dfsg-1.6+deb12u14_amd64.deb": "3ca79de231b5c8967dab145787b6a33c85ad9ecef0b8cd7271b2cd40b0b05ec7",
+  "libmagickcore-6.q16-6-extra_6.9.11.60+dfsg-1.6+deb12u14_amd64.deb": "c2f19a27fbd5c3cceb24e6267cbd4fa55b736337274c142098674130c01a7ae0",
+  "libmagickcore-6.q16-6_6.9.11.60+dfsg-1.6+deb12u14_amd64.deb": "f805623cb452e1b7ca90ccdcf5cdd4e747481b0b908d8e96fc4aae3e91205f53",
+  "libmagickwand-6.q16-6_6.9.11.60+dfsg-1.6+deb12u14_amd64.deb": "11f2c641ff79ab40df6577fe44023563b28ed2db679c3f33cd73ce8d7a9ded6b",
+  "libpcre2-16-0_10.42-4ubuntu2.1_amd64.deb": "06bba768fd16e6ea6f744114a0c500d9f5d98ee82630edf0d8a54f2175d3921b",
+  "libpcre2-32-0_10.42-4ubuntu2.1_amd64.deb": "30f899441a422ae478426cc29871223cc9e37ef10b758acf807df52b417bfc5f",
+  "libpcre2-dev_10.42-4ubuntu2.1_amd64.deb": "933ac2723142126b6e01b588803dc6fa15a26205468524548e14af3cd48027e9",
+  "libpcre2-posix3_10.42-4ubuntu2.1_amd64.deb": "8660cea205a97cf6a97a5b7a0d601c2549f6d44d5083417eb2bbfcb9f137ee5f"
+ }
+}

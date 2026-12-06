@@ -1,0 +1,1 @@
+cat /tmp/lab/logs/synth-auth | tail -3; tail -4 /tmp/lab/logs/releng-mod; head -45 /tmp/lab/ranked_relay.py; sed -n '12,29p' /tmp/lab/moreideas.py

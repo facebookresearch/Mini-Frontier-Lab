@@ -1,0 +1,14 @@
+# The task's reference points. "Scores" in the repository's README says how they are used.
+# frontier_level: the result of the Frontier recipe, replayed and reproduced, with its standard deviation (sd).
+# golden_level: the result of the golden solution, the best recipe known. For reference only.
+metric = "held-out loss at the largest size, nats per token"
+direction = "lower"
+frontier_recipe = "solution"
+golden_recipe = "solution"
+score_key = "result.primary_d1024_macro"  # where the grader's metrics.json holds the score
+
+[H100]
+start = 2.6073
+frontier_level = 2.0813
+sd = 0.0084
+golden_level = 2.0813

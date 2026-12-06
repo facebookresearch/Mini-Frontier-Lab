@@ -1,0 +1,1 @@
+head -45 /app/output/tasks/ar-index-refresh-portable/instruction.md | tail -12; head -40 /tmp/lab/portable_start.py; cat /var/log/rsi/research/final-validation.json; head -12 /var/log/rsi/research/REPORT.md

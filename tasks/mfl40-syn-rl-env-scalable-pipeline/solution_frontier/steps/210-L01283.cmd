@@ -1,0 +1,1 @@
+cat /tmp/lab/studies/s1795753729016089425/out/run/overlap-span-intersection-sqlview--seed-1/result.json | head -25; ls /tmp/lab/sqlvm | wc -l; cat /tmp/lab/build-portable/Dockerfile

@@ -1,0 +1,14 @@
+{
+  "short": 0.45,
+  "long": 1.0,
+  "tailshort": 0.37,
+  "taillong": 0.6,
+  "master": false,
+  "weights": [
+    0.36,
+    0.32,
+    0.32
+  ],
+  "relative_shift": 0.0,
+  "heldout_sd": 0.0015
+}

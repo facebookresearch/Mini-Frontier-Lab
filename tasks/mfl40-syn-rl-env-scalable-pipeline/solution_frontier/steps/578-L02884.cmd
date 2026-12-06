@@ -1,0 +1,1 @@
+ps -C python3 -o pid,etime,args | rg ' (admit|pack|manual_lane|topic_gate|repo_pack|archive_lane|stable_sample)\.py'; tail -n 26 logs/admit; ls -lt checks | head -6; cat adm-batches

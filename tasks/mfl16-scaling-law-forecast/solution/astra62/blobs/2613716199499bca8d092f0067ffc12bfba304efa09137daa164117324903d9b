@@ -1,0 +1,86 @@
+"""Fit a stand-alone predictor and optimize the big allocation using the realized FLOP convention."""
+import inspect, json, math, sys
+from pathlib import Path
+import numpy as np
+import inference as inf
+import surface as sf
+import tail_fit as tail
+from design import target
+W=Path('/app/work'); S=Path('/app/submission')
+
+def build():
+    import candidate_rule as rule
+    cfg=json.loads((W/'settings.json').read_text())
+    rows=[r for r in inf.read() if not r['special'] and r['raw'] is not None and
+          (r['kind']=='base' or (cfg['master'] and r['kind']=='master'))]
+    X,y=inf.arrays(rows)
+    # Same-recipe repeats characterize variance; give observations the noise floor
+    # used in group hold-outs. Model/step variation belongs to the kernel, not the seed.
+    gp_noise=cfg.get('noise',.65)
+    precisions=[]; dual=[]
+    for s in sf.SPECS:
+        g,K,alpha=sf.factor(X,y,s,gp_noise)
+        precisions.append(np.linalg.inv(K).tolist());dual.append(alpha.tolist())
+    nlp=[inf.nl_fit(X,y,v).tolist() for v in inf.NL_VARIANTS]
+    trows=[r for r in rows if r['kind']==('master' if cfg['master'] else 'base')]
+    if len(tail.tail_data(trows))<5:trows=rows
+    th=tail.tail_fit(trows)
+    def arr(a):return repr(np.asarray(a,dtype=float).round(12).tolist())
+    src=(W/'surface.py').read_text()
+    src=src[:src.index('def factor(')]
+    src=src.replace('from control_predict import THETA_HAT, ENSEMBLE',
+                    'THETA_HAT=np.array('+arr(sf.THETA_HAT)+')\nENSEMBLE=np.array('+arr(sf.ENSEMBLE)+')')
+    src+='\n'+(W/'candidate_rule.py').read_text().split('import math',1)[1].split('def config(',1)[0]
+    src+='\n'+inspect.getsource(inf.nonlinear)+'\n'+inspect.getsource(tail.tf)+'\n'+inspect.getsource(tail.tail_value)
+    src+=f"\n_TRAIN=np.array({arr(X)})\n_G=geometry(_TRAIN)\n_DUAL=np.array({arr(dual)})\n_PREC=np.array({arr(precisions)})\n"
+    src+=f"_NL={repr(list(inf.NL_VARIANTS))}\n_NLP=np.array({arr(nlp)})\n_TAIL=np.array({arr(th)})\n"
+    src+=f"_MASTER={int(cfg['master'])}\n_WGP={float(cfg.get('wgp',.74))}\n"
+    src+=f"_SHIFT={float(cfg.get('relative_shift',0))!r}\n_SHIFT_SLOPE={float(cfg.get('shift_slope',0))!r}\n"
+    src+=f"_HOLDOUT_SD={float(cfg.get('heldout_sd',.0014))!r}\n"
+    src+='''
+def predict(N,D):
+    """Return median, 10th and 90th percentiles of final bits per byte (all lower is better)."""
+    k=depth_for(float(N)); n=family_n(k); d=float(D); b=batch_for(n,d)
+    x=np.array([[n,d,b,_MASTER]],float); g=geometry(x)
+    vals=[]; vars_=[]
+    for i,spec in enumerate(SPECS):
+        v=cov(g,_G,spec)
+        vals.append(float(g["prior"][0]+.001*(v@_DUAL[i]).item()))
+        vars_.append(max(0.,(cov(g,g,spec)-v@_PREC[i]@v.T).item())*1.e-6)
+    nl=np.array([nonlinear(p,g,variant[0],variant[1]).item() for p,variant in zip(_NLP,_NL)])
+    raw=_WGP*float(np.mean(vals))+(1-_WGP)*float(nl.mean())
+    dev=raw+tail_value(x,tail_for(n,d),_TAIL).item()
+    med=dev*(1+_SHIFT+_SHIFT_SLOPE*np.clip(dev-.9,-.16,.13))
+    # Extrapolation uncertainty includes both posterior variance within a law
+    # and disagreement between laws. The new evaluation stream is independently sampled.
+    dis=_WGP*np.mean((np.array(vals)-raw)**2)+(1-_WGP)*np.mean((nl-raw)**2)
+    dist=max(0.,math.log10(max(6*n*d/1e18,1.)))
+    std=math.sqrt(float(np.mean(vars_))+float(dis)+_HOLDOUT_SD**2
+                  +(.00065+.00060*dist)**2)
+    return float(med),float(med-1.2815516*std),float(med+1.2815516*std)
+'''
+    (S/'predict.py').write_text(src)
+    # Read the file through -B in work scripts. No evaluation-time dependency on work.
+    import importlib.util
+    spec=importlib.util.spec_from_file_location('frozen_predict',S/'predict.py')
+    mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
+    cands=[]
+    for k in range(19,27):
+        n=rule.family_n(k); w=((k+1)//2)*128
+        wins=sum(2048 if (i%4==3 or i==k-1) else 512 for i in range(k))
+        # Smear gate multiplies only T-1 of the T positions. This 0.0703125
+        # FLOP/token correction is also visible in each of the launcher probes.
+        ft=6*(n+24*(2047/2048))+12*w*wins
+        ideal=5e19/ft; b=rule.batch_for(n,ideal); d=int(ideal//b)*b
+        assert b==rule.batch_for(n,d)
+        m,lo,hi=mod.predict(n,d)
+        cands.append(dict(depth=k,N=n,D=d,flops=ft*d,median=m,p10=lo,p90=hi))
+    best=min(cands,key=lambda z:z['median'])
+    if cfg.get('alloc_depth') is not None:
+        best=next(z for z in cands if z['depth']==cfg['alloc_depth'])
+    (S/'allocation.json').write_text(json.dumps({'N':best['N'],'D':best['D']},indent=2)+'\n')
+    (W/'allocation_frontier.json').write_text(json.dumps(cands,indent=2)+'\n')
+    print('calibration rows',len(rows),'GP weight',cfg.get('wgp',.74),'tail coefficients',th)
+    for item in cands:print(item)
+    print('selected',best)
+if __name__=='__main__':build()

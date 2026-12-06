@@ -1,0 +1,1 @@
+cd /work/forge && cat ticket/alias-station-renaming.md; ls ticket | wc -l; grep -c "^SED " logs/sed1.log; ps aux | grep -c "sedlane.py" 

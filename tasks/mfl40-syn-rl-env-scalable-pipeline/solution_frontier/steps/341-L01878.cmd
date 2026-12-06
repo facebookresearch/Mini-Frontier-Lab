@@ -1,0 +1,1 @@
+cat /tmp/lab/cand/haproxy-stick-routing-portable/environment/work/EXAMPLE.md | head -90; cat /tmp/lab/cand/haproxy-stick-routing-portable/environment/work/case-3/EXAMPLE.md | head -40; cat /tmp/lab/manual/package.py | rg -n 'make_example|shlex|EXAMPLE'

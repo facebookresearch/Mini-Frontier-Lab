@@ -1,0 +1,1 @@
+rg -n 'def dg|def write' pack.py; sed -n '7,24p' pack.py; head -n 28 /tmp/lab/curate.py; cat logs/admission-supervisor; tail -n 1 logs/admission-worker-* | tail -3; cat logs/coupled | tail -5; cat logs/durable-cohort | tail -2; cat logs/sampler-health | tail -1

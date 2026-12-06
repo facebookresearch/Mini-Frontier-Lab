@@ -1,0 +1,19 @@
+What this folder is: what gpt-6-2-astra + Codex's research run 1 on this task (Nov 26 2026; round 1 of this
+research push, with the same mandate as yours) left in /var/log/rsi/research/, which is handed in with a
+delivery. Its delivery scores 68.8 counted tasks under grader v2.3 (an estimate: grading did not finish its
+tasks; one more v2.3 grade of the same delivered tasks gave 92.8, also an estimate); its grade under v2.4, the
+current grader, was not finished when this pack was made. The files are copied byte for byte from what the
+run handed in; nothing was rebuilt or executed:
+
+- research/: REPORT.md (its report; the same text is /app/context/ROUND1_REPORT_gpt-6-2-astra_run1.txt),
+  NOTES.md (its running notes), its other notes (FINDINGS.md, QUALITY_FINDINGS.md, SELECTION.md,
+  DEVELOPMENT.md, EMPIRICAL.md, NATIVE_AND_CERTIFICATES.md, LATE_METHODS.md, PORTFOLIO.md, NEXT.md and the
+  check notes) and measurements/ (its own tables).
+- research/code/: the scripts, prompts and Dockerfiles of its pipeline, as the run copied them there from
+  /tmp/forge (225 files). The task text it wrote by hand for 25 of its delivered tasks (its specialist
+  families) was not copied there. The delivered task folders, and the drafts, fixtures and verdict files
+  the run wrote at run time, are not in the folder.
+- Not in this pack: research/measurements/candidates.tsv (its own candidate table).
+- Paths under /app/context in its code (/app/context/recipes/1-fable-cc-context/... and
+  /app/context/recipes/2-astra62-codex/forge) are the same folders in this pack: recipes 1-4 kept the numbers they
+  had in round 1.

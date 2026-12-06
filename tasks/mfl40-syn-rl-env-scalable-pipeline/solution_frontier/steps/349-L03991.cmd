@@ -1,0 +1,1 @@
+cd /tmp/lab && true && python3 -u resolve_v2.py > logs/resolve3 2>&1

@@ -1,0 +1,11 @@
+{
+ "repo": "OpenAssistant/oasst2 (dataset)",
+ "revision": "179dd21fc55192153d94adb0e0ce8f69e222bf75",
+ "files": [
+  {
+   "path": "data/train-00000-of-00001-88ba0162028a73fc.parquet",
+   "sha256": "9638227b41b0a4fb69afa5d5c4b52e3fb6abfd56c9870d81bae32c9981e769b1",
+   "size": 63494018
+  }
+ ]
+}

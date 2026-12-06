@@ -1,0 +1,1 @@
+cd /work/forge && grep -n "def judge" -A 16 neardup.py | cut -c1-330 | head -30

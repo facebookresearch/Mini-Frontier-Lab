@@ -1,0 +1,1 @@
+ps -eo comm | sort | uniq -c | sort -rn | head -12; curl -s http://127.0.0.1:8002/metrics | rg '^vllm:(num_requests_running|num_requests_waiting\{|generation_tokens_total)' | head -5; cat /tmp/lab/prompts/ps-doc

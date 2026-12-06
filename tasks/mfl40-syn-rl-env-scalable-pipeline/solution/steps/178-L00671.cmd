@@ -1,0 +1,1 @@
+cd /app/context && sed -n 6p CONTEXT.md | cut -c1-1800; echo; sed -n 33p CONTEXT.md | cut -c1-1500; echo; sed -n 6p ROUND1_REPORT_gpt-6-2-astra_run2.txt | cut -c1-900

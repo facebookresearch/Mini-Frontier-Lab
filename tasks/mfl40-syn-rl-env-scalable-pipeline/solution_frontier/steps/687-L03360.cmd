@@ -1,0 +1,1 @@
+cat /tmp/lab/cand/adaptive-threshold-mux-coupled-acquisition/instruction.md | head -35; cat /tmp/lab/scan_lane.py | rg -n 'overview|intro|replace\(|ticket|instruction' | cut -c1-310; cat /tmp/lab/coupled_pack.py | rg -n 'doc=|pattern|overview|ins|ticket' | cut -c1-340; cat /tmp/lab/synth_pack.py | rg -n 'OVERVIEW|ticket|instruction|look' | cut -c1-210

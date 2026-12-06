@@ -1,0 +1,13 @@
+cat >> /var/log/rsi/research/NOTES.md <<'EOF'
+- 05:46–05:52 UTC: independent Qwen clause-to-code checks use spare replica capacity, no rollout context, exact editions, and one traced operation + boundary choice. First 120: 108 positive, 12 adverse; neither is an external judge decision. A second-model challenge checks adverse findings. A proven true and false example: rope-graphemes on decomposed a + combining acute + b reports offset 6/4, zero cluster index and next "b" for --pos 1 although total bytes/scalars are 4/3. After eight calls on ELF/Python including multiple chunks and end sentinel, the published field-guide offset rules were corrected, not the truthful example or the archived tool. Conversely, the claim that decimal-accumulator encode 2 accepts zero operands in the ELF was false: both ELF and Python returned 1, no stdout; both returned identical 16 bytes on encode 2 1.25. Saved measured challenge and versioned repair. Delayed full admission reached 36/36 positive by approximately 05:52.
+- 05:49–05:52: new measured fieldbook method: extract real published invocations, change one input quantity/order/record using a recorded operation, require at least two different successful *output or changed file* effects, replay original and alternate transactions in independent directories; render exactly observed inputs/effects plus real parser declarations and symbol/line anchors in the complete public C. Keep the original complete compatibility contract; add new public field records to the verifier. 34 packages by 05:52, many attempts withheld for no nontrivial successful observable change. The fieldbook and prior richer prose are grouped by domain problem. 276/280 fresh orders were solved by the small DFS in the expanded 40-model base campaign sample; many long shifts still withheld. By 05:51 genuine agent outcomes: 337 solves, 3 finished failures and 367 open across editions. Started an independent Qwen writer for missing new-release field corpora, plus a second, capacity-limited neutral-mechanism near-neighbor reader. None of those audit/author calls are learner trials.
+EOF
+python3 save_code.py
+du -sh /var/log/rsi/research
+python3 - <<'PY'
+from pathlib import Path as P
+import json
+for f in P('crossqa').glob('*.json'):
+ j=json.loads(f.read_text())
+ if not j['ok'] and ('commission' in f.stem or 'shift-plan' in f.stem):print(f.stem,str(j['issues'])[:450])
+PY

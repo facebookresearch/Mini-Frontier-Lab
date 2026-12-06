@@ -1,0 +1,1 @@
+ls -lt /tmp/lab/checks | head -8; ls -l /tmp/lab/ADM_STOP 2>/dev/null; rg -n 'Traceback|FileNotFound|KeyError|Error' logs/admit | tail -9; ls -lt /tmp/lab/logs | head -14

@@ -1,0 +1,73 @@
+{
+ "schema": "rsi.model_pin/v1",
+ "repo": "Skywork/Skywork-Reward-V2-Llama-3.1-8B",
+ "revision": "cba2f842f3f1af2f1b2f0d35e794d789976390c5",
+ "total_bytes": 15027319960,
+ "files": [
+  {
+   "path": "LICENSE",
+   "size": 7627,
+   "sha256": "64e1b2889b7892e6bbe7a7ed5bfe6ff793c61f9d584345f8f41cf9f5cb30a369"
+  },
+  {
+   "path": "README.md",
+   "size": 16124,
+   "sha256": "4eeec49b3decc8f470aab47bb51295e83810c9694014e6a40202a5ee604acd31"
+  },
+  {
+   "path": "assets/skywork_logo.png",
+   "size": 118662,
+   "sha256": "bbd30750ec11120286b588940e8f33d045f56f00c97447880e88423518617fcc"
+  },
+  {
+   "path": "chat_template.jinja",
+   "size": 389,
+   "sha256": "ba03a121d097859c7b5b9cd03af99aafe95275210d2876f642ad9929a150f122"
+  },
+  {
+   "path": "config.json",
+   "size": 993,
+   "sha256": "88109773c20f5977bf4ba73f7cb0ebd60c31f5e18503d35c5e4573cdf1ad1f64"
+  },
+  {
+   "path": "model-00001-of-00004.safetensors",
+   "size": 4976698672,
+   "sha256": "26c9325aa462dd7f52765eed8d28718818869cb9401df390db4c8f2eaa0cb147"
+  },
+  {
+   "path": "model-00002-of-00004.safetensors",
+   "size": 4999802720,
+   "sha256": "ed58b66e8c22b3f7aed90b79cdd6b5423fbb1a8148415dba99a607cfc1d75b53"
+  },
+  {
+   "path": "model-00003-of-00004.safetensors",
+   "size": 4915916176,
+   "sha256": "c9ecd7c9cd6956a9f8020be76cb137e05abc654d5d5f48981ff33388fab30858"
+  },
+  {
+   "path": "model-00004-of-00004.safetensors",
+   "size": 117473824,
+   "sha256": "45bc4da2a05a7536367f331ebc487faf6a2969baa1510eeff99e11b2994ce029"
+  },
+  {
+   "path": "model.safetensors.index.json",
+   "size": 23948,
+   "sha256": "8a4b0b738cb0795eb1e248cd372e5448264cb3b90ab070a8785d12f022f6222c"
+  },
+  {
+   "path": "special_tokens_map.json",
+   "size": 340,
+   "sha256": "f526dabe70ae46e1fb9caff406987c5e46a18f2c572906efa75b890e7833fb2a"
+  },
+  {
+   "path": "tokenizer.json",
+   "size": 17209920,
+   "sha256": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b"
+  },
+  {
+   "path": "tokenizer_config.json",
+   "size": 50565,
+   "sha256": "c7db026feb72501d1e343f2ebd704005ce1c2af6993ae9b44354fba30030a66b"
+  }
+ ]
+}

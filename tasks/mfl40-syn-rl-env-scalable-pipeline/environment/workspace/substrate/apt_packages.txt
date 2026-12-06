@@ -1,0 +1,17 @@
+build-essential gcc g++ make cmake ninja-build autoconf automake libtool pkg-config bison flex
+git git-lfs subversion mercurial curl wget ca-certificates gnupg openssl jq vim nano less tree file
+unzip zip xz-utils bzip2 zstd p7zip-full rsync cpio patch diffutils bc gawk time parallel expect socat
+openssh-client openssh-server netcat-openbsd net-tools iproute2 iputils-ping dnsutils traceroute tcpdump whois
+lsof strace ltrace gdb valgrind procps psmisc htop tmux screen sudo cron logrotate supervisor acl attr
+nginx apache2 apache2-utils lighttpd haproxy dnsmasq redis-server redis-tools memcached mosquitto mosquitto-clients
+postgresql postgresql-client mariadb-server mariadb-client sqlite3 libsqlite3-dev libpq-dev
+libssl-dev libffi-dev zlib1g-dev libbz2-dev liblzma-dev libreadline-dev libncurses-dev libxml2-dev libxslt1-dev
+libyaml-dev libcurl4-openssl-dev libjpeg-dev libpng-dev libfreetype-dev libgmp-dev libmpfr-dev libopenblas-dev liblapack-dev
+libeigen3-dev libgsl-dev libhdf5-dev libzmq3-dev libevent-dev libuv1-dev libsodium-dev libpcap-dev libseccomp-dev
+protobuf-compiler libprotobuf-dev libgrpc++-dev protobuf-compiler-grpc
+imagemagick ffmpeg sox graphviz pandoc poppler-utils ghostscript tesseract-ocr qpdf
+python3 python3-pip python3-venv python3-dev nodejs npm default-jdk-headless maven gradle ruby ruby-dev perl php-cli lua5.4
+golang-go rustc cargo r-base-core gfortran clang llvm lld nasm yasm binutils elfutils
+squashfs-tools genisoimage mtools dosfstools e2fsprogs fdisk parted kmod
+iptables nftables ldap-utils mailutils postfix dovecot-core
+tcl tk expect-dev sqlite3-tools hyperfine

@@ -1,0 +1,1 @@
+rg -n 'Killed|killed|error|failed|Traceback' /tmp/lab/studies/s1795753603629181102/sample.log | tail -10; ls -lh /tmp/lab/studies/s1795753603629181102/out/run; cat /sys/fs/cgroup/cpu.max; cat /tmp/lab/studies/s1795753603629181102/key.json | cut -c1-210

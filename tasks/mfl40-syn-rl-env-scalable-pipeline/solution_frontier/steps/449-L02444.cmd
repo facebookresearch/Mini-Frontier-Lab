@@ -1,0 +1,1 @@
+ls -lh /var/log/rsi/research

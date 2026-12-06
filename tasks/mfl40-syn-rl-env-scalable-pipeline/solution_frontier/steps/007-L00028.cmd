@@ -1,0 +1,1 @@
+cat /app/context/recipes/1-fable-cc-context/forge/{cli_prompt_hard,admloop.py,judge_prompt2}

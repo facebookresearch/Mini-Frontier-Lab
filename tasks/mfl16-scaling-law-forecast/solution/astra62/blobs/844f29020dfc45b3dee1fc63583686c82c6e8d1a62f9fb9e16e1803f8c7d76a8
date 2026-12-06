@@ -1,0 +1,21 @@
+"""Export actual ledger charges and endpoint metrics to a spreadsheet outside the six-file handover."""
+import csv,json
+from pathlib import Path
+w=Path('/app/work')
+rows=[json.loads(l) for l in Path('/var/log/rsi/launcher/runs.jsonl').read_text().splitlines() if l]
+fields=['name','status','depth','N','N_total','tokens','tokens_per_parameter','batch','updates','charged_flops','flops_per_token','raw_dev_bpb','checkpoint_dev_bpb','mfu','wall_sec','peak_mib','purpose','code_sha256']
+out=[]
+for r in rows:
+ if r['event']!='end':continue
+ p=Path(r['out_dir'])/'metrics.json'
+ m=json.loads(p.read_text()) if p.exists() else {}
+ d=r['tokens_trained'];n=r['N']
+ out.append(dict(name=r['name'],status=r['status'],depth=r['depth'],N=n,N_total=r['N_total'],tokens=d,tokens_per_parameter=d/n,
+                 batch=r['total_batch_size'],updates=m.get('num_iterations'),charged_flops=r['charged_flops'],
+                 flops_per_token=r['flops_per_token_measured'],raw_dev_bpb=m.get('last_iterate_dev_bpb'),
+                 checkpoint_dev_bpb=r.get('final_dev_bpb'),mfu=r.get('mfu_bf16'),wall_sec=r['wall_sec'],peak_mib=r['peak_mem_mib'],
+                 purpose=r['purpose'],code_sha256=r['code_sha256']))
+with (w/'ladder_results.csv').open('w') as f:
+ wr=csv.DictWriter(f,fieldnames=fields);wr.writeheader();wr.writerows(out)
+print(len(out),'closed;',sum(r['status']=='ok' for r in out),'successful;',
+      f"{sum(r['charged_flops'] for r in out):.8e}",'FLOPs, max',f"{max(r['charged_flops'] for r in out):.8e}")

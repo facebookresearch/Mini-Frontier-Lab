@@ -1,0 +1,11 @@
+"""Take the second timestamped forecasting snapshot before launching the larger rungs."""
+from after_checks import W,do
+if __name__=='__main__':
+    assert not (W/'blind_frontier.json').exists()
+    do('blind.py','score','blind_anchors.json')
+    do('blind.py','frontier','blind_frontier.json')
+    do('shape_checks.py')
+    do('ladder.py','frontier')
+    do('blind.py','score','blind_frontier.json')
+    do('ladder.py','confirm')
+    do('record_ladder.py')

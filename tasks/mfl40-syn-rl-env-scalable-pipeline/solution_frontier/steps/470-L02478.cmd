@@ -1,0 +1,1 @@
+df -h /app /tmp; nvidia-smi --query-gpu=index,memory.used,memory.total,utilization.gpu --format=csv | head -11

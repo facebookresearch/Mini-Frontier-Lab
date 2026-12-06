@@ -1,0 +1,1 @@
+python3 report_write.py; rg 'This is a running|No external grade' /var/log/rsi/research/REPORT.md | cut -c1-190

@@ -1,0 +1,1 @@
+cat coupled_pack.py | tail -70; cat control_long.py | tail -45; cat repo_observe.py | tail -22; cat /tmp/lab/field-profiles/*/qualified.json | head -c 400; cat /tmp/lab/guard-fix/*/*/measured.json | head -c 550; ls -dt /tmp/lab/field-profiles/* | head -3; rg 'error|exploration' coupled_pack.py scope_probe.py

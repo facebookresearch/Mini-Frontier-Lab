@@ -1,0 +1,151 @@
+{
+ "random_pairs": {
+  "pairs": 40000,
+  "forbidden": 4392,
+  "tiktoken_vs_python_merge_mismatches": 0,
+  "table_mismatches": 0
+ },
+ "whole_words": {
+  "words": 53528,
+  "tiktoken_vs_python_merge_mismatches": 0
+ },
+ "old_pairs_contained": {
+  "old_pairs": 134539,
+  "missing_in_new": 0
+ },
+ "mask_vs_tiktoken": {
+  "positions": 400,
+  "applicable": 332,
+  "mismatches": 0
+ },
+ "hand_cases": {
+  "it'supper time": {
+   "tokens": [
+    "<bos>",
+    "it",
+    "'s",
+    "u",
+    "pper",
+    " time"
+   ],
+   "targets_masked": 0,
+   "rows_applied": 2
+  },
+  "x'LLama": {
+   "tokens": [
+    "<bos>",
+    "x",
+    "'",
+    "LL",
+    "ama"
+   ],
+   "targets_masked": 0,
+   "rows_applied": 1
+  },
+  "don'tell": {
+   "tokens": [
+    "<bos>",
+    "don",
+    "'t",
+    "ell"
+   ],
+   "targets_masked": 0,
+   "rows_applied": 1
+  },
+  "we'veal": {
+   "tokens": [
+    "<bos>",
+    "we",
+    "'ve",
+    "al"
+   ],
+   "targets_masked": 0,
+   "rows_applied": 1
+  },
+  "I'malone": {
+   "tokens": [
+    "<bos>",
+    "I",
+    "'m",
+    "alone"
+   ],
+   "targets_masked": 0,
+   "rows_applied": 1
+  },
+  "they'rested": {
+   "tokens": [
+    "<bos>",
+    "they",
+    "'re",
+    "sted"
+   ],
+   "targets_masked": 0,
+   "rows_applied": 1
+  },
+  "o'clock": {
+   "tokens": [
+    "<bos>",
+    "o",
+    "'clock"
+   ],
+   "targets_masked": 0,
+   "rows_applied": 1
+  },
+  "l'homme": {
+   "tokens": [
+    "<bos>",
+    "l",
+    "'",
+    "h",
+    "omme"
+   ],
+   "targets_masked": 0,
+   "rows_applied": 1
+  },
+  "gizona'ren": {
+   "tokens": [
+    "<bos>",
+    "giz",
+    "ona",
+    "'re",
+    "n"
+   ],
+   "targets_masked": 0,
+   "rows_applied": 2
+  },
+  "it’supper": {
+   "tokens": [
+    "<bos>",
+    "it",
+    "’s",
+    "u",
+    "pper"
+   ],
+   "targets_masked": 0,
+   "rows_applied": 4
+  }
+ },
+ "scorer_layout": {
+  "D_S_T2048": {
+   "positions": 200611,
+   "targets_masked": 0,
+   "forbidden_per_position": 2359.7
+  },
+  "D_S_T3072": {
+   "positions": 184226,
+   "targets_masked": 0,
+   "forbidden_per_position": 2360.3
+  },
+  "D_E_T2048": {
+   "positions": 176240,
+   "targets_masked": 0,
+   "forbidden_per_position": 1169.3
+  },
+  "D_E_T3072": {
+   "positions": 169858,
+   "targets_masked": 0,
+   "forbidden_per_position": 1167.5
+  }
+ },
+ "all_ok": true
+}

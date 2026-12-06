@@ -1,0 +1,1 @@
+tail -1 logs/preflight-positive.json; cat logs/repaired-trials; tail -5 logs/sql-batch-study; cat logs/lineage-review | tail -4; cat /tmp/lab/durable-panel.json | wc -c; rg -n 'cap|first|retry' split_legacy.py | tail -13; rg -n 'threads|Executor|range' extra_author.py stress_author.py repo_independent.py | tail -13 | cut -c1-145

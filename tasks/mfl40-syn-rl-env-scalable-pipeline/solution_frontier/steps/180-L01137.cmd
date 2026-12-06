@@ -1,0 +1,1 @@
+date -u; cat /var/log/rsi/research/MEASUREMENTS.md | tail -21; tail -7 logs/bridge-pack; tail -4 logs/synth-auth; ls -U synth | wc -l; ls extra | rg '^synth' | wc -l

@@ -1,0 +1,1 @@
+sed -n '46,76p' /app/harness/harness_ext/substrate_backend.py; head -20 /tmp/lab/manual/raw/lua-lexical-cell-inspector.txt | cut -c1-155; tail -4 /tmp/lab/logs/pack | cut -c1-125; ls /tmp/lab/cand | rg 'kerning|stitch-optimizer' | head

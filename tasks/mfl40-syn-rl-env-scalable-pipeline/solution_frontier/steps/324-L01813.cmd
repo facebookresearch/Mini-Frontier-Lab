@@ -1,0 +1,1 @@
+cat /app/context/CONTEXT.md | head -95; ls -1 /app/context/recipes

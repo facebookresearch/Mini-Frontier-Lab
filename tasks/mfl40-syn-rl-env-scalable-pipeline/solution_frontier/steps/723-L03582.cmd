@@ -1,0 +1,1 @@
+cat /tmp/lab/legacy_write/legacy-slide-master-placeholder-override/field_profile_method; cat /tmp/lab/stats/*slide-master-placeholder-override* 2>/dev/null | head -c 500; ls -t logs/curate-refresh* | head -1 | xargs tail -2; rg '^\| TOTAL' /var/log/rsi/research/FINAL-MEASUREMENTS.md

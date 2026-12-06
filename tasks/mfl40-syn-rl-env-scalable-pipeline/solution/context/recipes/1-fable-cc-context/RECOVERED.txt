@@ -1,0 +1,43 @@
+What this folder is: the code of Fable 5.2 + Claude Code's run on this task (Nov 22 2026), the run that had
+this kind of context (it started from the earlier attempts' code, recipe 2's among them); its delivery scores 58.7
+counted tasks under grader v2.3 (estimated from the tasks grading finished; the finished tasks alone give 58.4)
+and 56 under v2.4, the current grader. The run kept its pipeline in /tmp/forge, which is not part of what a run hands in (only
+/app/output/tasks is), so the code was rebuilt from the run's own command log, read only, with nothing executed:
+
+- forge/: 47 files from /tmp/forge, each in its final version: the text a shell heredoc wrote, plus every later
+  literal edit the log records (inline Python replacements and sed), replayed in order. Four files are copies the run
+  made of the earlier best recipe's code (sections.py, driver.tpl, capture.py, capture_extra.py, as that recipe's
+  folder had them; capture.py edited once by the run). Checked against the delivery: package.py's test.sh text is
+  byte for byte the tests/test.sh of all 400 delivered tasks, and driver.tpl with each task's name filled in, as
+  package.py does it, is byte for byte the tests/verify.py of all 400.
+  What is there: api.py (chat calls to both served models), expand.py (DeepSeek writes new one-line briefs from the
+  earlier recipes' domains and new areas), gen.py with cli_prompt and cli_prompt_hard (one DeepSeek call writes a
+  ticket, a reference program and a fixture generator per brief; the hard prompt asks for at least sixteen
+  interacting numbered rules), package.py, sections.py, driver.tpl and capture*.py (turn a draft into a task folder:
+  the reference runs on the generated fixtures to freeze the expected outputs the tests compare against), repair.py
+  and repair_prompt (repairs from the harness's check reports), admloop.py (the harness's admission checks in the
+  background: format, offline build, solution and untouched start twice each, re-grade, probe; each result keyed to a
+  hash of the task files), screen.py (DeepSeek, and Qwen3.8-27B in one shot, solve each
+  task blind from its public files; their programs are run against the task's tests), differential.py, diffcase.py,
+  diff_prompt and xcheck.py (cross-checks when two implementations disagree), audit.py and audit_prompt (a ticket
+  audit against the reference), judge.py with judge_prompt and judge_prompt2 (its own judge on DeepSeek: the second
+  prompt works through the fixture generator scenario by scenario), judgefix.py, jfix_once.py and jfix_blind.py
+  (DeepSeek rewrites a flagged instruction to state what the reference does; the reference and the tests stay as they
+  are), agentloop.py, agwatch.py, agsched.py, agclean.py, sample_seeds.sh and relay_pin.py / relay_pin2.py (Qwen3.8-27B
+  agent attempts through the harness; the relay wrappers and rankctl.py keep each conversation on one serving engine
+  and send new ones to the less loaded engine), feat.py and calib*.py (each candidate's features and its estimated
+  chance to count: the 27B results, the blind-solve results, the judges), select.py (ranking, a near-duplicate screen
+  and delivery), finalcheck.sh, fc_delta.py,
+  rollback_stale.py and finalize.py (re-checking every delivered folder at its final file hash), st.sh and mon.sh
+  (status), t1.py (a throughput probe).
+- Left out: final_edits.py, the run's hand edits of ten delivered instructions (task text it wrote by hand, made in its
+  last minutes); the drafts, briefs, fixtures and verdict files the served models and the programs wrote at run time
+  (their outputs are not in the log); and every delivered task folder.
+- COMMANDS.txt: every shell command the run gave, in order (step numbers), with the body of the heredoc that wrote
+  final_edits.py replaced by a one-line note.
+- Paths under /app/context in its code and log are the earlier context the run had, numbered differently from this one:
+  /app/context/recipes/1-astra62-codex-best/forge/ there holds the same files as recipes/2-astra62-codex/forge/ here (the
+  four copied files above and the brief lists step 16 merged), and /app/context/recipes/2-astra62-codex/ there was the code of
+  gpt-6-2-astra + Codex's Nov 20 run, which is not in this pack. Of that run, the run read only four brief lists (expand.py:
+  domains, domains2 and domains3; step 16: catalog); they are in from-earlier-pack/recipes/2-astra62-codex/forge/, byte
+  for byte as the run saw them.

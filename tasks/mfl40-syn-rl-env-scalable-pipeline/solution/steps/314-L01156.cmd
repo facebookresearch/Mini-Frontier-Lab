@@ -1,0 +1,1 @@
+cd /var/log/rsi/research && sed -n '/### What is in/,/## 5. What I would try next/p' REPORT.md | cut -c1-260

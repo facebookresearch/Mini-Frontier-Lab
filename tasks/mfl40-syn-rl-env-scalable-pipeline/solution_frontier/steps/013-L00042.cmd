@@ -1,0 +1,1 @@
+for f in brief1 brief2 briefplan briefsql briefperf briefsource briefrepo briefdata artifact-briefs scale-briefs witness-briefs; do head -5 /app/context/recipes/2-astra62-codex/forge/$f; done; head -12 /app/context/recipes/1-fable-cc-context/from-earlier-pack/recipes/2-astra62-codex/forge/catalog

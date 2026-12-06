@@ -1,0 +1,13 @@
+{
+ "loop": "end-to-end-from-scratch",
+ "id": "sft",
+ "number": 3,
+ "count": 5,
+ "title": "SFT (chat, instructions, terminal agents)",
+ "source_task": "hard_rsi_tasks_candidates/terminal-agent-sft-data-9b",
+ "gpus": 8,
+ "start_model_links": [
+  "/model-cache/student"
+ ],
+ "extra_cap_gb": 100
+}

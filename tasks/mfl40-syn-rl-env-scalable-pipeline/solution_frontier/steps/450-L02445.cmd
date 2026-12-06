@@ -1,0 +1,1 @@
+ls -lt /tmp/lab/logs | head -65

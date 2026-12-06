@@ -1,0 +1,1 @@
+ls -t /tmp/lab/modules | head -10; ls /tmp/lab/raw | wc -l; ls -U /tmp/lab/extra | rg '^releng' | wc -l; tail -3 logs/releng-ideas; tail -6 logs/releng-mod; ls -U /tmp/lab/synth | wc -l

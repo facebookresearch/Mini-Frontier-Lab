@@ -1,0 +1,1 @@
+cd /work/forge && mkdir -p samp && echo snmp-community-deferred > samp/l0.txt && (nohup bash /app/harness/sample.sh adm/t1/tasks samp/l0.txt 4 samp/s0 8 > logs/s0.log 2>&1 &) ; sleep 45; tail -3 logs/s0.log | cut -c1-300; ls samp/s0 samp/s0/run 2>/dev/null | head -20; grep -c "^SED " logs/sed1.log; grep -c SEDERR logs/sed1.log; date

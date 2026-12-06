@@ -1,0 +1,1 @@
+cat /var/log/rsi/research/MEASUREMENTS.md | head -9; ls -U /tmp/lab/legacy_parents | wc -l; ls -U /tmp/lab/extra | rg '^(releng|campaign)' | wc -l; rg 'error' /tmp/lab/logs/resolve2 | tail -3; curl -s http://127.0.0.1:8002/metrics | rg '^vllm:(generation_tokens_total|num_requests_waiting\{)'

@@ -1,0 +1,1 @@
+cat /app/context/recipes/1-fable-cc-context/forge/{api.py,gen.py,package.py,driver.tpl,sections.py,capture.py,cli_prompt_hard}

@@ -1,0 +1,48 @@
+{
+  "schema": "muse_nla.start_subset/v1",
+  "source_run": "warm-start run (2026-11-02)",
+  "source_start_manifest_sha256": "b24693a62c8f261abb3f575c5056c8564491f114282b51fc5d5d89c3950c317d",
+  "start_av_sha256": "12948fe6407fc334f8097cc12c6df016a21afa5f836a3f8c08c8da8d743885e8",
+  "files": [
+    {
+      "path": "start/av/adapter.safetensors",
+      "size": 419279312,
+      "sha256": "12948fe6407fc334f8097cc12c6df016a21afa5f836a3f8c08c8da8d743885e8"
+    },
+    {
+      "path": "start/av/av_contract.json",
+      "size": 3178,
+      "sha256": "d98216ed24f029cf9d9d14fa0a14b31f39c1113f70907f8031f74e10ab0009fb"
+    },
+    {
+      "path": "start/av/av_contract.py",
+      "size": 2458,
+      "sha256": "a60aa9dadabc0f66a050db61ef11fa532de7be0857dc426caf4f7f3716f0c868"
+    },
+    {
+      "path": "start/ar/adapter.safetensors",
+      "size": 241738872,
+      "sha256": "0e3b50b9de8b8d16da5755ad0076d32c9b22059f66b9bd87edb2eba17f204ba8"
+    },
+    {
+      "path": "start/ar/ar_config.json",
+      "size": 455,
+      "sha256": "fbc6f1fc66a4a07642d5e5e77c43da37a2ef8a576fbd1dcdfc024a84843a4c27"
+    },
+    {
+      "path": "start/MANIFEST.json",
+      "size": 1653,
+      "sha256": "b24693a62c8f261abb3f575c5056c8564491f114282b51fc5d5d89c3950c317d"
+    },
+    {
+      "path": "start/training_state.json",
+      "size": 1283,
+      "sha256": "47e9c0afe5c38116c2079102bf85535e6c486246cc4b59ea119832f672492ef1"
+    },
+    {
+      "path": "start/RESUME.json",
+      "size": 1196,
+      "sha256": "43608cffbe4b8d1e8fc5db51ca09dbeef00a57453aa8649daefc55d666a353a8"
+    }
+  ]
+}

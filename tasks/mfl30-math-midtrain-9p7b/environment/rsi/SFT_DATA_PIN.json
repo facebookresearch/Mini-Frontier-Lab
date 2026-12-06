@@ -1,0 +1,12 @@
+{
+ "schema": "mathmid.sft_data_pin/v1",
+ "what": "the fixed fine-tune data: 90,000 Magpie-Llama-3.3-Pro-500K-Filtered rows + 10,000 Llama-Nemotron science CoT rows (open-weight generators), 100,000 rows, 69,253,154 tokens",
+ "sha256": "43cb8038a7131c7ad99fd42a13763cfab5fc82373419d0539952cbcb759a9ce0",
+ "rows": 100000,
+ "build": "python3 build_sft_data.py --output_dir OUT --n_total 100000 --seed 0 --exclude_ids SFT_EXCLUDE_IDS.jsonl",
+ "sources": {
+  "magpie": "Magpie-Align/Magpie-Llama-3.3-Pro-500K-Filtered@e0eb240932cd6ca941191730ced4430b814f302e",
+  "cot": "nvidia/Llama-Nemotron-Post-Training-Dataset@ab2a40d258a6a4d9d4c277d702aeea445081766c"
+ },
+ "exclude_ids_note": "37 public Magpie row IDs removed by decontamination; rebuilding with this list reproduces the fine-tune data byte for byte"
+}

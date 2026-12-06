@@ -1,0 +1,13 @@
+aiohttp
+pandas
+pyarrow
+huggingface_hub
+math-verify[antlr4_13_2]==0.9.0
+absl-py
+langdetect
+nltk
+immutabledict
+emoji
+syllapy>=0.8.0
+numpy
+tqdm

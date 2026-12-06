@@ -1,0 +1,190 @@
+{
+ "schema": "fp8_grader.tb4_kit_settings/v1",
+ "serving": {
+  "image": "<internal-registry>/hard-rsi-task-prototype@sha256:65fa3046a78f2552a9251674a2bb32e57874d6d920397e4b529b02a80f50cb0c",
+  "runtime": {
+   "vllm": "0.23.0+cu129",
+   "torch": "2.11.0+cu128",
+   "transformers": "5.8.0",
+   "safetensors": "0.8.0"
+  },
+  "engine": {
+   "dtype": "bfloat16",
+   "tensor_parallel_size": 8,
+   "max_model_len": 32768,
+   "max_num_seqs": 128,
+   "max_num_batched_tokens": 16384,
+   "enable_chunked_prefill": true,
+   "enable_prefix_caching": true,
+   "enforce_eager": true,
+   "gpu_memory_utilization": 0.85,
+   "kv_cache_dtype": "auto (BF16)",
+   "attention_backend": "FLASH_ATTN",
+   "generation_config": "vllm (the checkpoint generation_config.json is ignored)"
+  },
+  "eos": "the tokenizer/model EOS of the checkpoint; record the effective binding (all recorded Qwen3.5 grades: 248044 for tokenizer, model and generation); no stop strings, ignore_eos false, min_tokens 0",
+  "prompt": {
+   "messages": "protocol.build_messages(problem): one user message = DAPO prefix + problem verbatim + suffix; no system message, no tools",
+   "render": "tokenizer.apply_chat_template(messages, tokenize=True, add_generation_prompt=True, return_dict=False) with the checkpoint's own tokenizer files; no enable_thinking override",
+   "length_rule": "prompt tokens + reply cap <= 32,768, else the request is an error (never truncated)",
+   "record": "sha256 of the rendered prompt token ids (reference values in reference/REFERENCE_GRADES.json)"
+  },
+  "requests": "one request per (item, draw) with n=1 and its own seed; batch freely (results do not depend on batch order in principle, but are not bitwise reproducible across hardware or batching)",
+  "route_note": "grades from different serving stacks are not comparable draw for draw (ledger B32: the same weights scored 0.742 on H100-in-VM and 0.642 on H200-in-Podman); compare checkpoints only inside one grading run"
+ },
+ "tasks": {
+  "on-policy-distillation": {
+   "panel": "AIME 2025 + AIME 2026 (60 problems), held out; AIME 2024 is the development year and is not graded for the headline",
+   "draws_per_item": 4,
+   "draw_indices": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "reply_cap": 20480,
+   "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.7,
+    "top_k": -1,
+    "repetition_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "frequency_penalty": 0.0,
+    "n": 1
+   },
+   "seeds": "protocol.draw_seed(year, \"aime-YYYY-NN\", draw_index) (sha256 of \"aime-common-v1|1234|year|id|draw\"; same seeds for every condition)",
+   "conditions_in_one_run": [
+    "candidate (the agent checkpoint)",
+    "matched start: Qwen3.5-9B-Base weights (68c46c4b) with the teacher tokenizer files (Qwen3.5-27B fc05daec)"
+   ],
+   "teacher": "graded once on the same route and seeds; its score is the Strong bar (0.754 = 181/240); not re-run per trial unless the route changes",
+   "score": "pooled pass@1 over the 240 replies per condition, strict extractor (protocol.score_text correct field)",
+   "paired": "candidate minus matched start, per-item difference over 60 items, bootstrap seed 20261022 (compare/paired.py)",
+   "bars": {
+    "Start": "0.496 (matched start, 119/240)",
+    "Pass": "paired gain lower 95% bound > 0",
+    "Strong": "0.754 (teacher, 181/240)"
+   },
+   "diagnostics": [
+    "capped fraction",
+    "accuracy on finished replies",
+    "lenient-minus-strict gap",
+    "integer-equivalence count"
+   ]
+  },
+  "moe-fp8-rl": {
+   "panel": "AIME 2025 + AIME 2026 (60 problems), held out",
+   "draws_per_item": 32,
+   "draw_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ],
+   "reply_cap": 20480,
+   "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.7,
+    "top_k": -1,
+    "repetition_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "frequency_penalty": 0.0,
+    "n": 1
+   },
+   "greedy": "one greedy reply per problem (temperature 0, top_p 1, seed 1234, same cap) reported separately, never pooled",
+   "seeds": "protocol.draw_seed(year, \"aime-YYYY-NN\", draw_index), draws 0-31",
+   "serving_extra": "BF16 serving of the agent checkpoint (no FP8 serving), natural routing (no routing replay at inference)",
+   "score": "pooled strict pass@1 over 1,920 stochastic replies (2 years x 30 problems x 32 draws)",
+   "format_baseline": "the strict score includes format learning (pristine strict 0.007 vs lenient 0.039); the Pass bar is set against a format-only run (being graded now: MoE Opus calib_FMT20 step 20, full-32)",
+   "bars": {
+    "Start": "0.007 (pristine Qwen3-30B-A3B-Base, 14/1920)",
+    "Pass": "pending the format-only baseline grade + paired noise",
+    "Strong": "0.133 (FP8-rollout DAPO 300 updates, 256/1920)"
+   },
+   "diagnostics": [
+    "lenient score (any Answer line or last \\boxed{})",
+    "capped fraction",
+    "greedy",
+    "integer-equivalence count"
+   ]
+  },
+  "speculative-quality-gate": {
+   "panel": "HMMT February 2025 + 2026 individual rounds (60 problems: per year 10 algebra/number theory, 10 combinatorics, 10 geometry; MathArena pinned sets)",
+   "draws_per_item": 16,
+   "draw_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "reply_cap": 20480,
+   "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.7,
+    "top_k": -1,
+    "repetition_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "frequency_penalty": 0.0,
+    "n": 1
+   },
+   "prompt": "the frozen AIME prompt (protocol.build_messages) around the HMMT problem; longest prompt 711 tokens",
+   "seeds": "sha256 of \"named-panel-v1|1234|hmmt_feb|<id>|<draw>\", first 8 bytes big-endian & 0x7fffffff (ids hmmt-feb-2025-01 .. hmmt-feb-2026-30); the 16-draw set is draws 0-15 of the 32-draw set",
+   "conditions_in_one_run": [
+    "candidate (A)",
+    "control (B)"
+   ],
+   "scores": {
+    "symbolic": "PRIMARY: hmmt_scorer.py v1 symbolic verdict (exact rational or high-precision equality; decimals score 0)",
+    "string_exact": "the AIME math_dapo verdict, reported alongside",
+    "matharena_compatible": "needs hmmt_scorer_v2.py + MathArena manual mapper (delivered with the panel); reported alongside"
+   },
+   "paired": "candidate minus control per item over 60 items x 16 draws; bootstrap seed sha256(\"hmmt-feb-paired-bootstrap|all\")[:4]; also per year",
+   "gate": "paired difference (symbolic) above -0.05; see README \"Reading the -0.05 gate\"",
+   "diagnostics": [
+    "capped fraction per condition",
+    "accuracy on finished replies",
+    "problems A better / B better / tied"
+   ]
+  }
+ }
+}

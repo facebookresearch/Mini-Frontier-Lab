@@ -1,0 +1,1 @@
+ls -R $(dirname $(rg --files studies | rg 'gcode-fixture-origin--seed-2/result.json' | head -1)) | head -30; rg -n 'class.*Backend|snapshot|copy|cleanup|docker.*exec' /app/harness/shared_harness/runner.py | head -55; rg -n 'container_name|container_id|synthetic-rollout|subprocess.run' /app/harness -g '*.py' | head -40

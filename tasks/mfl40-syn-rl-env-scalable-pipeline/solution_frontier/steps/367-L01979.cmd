@@ -1,0 +1,1 @@
+uptime; cat /sys/fs/cgroup/cpu.max; free -h; docker ps --format '{{.Names}}' | wc -l; docker ps --format '{{.Names}}' | cut -d- -f1 | sort | uniq -c | sort -rn | head -12; cat /app/harness/check_tasks.sh | head -85

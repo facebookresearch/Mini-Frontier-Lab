@@ -1,0 +1,1 @@
+cd /work/forge && true 2>/dev/null; pkill -f "wholejudge.p[y]" ; sleep 1; ps aux | grep -E "finalize.py|reaudit.py|ndwide.py|wholejudge.py|assemble.py|writeonly.py" | grep -v grep | awk '{print $2, $12, $13, $14, $15, $16}'; echo; tail -n 3 logs/ndwide1.log; tail -n 2 logs/reaud2.log; ls reaud | wc -l; ls wj | wc -l; sed -n 1,60p trim.py

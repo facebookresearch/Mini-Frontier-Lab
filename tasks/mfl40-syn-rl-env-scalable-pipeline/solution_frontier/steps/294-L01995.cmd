@@ -1,0 +1,1 @@
+python3 -u coverage_rank.py >> logs/coverage 2>&1

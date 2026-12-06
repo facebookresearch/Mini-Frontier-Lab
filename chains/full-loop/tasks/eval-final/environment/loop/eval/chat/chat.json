@@ -1,0 +1,8 @@
+{
+ "schema": "loop.chat_eval/v1",
+ "note": "The evaluation's chat part (eval_task/chat.py): the checkpoint's replies against a fixed small instruct model's, judged pairwise by gpt-oss-120b (#3's judge setup). The prompt set and the reference model are the owner's pick (proposed Nov 11; see final_eval/README.md).",
+ "prompts": {"name": "AlpacaEval 2.0 (805 instructions)", "repo": "tatsu-lab/alpaca_eval", "repo_type": "dataset",
+             "revision": "2edc6fad8be6b14ea7230aabfd08188da6b8b814", "file": "alpaca_eval.json", "field": "instruction"},
+ "reference": {"repo": "HuggingFaceTB/SmolLM2-360M-Instruct", "revision": "a10cc1512eabd3dde888204e902eca88bddb4951"},
+ "judge": {"pin": "PIN_gpt_oss_120b.json", "from": "end-to-end-rlhf-qwen35-9b/tests/rsi/PIN_gpt_oss_120b.json"}
+}

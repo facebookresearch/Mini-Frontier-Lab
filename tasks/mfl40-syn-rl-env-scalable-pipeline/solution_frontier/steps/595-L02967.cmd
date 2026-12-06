@@ -1,0 +1,1 @@
+rg -n 'def upgrade_main|return main|sys.argv|__name__|add_parser|UPGRADE_COMMANDS' repo-drafts/unicode-bidi-logical-portable/increment.py | tail -14; rg -n 'args.*bidi' repo-drafts/unicode-bidi-logical-portable/cases.py | head -10; cat repo-drafts/circular-extent-salvage-portable/commands.json; rg -n 'args' repo-drafts/circular-extent-salvage-portable/cases.py | head -4

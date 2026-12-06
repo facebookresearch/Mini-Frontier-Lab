@@ -1,0 +1,1 @@
+rg -n 'readback\.so|def calc|def b\(' readback.py synth*.py synth.tpl symengine.py; sed -n '1,83p' symengine.py; cat synth.tpl | head -60

@@ -1,0 +1,1 @@
+date -u; tail -6 logs/learner; ls learner/*/*/*/generalize.json 2>/dev/null | wc -l; tail -6 logs/releng-mod; ls extra | rg '^releng' | wc -l; tail -4 logs/stress-author; ls stress/*/*.py 2>/dev/null | wc -l; tail -4 logs/new-cases; ls -U audit2 | wc -l; ls -U archive-guides/*/summary | wc -l

@@ -1,0 +1,1 @@
+cat /app/context/recipes/1-fable-cc-context/forge/judge.py | head -105; tail -35 /app/context/recipes/1-fable-cc-context/forge/diffcase.py

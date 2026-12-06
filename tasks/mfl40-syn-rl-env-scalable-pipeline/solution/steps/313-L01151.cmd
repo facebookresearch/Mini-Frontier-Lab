@@ -1,0 +1,1 @@
+cd /work/forge && ./finish.sh 2>&1 | cut -c1-700; pgrep -f "assemble.p[y]" | wc -l

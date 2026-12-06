@@ -1,0 +1,1 @@
+rg -n 'def probe|logs/verifier|docker run' blind.py | head -14; sed -n '46,67p' blind.py; cat /app/harness/check_tasks.sh | head -17

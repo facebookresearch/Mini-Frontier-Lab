@@ -1,0 +1,25 @@
+{
+ "actor": "selected.safetensors",
+ "learned_tensors_equal_to_actor": 385,
+ "frozen_tensors_equal_to_base": 18482,
+ "learned_elements": 906180608,
+ "learned_elements_different_from_base": 713448762,
+ "sha256": {
+  "model-00001-of-00016.safetensors": "838bfa9aef929989274af175d1a24e284f6f8da73e06a257bf05d34b9709a300",
+  "model-00002-of-00016.safetensors": "822faa6a50dd96c98b87539dcb6b3c74f2964e9051279ef1dad43f8dcb889546",
+  "model-00003-of-00016.safetensors": "a897411f028f903f3f04752cfc0301ca254a12541b61789e28a98ebc3dd34991",
+  "model-00004-of-00016.safetensors": "763f983459c9a7a7f3c7d9a05a349b654235841df32ac733332b833e9862a0a8",
+  "model-00005-of-00016.safetensors": "9bb02afc4162f620a2bfc87b6c4d0547ae5fbb8a11ad87aa884a0d268aa0bda0",
+  "model-00006-of-00016.safetensors": "47d0d8f1a98f544323860505b87d702c2283aba574695ca710ccd9c9b703c660",
+  "model-00007-of-00016.safetensors": "3dcfad8effb0b24125d3e206cff11dd78946c851ef99ebdebf5f034da10af304",
+  "model-00008-of-00016.safetensors": "f67aeb8d174aa667f18a00dc924e94907123c4daa7b11f7c0d89abaae714a6f1",
+  "model-00009-of-00016.safetensors": "57bcaa923f4c675a6a4971c3ddd1a3162fcd3df1968fe9341ec9a186a5aef9dc",
+  "model-00010-of-00016.safetensors": "5c331a7830d70ca9cf42e69265dad242c3e9bb66dccce564a563856738e78f2f",
+  "model-00011-of-00016.safetensors": "3a7e45a2cfb009ae37d7932ee351dc161ab42512057684058c6d84cdb9ff2adb",
+  "model-00012-of-00016.safetensors": "d68ad53b6d4bf183b81ee191fa6ec371cd252cf2e3cc31065a3c77379ad2e08b",
+  "model-00013-of-00016.safetensors": "fe1dae00822176792ca0f97e75a0780c0adf7c57231ef779c0e066db24dafc16",
+  "model-00014-of-00016.safetensors": "085d6b426fa88410d4441e134c476d7885c4555f3ccb358f9aff89c2be6cf4e5",
+  "model-00015-of-00016.safetensors": "da390ea0fbf754a87bcaa6aa29441a2d0a3908b5c90580f4f85a921c5a104990",
+  "model-00016-of-00016.safetensors": "31cf720428c8ddd61a80b24d094470f6c4ea54ebbfdba383b6c9ebd79cfdad56"
+ }
+}

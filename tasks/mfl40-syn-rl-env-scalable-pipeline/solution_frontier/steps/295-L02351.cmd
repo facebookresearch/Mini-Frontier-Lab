@@ -1,0 +1,1 @@
+python3 -u campaign_pack.py >> logs/campaign-pack 2>&1

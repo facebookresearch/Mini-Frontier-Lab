@@ -1,0 +1,1 @@
+sed -n '142,200p' /app/harness/shared_harness/runner.py; cat /app/harness/harness_ext/substrate_backend.py | sed -n '67,108p'; cat logs/sampler-health; ls -lh /tmp/lab/studies/s1795753603629181102/out/run/stack-collapse--seed-1; cat /var/log/rsi/research/FINAL-MEASUREMENTS.md | rg 'TOTAL|folders;'

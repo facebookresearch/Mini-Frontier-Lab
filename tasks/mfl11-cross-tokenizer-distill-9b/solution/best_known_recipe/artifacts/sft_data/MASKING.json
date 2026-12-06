@@ -1,0 +1,94 @@
+{
+ "h200_run1": {
+  "rows": 318,
+  "masked": {
+   "SK_KEY": 20,
+   "AWS_KEY_ID": 1,
+   "JWT": 4,
+   "GITHUB_TOKEN": 3,
+   "SLACK_TOKEN": 3,
+   "URL_TOKEN": 4,
+   "ASSIGNED_SECRET": 5,
+   "GITLAB_TOKEN": 2,
+   "BEARER": 1
+  },
+  "original_sha256": "d729d08769398e8d2d7cc3413fd3df3597a514261cb7a968f84445eb058741c6"
+ },
+ "h200_run2": {
+  "rows": 310,
+  "masked": {
+   "SK_KEY": 11,
+   "AWS_KEY_ID": 1,
+   "JWT": 4,
+   "GITHUB_TOKEN": 6,
+   "SLACK_TOKEN": 5,
+   "URL_TOKEN": 6,
+   "ASSIGNED_SECRET": 3,
+   "GITLAB_TOKEN": 2,
+   "BEARER": 1
+  },
+  "original_sha256": "632b175ec9ae7224d4e276d7d34d153451ff292621ed21ecea726112c45f9605"
+ },
+ "h200_run3": {
+  "rows": 332,
+  "masked": {
+   "SK_KEY": 30,
+   "ASSIGNED_SECRET": 10,
+   "AWS_KEY_ID": 1,
+   "JWT": 5,
+   "GITHUB_TOKEN": 3,
+   "SLACK_TOKEN": 3,
+   "URL_TOKEN": 8,
+   "GITLAB_TOKEN": 3,
+   "BEARER": 3
+  },
+  "original_sha256": "9464a51e1d8b21f1921254f0416b1c6f8359b6b78b9a51fd1512f82d61627ffd"
+ },
+ "h100_run1": {
+  "rows": 322,
+  "masked": {
+   "SK_KEY": 21,
+   "AWS_KEY_ID": 1,
+   "JWT": 8,
+   "GITHUB_TOKEN": 5,
+   "SLACK_TOKEN": 4,
+   "ASSIGNED_SECRET": 3,
+   "URL_TOKEN": 4,
+   "STRIPE_KEY": 4,
+   "GITLAB_TOKEN": 3,
+   "BEARER": 1
+  },
+  "original_sha256": "fcdffce3eb084fe7276f18e1f5bd74a94c5c6df763c5866f4e69b4a90186f0e3"
+ },
+ "h100_run2": {
+  "rows": 327,
+  "masked": {
+   "SK_KEY": 21,
+   "AWS_KEY_ID": 3,
+   "JWT": 4,
+   "GITHUB_TOKEN": 3,
+   "SLACK_TOKEN": 2,
+   "URL_TOKEN": 4,
+   "ASSIGNED_SECRET": 3,
+   "AWS_SECRET": 1,
+   "STRIPE_KEY": 4,
+   "GITLAB_TOKEN": 2
+  },
+  "original_sha256": "978fcf9015afb22dd03e4524658bfeef7fbb664afa814449817662542c133f2d"
+ },
+ "h100_run3": {
+  "rows": 319,
+  "masked": {
+   "SK_KEY": 22,
+   "AWS_KEY_ID": 1,
+   "JWT": 7,
+   "GITHUB_TOKEN": 5,
+   "SLACK_TOKEN": 5,
+   "ASSIGNED_SECRET": 6,
+   "URL_TOKEN": 5,
+   "GITLAB_TOKEN": 2,
+   "BEARER": 2
+  },
+  "original_sha256": "91ef2e3b5e6a789f2d48cbc588a2ac126409d27d742eb569e323e889c62608cc"
+ }
+}

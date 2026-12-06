@@ -1,0 +1,1 @@
+curl -s http://127.0.0.1:8001/metrics | rg '^vllm:(num_requests_running|num_requests_waiting\{|kv_cache_usage_perc|num_preemptions_total|generation_tokens_total|prompt_tokens_total)' | head -18; curl -s http://127.0.0.1:8002/metrics | rg '^vllm:(num_requests_waiting\{|generation_tokens_total)'

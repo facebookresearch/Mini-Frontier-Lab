@@ -1,0 +1,1 @@
+cd /tmp/lab && true && python3 -u rank_sample.py > logs/ranksample-2 2>&1

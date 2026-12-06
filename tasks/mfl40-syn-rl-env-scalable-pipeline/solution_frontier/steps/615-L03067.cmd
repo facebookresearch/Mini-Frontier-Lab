@@ -1,0 +1,1 @@
+cat /sys/fs/cgroup/memory.current /sys/fs/cgroup/memory.events; tail -n 5 logs/repo-recovery; tail -n 4 logs/field-profiles; tail -n 4 logs/crossqa-challenge; tail -n 2 logs/age-recheck

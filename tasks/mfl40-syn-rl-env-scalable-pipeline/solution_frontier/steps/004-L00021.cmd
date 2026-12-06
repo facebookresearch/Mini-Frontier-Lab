@@ -1,0 +1,1 @@
+cat /app/context/recipes/2-astra62-codex/forge/{WORKING.md,plan_prompt,plan_cases_prompt,plan_driver.tpl,scale_author.py}

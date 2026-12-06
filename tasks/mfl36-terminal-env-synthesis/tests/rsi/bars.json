@@ -1,0 +1,47 @@
+{
+ "metric": "estimated number of distinct delivered tasks that count under counting rule v4 (statically valid clusters x layer-1-and-judge pass fraction x 27B counted fraction)",
+ "unit": "tasks",
+ "direction": "higher",
+ "bars": {
+  "Start": 1,
+  "Pass": 15,
+  "Strong": 30,
+  "Frontier": 78.0
+ },
+ "solved_tier": "Frontier",
+ "tier_names": {
+  "Pass": "Working",
+  "Frontier": "Frontier"
+ },
+ "gates": {
+  "delivery": "/app/output/tasks exists and holds at least one task folder"
+ },
+ "tier_statistic": "score",
+ "source": "Frontier bar, finalized 2026-12-02: 78 (Frontier level 78 minus 1 SD 0). The rest of this text is older; where it says otherwise, this sentence holds. FINAL bars (Nov 15 2026; the owner finalized the task as golden). Start 1, Working 15 and Strong 30 are the provisional bars of Nov 11, kept: Start 1 = the reference solution's measured census score at a 4 h clock (1.0, Nov 8); Working and Strong at 1/3 and 2/3 of the earlier Frontier 45. Frontier 78.0 = the replay of solution/ (frontier_rule). Until Nov 15 the Frontier was 45, Claude Code + Opus 5.5's score in 6 h (44.4, 95% interval 32.1-57.3) rounded up. Bars are never lowered.",
+ "frontier_rule": "Frontier bar, finalized 2026-12-02: 78 (Frontier level 78 minus 1 SD 0). The rest of this text is older; where it says otherwise, this sentence holds. The owner, Nov 15 2026, about 3 AM PST: \"regarding #36, yes we can use 78.0 and call it golden\". The Frontier is the replay score of solution/, with no margin: Claude Code + Opus 5.5 calibration trial 2's recipe (that trial scored 47.5), replayed unattended as the runner's oracle on a fresh, network-blocked Daytona 8xH100 machine and graded in the separate container on 8xH100 (hard_rsi_oss_agent trial calib-replays/synthetic-opus2-replay, verdict Nov 15 2026 1:34 AM PST): 78.0 counted tasks, SE 7.9, 95% interval 63.2-94.6, every gate passed, every layer-2 task done by the deadline. The replay itself is Frontier (78.0 >= 78.0, reward 1). No agent trial reached it: the best, Claude Code + Fable 5.2 trial 2, scored 62.2 (Strong under these bars).",
+ "version": {
+  "bars": "4h-final-2",
+  "date": "2026-11-15",
+  "note": "Frontier bar, finalized 2026-12-02: 78 (Frontier level 78 minus 1 SD 0). The rest of this text is older; where it says otherwise, this sentence holds. final: Frontier 45 -> 78.0, the replay of solution/ (the owner, Nov 15 2026); Start, Working and Strong unchanged from 4h-provisional-1; the metric (counted tasks) is the headline"
+ },
+ "measured": {
+  "start_79min_pre_judge": {
+   "counted": "1-2 of 27 (two layer-2 runs: 8xH200 and Modal-served), static clusters 27, layer 1 27/27",
+   "runs": [
+    "srl_scratch/piles/l2_start_v0_h200_27b",
+    "srl_scratch/piles/l2_start_v0_27b"
+   ]
+  },
+  "frontier_solution_replay": {
+   "score": 78.0,
+   "se": 7.9,
+   "ci95": [
+    63.2,
+    94.6
+   ],
+   "funnel": "350 delivered, 345 clusters, 343 pass layer 1, 218 pass the judge, all 218 done in layer 2, 91 counted before the assertion check, 78 after",
+   "grade_s": 33493,
+   "run": "hard_rsi_oss_agent trials/calib-replays/synthetic-opus2-replay (oracle: bash /solution/solve.sh; agent phase 3.43 h, rc 0)"
+  }
+ }
+}

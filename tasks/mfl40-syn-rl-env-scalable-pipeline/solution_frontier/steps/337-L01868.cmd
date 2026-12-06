@@ -1,0 +1,1 @@
+ls -la /tmp/lab/logs/campaign*; head -35 /tmp/lab/campaign_ideas.py; cat /app/substrate/bases.txt

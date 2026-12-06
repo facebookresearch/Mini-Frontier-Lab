@@ -1,0 +1,1 @@
+rg -n '^pycparser|^clang' /app/substrate/pypi_versions.txt /app/substrate/apt_packages.txt; cat /tmp/lab/build-synth/Dockerfile; docker run --rm --network none lab-synth python3 -c 'import importlib.util; print(importlib.util.find_spec("pycparser"))'; head -50 /tmp/lab/synth.tpl

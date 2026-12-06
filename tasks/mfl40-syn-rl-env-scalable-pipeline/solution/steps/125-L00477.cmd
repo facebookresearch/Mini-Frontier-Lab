@@ -1,0 +1,1 @@
+cd /work/forge && grep "^SPECERR" logs/spec2.log | cut -c1-230 | head -14; sed -n '/^def parse_json/,/^def /p' finalize.py | head -20

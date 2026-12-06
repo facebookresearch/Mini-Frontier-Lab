@@ -1,0 +1,1 @@
+sed -n '394,411p' /opt/vllm-0.23.0/dist-packages/vllm/entrypoints/openai/engine/serving.py; sed -n '92,137p' /app/harness/harness_ext/stream_relay.py; curl -s http://127.0.0.1:8001/metrics | rg '^vllm:(num_requests_running|num_requests_waiting\{|kv_cache_usage_perc)'

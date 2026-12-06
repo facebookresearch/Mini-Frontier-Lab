@@ -1,0 +1,1 @@
+cd /tmp/lab && true && python3 -u cparse_lane.py > logs/cparse2 2>&1

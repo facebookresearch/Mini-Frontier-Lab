@@ -1,0 +1,1 @@
+rg -n 'def |orig|comparison' /tmp/lab/manual_codefix.py | head -45; ls /tmp/lab/legacy_parents | head -10; rg -n 'graded|judge|Current' /var/log/rsi/research/REPORT.md | head -15 | cut -c1-280

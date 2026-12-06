@@ -1,0 +1,1 @@
+cd /work/forge && (FILL=250 nohup python3 assemble.py publish > logs/asm1.log 2>&1 &); sleep 100; cat logs/asm1.log; date

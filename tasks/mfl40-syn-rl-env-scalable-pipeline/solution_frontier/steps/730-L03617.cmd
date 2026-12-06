@@ -1,0 +1,1 @@
+cat /tmp/lab/lineage-review/train-consist-release-fieldbook/*.json | head -c 1480; cat /tmp/lab/near_mechanism.py | head -35; du -sh /var/log/rsi/research

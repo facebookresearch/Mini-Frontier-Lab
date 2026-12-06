@@ -1,0 +1,1 @@
+cd /work/forge && tail -1 logs/briefs2.log; wc -l briefs/sed2.txt 2>/dev/null; ps aux | grep -c "[s]edlane.py"; grep -c "^SED " logs/sed1.log; ls cand | wc -l; python3 trajstat.py samp/s0/run; date

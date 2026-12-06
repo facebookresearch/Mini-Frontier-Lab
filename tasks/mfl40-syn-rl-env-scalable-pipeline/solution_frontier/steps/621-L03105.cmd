@@ -1,0 +1,1 @@
+cat /tmp/lab/curate.py /tmp/lab/diversify.py /tmp/lab/validate_final.py

@@ -1,0 +1,1 @@
+rg -n '\bmanual_lane\.py|sqlvm_lane|wrap_audit' /var/log/rsi/research/PIPELINE.md | head -3 | cut -c1-230; rg '\| TOTAL' /var/log/rsi/research/REPORT.md

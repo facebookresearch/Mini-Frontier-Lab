@@ -1,0 +1,1 @@
+cat /tmp/lab/report_write.py | tail -7; cat /tmp/lab/evidence_ledger.py | tail -45; cat /tmp/lab/sched.py | head -38

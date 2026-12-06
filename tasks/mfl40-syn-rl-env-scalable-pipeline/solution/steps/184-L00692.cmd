@@ -1,0 +1,1 @@
+cd /work/forge && awk '/^def build_all\(/,/^def nd_pairs\(/' assemble.py | cut -c1-300 && grep -n "Write the new description now" finalize.py | cut -c230-420 && grep -n "^def \|^import\|^from" admit.py deliver.py | cut -c1-160 && mkdir -p ticketU finalU fincatU && ls ticket | wc -l && ls spec | wc -l

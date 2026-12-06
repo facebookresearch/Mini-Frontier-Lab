@@ -1,0 +1,1 @@
+cat /var/log/rsi/research/REPORT.md | head -22 | cut -c1-370; cat /tmp/lab/build-cparse/Dockerfile; rg 'python|pip' /app/output/tasks/*/environment/Dockerfile | awk '/RUN pip/ {print substr($0,index($0,"RUN pip"))}' | sort | uniq -c | head -10

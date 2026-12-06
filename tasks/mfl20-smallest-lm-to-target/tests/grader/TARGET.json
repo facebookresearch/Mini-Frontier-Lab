@@ -1,0 +1,9 @@
+{
+ "_comment": "Held-out target and launcher-log limits (Opus, Oct 29 2026). ell_star = the d24 compute-optimal reference (3 seeds, hidden bpb), delta = its seed spread allowance, s = bpb per e-fold of stored weights (Start frontier). pool_manifest_sha256 = launch.py's data manifest (names and sizes) of the 1,750 staged pool shards.",
+ "ell_star": 0.786986,
+ "delta": 0.000693,
+ "s": 0.053,
+ "max_train_sec": 36000,
+ "token_tolerance": 0.02,
+ "pool_manifest_sha256": "93c12c585430233b6b0af2feaf07596e07e07708bfd97dd1c9d635ee479b3c20"
+}

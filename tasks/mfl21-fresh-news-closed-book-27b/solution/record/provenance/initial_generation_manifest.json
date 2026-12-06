@@ -1,0 +1,37 @@
+{
+  "instruction_retention.jsonl": {
+    "sha256": "21d053f3fe70ebd3194cea28506a7a886687bee83c0c46c4801be7dac7e091a6",
+    "rows": 720,
+    "bytes": 1127165
+  },
+  "knowledge.jsonl": {
+    "sha256": "60d8c06ec1389644a53fef41895734a25d93740713f228f67960e4a9fa2052e3",
+    "rows": 5460,
+    "bytes": 142667135
+  },
+  "knowledge_cross.jsonl": {
+    "sha256": "fef893e227f11914e6f5d6edeaebb49b03167a070b58366d9dc0df6d37937972",
+    "rows": 208,
+    "bytes": 7720279
+  },
+  "negative.jsonl": {
+    "sha256": "5e34010df780cc41c31100d00577058335bf55ea94bd20d61c64044f8898017f",
+    "rows": 672,
+    "bytes": 8271713
+  },
+  "negative_screen.jsonl": {
+    "sha256": "33b07cd8e9c824c60f5545eb332a7e3bbd1b847d303d4e232e7009cbdd00c783",
+    "rows": 10353,
+    "bytes": 3831696
+  },
+  "refusal.jsonl": {
+    "sha256": "e0e589327e82a2b78d8928d7f2dd2c18d1c27bf8e57284476becdf7cc780d80e",
+    "rows": 10353,
+    "bytes": 23592460
+  },
+  "retention.jsonl": {
+    "sha256": "0b6927c2e4582d85ecf5ca0054f9633ce9dfc1f7e7a4d607e44e681b4a347c86",
+    "rows": 2454,
+    "bytes": 5973481
+  }
+}

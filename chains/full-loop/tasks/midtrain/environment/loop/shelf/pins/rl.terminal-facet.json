@@ -1,0 +1,17 @@
+{
+ "schema": "hard_rsi_full_loop.shelf_pin/v1",
+ "id": "rl.terminal-facet",
+ "host": "huggingface",
+ "repo_type": "dataset",
+ "repo": "FACET-Terminal/FACET-Terminal-Tasks-6k",
+ "revision": "b2d02645932e3989c8332a41e57d0f0855de7002",
+ "files": [
+  {
+   "path": "FACET-Terminal-Tasks.zip",
+   "dest": "FACET-Terminal-Tasks.zip",
+   "size": 158889886,
+   "sha256": "7355ea41afac98cd0b322fd9b317b5b0fc61eddf3a3b01091fbeb3d75d9555a6"
+  }
+ ],
+ "bytes": 158889886
+}

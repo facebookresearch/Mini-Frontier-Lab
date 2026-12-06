@@ -1,0 +1,1 @@
+rg --files -g '*.py' -g '*.sh' -g '*.tpl' -g '!**/**/**' /tmp/lab | sort | head -240

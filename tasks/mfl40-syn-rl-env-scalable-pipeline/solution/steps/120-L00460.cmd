@@ -1,0 +1,1 @@
+m(){ curl -s localhost:8002/metrics | grep -E "^vllm:(generation_tokens_total|prompt_tokens_total|request_success_total)\{" | awk '{print $NF}' | tr '\n' ' '; date +%s; }; m; sleep 30; m; cd /work/forge; grep -c "^SPEC " logs/spec2.log; grep -c "^PS " logs/ps1.log; cat logs/qtest.log | cut -c1-200

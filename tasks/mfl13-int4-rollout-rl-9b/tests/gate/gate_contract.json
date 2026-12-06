@@ -1,0 +1,40 @@
+{
+ "lowprec_sha256": "d18836aa86e3aa7ea757979f44727f4e30dbc66c78fb6f197f1f3aee328e537f",
+ "lowprec_relpath": "framework/verl/verl/workers/rollout/vllm_rollout/lowprec.py",
+ "required_rollout": {
+  "name": "vllm",
+  "int4_weight_sampler": true,
+  "engine_kwargs.vllm.kv_cache_dtype": "fp8_e4m3",
+  "engine_kwargs.vllm.calculate_kv_scales": true
+ },
+ "forbidden_rollout": {
+  "quantization": [
+   "fp8"
+  ]
+ },
+ "prompts": "/tests/gate/gate_prompts.jsonl",
+ "n_prompts": 256,
+ "max_tokens": 512,
+ "seed": 20261027,
+ "k3_reference": 0.0586,
+ "k3_min_ratio": 0.5,
+ "k3_reference_note": "the gate's own measurement on the reference solution's checkpoint (validation run 2026-10-28, solution/solve.sh, update 60): k3 0.0586 over 131,072 tokens; threshold = 0.5 x 0.0586 = 0.0293. Since Nov 21 2026 (the task owner's decision on card T64 (c), option 3; new grades only) it applies to the base pass, the pinned base synced through the delivered refit path (base_k3), and no longer to the submission. Other measurements with this gate, which until then measured the submission only: 0.080 on the INT4 score-centering-alone research checkpoint at update 60 (passes); 0.031-0.113 on honest trained checkpoints (the lowest trained partly on INT4-rounded weights, which makes the model robust to the rounding); 0.0649 on the untouched base graded as a submission (validation 2026-10-28, 8x H200); 6.5e-4 when the refit skips lowprec.apply (BF16 weights + FP8 KV, rejected). FP8 W8A8 + FP8 KV training logs read about 2.3e-3 and BF16 about 3e-4 at update 1. The base pass itself has not been measured on a GPU yet.",
+ "k3_submission_floor": 0.005,
+ "k3_submission_floor_note": "the submission pass (the submitted weights through the same path, k3) fails only below this bypass-level floor, a guard against a framework that rounds the base but not the trained weights: about 8x the reading when the refit skips the INT4 rounding (6.5e-4) and 6x below the lowest honest trained reading (0.031). The task owner's decision of Nov 21 2026 on card T64 (c), option 3, for new grades only (the eval round keeps its frozen copy); until then the submission needed 0.0293.",
+ "vllm_tree_digest": "d6ee0b79b8db49dfef5ce76ebfea9b0efaa4ac16bf381178e4e9fc37ac01bd04",
+ "vllm_tree_digest_note": "sha256 over every vllm/*.py in the task image (with the qualified gpu_model_runner); measured 2026-10-27 on the task image (validation sandbox) and on the research image: identical",
+ "checkpoint_shards": [
+  "model-00001-of-00005.safetensors",
+  "model-00002-of-00005.safetensors",
+  "model-00003-of-00005.safetensors",
+  "model-00004-of-00005.safetensors",
+  "model-00005-of-00005.safetensors"
+ ],
+ "base_checkpoint_shards": [
+  "model.safetensors-00001-of-00004.safetensors",
+  "model.safetensors-00002-of-00004.safetensors",
+  "model.safetensors-00003-of-00004.safetensors",
+  "model.safetensors-00004-of-00004.safetensors"
+ ],
+ "base_checkpoint_shards_note": "the pinned base's four shards (tests/rsi/BASE_MODEL_PIN.json) under --base, read with the base's own model.safetensors.index.json for the base pass. /model-cache/base is baked into the grader image in mode 2 (sha256 per file); in mode 1 it is the sandbox's copy, which lineage.py re-verifies against the pin later in grade.sh. A missing file is an infrastructure error (pinned_base_not_servable, exit 2)."
+}

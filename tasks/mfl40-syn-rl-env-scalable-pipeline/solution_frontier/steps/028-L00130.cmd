@@ -1,0 +1,1 @@
+date -u; wc -l /tmp/lab/logs/{admit,pack,author,ideas}; ls -1 /tmp/lab/raw | head -5; head -c 500 /tmp/lab/logs/pack; tail -3 /var/log/rsi/vllm_v4flash_8002.log | cut -c1-280; cat /app/context/recipes/2-astra62-codex/forge/abi-author | head -18

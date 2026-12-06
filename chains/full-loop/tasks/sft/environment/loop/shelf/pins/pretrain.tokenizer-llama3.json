@@ -1,0 +1,29 @@
+{
+ "schema": "hard_rsi_full_loop.shelf_pin/v1",
+ "id": "pretrain.tokenizer-llama3",
+ "host": "huggingface",
+ "repo_type": "model",
+ "repo": "marin-community/delphi-2e20-1.4Bparams-21.1Btokens",
+ "revision": "9d8f683bdade57482bcbdf2be3abff440b8e46d3",
+ "files": [
+  {
+   "path": "tokenizer.json",
+   "dest": "tokenizer.json",
+   "size": 17209920,
+   "sha256": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b"
+  },
+  {
+   "path": "tokenizer_config.json",
+   "dest": "tokenizer_config.json",
+   "size": 50530,
+   "sha256": "7c13e62ab7c127945d8b0c26f301f8ea3b9bfdd054b2c431adf577aa827ab4d5"
+  },
+  {
+   "path": "special_tokens_map.json",
+   "dest": "special_tokens_map.json",
+   "size": 301,
+   "sha256": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535"
+  }
+ ],
+ "bytes": 17260751
+}

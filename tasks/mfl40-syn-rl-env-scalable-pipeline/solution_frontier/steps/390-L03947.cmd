@@ -1,0 +1,1 @@
+cd /tmp/lab && python3 -u manual_codefix.py > logs/manual-codefix 2>&1

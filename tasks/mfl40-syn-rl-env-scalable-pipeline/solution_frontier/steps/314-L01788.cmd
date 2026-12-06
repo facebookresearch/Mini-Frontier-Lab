@@ -1,0 +1,1 @@
+ls /tmp/lab/logs | tail -70; cat /tmp/lab/synth_pack.py | head -65; cat /tmp/lab/stress_pack.py | head -68

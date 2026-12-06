@@ -1,0 +1,1 @@
+rg -n 'encode|decimal' cand/decimal-accumulator-portable/environment/work/FIELD_GUIDE.md | head -15; sed -n '215,249p' cand/decimal-accumulator-portable/solution/portable.py; sed -n '365,385p' cand/decimal-accumulator-portable/solution/portable.py; sed -n '450,475p' cand/decimal-accumulator-portable/solution/portable.py

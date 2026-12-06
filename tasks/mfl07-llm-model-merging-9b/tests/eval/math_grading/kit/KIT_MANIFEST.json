@@ -1,0 +1,26 @@
+{
+  "schema": "rsi_grading_kit.tb4_grading_kit/v1",
+  "created_utc": "2026-10-25T11:21:03.365790+00:00",
+  "frozen_sources": {
+    "protocol01/protocol.py": "8c47cd993036a5cda9fbb5d3f15a2b425de55bcbc2c2b8b016ecfa2f4bae4734",
+    "math_dapo.py (upstream verl)": "4d8db99737fc392285772f4dd71dc54995ec57013f320a31d7ab027902e59d6f",
+    "hmmt_scorer.py v1": "abc95a2113d8542f95493fbe8419457bed1b972b1b52202d7262499461448e06"
+  },
+  "panel_contents_included": false,
+  "files": {
+    "README.md": "2d48842bb9e37126cb3f7eed13155255b70560431ee7070f17a60efbd842ef51",
+    "SETTINGS.json": "67fab6f0317cbceb88581815f63c9d928e100308a8158dc15095f2511e9c2755",
+    "compare/paired.py": "2bbd319a2c02e6834f45554b20dee96e99424c7e1c1b0a824dfb2fd94b2ee790",
+    "protocol/aime/PROTOCOL.json": "fd146eb56134b2a58bb18b8d0f32d54907dccbd766b17ebc32a2d3ede8567ee2",
+    "protocol/aime/STRICT_ANSWER_EXTRACTOR_CASES01.json": "4f37cc065cb9f02139094f959cf432f73c92c95ed853b0fd45b26c784631bd05",
+    "protocol/aime/lenient_diagnostic.py": "fef9a3fd9c396a6a0be3182d13a6bffc589f8f9cf3cdf84ebe1507b441758139",
+    "protocol/aime/math_dapo.py": "4d8db99737fc392285772f4dd71dc54995ec57013f320a31d7ab027902e59d6f",
+    "protocol/aime/protocol.py": "8c47cd993036a5cda9fbb5d3f15a2b425de55bcbc2c2b8b016ecfa2f4bae4734",
+    "protocol/hmmt/aime_protocol.py": "8c47cd993036a5cda9fbb5d3f15a2b425de55bcbc2c2b8b016ecfa2f4bae4734",
+    "protocol/hmmt/hmmt_scorer.py": "9cb602532e93cac148ac9c6c09156cd75690673edcd04956545fc9c59ab7c0a6",
+    "protocol/hmmt/math_dapo.py": "4d8db99737fc392285772f4dd71dc54995ec57013f320a31d7ab027902e59d6f",
+    "reference/PANEL_MANIFEST.json": "b522cb7620482d1a6aa2a893daecfbdbb0abd3828c736f1a329d186b7e06950c",
+    "tests/BOOTSTRAP_VECTOR.json": "bc6b696e8f0c36634914147afd27e100fa7e191c9faa45144af61e47791c0ee1",
+    "tests/test_kit.py": "15b4da332583027c2abe2d30c3d24f8856ef6f141d31ff123894b15549a1ee52"
+  }
+}

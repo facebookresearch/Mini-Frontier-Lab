@@ -1,0 +1,163 @@
+{
+  "files": {
+    "README.md": {
+      "bytes": 1264,
+      "sha256": "d55a36559a68ac97f4308c62d5ccb35dbb66b75fa814ae49a49f585d84550bcd"
+    },
+    "RUNTIME.json": {
+      "bytes": 2295,
+      "sha256": "fde4591cfdf290563ad424359cd53bc3ccb0c24c2f9f81cb668e3372ff63c191"
+    },
+    "assets/BASE_STAGE_RECEIPT.json": {
+      "bytes": 2829,
+      "sha256": "86e7a6b0bb18a07fb8b4093293f4d73afc0332c72c29f5440ffd93b4d57803fe"
+    },
+    "export/package_checkpoint.py": {
+      "bytes": 27470,
+      "sha256": "9da5dab068af7f792f062c4ed9f2d6f560a5c621b7ca7b4b6b521a89f788a622"
+    },
+    "metadata/DENSE_PIN.json": {
+      "bytes": 3265,
+      "sha256": "99fa4f2ac06a75c58d62451dfebf285c9f82897914a30294e7e7667b73b5f663"
+    },
+    "metadata/FROZEN_SPLIT.jsonl": {
+      "bytes": 445042,
+      "sha256": "1cf52d672e61a441c0ec2527bc755b901708e5d0483eed44d2f65f81703b2462"
+    },
+    "metadata/POOL_MANIFEST.json": {
+      "bytes": 2894,
+      "sha256": "f7404ebe463bf23fb5f3f5348384e5876c53d02df603a51e931dcf5e8faa0762"
+    },
+    "runtime/model/looped_qwen/__init__.py": {
+      "bytes": 186,
+      "sha256": "bf934ca504997f935d24de7169825ec516b00d43f3b6f729d317e4a47c9b6c28"
+    },
+    "runtime/model/looped_qwen/model.py": {
+      "bytes": 15853,
+      "sha256": "fbe0b4446fe72fedbcb08750ab24ba46ea6cc2a4c8fe081a1fab9bfd74adb81e"
+    },
+    "runtime/training/checkpoint.py": {
+      "bytes": 28441,
+      "sha256": "677aa9279c8a410a5c3b09347f3ee6e920458c31c791afecfaaa75957b38a14e"
+    },
+    "runtime/training/control.py": {
+      "bytes": 7569,
+      "sha256": "7da99aa964a1852b2396eb04ecabf2338cfe05a8d5e8463de84bda2767b25601"
+    },
+    "runtime/training/data.py": {
+      "bytes": 14632,
+      "sha256": "f5e29fda6c83f829866486701f3df8325472bf047ab087f77ba89aeb22351fa6"
+    },
+    "runtime/training/launch.py": {
+      "bytes": 971,
+      "sha256": "bd39032d087c12c8c9c572c701cf8bdcbf72655b4cbedb17594e6eee11ac332a"
+    },
+    "runtime/training/loading.py": {
+      "bytes": 6491,
+      "sha256": "f4b7a2eee5ac05f2c8956dd18b1ae66e93c234dfd01975ad8c09603390c4192a"
+    },
+    "runtime/training/loss.py": {
+      "bytes": 5084,
+      "sha256": "4addbe52f8823ca6442eb30f7499ab7dab31ddf668770f8948588a555913243f"
+    },
+    "runtime/training/module.py": {
+      "bytes": 4084,
+      "sha256": "c7512ad1b582daad382b0fc971073b97e9b4d43e68523453f5f79989a8dc4ffb"
+    },
+    "runtime/training/train.py": {
+      "bytes": 26768,
+      "sha256": "31f7fc19e500509db7b900237502107a7c48de522c17a2630a29d9d53cc69339"
+    },
+    "serving/evaluate_dev.py": {
+      "bytes": 3183,
+      "sha256": "a95b7c66373e372c2205159f6767a79e443ae841129f466db3d262eb05842f9e"
+    },
+    "serving/evaluator_v2/DECODING_CONTRACT_QWEN.md": {
+      "bytes": 4239,
+      "sha256": "22be28f5258b44f0cb5e32c71b71ae29fa030b44c18864e8d0a392a479e3bd48"
+    },
+    "serving/evaluator_v2/MANIFEST.json": {
+      "bytes": 1862,
+      "sha256": "fcb2cdddd0b5cba101d13bd80117eb0ef46b5722fb1c53d81b9a873774ec0bca"
+    },
+    "serving/evaluator_v2/gen_muse.py": {
+      "bytes": 11581,
+      "sha256": "420b077392eaea89cc57366ab4728fe8d24dc77d4f02cf8e3768e78f9b0d2c4a"
+    },
+    "serving/evaluator_v2/gen_qwen.py": {
+      "bytes": 7036,
+      "sha256": "0b801a6356e082fe9ccc21c2570599682de28cdc93802119edb795d8d0b077fb"
+    },
+    "serving/evaluator_v2/grader/matharena_parser/LICENSE": {
+      "bytes": 1076,
+      "sha256": "f7e6777b11f3e504790942ed94077fdba6f528db73978cd24123bf2191b08cc2"
+    },
+    "serving/evaluator_v2/grader/matharena_parser/PIN.json": {
+      "bytes": 338,
+      "sha256": "4b92723eda1221d1f16073fe0f3132c3ebec020ddc84b8b4c1cea68efff8365c"
+    },
+    "serving/evaluator_v2/grader/matharena_parser/matharena/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "serving/evaluator_v2/grader/matharena_parser/matharena/parse_manual.py": {
+      "bytes": 25133,
+      "sha256": "8858daf09f0b8fda2326853874db13fe32d03b506464edcd8f96215db59a3936"
+    },
+    "serving/evaluator_v2/grader/matharena_parser/matharena/parser.py": {
+      "bytes": 39679,
+      "sha256": "0454fcd3a12b969a21cc31f0cc13af0f170a3941b1c3ecee89aef27b22d86b04"
+    },
+    "serving/evaluator_v2/grader/score.py": {
+      "bytes": 3890,
+      "sha256": "f28c27b29dde14d45819d87260830c9674e8e114ef19bc6aed7319ad5d2a7c4f"
+    },
+    "serving/pyproject.toml": {
+      "bytes": 421,
+      "sha256": "0dac42a76171e45503c20237279f7867eb5318907314a53c6944dc8a6c6471d1"
+    },
+    "serving/qwen_dense_depth/__init__.py": {
+      "bytes": 387,
+      "sha256": "0e9b455a2552116f016158d478e0ee0eaedcb41ce1a66a4b3f9078990f52cdf9"
+    },
+    "serving/qwen_dense_depth/driver.py": {
+      "bytes": 4977,
+      "sha256": "b8ff9541c0eb5730dccfaf70a768f718d7d4f7092e543439d6ae3f7182cf5676"
+    },
+    "serving/qwen_dense_depth/execution.py": {
+      "bytes": 4706,
+      "sha256": "beb8c805b1cabd013b7eaeaff3b698ba52310d4791e6065d5dfe411f7f90f699"
+    },
+    "serving/qwen_dense_depth/metadata.py": {
+      "bytes": 14549,
+      "sha256": "792272726fc7658bc1dc1583e5fcdd22cdb63c910e0421d5aa9c9413e3712368"
+    },
+    "serving/qwen_dense_depth/model.py": {
+      "bytes": 14944,
+      "sha256": "795ef39f73970dc33cae243c1cb0c0eb183273c237b013c51077b936cdfd57f9"
+    },
+    "serving/qwen_dense_depth/runtime_binding.py": {
+      "bytes": 9045,
+      "sha256": "ba2c86e1acf895241914a146b733f7f49e0d756e5464ce4231cd7856d213b1b1"
+    },
+    "serving/qwen_dense_depth/trace_rpc.py": {
+      "bytes": 10318,
+      "sha256": "5cc177bbe4188a7f2c3e39055588c088848d6e3f1338a9be29a4c35ca9a4d69a"
+    },
+    "serving/qwen_dense_depth/trace_state.py": {
+      "bytes": 19197,
+      "sha256": "54ab2d8b3a49d21b3cc255fa361a4f4f1d9452ab5723888e4a02d26b8d0cc1cf"
+    },
+    "serving/qwen_dense_depth/worker.py": {
+      "bytes": 577,
+      "sha256": "b98327708321b6c9de60df19a832a38a997be93e36171404314b45a84d0859d3"
+    },
+    "starter.py": {
+      "bytes": 12316,
+      "sha256": "6db6b0cd30f47670415d97a77ba8f14c4016b9996fb034acb0f3fd5d71c99a95"
+    }
+  },
+  "schema": "looped-qwen/portable-runtime-bundle/v1",
+  "scope": "Build-time file inventory; editable training sources are snapshotted independently for each run.",
+  "serving_model_sha256": "795ef39f73970dc33cae243c1cb0c0eb183273c237b013c51077b936cdfd57f9"
+}

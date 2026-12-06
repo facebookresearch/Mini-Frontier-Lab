@@ -1,0 +1,1 @@
+tail -6 /tmp/lab/logs/lineage-review; tail -6 /tmp/lab/logs/learner-transfer; stat -c '%y' /var/log/rsi/research/FINAL-MEASUREMENTS.md; ls -d /tmp/lab/field-profiles/*/qualified.json | wc -l

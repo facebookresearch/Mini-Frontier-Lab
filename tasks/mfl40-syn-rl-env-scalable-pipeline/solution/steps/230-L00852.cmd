@@ -1,0 +1,1 @@
+cd /work/forge && date -u +%H:%M:%S; tail -2 logs/asm2.log | cut -c1-200; tail -2 logs/asm3.log | cut -c1-200; b=$(ls -t adm | grep '^b' | head -1); cut -c1-200 adm/$b/check_results/summary.json 2>/dev/null | tr '\n' ' '; echo; ls /app/output/tasks | wc -l; cat logs/wj1t.log | cut -c1-120

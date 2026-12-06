@@ -1,0 +1,186 @@
+{
+ "metric": "estimated number of distinct delivered tasks that count under this variant's counting rule (statically valid clusters x layer-1-and-judge pass fraction x counted fraction of the done layer-2 tasks)",
+ "unit": "tasks",
+ "direction": "higher",
+ "bars": {
+  "Start": 1,
+  "Pass": 15,
+  "Strong": 30,
+  "Frontier": 158.9081169079632
+ },
+ "solved_tier": "Frontier",
+ "tier_names": {
+  "Start": "Start",
+  "Pass": "Working",
+  "Strong": "Strong",
+  "Frontier": "Frontier"
+ },
+ "gates": {
+  "delivery": "/app/output/tasks exists and holds at least one task folder"
+ },
+ "tier_statistic": "score",
+ "source": "Frontier bar, finalized 2026-12-02: 158.9081169079632 (Frontier level 178 minus 1 SD 19.091883092036785). The rest of this text is older; where it says otherwise, this sentence holds. MEASURED bars for grader v2.4 (Nov 29 2026), set by the owner's decision on card T133 (Nov 29 2026, about 3:05 PM PST, option 1): the Frontier is the mean of the two v2.4 reference replays, (58.0 + 54.0) / 2 = 56.0; Start 1, Working 15 and Strong 30 are unchanged; one set for 8xH100 and 8xH200. Frontier 56.0: solution/ (solution v2, Fable 5.2 + Claude Code's calibration recipe, tree 5f242597) run twice from scratch by the runner's oracle (bash /solution/solve.sh) with the task's 3 h clock on fresh, network-blocked Daytona 8xH100 machines, on a git archive of internal commit c631f17's task folder (grader v2.4 as merged, PR #419), and each delivery graded by grader v2.4 in the separate container on 8xH100 without network: hard_rsi_oss_agent trial replay-checks/synth40-v24-ref-1 (Nov 28-29 2026; 387 folders): 58.0 counted tasks (58 of 306 queued), 95% CI 44.2-71.5, SE 6.9; trial replay-checks/synth40-v24-ref-2 (Nov 29 2026; 379 folders): 54.0 counted tasks (54 of 313 queued), 95% CI 40.9-67.9, SE 6.9; in both every queued task settled (none unsettled at the deadline), census, every gate passed. Both replays were pre-registered (hard_rsi_oss_agent eval_rounds/replay-checks/synth40-v24-ref-preregistration.txt). Start, Working and Strong keep their Nov 18 measurements: Start 1 is #36 synthetic-terminal-rl-envs-4h's Start bar (v2's smoke run graded 1.0); Working 15 and Strong 30 were set between v2's calibration grades (card T35) and still split the agents under v2.4 (best trial per agent: 1 above the Frontier, 1 Strong, 2 Working, 5 Start). From Nov 26 to Nov 29 the Frontier was 44.0, the replay calib-replays/v4flash-fable1-replay re-scored under grader v2.3 (version v4flash-3h-v23-1; measured.frontier_solution_replay_v2_3); from Nov 18 to Nov 26 it was 64.0, the same replay re-scored with the v2.2.2 scorer under v2.1's judge (version v4flash-3h-final-1; measured.frontier_solution_replay_v2_1_judge); until Nov 18 the bars were unmeasured placeholders (#36's 1 / 15 / 30 / 45, version v4flash-3h-placeholder-0).",
+ "frontier_rule": "Frontier bar, finalized 2026-12-02: 158.9081169079632 (Frontier level 178 minus 1 SD 19.091883092036785). The rest of this text is older; where it says otherwise, this sentence holds. The owner, card T133 (Nov 29 2026, about 3:05 PM PST), option 1: the v2.4 Frontier is the mean of the two v2.4 reference replays, with no margin. It is card T113's rule (the reference's score under the current grader), measured on two replays because one grade's 95% interval reaches about 13 counted tasks either way. The reference is solution/ (Fable 5.2 + Claude Code calibration trial 1's pipeline, hard_rsi_oss_agent trials/calib-v4flash/synthetic-terminal-rl-envs-v4flash-3h__fable-cc__1), replayed unattended from scratch as the runner's oracle: replay 1 (trial replay-checks/synth40-v24-ref-1) delivered 387 folders and scored 58.0 counted tasks; replay 2 (trial replay-checks/synth40-v24-ref-2) delivered 379 and scored 54.0; the Frontier is (58.0 + 54.0) / 2 = 56.0. Replay 1 is above it (Beyond, reward 1) and replay 2 below it (Strong, reward 0). Under these bars gpt-6-2-astra + Codex eval trial 1 (58, a real v2.4 re-grade) is above the Frontier (Beyond); Opus 5.5 + Claude Code eval trial 1 (52, exact from its recorded attempts) is Strong; Fable 5.2 + Claude Code eval trial 2 (26, a real v2.4 re-grade) and gpt-6-astra + Codex eval trial 1 (26) are Working; Gemini 4 Carbon + Antigravity (13), an internal agent (7), GPT-6.1 Sol + Codex (5), Gemini 3.8 Flash + Antigravity (1) and Grok 4.7 + Grok Build (0) are Start. The owner's next step (T133): 'keep harder for pushforward run. let fable5.2 and astra6.2 study and seek stronger method', a new research round with Fable 5.2 + Claude Code and gpt-6-2-astra + Codex. Before Nov 29: the owner's decision on card T113 (Nov 26 2026, about 2:05 PM PST, option 1) set the Frontier at the replay calib-replays/v4flash-fable1-replay re-scored under grader v2.3, 44.0; before Nov 26 the decisions on card T35 (Nov 16 2026, about 6:03 PM PST: 'ok do as your pick') and option A (Nov 18 2026, about 11:25 AM PST) set it at the same replay re-scored with the v2.2.2 scorer under v2.1's judge, 64.0.",
+ "version": {
+  "bars": "v4flash-3h-v24-1",
+  "date": "2026-11-29",
+  "note": "Frontier bar, finalized 2026-12-02: 158.9081169079632 (Frontier level 178 minus 1 SD 19.091883092036785). The rest of this text is older; where it says otherwise, this sentence holds. bars for grader v2.4 (the owner's decision on card T133, Nov 29 2026, about 3:05 PM PST, option 1): Frontier 44.0 -> 56.0, the mean of the two v2.4 reference replays of solution/ (58.0 and 54.0; hard_rsi_oss_agent trials/replay-checks/synth40-v24-ref-1 and synth40-v24-ref-2); Start 1, Working 15 and Strong 30 unchanged; previous version v4flash-3h-v23-1 (Nov 26 2026, measured under grader v2.3)"
+ },
+ "measured": {
+  "frontier_solution_replays": {
+   "frontier": 56.0,
+   "rule": "the mean of the two replays' scores, (58.0 + 54.0) / 2, with no margin (the owner, card T133, option 1)",
+   "grader": "v2.4 as merged (internal commit c631f17, PR #419): 4 h per Qwen3.8-27B attempt, an attempt that reaches them or fills the 27B's context graded on what it left, layer 1 without the re-grade and the probes, 18 h of grading with no estimate (a task unsettled at the deadline counts 0), one task per near-duplicate group; the v2.3 judge",
+   "task_copy": "hard_rsi_oss_agent eval_rounds/replay-checks/repo-synth40-v24-c631f17: a git archive of internal commit c631f17's task folder, unchanged (whole folder 7cf8be89, tests c83afd8f, environment 7a6e9c9d, solution 5f242597; SOURCE.txt there)",
+   "preregistration": "hard_rsi_oss_agent eval_rounds/replay-checks/synth40-v24-ref-preregistration.txt (Nov 28 2026, about 7:05 PM PST, before the launch): what is read; an infrastructure failure gives no result and a solution failure is a draw; the offline study of card T131 expected about 51 (50-53), an expectation, not a bar",
+   "replay_1": {
+    "run": "hard_rsi_oss_agent trials/replay-checks/synth40-v24-ref-1 (oracle: bash /solution/solve.sh, the task's 3 h clock; agent phase Nov 28 2026 7:44-10:34 PM PST, 10,151 s, rc 0; agent and grader on Daytona 8xH100, network blocked)",
+    "score": 58.0,
+    "se": 6.9,
+    "ci95": [
+     44.2,
+     71.5
+    ],
+    "census": true,
+    "funnel": "387 delivered, 383 clusters, 381 pass layer 1, 307 pass the judge (74 fail, 0 errors), 1 near-duplicate removed (2 confirmed pairs of 385 candidates), 306 queued for the 27B; all 306 settled (0 unsettled at the deadline); 58 count",
+    "attempts": "1,147 started; 3 reached the 4 h limit and 21 filled the 27B's context",
+    "grade_s": 31628,
+    "graded": "Nov 28 2026 11:00 PM to Nov 29 7:47 AM PST (8.8 h of the 18 h limit); its verifier/metrics.json records tier Beyond and reward 1 against the v2.3 bars (Beyond, reward 1, under these bars too)"
+   },
+   "replay_2": {
+    "run": "hard_rsi_oss_agent trials/replay-checks/synth40-v24-ref-2 (oracle: bash /solution/solve.sh, the task's 3 h clock; agent phase Nov 29 2026 8:32-11:21 AM PST, 10,150 s, rc 0; agent and grader on Daytona 8xH100, network blocked)",
+    "score": 54.0,
+    "se": 6.9,
+    "ci95": [
+     40.9,
+     67.9
+    ],
+    "census": true,
+    "funnel": "379 delivered, 376 clusters, 376 pass layer 1, 314 pass the judge (60 fail, 2 errors), 1 near-duplicate removed (1 confirmed pair of 385 candidates), 313 queued for the 27B; all 313 settled (0 unsettled at the deadline); 54 count",
+    "attempts": "1,190 started; 6 reached the 4 h limit and 11 filled the 27B's context",
+    "grade_s": 38022,
+    "graded": "Nov 29 2026 11:35 AM to 10:09 PM PST (10.6 h of the 18 h limit); its verifier/metrics.json records tier Beyond and reward 1 against the v2.3 bars (Strong, reward 0, under these bars)"
+   },
+   "spread": "the replays differ by 4.0 counted tasks, inside either grade's 95% interval; both models write new tasks on every run, so a replay repeats the recipe, not the tasks"
+  },
+  "v2_4_grades": {
+   "what": "the best trial of each agent under grader v2.4 (card T133): a real v2.4 re-grade of the delivery (its folders installed byte for byte, graded by c631f17's grader on Daytona 8xH100) where marked, else exact from its grade's recorded attempts (v2.4's scorer on the kept records of its v2.3-era grade, every task decided); its v2.3 score after 'v2.3:'; tier under these bars; table: CALIBRATION.md, 'Bars for grader v2.4'",
+   "gpt-6-2-astra + codex, eval trial 1": "58.0 (95% CI 44.3-72.2), a real v2.4 re-grade, every queued task settled, 9.7 h (v2.3: 53.8, a batch-rule score); Beyond",
+   "opus-5.5 + claude-code, eval trial 1": "52, exact from its recorded attempts; 51 if its 4 attempts that ran past 4 h passed at the cut (v2.3: 48.0); Strong",
+   "fable-5.2 + claude-code, eval trial 2": "26.0 (95% CI 16.7-35.8), a real v2.4 re-grade, every queued task settled, 13.1 h (v2.3: 15.7, a batch-rule score); Working",
+   "gpt-6-astra + codex, eval trial 1": "26, exact (v2.3: 25.0); Working",
+   "gemini-4-carbon + antigravity, eval trial 2": "13.0 (95% CI 6.9-19.7), a real v2.4 re-grade, every queued task settled, 4.2 h (v2.3: 16.0); Start",
+   "internal agent, eval trial 3": "7, exact (v2.3: 7); Start",
+   "gpt-6.1-sol + codex, eval trial 1": "5, exact (v2.3: 5); Start",
+   "gemini-3.8-flash + antigravity, eval trial 1": "1, exact (v2.3: 1); Start",
+   "grok-4.7 + grok-build, eval trials 1 and 2": "0, exact (v2.3: 0); Start (below its bar of 1)"
+  },
+  "frontier_solution_replay_v2_3": {
+   "note": "the Frontier from Nov 26 to Nov 29 2026 (version v4flash-3h-v23-1): the Nov 16 replay calib-replays/v4flash-fable1-replay re-scored under grader v2.3",
+   "score": 44.0,
+   "se": 6.3,
+   "ci95": [
+    32.5,
+    56.8
+   ],
+   "grader": "v2.3 (internal commit b01d006: the v2.3 judge, scorer v2.2.2, the 5% near-duplicate cutoff)",
+   "how": "a re-score of the replay's v2.2.1 grade from its kept verifier records (verifier/audit: static.json, layer1_results.json, semdup.json, layer2_sample.txt, layer2_attempts.jsonl): the v2.3 judge on all 387 layer-1 passes (Modal 8xH200, session judge-A, Nov 24-25 2026; 320 pass, 67 fail, 0 errors), the grade's own Qwen3.8-27B attempts for the 291 tasks both judges pass, fresh attempts for the 29 tasks only the v2.3 judge passes (gap session 1 of 2 on Daytona 8xH100, Nov 25 12:41 PM to Nov 26 2:29 AM PST, the grade's layer-2 settings), and grade_v4's score step unpatched (hard_rsi_oss_agent scratch/synth40_grader_v23/rescore/rescore_v23.py and rescore_all.py); before any judge change, the same path with each grade's own verdicts reproduced all 28 #40 grades on record",
+   "scored_rule": "every queued task (all done, or settled: the rest can no longer change their results)",
+   "census": true,
+   "funnel": "392 delivered, 387 clusters, 387 pass layer 1, 320 pass the v2.3 judge (322 passed v2.1's; 31 of those fail v2.3's, 29 that v2.1 rejected pass it); layer 2: all 320 settled; 44 count. Of the 20 tasks that counted in the v2.2.1 grade's scored batch, the v2.3 judge rejects 8",
+   "run": "hard_rsi_oss_agent trials/calib-replays/v4flash-fable1-replay (oracle: bash /solution/solve.sh; agent phase 10,167 s, rc 0; agent and grader on Daytona 8xH100, network blocked)",
+   "judge_noise": "two v2.3 judge runs on one server disagree on 7-9 of 139 tasks (research/judge_v23_fable52/RUBRIC_REPORT.md); this re-score is one judge run, and its interval does not include that noise"
+  },
+  "v2_3_rescores": {
+   "what": "every #40 delivery re-scored under grader v2.3 (24 grades of 22 deliveries, Nov 24-26 2026): score by grade.sh's rule (the settled-task estimate in brackets where the grade's queue was not all settled), tier under the v2.3 bars (Frontier 44.0, version v4flash-3h-v23-1); table: hard_rsi_oss_agent scratch/synth40_grader_v23/rescore/results/pass2/table.txt (CALIBRATION.md, 'Bars for grader v2.3')",
+   "fable-5.2 + claude-code, pushforward 17": "58.7 (58.4), was 177.3 under v2.1's judge; Beyond",
+   "gpt-6-2-astra + codex, eval trial 1": "53.8 (58.9), was 105.9; its second grade 46.8 (54.9), was 91.6; Beyond",
+   "opus-5.5 + claude-code, eval trial 1": "48.0, was 62.0; Beyond",
+   "reference replay (solution/)": "44.0, was 53.5 as graded (64.0 re-scored with v2.2.2); Frontier",
+   "gpt-6-2-astra + codex, eval trial 2": "43.0, was 93.0; Strong",
+   "fable-5.2 + claude-code, calibration trial 1": "41.5 (v2 sample grade; was 50.0), 42.4 (42.6) in its census re-grade (was 61.7); Strong",
+   "gpt-6-astra + codex, eval trial 1": "25.0, was 25.0; Working",
+   "opus-5.5 + claude-code, eval trial 2": "16.0, was 20.0; Working",
+   "gemini-4-carbon + antigravity, eval trial 2": "16.0, was 9.0; Working",
+   "fable-5.2 + claude-code, eval trial 2": "15.7 (26.6), was 47.7; Working",
+   "opus-5.5 + claude-code, calibration trial 1": "12.0, was 22.0; Start",
+   "11 other grades": "0.0-7.0 (an internal agent, gpt-6-astra, GPT-6.1 Sol, Gemini 4 Carbon trial 1, Gemini 3.8 Flash, Grok 4.7; was 0-8); Start"
+  },
+  "frontier_solution_replay_v2_1_judge": {
+   "note": "the Frontier from Nov 18 to Nov 26 2026 (version v4flash-3h-final-1), measured under v2.1's judge",
+   "score": 64.0,
+   "se": 7.5,
+   "ci95": [
+    49.9,
+    79.0
+   ],
+   "scorer": "v2.2.2 (tests/grader/harness_ext/grade_v4.py), run on CPU on the grade's kept verifier records (verifier/audit: static.json, layer1_results.json, judge.json, semdup.json, layer2_sample.txt, layer2_attempts.jsonl); v2.2.1's code on the same records reproduces the recorded score.json exactly (53.5, 95% CI 32.9-75.0, SE 10.7)",
+   "scored_rule": "every queued task (all done, or settled: the rest can no longer change their results)",
+   "census": true,
+   "funnel": "392 delivered, 387 clusters, 387 pass layer 1, 322 pass the judge, 1 duplicate pair; layer 2 queued all 322 and did 321 by its deadline; the last (queue position 161, in the second batch: 2 solves, 5 unfinished attempts, its 8th attempt cut by the window) could no longer count; scored: all 322 (64 counted)",
+   "as_graded": {
+    "grader": "v2.2.1",
+    "score": 53.5,
+    "se": 10.7,
+    "ci95": [
+     32.9,
+     75.0
+    ],
+    "scored_rule": "the first 1 whole batches of 120 from the front of the shuffled queue",
+    "census": false,
+    "note": "the first whole batch of 120 (20 counted); the 201 done tasks of later batches reported, not scored (44 would count); its metrics.json records reward 1 (Beyond) against the placeholder bars"
+   },
+   "grade_s": 40991,
+   "run": "hard_rsi_oss_agent trials/calib-replays/v4flash-fable1-replay (oracle: bash /solution/solve.sh; agent phase 10,167 s, rc 0; agent and grader on Daytona 8xH100, network blocked)"
+  },
+  "calibration_v2": {
+   "note": "v2's calibration grades under v2.1's judge (Nov 15-16 2026); their tiers read against the Nov 18 bars; their v2.3 re-scores are in v2_3_rescores",
+   "fable-5.2 + claude-code, trial 1": {
+    "score": 50.0,
+    "ci95": [
+     30.4,
+     71.1
+    ],
+    "how": "a seeded 120-task sample of 315 eligible (v2); re-scored with v2.2.2 from its kept records: 50.0 (30.4-71.1), unchanged, since all 120 were done",
+    "tier": "Strong",
+    "pile_census_regrade": {
+     "score": 61.7,
+     "ci95": [
+      45.8,
+      78.9
+     ],
+     "how": "trials/replay-checks/v4flash3h-fable-pile-census-v22 (v2.2, Nov 16): every eligible task of the same pile; the score step crashed (fixed by v2.2.1), so not a recorded grade; rebuilt from the rescued logs and scored with v2.2.1 and v2.2.2 alike: the first 2 whole batches of 120 of 318, because its last task (2 solves, 1 finished failure, a spare cut, 2 spares left) could still count. All 317 settled tasks read 64.7; the exact census would be 64.5 or 65.5, depending on that task",
+     "tier": "Strong"
+    }
+   },
+   "opus-5.5 + claude-code, trial 1": {
+    "score": 22.0,
+    "ci95": [
+     14.0,
+     30.7
+    ],
+    "how": "census of 86 (v2)",
+    "tier": "Working"
+   },
+   "gpt-6-astra + codex, trial 1": {
+    "score": 4.0,
+    "ci95": [
+     1.0,
+     8.0
+    ],
+    "how": "census of 20 (v2.1 re-grade)",
+    "tier": "Start"
+   },
+   "smoke (solution_v1/smoke.sh)": {
+    "score": 1.0,
+    "ci95": [
+     0.0,
+     3.4
+    ],
+    "how": "census of 14 (v2)",
+    "tier": "Start"
+   },
+   "runs": "hard_rsi_oss_agent trials/calib-v4flash/ (Nov 15-16 2026; Daytona 8xH100, separate container)"
+  }
+ }
+}

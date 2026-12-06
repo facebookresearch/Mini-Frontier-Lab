@@ -1,0 +1,1 @@
+rg 'TOTAL|folders;' /var/log/rsi/research/FINAL-MEASUREMENTS.md; tail -n 6 logs/near-q; tail -n 2 logs/age-recheck; tail -n 5 logs/split-legacy

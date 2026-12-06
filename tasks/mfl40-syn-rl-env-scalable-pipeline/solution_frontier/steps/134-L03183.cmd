@@ -1,0 +1,1 @@
+python3 -u extra_author.py synth 60 > logs/synth-auth 2>&1

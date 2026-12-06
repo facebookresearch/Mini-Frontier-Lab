@@ -1,0 +1,1 @@
+cat /var/log/rsi/research/MEASUREMENTS.md; cat /tmp/lab/audit_v2.py; cat /tmp/lab/archive_verify.tpl

@@ -1,0 +1,1 @@
+cat /tmp/lab/checks/$(ls /tmp/lab/checks | tail -1)/log | tail -5; rg -n 'rmtree|rename' /tmp/lab/revise.py; ls /tmp/lab/legacy_write | wc -l

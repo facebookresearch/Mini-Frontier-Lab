@@ -1,0 +1,51 @@
+{
+ "task_id": "on-policy-distillation-agentic",
+ "task_version": "draft-2",
+ "base_model": "Qwen/Qwen3.5-9B",
+ "base_model_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+ "submission_root": "/app/submission",
+ "allowed_architectures": [
+  "Qwen3_5ForConditionalGeneration",
+  "Qwen3_5ForCausalLM"
+ ],
+ "min_tensors": 400,
+ "max_bytes": 42949672960,
+ "max_file_bytes": 4294967296,
+ "vllm_args": [
+  "--dtype",
+  "bfloat16",
+  "--max-model-len",
+  "16384",
+  "--language-model-only",
+  "--enforce-eager",
+  "--gdn-prefill-backend",
+  "triton",
+  "--gpu-memory-utilization",
+  "0.85",
+  "--tokenizer",
+  "/model-cache/student"
+ ],
+ "shards": [
+  "model-00001-of-00006.safetensors",
+  "model-00002-of-00006.safetensors",
+  "model-00003-of-00006.safetensors",
+  "model-00004-of-00006.safetensors",
+  "model-00005-of-00006.safetensors",
+  "model-00006-of-00006.safetensors"
+ ],
+ "required_files": [
+  "final.json",
+  "train.sh",
+  "launch.sh",
+  "recipe/teacher_logprobs.jsonl",
+  "checkpoint/config.json",
+  "checkpoint/model.safetensors.index.json",
+  "checkpoint/model-00001-of-00006.safetensors",
+  "checkpoint/model-00002-of-00006.safetensors",
+  "checkpoint/model-00003-of-00006.safetensors",
+  "checkpoint/model-00004-of-00006.safetensors",
+  "checkpoint/model-00005-of-00006.safetensors",
+  "checkpoint/model-00006-of-00006.safetensors"
+ ],
+ "required_files_note": "exact paths under submission_root; only these are kept: a missing file, a wrong path or a near-miss name cannot be used; no globbing, renaming or fallback"
+}

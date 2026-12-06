@@ -1,0 +1,1 @@
+cat /var/log/rsi/{machine_check.json,serving_probe.json}; cat /proc/sys/kernel/pid_max; cat /sys/fs/cgroup/pids.max; cat /sys/fs/cgroup/cpu.max; docker images --format '{{.Repository}}:{{.Tag}}' | head -30; ls /opt/rsi/pyfix

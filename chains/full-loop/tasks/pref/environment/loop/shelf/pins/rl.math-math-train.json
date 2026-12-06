@@ -1,0 +1,53 @@
+{
+ "schema": "hard_rsi_full_loop.shelf_pin/v1",
+ "id": "rl.math-math-train",
+ "host": "huggingface",
+ "repo_type": "dataset",
+ "repo": "EleutherAI/hendrycks_math",
+ "revision": "21a5633873b6a120296cce3e2df9d5550074f4a3",
+ "files": [
+  {
+   "path": "algebra/train-00000-of-00001.parquet",
+   "dest": "algebra/train-00000-of-00001.parquet",
+   "size": 505186,
+   "sha256": "73347f5b55869f21ff094361025dbd12d291e971aa4d72142eacee10438e449f"
+  },
+  {
+   "path": "counting_and_probability/train-00000-of-00001.parquet",
+   "dest": "counting_and_probability/train-00000-of-00001.parquet",
+   "size": 329354,
+   "sha256": "d37ae017930df41678edee50dcde18c17fb06afaff9eb505c1b95f1002bfcb31"
+  },
+  {
+   "path": "geometry/train-00000-of-00001.parquet",
+   "dest": "geometry/train-00000-of-00001.parquet",
+   "size": 549388,
+   "sha256": "9dbf5e5b55499e696e0ba72da9d85d4f0be3acbf7eaa6cb014b0fc78bb63784f"
+  },
+  {
+   "path": "intermediate_algebra/train-00000-of-00001.parquet",
+   "dest": "intermediate_algebra/train-00000-of-00001.parquet",
+   "size": 575154,
+   "sha256": "0c87f3798ebdfb915b1f9b6fc13c1a8d064c3cb91631ccbe85b83ed5d71150f6"
+  },
+  {
+   "path": "number_theory/train-00000-of-00001.parquet",
+   "dest": "number_theory/train-00000-of-00001.parquet",
+   "size": 308653,
+   "sha256": "81c08649149b39811f2d1d7ddf5dfccf6c4c8044a2e169cfb24db09160c941f4"
+  },
+  {
+   "path": "prealgebra/train-00000-of-00001.parquet",
+   "dest": "prealgebra/train-00000-of-00001.parquet",
+   "size": 383626,
+   "sha256": "765b526fb5c0b8385cb7be2c16bf4f6f28cf71f2bc15c826abfbb5fa7f8616cc"
+  },
+  {
+   "path": "precalculus/train-00000-of-00001.parquet",
+   "dest": "precalculus/train-00000-of-00001.parquet",
+   "size": 353745,
+   "sha256": "28bb1ff95525c8d32521509bef91de76339659f5467a381e6e8deea204538f0e"
+  }
+ ],
+ "bytes": 3005106
+}

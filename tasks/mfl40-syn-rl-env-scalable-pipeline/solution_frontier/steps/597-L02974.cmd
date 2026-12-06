@@ -1,0 +1,1 @@
+sed -n '367,395p;528,548p' repo-drafts/unicode-bidi-logical-portable/increment.py; tail -n 12 repo-drafts/circular-extent-salvage-portable/increment.py; cat /tmp/lab/prompts/increment | cut -c1-1250

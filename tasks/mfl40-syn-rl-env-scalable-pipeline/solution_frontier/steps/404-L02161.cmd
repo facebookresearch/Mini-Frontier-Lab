@@ -1,0 +1,1 @@
+sed -n '58,170p' /tmp/lab/sqlvm_lane.py; sed -n '70,120p' /tmp/lab/synth_pack.py; tail -5 /tmp/lab/logs/releng-mod; cat /tmp/lab/logs/coverage2 | tail -2

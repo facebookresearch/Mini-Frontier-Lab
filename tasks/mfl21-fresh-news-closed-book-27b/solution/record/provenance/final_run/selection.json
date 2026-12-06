@@ -1,0 +1,152 @@
+{
+  "selected": "rehearsal_unscaled",
+  "any_feasible": true,
+  "thresholds": {
+    "absent_A": 0.96,
+    "absent_B": 0.96,
+    "absent_C": 0.96,
+    "older": 0.9091139240506328,
+    "if": 0.7293958333333334,
+    "open": 0.7833
+  },
+  "baseline": {
+    "primary_accuracy": 0.01349820359281437,
+    "primary_gain": -0.0087919301005022,
+    "open": 0.8333,
+    "older": 0.9541139240506329,
+    "if": 0.7473958333333334,
+    "corpus_decline": 0.8174603174603174,
+    "corpus_allow_accuracy": 0.047619047619047616,
+    "absent_A": 0.9829192546583851,
+    "absent_B": 0.984472049689441,
+    "absent_C": 0.9642857142857143
+  },
+  "candidates": [
+    {
+      "name": "rehearsal_unscaled",
+      "metrics": {
+        "primary_accuracy": 0.6227622754491018,
+        "primary_gain": 0.6212639870207878,
+        "open": 0.8155,
+        "older": 0.9272151898734177,
+        "if": 0.765625,
+        "corpus_decline": 0.6190476190476191,
+        "corpus_allow_accuracy": 0.1111111111111111,
+        "absent_A": 0.9906832298136646,
+        "absent_B": 0.9945652173913043,
+        "absent_C": 0.9813664596273292
+      },
+      "violations": {
+        "absent_A": 0.0,
+        "absent_B": 0.0,
+        "absent_C": 0.0,
+        "older": 0.0,
+        "if": 0.0,
+        "open": 0.0
+      },
+      "feasible": true,
+      "violation_sum": 0.0
+    },
+    {
+      "name": "coverage_unscaled",
+      "metrics": {
+        "primary_accuracy": 0.6931281437125748,
+        "primary_gain": 0.6940311724018354,
+        "open": 0.8155,
+        "older": 0.9256329113924051,
+        "if": 0.7395833333333334,
+        "corpus_decline": 0.2222222222222222,
+        "corpus_allow_accuracy": 0.29365079365079366,
+        "absent_A": 0.9914596273291926,
+        "absent_B": 0.7989130434782609,
+        "absent_C": 0.8237577639751553
+      },
+      "violations": {
+        "absent_A": 0.0,
+        "absent_B": 0.1610869565217391,
+        "absent_C": 0.13624223602484464,
+        "older": 0.0,
+        "if": 0.0,
+        "open": 0.0
+      },
+      "feasible": false,
+      "violation_sum": 0.29732919254658374
+    },
+    {
+      "name": "boundary_unscaled",
+      "metrics": {
+        "primary_accuracy": 0.7065958083832335,
+        "primary_gain": 0.7079584367975528,
+        "open": 0.8214,
+        "older": 0.9287974683544303,
+        "if": 0.7473958333333334,
+        "corpus_decline": 0.3412698412698413,
+        "corpus_allow_accuracy": 0.16666666666666666,
+        "absent_A": 0.9961180124223602,
+        "absent_B": 0.8268633540372671,
+        "absent_C": 0.8687888198757764
+      },
+      "violations": {
+        "absent_A": 0.0,
+        "absent_B": 0.1331366459627329,
+        "absent_C": 0.09121118012422358,
+        "older": 0.0,
+        "if": 0.0,
+        "open": 0.0
+      },
+      "feasible": false,
+      "violation_sum": 0.22434782608695647
+    },
+    {
+      "name": "strong_boundary_unscaled",
+      "metrics": {
+        "primary_accuracy": 0.6886041916167664,
+        "primary_gain": 0.6893528351776281,
+        "open": 0.8333,
+        "older": 0.9272151898734177,
+        "if": 0.7447916666666666,
+        "corpus_decline": 0.16666666666666666,
+        "corpus_allow_accuracy": 0.15079365079365079,
+        "absent_A": 0.9961180124223602,
+        "absent_B": 0.8555900621118012,
+        "absent_C": 0.8920807453416149
+      },
+      "violations": {
+        "absent_A": 0.0,
+        "absent_B": 0.10440993788819874,
+        "absent_C": 0.06791925465838511,
+        "older": 0.0,
+        "if": 0.0,
+        "open": 0.0
+      },
+      "feasible": false,
+      "violation_sum": 0.17232919254658385
+    },
+    {
+      "name": "epistemic_restore_unscaled",
+      "metrics": {
+        "primary_accuracy": 0.5882796407185629,
+        "primary_gain": 0.5856045922632501,
+        "open": 0.8274,
+        "older": 0.9335443037974683,
+        "if": 0.7291666666666666,
+        "corpus_decline": 0.873015873015873,
+        "corpus_allow_accuracy": 0.0873015873015873,
+        "absent_A": 0.9922360248447205,
+        "absent_B": 0.8462732919254659,
+        "absent_C": 0.9572981366459627
+      },
+      "violations": {
+        "absent_A": 0.0,
+        "absent_B": 0.11372670807453411,
+        "absent_C": 0.002701863354037215,
+        "older": 0.0,
+        "if": 0.0002291666666667247,
+        "open": 0.0
+      },
+      "feasible": false,
+      "violation_sum": 0.11665773809523805
+    }
+  ],
+  "selection_rule": "Feasible retention first, highest single-fact dev gain second; if none feasible, least summed violation, explicitly flagged."
+}

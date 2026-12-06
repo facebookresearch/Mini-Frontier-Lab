@@ -1,0 +1,204 @@
+Round 1 of this research push: Opus 5.5 + Claude Code, research run 1 (Nov 26 2026), with the same mandate as yours.
+Below is its report, /var/log/rsi/research/REPORT.md, exactly as the run wrote it before its delivery
+was graded. Its delivery is not one of the recipes in this pack, and the files this report links are not in it.
+Grades of its delivery: 47 counted tasks under v2.3 (every task decided); no v2.4 grade.
+======================================================================================================================
+# Research push report: hard and fully specified terminal tasks
+
+(Written during the run and finalised at 03:12 UTC. Running log: NOTES.md. Code of the final pipeline: code/, see code/README.md.)
+
+## 1. Recipes reviewed and what limited each
+
+| Recipe | Score (current grader) | How it wrote / screened / chose | What limited it |
+|---|---|---|---|
+| 1 Fable 5.2 + CC (context) | 58.7 | ~2,100 briefs (700 merged + 1,400 DeepSeek-expanded); one DeepSeek call per brief -> ticket + reference + fixture generator (16+ numbered rules); reference run freezes expected outputs; admission (check_tasks.sh) + repairs; DeepSeek blind solve and Qwen one-shot; cross-checks; own judge (judge_prompt2: scenario by scenario) + ~330 instruction rewrites; 27B agent attempts; ranking by "DeepSeek failed blind" and 27B results. First 400 at min 110, final at 157. | Hardness screens (DeepSeek-blind-fail) select for specification gaps; the deep judge had no verdict at the final text for ~250/400; rewrites changed only instructions; judge rejected ~2/3 of the tasks the 27B failed vs ~1/7 of those it solved. |
+| 2 gpt-6-2-astra + Codex | 53.8 / 46.8 | Seed briefs + many families (SQLite, repo repair, native, data, perf with slow baseline, source/companion, planners); DeepSeek ticket+reference+fixtures; review/repair loop; admission; blind second solution with an arbiter; public-command checks; mutation checks; near-dup screen; choose from hash-keyed passing versions. | Few 27B samples on the exact delivered versions; grading variance (two grades of the same tasks differ by 7); spec gaps in hard tasks. |
+| 3 Opus 5.5 + CC | 48 | ~100 categories; DeepSeek writes whole task, 3 repair rounds; 'HARD MODE' (15+ rules, 2+ deliverables, hidden randomized inputs vs reference); reviewer, harden rewrite, near-dup screen. | Difficulty: the 27B still solved most (12/17, 20/31 finished attempts); the judge accepted most; stopped 28 min early; select.py never applied. |
+| 4 current solution (replay) | 44 | DeepSeek+Qwen ideas (70 areas x 8); one-call tasks; admission + 3 repairs; 18+ rules + randomized differential tests; XL wave; proxy judge rewrites with frozen tests; fixed-time re-checks. | Replays fixed clock times on whatever state exists (throughput-dependent); proxy judge was for the old 7-check bullet; spec gaps in the hard tasks. |
+
+Common limit: in all four, the tasks that were hard for the 27B were disproportionately the under-specified ones, and the screens
+for hardness (blind-solve failure, 27B failure) preferentially kept them.
+
+## 2. What the judge rejects (examples from this run's candidates)
+
+The proxy judge (`qjudge_prompt`, DeepSeek-V4-Flash with thinking, the current judge bullet verbatim plus recipe 1's
+scenario-by-scenario method) rejects most candidates of every method, always naming a concrete fixture. The rejections fall into
+a small number of kinds (examples are this run's candidates; A = recipe-1 prompt, B = spec-first prompt, C = debug variant):
+
+1. **The reference contradicts the text** (a reference bug or a different choice the author never wrote down):
+   `apt-autoremove` (B: the text says a `(= V)` constraint is met by version V; the reference never stores versions, so the
+   fixture `versioned_dep` expects it unmet), `bgp-route-reflect` (A: eBGP-learned routes reflected although the text says
+   never), `ci-matrix-expand` (B: the table says `axes` needs at least one key, fixture `empty_axes` expects `{}` to succeed),
+   `mime-glob-magic` (A: strength tuple `(offset, -length, line_number)` "smaller is stronger", but the reference lets the later
+   line win in `magic_line_number_tie`).
+2. **Unstated output formatting / ordering**: `benefits-carryover` (A: two decimals required everywhere, stated only for zero),
+   `assortment-sql-pricing` (order of output lines never stated; tests expect product_id ascending), `abi-thunks` (exact
+   provenance string `+0` for stack leaves).
+3. **Unstated validation / exit behaviour**: `chain-slack-monitor` (A: out-of-range position must exit 1; never stated).
+4. **Unstated edge classification**: `clip-strokes` (B: crossings exactly at t=0/1), `flame-graph-fold` (A: no label when width<7).
+5. **Inconsistent definitions inside the text**: `dotted-version-read-repair` (B: R5 strict vs R6 non-strict domination).
+6. **Lexical details**: `chef-notification-timing` (B: is an indented `#` line a comment?), `fix-gettext-plurals` (C).
+
+Two observations matter for method design. First, the same mismatch usually defeats every solver: in `mime-glob-magic` both 27B
+attempts and the DeepSeek blind solve failed on the same fixture; when 27B failures land on fixtures that an independent blind
+solve also failed, the failure is very likely a specification defect (this run's `consensus.py` turns that into a targeted
+re-check). Second, the debug framing (method C) does not rescue a contradictory specification: variants inherit their base's
+contradictions, and the judge still compares the text with the reference.
+
+## 3. Methods tried, with their numbers
+
+All methods share recipe 1's packaging (one DeepSeek-V4-Flash call writes ticket + reference + fixture generator; the reference
+run inside a substrate container freezes the expected outputs; `driver.tpl` compares JSON by value) and the harness's admission
+check. Numbers are counts of candidates (final table at the end of this section is regenerated from the run's records by
+`report_numbers.py`).
+
+**Generation methods (how to make tasks hard without leaving rules unstated)**
+
+- **A - recipe 1's `cli_prompt_hard`** (16+ interacting numbered rules, 2+ modes, 300-450-line reference): the baseline.
+- **B - spec-first prompt (`spec_prompt`)**: same difficulty asks, plus fixed headings (Command line / Input format / Input
+  guarantees / Rules R1..Rn / Output / Conventions), an explicit list of choices that must be fixed (sort keys and final
+  tie-break, number types, rounding operation and point, case/whitespace, empty groups, exit codes), `# R<n>` traceability
+  comments in the reference, banned vague words ("etc.", "as usual"), and an AUDIT section listing implicit choices. Result:
+  slightly more complete specs (blind solve passed 39% of B tasks vs 33% of A; first spec-diff verdict GAP for 59% of B vs 64%
+  of A) and slightly easier tasks (27B solved 40/58 finished B attempts vs 20/35 for A, 0.69 vs 0.57 - within noise at these n).
+  Early in the run the gap looked larger (8/9 vs 5/9 solved), which is why the remaining briefs were moved to the A prompt at
+  minute ~50. Explicit conventions did not buy judge acceptance either (proxy accepted 25/93 B vs 34/142 A, latest verdicts).
+- **C - debugging variants (`mkdebug.py`)**: DeepSeek injects six realistic rule-violating defects into an admitted task's
+  reference; each defect is kept only if the frozen fixtures detect it alone; the variant ships the defective tool and asks for a
+  fix to the same spec. Side result: only 66% of plausible single defects are detected by the generated fixtures. The 27B fixed
+  the defects in most variants quickly (e.g. `fix-ipp-collection-group` 2/2 in ~5 min while the from-scratch task failed 2/2).
+- **C2 - latent-defect variants**: as C, but only defects that keep the shipped worked example passing.
+- **D - fixture amplification (`amplify.py`)**: DeepSeek writes extra interaction/boundary/procedural cases inside the input
+  guarantees. Re-running the previously passing blind solution on the amplified fixtures: 13/16 still passed; the 3 new failures
+  were formatting/edge conventions (".5" vs "0.5", zero weights -> null), i.e. amplification mostly exposes unstated
+  conventions (judge risk) rather than adding legitimate difficulty. Not scaled up.
+- **E - spec-first at larger scale (`specxl_prompt`)**: 24+ rules, 3 subcommands sharing a state file, 500-700-line reference.
+  Drafts of 25-64 KB broke far more often at packaging (3 of the first 32 at first try, 17/45 after repairs); the blind
+  solve passed 3/15, the spec-diff found a GAP in 10 of 12 - bigger specs mostly meant more gaps. Stopped after 45 drafts.
+
+**Specification checks (instruction vs tests, data and reference)**
+
+- **Blind solve + spec-diff (`blind.py`, `blindcap.py`, `specfix.py`)**: DeepSeek implements the tool from the public files only;
+  every fixture disagreement (with a JSON-path diff) goes to a classifier that must either quote the ticket sentence that fixes
+  the behaviour (SOLVER) or call it a GAP and rewrite the ticket to state what the reference does (reference and fixtures frozen).
+- **Consensus (`consensus.py`)**: when a 27B attempt fails on a fixture the blind solve also failed, the spec-diff is re-run with
+  that evidence and a strict standard for SOLVER. Example: `mime-glob-magic` (classed SOLVER at first, re-classed GAP).
+- **Proxy judge + rewrite (`qjudge.py`, `jfix.py`)**: the current judge bullet, scenario by scenario, on the whole task; each
+  rejection's issues are checked against the reference by a second call that rewrites the ticket (up to three rounds; in the
+  last hour the fixer could also choose R = minimal reference repair with re-captured outputs, or D = drop up to four disputed
+  fixtures). After a rejection-driven ticket rewrite the proxy accepted 9/15 re-judged versions, against 18% of first versions.
+- **Mechanical schema normaliser (packager)**: fixes case-level step keys and payloads given as comparison modes without an LLM.
+
+**Choosing the final folders (`select_final.py`)**: P(count) = P(27B solves <= 2 of 4 | finished attempts, prior from the blind
+solve) x P(judge | proxy verdict at the delivered digest, spec-check class); one version per base task (task or its variant);
+TF-IDF near-duplicate screen; top 400.
+
+### Numbers per generation method (final, from the run's records; `code/report_numbers.py`)
+
+Method D (fixture amplification) is not a separate column: its 19 amplified tasks keep their A/B label (see the D bullet above).
+"Proxy-judged/accepted (any version)" counts the latest verdict per task, whatever version it was on.
+
+| measure | A | B | C | C2 | E |
+|---|---|---|---|---|---|
+| drafts written | 643 | 381 | 18 | 10 | 45 |
+| packaged (reference ran on its fixtures) | 305 | 263 | 18 | 10 | 17 |
+| admitted (check_tasks at current version) | 301 | 257 | 18 | 10 | 15 |
+| blind-solved | 302 | 257 | 0 | 0 | 15 |
+| blind solve passed all fixtures | 99 | 99 | 0 | 0 | 3 |
+| spec-diff: GAP | 138 | 103 | 0 | 0 | 10 |
+| spec-diff: SOLVER | 76 | 71 | 0 | 0 | 2 |
+| judge-driven rewrites | 84 | 73 | 0 | 0 | 2 |
+| proxy-judged (any version) | 142 | 93 | 10 | 0 | 5 |
+| proxy-judge accepted (any version) | 34 | 25 | 5 | 0 | 0 |
+| tasks with finished 27B attempts | 22 | 38 | 10 | 1 | 0 |
+| finished 27B attempts | 35 | 58 | 16 | 1 | 0 |
+| 27B attempts solved | 20 | 40 | 11 | 1 | 0 |
+| tasks with >=2 finished attempts | 13 | 20 | 6 | 0 | 0 |
+| ... of which >=2 failures (meets the 27B rule) | 6 | 6 | 1 | 0 | 0 |
+| delivered | 205 | 171 | 6 | 7 | 11 |
+
+### 27B solve rate by specification-check class (all finished attempts of the run)
+
+| class (DeepSeek blind solve, then spec-diff on its disagreements) | tasks | finished attempts | solved | solve rate |
+|---|---|---|---|---|
+| blind solve failed, spec-diff found a GAP (ticket silent/contradictory) | 12 | 16 | 1 | 0.06 |
+| blind solve failed, spec-diff SOLVER (ticket sentence quoted) | 10 | 14 | 8 | 0.57 |
+| blind solve passed every fixture | 34 | 58 | 46 | 0.79 |
+| debugging variants (C, C2) | 10 | 16 | 11 | 0.69 |
+
+This is the central measurement of the run. The 27B fails almost only where the specification is defective; among tasks whose
+specification a strong blind solver could follow (or whose disagreements were certified as solver errors) the 27B solves most
+attempts. The tasks that are both hard and specified are concentrated in the SOLVER class (P(<=2 of 4 solved) about 0.55 at a
+0.57 per-attempt solve rate) and in the minority of blind-passed tasks that the 27B still fails (e.g. `ipp-collection-group`,
+`bgp-route-reflect`, `async-fifo-align`). Where the 27B failed, 6 of 12 failed attempts (first 12 examined) failed on exactly
+the fixture the blind solve had also failed - the failure-consensus signal.
+
+Proxy-judge acceptance by version kind: first versions 18%, after a spec-diff/consensus rewrite 17%, after a judge-driven ticket
+rewrite 60% (9/15), after a rewrite that repaired the reference 0/5, after dropping disputed fixtures 0/1.
+
+**What did not work, or not enough (measured)**
+
+- The spec-first prompt (B): no measurable gain in judge acceptance and slightly easier tasks than A (see above).
+- Debug variants (C, C2): the 27B fixed most variants (it can diff the shipped code against the spec and run the worked example).
+- Generic fixture amplification (D): did not catch previously passing solutions except on unstated conventions.
+- Large spec-first tasks (E): packaging failures (bigger drafts drift from their own fixtures) made them too expensive per task.
+- Judge-driven rewrites helped on the proxy (9/15 accepted after a ticket rewrite) but each pass on a 16-rule task can surface a
+  new issue (gannet-btree, abi-thunks), and the late R (reference repair) and D (drop fixtures) options were 0/5 and 0/1 on
+  re-judging - too few rounds to judge them. Spec-diff rewrites (driven by blind-solve disagreements) did not raise the
+  proxy's acceptance (17%) though they fix the disagreement they target.
+- Infrastructure lessons: `thinking_token_budget` truncates DeepSeek-V4-Flash outputs on this machine (all drafts broken
+  until removed); digest-function changes under running loops silently stall them; the 27B is KV-cache bound at ~190-210
+  concurrent agent conversations (2 x TP2 on H200), so launching more attempts only queues them.
+
+## 4. What I delivered and why
+
+`/app/output/tasks/` holds **400 folders** (final selection at 02:58 UTC, re-ranked at 03:11 and 03:20 after two last judge-only passes on
+already-admitted versions; 2 h 42 min into the clock), all in recipe 1's packaging
+(Python 3.12 stdlib CLI at `/usr/local/bin/<name>`, `tests/verify.py` + `cases.py` + `expected.json`, worked example in
+`/work/EXAMPLE.md`, `FROM python:3.12-slim-bookworm`, agent 7200 s / verifier 1200 s, 2 CPUs, 4 GiB).
+
+- Composition: 196 method A (recipe-1 prompt), 178 method B (spec-first prompt), 12 method E (large spec-first), 6 C and 8 C2
+  debugging variants (never together with their base task). 5 near-duplicate pairs dropped by the TF-IDF screen (e.g.
+  `lock-wait-graph`/`resource-claim-upgrade` 0.51, `larch-diskmap`/`lvm-stripe-addresses` 0.40,
+  `npm-lockfile-peer-tree`/`semver-peer-layout` 0.39, the dominator-tree pair, the calendar-recurrence pair).
+- Checks: every delivered folder was admitted by the harness's `check_tasks.sh` at its exact delivered digest (instruction,
+  fixture generator, solution, Dockerfile, shipped tool); a re-check after copying found 0 mismatches and 0 folders over the
+  size/file limits; `check_submission.py`: 400/400 format OK; fresh `check_tasks.sh` runs on 3 and then 8 random delivered
+  folders: all admitted (oracle pass x2, nop fail x2, deterministic, no probe pass).
+- Why these 400 of the 573 admitted base tasks: ranked by P(count) = P(27B solves <= 2 of 4) x P(judge accepts). P(27B) is a
+  beta-binomial on the task's finished 27B attempts with a prior set by the measured class rates above (blind-pass 0.79,
+  SOLVER 0.57, GAP-rewritten 0.6, variants 0.69); 27B failures on gap fixtures of versions written before the gap was fixed are
+  not counted as difficulty. P(judge) is 0.8 / 0.3 (0.25 with several issues) for a proxy accept / reject at the delivered
+  digest, else 0.7 (blind pass), 0.55 (SOLVER), 0.5 (rewritten), 0.4 (other); halved when the text mentions a reference
+  implementation or hidden tests; x0.6 for an unresolved consensus failure. The tasks dropped are mainly blind-passed tasks the
+  27B solved or the proxy rejected.
+- Honest limits of the evidence: only 38 of the 400 delivered tasks have finished 27B attempts (the 27B finished ~110 attempts in
+  total: KV-cache bound at ~200 conversations, ~5 min per step under load); 253 have a proxy-judge verdict at the delivered
+  digest (122 accept, 131 reject); the rest are ranked on the DeepSeek blind solve and spec-diff class (102 delivered tasks passed
+  the blind solve, 298 failed it or have none). The sum of my own P(count) estimates over the delivery is 91, but those priors
+  are not calibrated against the real judge (my proxy is far stricter than the real judge appears to be on easy tasks), so I do
+  not claim a score.
+
+## 5. What I would try next with more time
+
+1. **Measure difficulty with more 27B capacity before choosing.** The 27B on 2 x TP2 H200 holds ~200 agent conversations and runs
+   ~5 min per step under that load; only ~100-150 attempts finished per hour. Serving it with an fp8 KV cache (or on six GPUs
+   while DeepSeek runs on two at lower concurrency late in the run) would roughly double the finished attempts, and would allow
+   the 2-attempt screen on every candidate instead of on the first ~150.
+2. **Converge the specification instead of whack-a-mole rewrites.** Each proxy-judge pass on a 16-rule task finds a new issue.
+   Two converging alternatives deserve a proper trial: (a) drop the disputed fixtures (the run's jfix option D) when the
+   behaviour is incidental, keeping the hard core; (b) N-version fixtures: keep only fixtures on which the reference and two
+   independent blind implementations agree, unless the spec-diff classifier certifies the disagreement as a solver error with a
+   quote that a second classifier confirms. Both make "fully specified" true by construction for what is tested.
+3. **Repair the reference, not the text, when the reference is the odd one out** (apt-autoremove: versions never stored). The run's
+   jfix gained an R option late; it needs a measured round.
+4. **Use the failure-consensus signal from the start**: when the blind solve and a 27B attempt fail on the same fixture, treat it
+   as a spec defect; when the 27B fails where the blind solve passed, treat it as genuine difficulty. In this run half of the 27B
+   failures were of the first kind.
+5. **Calibrate the proxy judge against the real one.** The proxy rejects ~80% of candidates while the real judge accepted ~86% of
+   27B-solved tasks in recipe 1; a lenient and a strict proxy, plus the known recipe-1 statistics, would give a usable P(judge).
+6. **Hardness from depth with a complete spec:** prompt wording (A vs B vs E) moved the 27B solve rate little; the hard-and-
+   specified tasks were mostly blind-solve failures certified as solver errors (0.57 solve rate) or blind-passed tasks the 27B
+   still fails. Generating many drafts early and spending the DeepSeek budget on spec-diff + consensus + judge-driven rewrites
+   (rather than on more prompt variants) is the main lever; a second blind solve per SOLVER-class task would confirm the
+   certification cheaply.

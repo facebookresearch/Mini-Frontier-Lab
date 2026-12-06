@@ -1,0 +1,1 @@
+for x in /tmp/lab/raw/*.txt; do echo "$x"; rg -n '===|^# |^### |^\*\*|^```' "$x" | head -20; done | head -95; cat /tmp/lab/err/row-lineage.txt | tail -23; cat /tmp/lab/logs/author | head -10

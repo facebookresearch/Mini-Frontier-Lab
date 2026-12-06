@@ -1,0 +1,1 @@
+ps -C python3 -o pid=,args= | awk '$2=="python3" && $3=="-u" && $4~/\.py$/ {print $1,$4}' | tail -80; ls -lat /tmp/lab/logs | head -10

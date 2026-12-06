@@ -1,0 +1,1 @@
+date -u; du -sh /var/log/rsi/research; tail -n 4 logs/near-q

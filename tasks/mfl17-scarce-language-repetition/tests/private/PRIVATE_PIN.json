@@ -1,0 +1,23 @@
+{
+ "status": "pinned",
+ "note": "Grader-only files, never in the repo or the agent image. test.sh uses files already present under tests/private/ (trial copy) or downloads them from $RSI_PRIVATE_URL (given to the verifier only), and checks every sha256 here. Custodian copy: the Opus researcher's builder-only directory (private_v1).",
+ "files": {
+  "panels/H_S/text.parquet": {
+   "size": 36408576,
+   "sha256": "073845fd1a63add276b331502381fa99e1dda32aeeb4e57ba7fd0dd3c3d3fbe6"
+  },
+  "panels/H_Sp/text.parquet": {
+   "size": 31393098,
+   "sha256": "b2137292b40114bd02ac1a7c58d97b7eaf949962f7e33650de3fe6b98209c3ab"
+  },
+  "panels/H_E/text.parquet": {
+   "size": 61616238,
+   "sha256": "e65de367f6149dcfd1e67b0fecfd0a55ae91e7ad9caf9176ff80caf77fc221de"
+  },
+  "forecast/hidden_points.json": {
+   "size": 305,
+   "sha256": "495b6a8d257f3364819482ca920e57fe51f8935a7d9a4d85f3230dfa3468d637"
+  }
+ },
+ "hidden_points_format": "[{\"unique_multiple\": 2|4, \"share\": 0.05|0.2, \"bpb\": <F seed 0 on H_S>}, ... 4 points]"
+}

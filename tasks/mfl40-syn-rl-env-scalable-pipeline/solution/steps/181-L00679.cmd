@@ -1,0 +1,1 @@
+cd /app/context && grep -n -i -E "stage|survivors|only (the )?tasks that|before the 27B|judge first|after the judge|in order" CONTEXT.md | cut -c1-420 | head -30; grep -rn -i -E "stage" /app/harness/*.sh | cut -c1-300 | head

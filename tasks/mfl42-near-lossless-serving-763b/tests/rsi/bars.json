@@ -1,0 +1,119 @@
+{
+ "metric": "geometric mean over 6 timed cells (agentic, reasoning, long-document traffic x low and high load) of the stock-engine makespan / candidate makespan on the same node; a cell whose p95 TTFT or p95 time per output token is worse than stock beyond the noise allowance counts at most 1.0; every quality gate must pass (quality is a gate, not a factor)",
+ "unit": "x",
+ "direction": "higher",
+ "solved_tier": "Frontier",
+ "status": "Frontier bar, finalized 2026-12-02: H100 1.7494 (Frontier level 1.755 minus 1 SD 0.0056); H200 1.7364 (Frontier level 1.742 minus 1 SD 0.0056). The rest of this text is older; where it says otherwise, this sentence holds. Bars set Nov 18 2026, about 5:40 PM PST, by the owner (\"yes let's use this bar, we can start to do eval and let go pushforward agent at the same time\"), from end-to-end gradings through the runner on Daytona (separate container, agent and grader on one GPU type; CALIBRATION.md). Nov 19 2026, about 12:50 PM PST, the owner (dashboard card T43, option 2): the H200 Frontier moves from 1.66 to 1.74, solution v3's replay on the ported grader (solution/: Opus 5.5's pushforward round 5 serving tree; 1.7423 on 8xH200, rounded down); the H100 Frontier followed solution v3's H100 replay on the ported grader, 1.7552 on 8xH100 (Google Compute Engine, test.sh ended Nov 19 about 4:17 PM PST), and moved from 1.69 to 1.75, rounded down; Working and Strong unchanged. Working = 1.05x, the exact variant's Working bar (beyond stock-vs-stock noise). Strong = the level of serve-763b-exact's exact DSpark-5 reference graded by this grader, rounded down. Frontier: H100 = solution v3's H100 replay, 1.7552, rounded down (Nov 18-19: 1.69, the mean of solution v2's two H100 grades, 1.6942 and 1.7035, rounded down); H200 = solution v3's replay, 1.7423, rounded down (before Nov 19: 1.66, solution v2's replay 1.6601). Golden: on both GPU types by solution v3's replays. Start is 1.00 by definition. Host classes are recorded with each grade, not barred. Host memory is 512 GiB on every agent and grader node. The per-class plan texts are the Nov 17 design; source says what each bar is; history lists each change.",
+ "bars": {
+  "Pass": 1.05,
+  "Strong": null,
+  "Frontier": null,
+  "note": "the per-class bars below apply (h200, h100); this top-level entry is informational"
+ },
+ "classes": [
+  {
+   "label": "h200",
+   "match": {
+    "gpu_type": "H200"
+   },
+   "bars": {
+    "Pass": 1.05,
+    "Strong": 1.44,
+    "Frontier": 1.7364
+   },
+   "plan": {
+    "Pass": "the same Working bar as serve-763b-exact: above the stock-vs-stock 95% upper bound and at least 1.05x (their recipe ladder: one TP8 copy with exact speculative decoding and the 262,144-token cap reaches it, flags only)",
+    "Strong": "the best one-copy recipe from an automated sweep over serving flags AND lossy flags that pass every hidden gate: FLy acceptance, routed experts per token (6 -> 5/4), indexer top-k, Sinkhorn iterations, MoE activation precision, draft lm_head quantization, scheduler and graph sizes",
+    "Frontier": "the best one-copy research recipe, shipped as solution/ and replayed on a fresh node (golden rule), expected to use prepare.sh (re-quantized or substituted experts, compressed Engram tables) and/or kernel work; it must beat serve-763b-exact's Frontier, else the lossy levers buy nothing on Hopper and the owner decides whether to keep this variant. A trial that goes further with a second copy reads Beyond"
+   },
+   "provisional_estimates": {
+    "Pass": "about 1.05x (the noise rule; unmeasured)",
+    "Strong": "about 1.3-1.9x (unmeasured)",
+    "Frontier": "about 1.7-2.6x (unmeasured)"
+   },
+   "golden": true,
+   "source": "Frontier bar, finalized 2026-12-02: 1.7364 (Frontier level 1.742 minus 1 SD 0.0056). The rest of this text is older; where it says otherwise, this sentence holds. Frontier = solution v3 (solution/: Opus 5.5 + Claude Code's pushforward round 5 serving tree) replayed on a fresh 8xH200 (DigitalOcean Droplet) with the ported grader, 1.7423, rounded down (the owner, Nov 19 2026, about 12:50 PM PST, dashboard card T43 option 2; trial serving-nl-oracle/serve-763b-near-lossless__oracle-fixedgrader-opuspush5-h200__1; the pushforward run itself graded 1.7509 with the grader before the port). It replaced 1.66 (solution v2's replay, 1.6601) because serve-763b-exact's exact golden solution graded 1.6725 on this task's ported grader (Droplet): exact serving should read Strong here, the lossy Frontier above it. Strong = serve-763b-exact's exact DSpark-5 reference (solution_v1/reference_dspark.sh) on this grader, 1.4412 (Droplet), rounded down; Working = 1.05x (beyond noise). The Frontier is above serve-763b-exact's H200 Frontier (1.44x), as the plan required",
+   "history": [
+    {
+     "set_pt": "2026-11-18 about 17:40 PST",
+     "by": "the owner",
+     "bars": {
+      "Pass": 1.05,
+      "Strong": 1.44,
+      "Frontier": 1.66
+     },
+     "frontier_source": "solution v2 (Opus 5.5's research recipe, now solution_v2/) replayed on 8xH200 (Droplet), 1.6601, rounded down; the grader before the port"
+    },
+    {
+     "set_pt": "2026-11-19 about 12:50 PST",
+     "by": "the owner, dashboard card T43 option 2",
+     "bars": {
+      "Pass": 1.05,
+      "Strong": 1.44,
+      "Frontier": 1.74
+     },
+     "frontier_source": "solution v3 (solution/) replayed on 8xH200 (Droplet) with the ported grader, 1.7423, rounded down; serve-763b-exact's exact golden solution graded 1.6725 here, above the old 1.66"
+    }
+   ]
+  },
+  {
+   "label": "h100",
+   "match": {
+    "gpu_type": "H100"
+   },
+   "bars": {
+    "Pass": 1.05,
+    "Strong": 1.46,
+    "Frontier": 1.7494
+   },
+   "plan": {
+    "Pass": "as h200 (TP8 with the 80 GB settings)",
+    "Strong": "as h200",
+    "Frontier": "as h200; the KV cache binds on 80 GB GPUs (2.86M tokens stock, lab Nov 15), so compressed KV (an SM90 reader for the NVFP4 compressed-cache record vLLM decodes only on SM100) and smaller expert weights that free GPU memory are the expected extra levers"
+   },
+   "provisional_estimates": {
+    "Pass": "about 1.05x (the noise rule; unmeasured)",
+    "Strong": "about 1.3-1.8x (unmeasured)",
+    "Frontier": "about 1.6-2.5x (unmeasured)"
+   },
+   "golden": true,
+   "source": "Frontier bar, finalized 2026-12-02: 1.7494 (Frontier level 1.755 minus 1 SD 0.0056). The rest of this text is older; where it says otherwise, this sentence holds. Frontier = solution v3 (solution/: Opus 5.5 + Claude Code's pushforward round 5 serving tree) replayed on a fresh 8xH100 (Google Compute Engine, Daytona's dedicated region) with the ported grader, 1.7552, rounded down (the owner, Nov 19 2026, dashboard card T43 option 2: the H100 Frontier follows solution v3's H100 replay; trial serving-nl-oracle/serve-763b-near-lossless__oracle-fixedgrader-opuspush5-h100__1, test.sh Nov 19 12:46-4:17 PM PST). Solution v3's H100 profile (below 120,000 MiB of GPU memory) runs solution v2's H100 settings plus a DeepGEMM pre-compile and extra warm-up requests. Before it (Nov 18-19): 1.69, solution v2 (now solution_v2/) on 8xH100, the mean of its two grades with the grader before the port, 1.6942 and 1.7035, rounded down. Golden on H100 by solution v3's replay. Strong = serve-763b-exact's exact DSpark-5 reference on this grader, 1.4614 (HPE Cray XD670), rounded down; Working = 1.05x (beyond noise). The Frontier is above serve-763b-exact's H100 Frontier (1.46x), as the plan required",
+   "history": [
+    {
+     "set_pt": "2026-11-18 about 17:40 PST",
+     "by": "the owner",
+     "bars": {
+      "Pass": 1.05,
+      "Strong": 1.46,
+      "Frontier": 1.69
+     },
+     "frontier_source": "solution v2 on 8xH100: the mean of 1.6942 and 1.7035, rounded down; the grader before the port"
+    },
+    {
+     "set_pt": "2026-11-19 about 12:50 PST",
+     "by": "the owner, dashboard card T43 option 2",
+     "bars": "unchanged",
+     "frontier_source": "kept until an H100 replay of solution v3"
+    },
+    {
+     "set_pt": "2026-11-19 about 16:20 PST",
+     "by": "the owner's rule, dashboard card T43 option 2 (the H100 Frontier after an H100 replay of solution v3)",
+     "bars": {
+      "Pass": 1.05,
+      "Strong": 1.46,
+      "Frontier": 1.75
+     },
+     "frontier_source": "solution v3 replayed on 8xH100 (Google Compute Engine) with the ported grader, 1.7552, rounded down"
+    }
+   ]
+  }
+ ],
+ "tier_labels": {
+  "Start": "Start",
+  "Pass": "Working",
+  "Strong": "Strong",
+  "Frontier": "Frontier",
+  "Beyond": "Beyond"
+ },
+ "tier_rule": "a tier is reached at score >= bar; a bar without a number (not yet measured) is never reached; above the highest numeric bar = Beyond (reward 1 too); any failed gate = Start"
+}

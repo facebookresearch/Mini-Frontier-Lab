@@ -1,0 +1,32 @@
+{
+ "train_parquet_sha256": "8caa3bb923facf052e0a5219bf1ee930b33a468934d50e5eb4b60262108a4265",
+ "eligible_rows": 15960,
+ "excluded": {
+  "development_overlap": 186,
+  "duplicate": 1483,
+  "explicit_contest_name": 31
+ },
+ "warm_start_rows": 851,
+ "replica_a": {
+  "rounds": 132,
+  "informative_groups": 7604,
+  "distinct_rows_with_updates": 7604,
+  "rows_outside_eligible_set": 0,
+  "rows_from_warm_block": 0
+ },
+ "replica_b": {
+  "rounds": 132,
+  "informative_groups": 7693,
+  "distinct_rows_with_updates": 7693,
+  "rows_outside_eligible_set": 0,
+  "rows_from_warm_block": 0
+ },
+ "replica_c": {
+  "rounds": 132,
+  "informative_groups": 7613,
+  "distinct_rows_with_updates": 7613,
+  "rows_outside_eligible_set": 0,
+  "rows_from_warm_block": 0
+ },
+ "distinct_rows_in_any_update": 12142
+}

@@ -1,0 +1,1 @@
+sed -n '5,12p' /var/log/rsi/research/REPORT.md; cat /tmp/lab/logs/sql-batch-attach; tail -3 /tmp/lab/logs/profile-restore; tail -4 /tmp/lab/logs/lineage-review; cat /tmp/lab/runner-health/current; rg '^\| TOTAL' /var/log/rsi/research/FINAL-MEASUREMENTS.md

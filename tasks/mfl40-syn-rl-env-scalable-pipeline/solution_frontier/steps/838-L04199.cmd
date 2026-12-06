@@ -1,0 +1,1 @@
+head -30 /tmp/lab/repofix?.py 2>/dev/null | head -3; rg -n 'weak|others|admission' /tmp/lab/stable_sample.py | head -7; ls /tmp/lab/tmp/copies-*/check_results | wc -l

@@ -1,0 +1,1 @@
+sed -n '35,82p' blind.py; cat verify.tpl | head -100; sed -n '1,70p' native.tpl

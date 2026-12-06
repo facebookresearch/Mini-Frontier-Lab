@@ -1,0 +1,20 @@
+"""Extend the independent early-shard sample, exactly preserving its existing window prefix."""
+import numpy as np
+from concurrent.futures import ThreadPoolExecutor
+from sample_eval import W,stream,K,features
+def main():
+    old=np.load(W/'west_windows.npy',mmap_mode='r');ids=range(160,640,3);p=1536
+    out=np.lib.format.open_memmap(W/'widewest_windows.npy',mode='w+',dtype='uint16',shape=(len(ids),p,K+1))
+    ff=np.lib.format.open_memmap(W/'widewest_features.npy',mode='w+',dtype='float32',shape=(len(ids),p,13))
+    def one(t):
+        i,s=t;a=stream(f'/data/pool/pool_v1_{s:05d}.bin')
+        rng=np.random.default_rng(np.random.SeedSequence([93217,s]))
+        inds=rng.choice((len(a)-1)//K,p,replace=False)
+        for j in range(0,p,128):
+            z=a[inds[j:j+128,None]*K+np.arange(K+1)]
+            if j<256:assert np.array_equal(z,old[i,j:j+128])
+            out[i,j:j+128]=z;ff[i,j:j+128]=features(z[:,1:])
+    with ThreadPoolExecutor(max_workers=2) as ex:list(ex.map(one,enumerate(ids)))
+    out.flush();ff.flush()
+    (W/'west_extended').write_text('160 distinct shards, 1536 nested windows per shard\n')
+if __name__=='__main__':main()

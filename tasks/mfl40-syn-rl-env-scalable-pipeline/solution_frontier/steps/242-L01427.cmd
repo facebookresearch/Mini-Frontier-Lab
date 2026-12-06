@@ -1,0 +1,1 @@
+ls -U /tmp/lab/qa | wc -l; ls -U /tmp/lab/legacy_parents | wc -l; tail -4 logs/releng-mod; tail -3 logs/archive; tail -6 logs/synth-pack; curl -s http://127.0.0.1:8001/metrics | rg '^vllm:(num_requests_running|num_requests_waiting\{|kv_cache_usage_perc)' | head -8

@@ -1,0 +1,1 @@
+cat /tmp/lab/campaign_ideas.py | tail -26; cat /tmp/lab/failure_study.py | head -60

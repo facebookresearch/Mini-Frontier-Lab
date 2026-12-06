@@ -1,0 +1,1 @@
+cd /tmp/lab && python3 -u rank_sample.py > logs/replica-sample3 2>&1

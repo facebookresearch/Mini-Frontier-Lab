@@ -1,0 +1,1 @@
+cd /work/forge && sleep 25; tail -1 logs/psbriefs1.log; wc -l briefs/ps1.txt 2>/dev/null; python3 trajstat.py samp/s0/run; grep -c "^SED " logs/sed1.log logs/sed2.log; date

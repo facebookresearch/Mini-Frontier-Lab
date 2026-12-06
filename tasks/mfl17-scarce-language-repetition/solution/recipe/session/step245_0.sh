@@ -1,0 +1,1 @@
+mkdir -p /app/runs/selection/work && cd /app/runs/selection && (setsid nohup bash run_endgame.sh 05:35:00 05:43:00 > work/driver.log 2>&1 &) ; sleep 3; cat /app/runs/selection/work/driver.log; pgrep -af "run_endgame" | cut -c1-120

@@ -1,0 +1,1 @@
+ls spec2 | wc -l; cat logs/rank-sample | tail -6; tail -4 logs/replica-relay; ls -U archive-guides/*/guide.md | wc -l; ls extra | rg '^releng' | wc -l; tail -4 logs/format-0452; date -u

@@ -1,0 +1,1 @@
+cat near_parallel.py; cat near_mechanism.py | sed -n '12,108p'; cat /tmp/lab/diversify.py; cat /tmp/lab/logs/near-q | tail -5; cat /tmp/lab/logs/near2 | tail -3

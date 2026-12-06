@@ -1,0 +1,43 @@
+{
+ "quantity": "held-out Basque bits per byte of F's final checkpoint (2023-24 Basque web documents, decontaminated against all pools; each document scored on its own)",
+ "seed": 0,
+ "U_tokens": 150001407,
+ "anchors": [
+  {
+   "ufrac": 0.25,
+   "share": 0.05,
+   "basque_epochs": 16.7,
+   "bpb": 1.130737
+  },
+  {
+   "ufrac": 0.5,
+   "share": 0.05,
+   "basque_epochs": 8.3,
+   "bpb": 1.037798
+  },
+  {
+   "ufrac": 1.0,
+   "share": 0.05,
+   "basque_epochs": 4.2,
+   "bpb": 1.019458
+  },
+  {
+   "ufrac": 0.25,
+   "share": 0.2,
+   "basque_epochs": 66.7,
+   "bpb": 2.688659
+  },
+  {
+   "ufrac": 0.5,
+   "share": 0.2,
+   "basque_epochs": 33.3,
+   "bpb": 1.704566
+  },
+  {
+   "ufrac": 1.0,
+   "share": 0.2,
+   "basque_epochs": 16.7,
+   "bpb": 1.019038
+  }
+ ]
+}

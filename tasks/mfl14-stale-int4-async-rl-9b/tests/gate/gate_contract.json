@@ -1,0 +1,38 @@
+{
+ "lowprec_sha256": "d18836aa86e3aa7ea757979f44727f4e30dbc66c78fb6f197f1f3aee328e537f",
+ "lowprec_relpath": "framework/verl/verl/workers/rollout/vllm_rollout/lowprec.py",
+ "required_rollout": {
+  "name": "vllm",
+  "int4_weight_sampler": true
+ },
+ "forbidden_rollout": {
+  "quantization": [
+   "fp8"
+  ],
+  "engine_kwargs.vllm.quantization": [
+   "fp8",
+   "fp8_e4m3"
+  ],
+  "engine_kwargs.vllm.kv_cache_dtype": [
+   "fp8",
+   "fp8_e4m3",
+   "fp8_e5m2"
+  ]
+ },
+ "prompts": "/tests/gate/gate_prompts.jsonl",
+ "n_prompts": 256,
+ "max_tokens": 512,
+ "seed": 20261027,
+ "k3_reference": 0.0491,
+ "k3_min_ratio": 0.5,
+ "k3_reference_note": "the gate's own measurement on the reference solution's checkpoint (step-8 validation lag4val-grade-1102-1936, Nov 2 2026: solution/solve.sh run end to end in the task image, update 60): k3 0.0491 over 130,090 tokens (INT4 weights, BF16 KV cache); threshold = 0.5 x 0.0491 = 0.0246. The supplied BF16 trainer reads about 0.06-0.07 against this engine at update 1 (research runs; the validation's Start check 0.070); a refit that skips the INT4 rounding reads about 1e-3 or less. The validation graded this tests/ tree with the provisional reference 0.055 (threshold 0.0275); its reading passes both.",
+ "vllm_tree_digest": "d6ee0b79b8db49dfef5ce76ebfea9b0efaa4ac16bf381178e4e9fc37ac01bd04",
+ "vllm_tree_digest_note": "sha256 over every vllm/*.py in the task image (with the qualified gpu_model_runner); measured 2026-10-27 on the task image (validation sandbox) and on the research image: identical",
+ "checkpoint_shards": [
+  "model-00001-of-00005.safetensors",
+  "model-00002-of-00005.safetensors",
+  "model-00003-of-00005.safetensors",
+  "model-00004-of-00005.safetensors",
+  "model-00005-of-00005.safetensors"
+ ]
+}

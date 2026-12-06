@@ -1,0 +1,39 @@
+"""Numerical cross-check: deployed stand-alone medians vs the independent offline fit, at realized N,D."""
+import importlib.util, json, math, sys
+from pathlib import Path
+import numpy as np
+from candidate_rule import config,depth_for,family_n,batch_for,tail_for
+from inference import arrays,read,candidates
+from surface import geometry
+from tail_fit import tail_fit,tail_value
+from lock_forecast import build
+W=Path('/app/work');S=Path('/app/submission')
+def compare(cfg,src):
+    rs=[r for r in read() if r['kind']=='base' and not r['special'] and r['raw'] is not None]
+    xt=[];blends=[]
+    al=json.loads((src/'allocation.json').read_text()); req=[(al['N'],al['D'])]
+    for c in [1e19,2e19,3e19]:
+        for r in [5,20,60,200]:
+            n=math.sqrt(c/(6*r));req.append((n,n*r))
+    for n,d in req:
+        p=family_n(depth_for(n));b=batch_for(p,round(d));dr=b*round(round(d)/b)
+        xt.append([p,dr,b,0]);blends.append(tail_for(p,dr))
+    x,y=arrays(rs);xt=np.array(xt);gg=geometry(xt)
+    pp=candidates(x,y,xt);w=np.array(cfg['weights']); kk=('gp','nl','paired','response')[:len(w)]
+    raw=w@np.stack([pp[k] for k in kk])/w.sum()
+    dev=raw+tail_value(xt,np.array(blends),tail_fit(rs))
+    target=dev*(1+cfg['relative_shift']+cfg.get('shift_slope',0)*np.clip(dev-.9,-.16,.20)
+                +cfg.get('shift_mix',0)*(gg['mix']-.45)*(dev-.425)/dev)
+    ss=importlib.util.spec_from_file_location('standalone',src/'predict.py')
+    mm=importlib.util.module_from_spec(ss);ss.loader.exec_module(mm)
+    observed=np.array([mm.predict(v[0],v[1])[0] for v in xt])
+    err=np.max(abs(target-observed));assert err<2e-9,err
+    print('13 stand-alone vs offline median comparisons: maximum absolute error',err)
+if __name__=='__main__':
+    cfg=json.loads((W/'settings.json').read_text())
+    if '--dry' in sys.argv:
+        out=W/'dry_export';out.mkdir(exist_ok=True)
+        cfg=dict(cfg,weights=[.30,.28,.25,.17],relative_shift=.0011,shift_slope=.0012,shift_mix=-.00035)
+        build(cfg,out,out/'candidate_frontier.json')
+        compare(cfg,out)
+    else:compare(cfg,S)

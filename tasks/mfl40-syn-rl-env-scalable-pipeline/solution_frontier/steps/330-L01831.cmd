@@ -1,0 +1,1 @@
+ls -la /app/substrate; cat /tmp/lab/synthc.py | head -90; cat /tmp/lab/campaign_solve.py

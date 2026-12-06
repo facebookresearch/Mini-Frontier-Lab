@@ -1,0 +1,1 @@
+cat /tmp/lab/logs/microcohort | tail -2; cat /tmp/lab/logs/release-review2 | tail -3; ls /tmp/lab/demorun/cache | wc -l; cat /tmp/lab/logs/new-cases | tail -2

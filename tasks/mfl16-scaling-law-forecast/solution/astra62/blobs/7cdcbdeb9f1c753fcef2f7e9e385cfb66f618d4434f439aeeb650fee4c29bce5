@@ -1,0 +1,70 @@
+"""Fit the dev-to-population correction to independent forward-only scores, preserving covariance of the common text."""
+import json, math
+from pathlib import Path
+import numpy as np
+from calibration_report import W,adjusted,read,slopes,features,weights,SHARDS
+from surface import geometry,smooth_b
+from region_report import report,shard_weight
+
+def fit_shift():
+    names=sorted({p.stem.rsplit('_',1)[0] for p in W.glob('*_0.npz') if len(list(W.glob(p.stem[:-2]+'_[0-7].npz')))==8})
+    dense=[]
+    for n in names:
+        with np.load(W/f'{n}_0.npz') as sample:
+            if sample['pool'].shape[1]==1024:dense.append(n)
+    regions=[]
+    for n in dense:
+        if len(list((W/'west').glob(n+'_[0-7].npz')))==8:
+            rr=report(n);regions.append(rr)
+            (W/f'regions_{n}.json').write_text(json.dumps(rr,indent=2)+'\n')
+    # Residual level difference between independent shard ranges, after text
+    # adjustment and precision weighting. Estimate its common relative part.
+    reg_rel=np.mean([r['weight_west']*r['difference']/r['east'] for r in regions]) if regions else 0.
+    allf=np.load(W/'all_pool_features.npy');pop=shard_weight(range(1024))@allf
+    east=weights@allf[list(SHARDS)];rr=[];influences=[];devsd=[]
+    for n in names:
+        s,num,nb,dev=adjusted(n,dense,True);yy,_=read(n);ff=features[:,:yy.shape[1]]
+        b=slopes(ff.reshape(-1,ff.shape[-1]),yy[:,:,0].ravel()/math.log(2))
+        full=(s['pool']*east[0]+(pop-east)@b)/pop[0]
+        ma=s['dev'];full*=1+reg_rel
+        # Shard influence functions retain correlation even for nested samples.
+        influences.append(weights*(num-s['pool']*nb)/(ma*(weights@nb)))
+        sds=[]
+        for block in (16,32,64):
+            d=dev[:len(dev)//block*block].reshape(-1,block,2).sum(1)
+            sds.append(np.std(d[:,0]/math.log(2)-ma*d[:,1],ddof=1)/len(d)**.5/d[:,1].mean())
+        devsd.append(np.median(sds)/ma)
+        g=geometry([[s['N'],s['D'],smooth_b(s['N'],s['D'])]])
+        rr.append(dict(**s,whole_pool=full,whole_relative=full/ma-1,mix=float(g['mix'][0]),depth=int(g['k'][0])))
+    V=np.array(influences)@np.array(influences).T
+    loss=np.array([r['dev'] for r in rr]);mix=np.array([r['mix'] for r in rr]);dep=np.array([r['depth'] for r in rr])
+    y=np.array([r['whole_relative'] for r in rr])
+    X=np.stack([np.ones_like(y),loss-.9,(mix-.45)*(loss-.425)/loss],axis=1)
+    methods=[(.000001,.000001,.00034),(.004,.000001,.00030),(.004,.0025,.00030),(.008,.0040,.00038)]
+    def fitted(mask,c):
+        sl,si,ns=c;x=X[mask];vi=np.linalg.inv(V[np.ix_(mask,mask)]+np.eye(mask.sum())*ns**2)
+        return np.linalg.solve(x.T@vi@x+np.diag([1e-4,1/sl**2,1/si**2]),x.T@vi@y[mask])
+    coeff=[];risks=[];cv=[]
+    for c in methods:
+        coeff.append(fitted(np.ones(len(y),bool),c));errs=[]
+        for d in np.unique(dep):
+            hold=dep==d
+            if not (~hold).any():continue
+            errs.append(float(np.mean(np.abs(X[hold]@fitted(~hold,c)-y[hold]))))
+        hold=loss<=np.quantile(loss,.32)
+        ahead=np.mean(abs(X[hold]@fitted(~hold,c)-y[hold])) if (~hold).any() else None
+        grouped=np.mean(errs) if errs else ahead
+        risk=1000*(.55*ahead+.45*grouped)
+        cv.append(dict(large_quality=ahead,by_depth=grouped));risks.append(risk)
+    prior=np.array([.18,.32,.35,.15]);soft=prior*np.exp(-(np.array(risks)-min(risks))/.32)
+    model_w=.4*prior+.6*soft/soft.sum()
+    beta=model_w@np.array(coeff)
+    out=dict(anchors=dense,rows=rr,region_adjust_relative=reg_rel,relative_shift_cov=V.tolist(),
+             model_variants=methods,variant_coefficients=np.asarray(coeff).tolist(),validation=cv,
+             variant_weights=model_w.tolist(),relative_shift=float(beta[0]),shift_slope=float(beta[1]),
+             shift_mix=float(beta[2]),heldout_sd=float(.85*np.median(devsd)))
+    (W/'shift_fit.json').write_text(json.dumps(out,indent=2)+'\n')
+    print('checkpoints, population transport',[(r['name'],round(100*r['whole_relative'],4)) for r in rr])
+    print('relative correction (intercept, loss slope, balance term)',beta,'heldout SD at .85 bpb',out['heldout_sd'])
+    return out
+if __name__=='__main__':fit_shift()

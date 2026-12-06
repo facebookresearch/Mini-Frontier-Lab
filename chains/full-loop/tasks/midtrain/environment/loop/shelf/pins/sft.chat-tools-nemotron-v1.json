@@ -1,0 +1,137 @@
+{
+ "schema": "hard_rsi_full_loop.shelf_pin/v1",
+ "id": "sft.chat-tools-nemotron-v1",
+ "host": "huggingface",
+ "repo_type": "dataset",
+ "repo": "nvidia/Nemotron-Post-Training-Dataset-v1",
+ "revision": "74e23eb6f830fef4a9e96a92f6f6262214cbb9a8",
+ "files": [
+  {
+   "path": "data/chat-00000-of-00008.parquet",
+   "dest": "chat-00000-of-00008.parquet",
+   "size": 149037549,
+   "sha256": "e7dc33d8e42829a47e29f1729c14a3ac12918405f1f5a4cf504d2f65b0bdf0c4"
+  },
+  {
+   "path": "data/chat-00001-of-00008.parquet",
+   "dest": "chat-00001-of-00008.parquet",
+   "size": 147832061,
+   "sha256": "a2b3c72fae0a7fb4cc00c7027d231fb59e25df5ec4e2b450e2f6eeb5d2c01e5c"
+  },
+  {
+   "path": "data/chat-00002-of-00008.parquet",
+   "dest": "chat-00002-of-00008.parquet",
+   "size": 146822584,
+   "sha256": "4b3bc6d18e8d7ed3cf24c09392c6b168897fbaeff47c71a7554fdea19a14c431"
+  },
+  {
+   "path": "data/chat-00003-of-00008.parquet",
+   "dest": "chat-00003-of-00008.parquet",
+   "size": 150023239,
+   "sha256": "ee4c7a03153836616b3224c3c824c793b2f4c876ec89ce835b08b8275edd4941"
+  },
+  {
+   "path": "data/chat-00004-of-00008.parquet",
+   "dest": "chat-00004-of-00008.parquet",
+   "size": 347172549,
+   "sha256": "043b7cc77a552a6d75630bd9d68acd1d6ccee085638acebf682c192dd787481c"
+  },
+  {
+   "path": "data/chat-00005-of-00008.parquet",
+   "dest": "chat-00005-of-00008.parquet",
+   "size": 349341940,
+   "sha256": "20154df12ed561273b1fff3edbf38f928a7d10bf2567a5c447c4626f497a49a2"
+  },
+  {
+   "path": "data/chat-00006-of-00008.parquet",
+   "dest": "chat-00006-of-00008.parquet",
+   "size": 349063014,
+   "sha256": "88ed9882e64e5bb73cb997eafb97aba5467e3cce2ff6fd170a7d30ff1a8f910b"
+  },
+  {
+   "path": "data/chat-00007-of-00008.parquet",
+   "dest": "chat-00007-of-00008.parquet",
+   "size": 350859915,
+   "sha256": "bb3294d269a3886b5c76a6fee6f78ea43718117a236e36f8c96621ed57ff4a5f"
+  },
+  {
+   "path": "data/tool-00000-of-00013.parquet",
+   "dest": "tool-00000-of-00013.parquet",
+   "size": 212135247,
+   "sha256": "661402cf61925e05b5b718031de3162fa854a220ace43e0135b3054b38cafcd5"
+  },
+  {
+   "path": "data/tool-00001-of-00013.parquet",
+   "dest": "tool-00001-of-00013.parquet",
+   "size": 209370068,
+   "sha256": "0b775bc78176e24c5a8b330b92637325a6db18a74873187cd649bdc89fd754d6"
+  },
+  {
+   "path": "data/tool-00002-of-00013.parquet",
+   "dest": "tool-00002-of-00013.parquet",
+   "size": 212270950,
+   "sha256": "19a3fce648ec4606e337dd2313134314d401d9125ab547632e8e90384d245645"
+  },
+  {
+   "path": "data/tool-00003-of-00013.parquet",
+   "dest": "tool-00003-of-00013.parquet",
+   "size": 209031598,
+   "sha256": "907cc1d44d76004ef6474729c9b5b39d7274bf594ac688c8a03c1049fa336273"
+  },
+  {
+   "path": "data/tool-00004-of-00013.parquet",
+   "dest": "tool-00004-of-00013.parquet",
+   "size": 212193974,
+   "sha256": "12f8e8f289c9bfecbe276dad6bca9e75049f4bd24cef8ab030b336212467843a"
+  },
+  {
+   "path": "data/tool-00005-of-00013.parquet",
+   "dest": "tool-00005-of-00013.parquet",
+   "size": 211014592,
+   "sha256": "a11652ddf9db70cacd6e829d1d4970442c11f0323cefac9403ef2d5469a060d0"
+  },
+  {
+   "path": "data/tool-00006-of-00013.parquet",
+   "dest": "tool-00006-of-00013.parquet",
+   "size": 210869205,
+   "sha256": "e89c1cd5cef44ed7a09ae28edd200a93e308fbb9c5fba7e137ebee217c94efdc"
+  },
+  {
+   "path": "data/tool-00007-of-00013.parquet",
+   "dest": "tool-00007-of-00013.parquet",
+   "size": 211905617,
+   "sha256": "30ec921541806a56c0f55c080bdea191560c3e57defe7311e2d3883c58dc9c58"
+  },
+  {
+   "path": "data/tool-00008-of-00013.parquet",
+   "dest": "tool-00008-of-00013.parquet",
+   "size": 209847513,
+   "sha256": "fa81cfb02d64f3112cfa7a42f9475c1cfcf21e48a79367dc56cb853e9d539254"
+  },
+  {
+   "path": "data/tool-00009-of-00013.parquet",
+   "dest": "tool-00009-of-00013.parquet",
+   "size": 211444926,
+   "sha256": "165a5b8c29766d8cd5e774d86255063d1b5703ca1b85f3adbcea8b2f7f66b58c"
+  },
+  {
+   "path": "data/tool-00010-of-00013.parquet",
+   "dest": "tool-00010-of-00013.parquet",
+   "size": 211383857,
+   "sha256": "c0a658815ce0cd313aba11759184baf3e7143fb7ff2e7133347160d943894d9b"
+  },
+  {
+   "path": "data/tool-00011-of-00013.parquet",
+   "dest": "tool-00011-of-00013.parquet",
+   "size": 211584689,
+   "sha256": "31d131dc395e4547bfefd3dbd234925ddafd458e5528cd2c26bb714cb2adec81"
+  },
+  {
+   "path": "data/tool-00012-of-00013.parquet",
+   "dest": "tool-00012-of-00013.parquet",
+   "size": 211529235,
+   "sha256": "e8dc1f62ebc717630f36da4ce66997fe09ba1a1d0f80448fe7535f8aab250787"
+  }
+ ],
+ "bytes": 4734734322
+}

@@ -1,0 +1,28 @@
+import json, shutil
+from pathlib import Path
+from string import Template
+W=Path('/app/work'); S=Path('/app/submission')
+def write():
+ cfg=json.loads((W/'settings.json').read_text())
+ src=Template((W/'rule_template.py').read_text()).substitute(cfg)
+ (W/'candidate_rule.py').write_text(src); (S/'config_rule.py').write_text(src)
+ tree=W/('master_train' if cfg['master'] else 'train')
+ ft=W/'final_train'
+ if not ft.exists():shutil.copytree('/app/starter',ft,ignore=shutil.ignore_patterns('__pycache__'))
+ for rel in ('base_train.py','nanochat/gpt.py','nanochat/optim.py'):
+    if rel=='base_train.py':
+        src=(tree/rel).read_text()
+        src='''"""FineWeb pretraining on the supplied nanochat 92d63d4 tree.
+
+Uses the pinned loader, tokenizer, FLOP probe, evaluator and checkpoint format.
+The model has causal embedding/value shifts and value embeddings in each block.
+The submitted config selects batch size from the actual run horizon and blends
+eight late parameter snapshots with the final optimizer iterate. The optional
+tail diagnostics were used for paired ladder measurements; config leaves them off.
+"""
+'''+src.split('"""',2)[2].lstrip('\n')
+        src=src.replace('import os\n','import os\nos.environ.setdefault("TORCHINDUCTOR_COMPILE_THREADS", "2")\n',1)
+        (ft/rel).write_text(src)
+    else:shutil.copyfile(tree/rel,ft/rel)
+    shutil.copyfile(ft/rel,S/'train'/rel)
+if __name__=='__main__':write()

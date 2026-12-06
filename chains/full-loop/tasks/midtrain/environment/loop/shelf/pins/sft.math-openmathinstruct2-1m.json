@@ -1,0 +1,29 @@
+{
+ "schema": "hard_rsi_full_loop.shelf_pin/v1",
+ "id": "sft.math-openmathinstruct2-1m",
+ "host": "huggingface",
+ "repo_type": "dataset",
+ "repo": "nvidia/OpenMathInstruct-2",
+ "revision": "469216e3f46f4dacf476b382e192485ea51a143e",
+ "files": [
+  {
+   "path": "data/train_1M-00000-of-00003.parquet",
+   "dest": "train_1M-00000-of-00003.parquet",
+   "size": 212931526,
+   "sha256": "93700f39cdc87994f2c9a6ad62e1d62e09467793f57d376cfab722757ff26e1c"
+  },
+  {
+   "path": "data/train_1M-00001-of-00003.parquet",
+   "dest": "train_1M-00001-of-00003.parquet",
+   "size": 213248631,
+   "sha256": "c208b3cda82903d9923cb0b1286b30ce9de0d2e56641cac32435b171be36b912"
+  },
+  {
+   "path": "data/train_1M-00002-of-00003.parquet",
+   "dest": "train_1M-00002-of-00003.parquet",
+   "size": 212872872,
+   "sha256": "1a42cf7139b60ece5e14623626e1a0b9cdaadd5460704183395780ce26849e51"
+  }
+ ],
+ "bytes": 639053029
+}

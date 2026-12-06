@@ -1,0 +1,13 @@
+{"key": "ema_18928", "src": "/app/runs/ema_archive/ema_18928.pt", "step": 18928, "tensors": 163, "params": 1460339550, "sec": 1.9}
+{"key": "ema_20748", "src": "/app/runs/ema_archive/ema_20748.pt", "step": 20748, "tensors": 163, "params": 1460339550, "sec": 1.8}
+{"key": "ema_22568", "src": "/app/runs/ema_archive/ema_22568.pt", "step": 22568, "tensors": 163, "params": 1460339550, "sec": 1.6}
+{"key": "ema_24388", "src": "/app/runs/ema_archive/ema_24388.pt", "step": 24388, "tensors": 163, "params": 1460339550, "sec": 1.7}
+{"key": "ema_25844", "src": "/app/runs/ema_archive/ema_25844.pt", "step": 25844, "tensors": 163, "params": 1460339550, "sec": 1.8}
+{"key": "ema_27300", "src": "/app/runs/ema_archive/ema_27300.pt", "step": 27300, "tensors": 163, "params": 1460339550, "sec": 1.8}
+{"key": "ema_28756", "src": "/app/runs/ema_archive/ema_28756.pt", "step": 28756, "tensors": 163, "params": 1460339550, "sec": 1.8}
+{"key": "ema_29848", "src": "/app/runs/ema_archive/ema_29848.pt", "step": 29848, "tensors": 163, "params": 1460339550, "sec": 1.8}
+{"key": "ema_30940", "src": "/app/runs/ema_archive/ema_30940.pt", "step": 30940, "tensors": 163, "params": 1460339550, "sec": 1.8}
+{"key": "ema_32032", "src": "/app/runs/ema_archive/ema_32032.pt", "step": 32032, "tensors": 163, "params": 1460339550, "sec": 1.8}
+{"key": "ema_33124", "src": "/app/runs/ema_archive/ema_33124.pt", "step": 33124, "tensors": 163, "params": 1460339550, "sec": 1.8}
+{"key": "ema_34216", "src": "/app/runs/ema_archive/ema_34216.pt", "step": 34216, "tensors": 163, "params": 1460339550, "sec": 1.8}
+{"key": "ema_35308", "src": "/app/runs/ema_archive/ema_35308.pt", "step": 35308, "tensors": 163, "params": 1460339550, "sec": 1.8}

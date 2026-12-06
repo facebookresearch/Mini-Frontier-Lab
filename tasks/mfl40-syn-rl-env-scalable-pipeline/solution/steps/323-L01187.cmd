@@ -1,0 +1,1 @@
+cd /work/forge; sed -n 1,60p copycode.sh | cut -c1-240

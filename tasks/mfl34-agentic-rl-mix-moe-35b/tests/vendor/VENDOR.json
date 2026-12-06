@@ -1,0 +1,28 @@
+{
+ "schema": "rsi.vendor/v1",
+ "why": "third-party checkers the batch suites call, vendored so the grader image builds without GitHub; trimmed upstream trees, files unchanged",
+ "trees": [
+  {
+   "path": "IFBench-cd189a9c",
+   "source": "https://github.com/allenai/IFBench",
+   "commit": "cd189a9c2889526d8af901d2103fd3e1ffcea6df",
+   "archive_sha256": "fd95cc71daf42641d87387e1b4a0554398db52c8f6e013e5c92bb2de40b44e85",
+   "licence": "Apache-2.0 (LICENSE)",
+   "kept": "LICENSE, README.md, the checkers (evaluation_lib.py, ifbench/), run_eval.py and the test prompts (data/IFBench_test.jsonl, also ifbench/data/)",
+   "dropped": "the paper PDF, eval/, uv.lock, CI files, sample outputs",
+   "use": "IFBench prompt-level strict checks (suites/if_suite.py); its test prompts are the instruction-following area's panel (hidden slice)",
+   "tree_sha256": "df2db4187de6dac487b6481f8f2f6db173e90504af17887d3830d923491195d3"
+  },
+  {
+   "path": "LiveCodeBench-28fef95e",
+   "source": "https://github.com/LiveCodeBench/LiveCodeBench",
+   "commit": "28fef95ea8c9f7a547c8329f2cd3d32b92c1fa24",
+   "archive_sha256": "56c7c42aee979def86b69547ecd6d5a877a0e4940af8923bf4325ca0defecbaf",
+   "licence": "MIT (LICENSE)",
+   "kept": "LICENSE, README.md, ERRATA.md, pyproject.toml, lcb_runner/",
+   "dropped": "assets/, poetry.lock, uv.lock, lcb_sky.yml",
+   "use": "lcb_runner's code-generation checker (suites/lcb_suite.py)",
+   "tree_sha256": "05cbcceff55873f40b0e7a1eae239a13a7ccc8d8874b3dd3f891c6c4bd6e8efc"
+  }
+ ]
+}

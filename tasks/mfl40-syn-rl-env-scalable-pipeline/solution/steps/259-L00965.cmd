@@ -1,0 +1,1 @@
+sed -n 2,335p /tmp/ll.txt | cut -c1-330 | awk 'NR<=150'

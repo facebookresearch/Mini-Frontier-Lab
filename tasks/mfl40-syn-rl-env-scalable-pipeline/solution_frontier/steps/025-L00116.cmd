@@ -1,0 +1,1 @@
+cat /app/harness/harness_ext/make_manifest.py | head -90; rg -n 'vllm|GPU KV cache' /var/log/rsi/vllm_qwen_8001.log | tail -6 | cut -c1-250

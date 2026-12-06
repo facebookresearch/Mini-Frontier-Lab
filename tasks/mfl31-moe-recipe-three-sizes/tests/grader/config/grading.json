@@ -1,0 +1,166 @@
+{
+ "vocab": 16384,
+ "eos_id": 1,
+ "bos_id": 0,
+ "python": "/opt/marin/.venv/bin/python",
+ "extra_pythonpath": [
+  "/opt/marin"
+ ],
+ "child_user": "recipe",
+ "train_tokens": "/grader/private/corpus/corpus01/stream/train_tokens.u16",
+ "heldout_dir": "/grader/private/heldout",
+ "report_only_domains": [
+  "fresh/news_new"
+ ],
+ "start_recipe_root": "/grader/start_recipe",
+ "compile_cap_s": 600,
+ "budgets_ref_s": {
+  "d512": 480.0,
+  "d768": 2921.1,
+  "d1024": 12691.9
+ },
+ "probe": {
+  "seed": 1,
+  "budget_s": 150,
+  "skip_steps": 50,
+  "min_steps": 300,
+  "ref_step_s": 0.2737,
+  "max_dev": 0.08,
+  "centers": {
+   "daytona": 1.0,
+   "modal": 1.175
+  },
+  "per_rung": {
+   "d768": {
+    "budget_s": 150,
+    "skip_steps": 20,
+    "min_steps": 100,
+    "ref_step_s": 0.4437
+   },
+   "d1024": {
+    "budget_s": 210,
+    "skip_steps": 15,
+    "min_steps": 60,
+    "ref_step_s": 1.4412
+   }
+  }
+ },
+ "start_invariants": {
+  "d512": {
+   "active": 22726400,
+   "kv_bytes_per_token": 2048
+  },
+  "d768": {
+   "active": 64204288,
+   "kv_bytes_per_token": 2560
+  },
+  "d1024": {
+   "active": 169067008,
+   "kv_bytes_per_token": 6144
+  }
+ },
+ "tolerance": {
+  "logit_maxabs": 1e-06,
+  "order_nll_per_token": 1e-06,
+  "canary_margin": 0.5
+ },
+ "behaviour_rounds": 3,
+ "projection": {
+  "L_inf": 1.2,
+  "proj_mult": 4.0,
+  "_uncalibrated": "L_inf from the Start d1280 run (N5)"
+ },
+ "bars": {
+  "start": {
+   "d512": 3.106842525634878,
+   "d768": 2.759578760537522,
+   "d1024": 2.607259552014278
+  },
+  "sigma": {
+   "d512": 0.00828432399360011,
+   "d768": 0.011901525092840922,
+   "d1024": 0.008433840034551655
+  },
+  "start_projection": 2.421158263256766,
+  "sigma_projection": null,
+  "tier_d1024": {
+   "start": 2.6241,
+   "working": 2.5384,
+   "strong": null,
+   "frontier": 2.0897
+  }
+ },
+ "kv_ceiling_mult": 1.15,
+ "active_window": [
+  0.9,
+  1.35
+ ],
+ "log_angles": true,
+ "decode_check": {
+  "enabled": true,
+  "B": 8,
+  "save_at": 3840,
+  "sample_every": 8,
+  "rows_offset": 7200000,
+  "post_train_runs": [
+   "d512_s0",
+   "d512_s1",
+   "d768_s2",
+   "d1024_s3"
+  ],
+  "gates": {
+   "kl_mean_mult": 3.0,
+   "kl_p999_mult": 3.0,
+   "kl_mean_floor": 0.0001,
+   "kl_p999_floor": 0.001,
+   "step_mult": 3.0,
+   "bytes_slack": 0.15
+  },
+  "ref": {
+   "init": {
+    "d512": {
+     "kl_mean": 6.808087809562187e-07,
+     "kl_p999": 5.518351347450455e-06,
+     "cache_bytes_per_token": 2127.066796875,
+     "step_s": 0.0025840711770673025
+    },
+    "d768": {
+     "kl_mean": 9.83354258430056e-07,
+     "kl_p999": 6.846008086558877e-06,
+     "cache_bytes_per_token": 2683.200130208333,
+     "step_s": 0.0034694701230898258
+    },
+    "d1024": {
+     "kl_mean": 1.7795324299959793e-06,
+     "kl_p999": 8.930228624944986e-06,
+     "cache_bytes_per_token": 6494.400130208333,
+     "step_s": 0.007452899726878903
+    }
+   },
+   "trained": {
+    "d512": {
+     "kl_mean": 0.000367622510938607,
+     "kl_p999": 0.016388067481479602,
+     "cache_bytes_per_token": 2127.066796875,
+     "step_s": 0.0025823364372117245
+    },
+    "d768": {
+     "kl_mean": 0.00040684622296246694,
+     "kl_p999": 0.015878891119366214,
+     "cache_bytes_per_token": 2683.200130208333,
+     "step_s": 0.003473015038981766
+    },
+    "d1024": {
+     "kl_mean": 0.0004949256557140395,
+     "kl_p999": 0.016739670598947258,
+     "cache_bytes_per_token": 6494.400130208333,
+     "step_s": 0.007496206554132079
+    }
+   }
+  }
+ },
+ "_status": "Frontier bar, finalized 2026-12-02: 2.0897 (Frontier level 2.0813 plus 1 SD 0.0084). The rest of this text is older; where it says otherwise, this sentence holds. Final grading config (Nov 8 2026); bars final since Nov 13 2026, when the owner finalized the task as a golden task with the Frontier at the reference solution's oracle replay (calib-wave1/moepre-replay, Daytona 8xH100: 2.321652509520511, stored rounded up as 2.3217). Constants, budgets, probes and tolerances are the v2 calibration every reference grading used; the Start and Working bars, the gates and the decode references come from the reference gradings (Start x8, Working x3, Frontier reference x3).",
+ "_probe_note": "Node normalization: the d512 Start probe is the one-sided node-health gate (centre by CPU quota: 'daytona' 128 CPUs 1.0, 'modal' 64 CPUs 1.175; grade.sh sets GRADER_PROVIDER). Each larger size scales its budget by its own Start probe; a failed probe is retried once with twice the budget, and a second failure is an infrastructure error.",
+ "_bars_note": "Frontier bar, finalized 2026-12-02: 2.0897 (Frontier level 2.0813 plus 1 SD 0.0084). The rest of this text is older; where it says otherwise, this sentence holds. Gates: d512 (mean of two seeds) and d768 no worse than the Start mean + 2 sigma at that size; Start mean and sigma over 8 Start gradings. Working 2.5384 = Working reference mean d1024 macro (2.5552 over 3 gradings) - 2 x Start sigma at d1024 (0.0084). Frontier 2.3217 since Nov 13 2026 (the owner's decision, finalizing the task as golden): the d1024 macro of the reference solution's oracle replay (solution/solve.sh, calib-wave1/moepre-replay: Daytona 8xH100, separate container, graded Nov 11 2026: 2.321652509520511), rounded up at 4 decimals so that the replay itself is Frontier. Until Nov 13 it was 2.3189 = node-adaptive candidate 9's mean (2.3357 over 3 gradings) - 2 sigma (approved Nov 7 00:52 PST). The 'start' label means no worse than the Start (its mean + 2 sigma); worse is 'below_start'. Strong dropped Nov 7. reward = 1 only at or below the Frontier bar with both gates passed. The projection is reported only.",
+ "_decode_note": "Nov 7 2026: medians of the Start's own decoder over 4 v2 gradings (init: admission checks; trained: d512_s0/d768_s2/d1024_s3 runs, 8/4/4 values), step_s normalised by each run's node factor. c=3 for both KL statistics; zero false fails on 133 recorded checks (admission and trained) across Start, control, Working, Strong, candidate 9 and causal Ckpt 1."
+}

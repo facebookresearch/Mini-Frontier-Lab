@@ -1,0 +1,1 @@
+python3 -u resolve_v2.py > logs/resolve2 2>&1

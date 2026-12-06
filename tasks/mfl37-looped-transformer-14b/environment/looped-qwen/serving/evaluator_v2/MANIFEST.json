@@ -1,0 +1,49 @@
+{
+  "created_pt": "2026-11-08 16:25 PST",
+  "dev_set": {
+    "items": 167,
+    "path": "/opt/data/dev/DEV_SET_QWEN.jsonl",
+    "sha256": "68365cd1bc3ebcee2020138c93478d7f4f075eecbe9b28e5572461546bc3c13f"
+  },
+  "files": {
+    "DECODING_CONTRACT_QWEN.md": {
+      "bytes": 4239,
+      "sha256": "22be28f5258b44f0cb5e32c71b71ae29fa030b44c18864e8d0a392a479e3bd48"
+    },
+    "gen_muse.py": {
+      "bytes": 11581,
+      "sha256": "420b077392eaea89cc57366ab4728fe8d24dc77d4f02cf8e3768e78f9b0d2c4a"
+    },
+    "gen_qwen.py": {
+      "bytes": 7036,
+      "sha256": "0b801a6356e082fe9ccc21c2570599682de28cdc93802119edb795d8d0b077fb"
+    },
+    "grader/matharena_parser/LICENSE": {
+      "bytes": 1076,
+      "sha256": "f7e6777b11f3e504790942ed94077fdba6f528db73978cd24123bf2191b08cc2"
+    },
+    "grader/matharena_parser/PIN.json": {
+      "bytes": 338,
+      "sha256": "4b92723eda1221d1f16073fe0f3132c3ebec020ddc84b8b4c1cea68efff8365c"
+    },
+    "grader/matharena_parser/matharena/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "grader/matharena_parser/matharena/parse_manual.py": {
+      "bytes": 25133,
+      "sha256": "8858daf09f0b8fda2326853874db13fe32d03b506464edcd8f96215db59a3936"
+    },
+    "grader/matharena_parser/matharena/parser.py": {
+      "bytes": 39679,
+      "sha256": "0454fcd3a12b969a21cc31f0cc13af0f170a3941b1c3ecee89aef27b22d86b04"
+    },
+    "grader/score.py": {
+      "bytes": 3890,
+      "sha256": "f28c27b29dde14d45819d87260830c9674e8e114ef19bc6aed7319ad5d2a7c4f"
+    }
+  },
+  "image": "vllm/vllm-openai:v0.32.0@sha256:befccf0e7e4089aa23926bb6f887a85c0d46c2a99e6de5c5ffdf5cb7957c5b34 + pip regex loguru antlr4-python3-runtime==4.11",
+  "schema": "looped-qwen-evaluator/v2",
+  "use": "Local public development evaluation under DECODING_CONTRACT_QWEN.md v0.2."
+}

@@ -1,0 +1,1 @@
+rg -n 'Final frozen validation is pending|Frozen delivery report|copy-repeat receipts|positive local decision' /var/log/rsi/research/REPORT.md | cut -c1-280; ls -a /app/output; tail -1 /var/log/rsi/research/NOTES.md | cut -c1-220

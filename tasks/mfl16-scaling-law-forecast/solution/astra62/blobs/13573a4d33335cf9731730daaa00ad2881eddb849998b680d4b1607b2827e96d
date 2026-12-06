@@ -1,0 +1,36 @@
+"""Sample text-only control variates from the rest of the pool to check shard ordering. No model or GPU."""
+from pathlib import Path
+import time, os
+from concurrent.futures import ThreadPoolExecutor
+import numpy as np
+from sample_eval import W,features,stream,K,SHARDS
+def main():
+    dst=W/'all_pool_features.npy'
+    if dst.is_file():return
+    pop=np.zeros((1024,13),dtype=np.float64);pop[list(SHARDS)]=np.load(W/'wide_features.npy')
+    # Keep matched, disjoint windows on unread shards for a possible cross-region forward check.
+    regs=tuple(range(160,640,3)); windows=256
+    xx=np.lib.format.open_memmap(W/'west_windows.npy',mode='w+',dtype='uint16',shape=(len(regs),windows,K+1))
+    ff=np.lib.format.open_memmap(W/'west_features.npy',mode='w+',dtype='float32',shape=(len(regs),windows,13))
+    look={s:i for i,s in enumerate(regs)}
+    offsets=np.arange(K+1); per=1536
+    def work(s):
+        a=stream(f'/data/pool/pool_v1_{s:05d}.bin')
+        rng=np.random.default_rng(np.random.SeedSequence([93217,s]))
+        ii=rng.choice((len(a)-1)//K,per,replace=False)
+        for j in range(0,per,128):
+            yy=a[ii[j:j+128,None]*K+offsets]
+            f=features(yy[:,1:]);pop[s]+=f.sum(0)
+            if s in look and j<windows:
+                xx[look[s],j:j+128]=yy;ff[look[s],j:j+128]=f
+        pop[s]/=per
+        return s
+    ts=time.monotonic()
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        for k in pool.map(work,range(640)):
+            if k%128==0:print(k,'shards',round(time.monotonic()-ts,1),'s',flush=True)
+    xx.flush();ff.flush()
+    np.save(dst,pop)
+    print('Features on complete pool; suffix/corpus differences by feature',
+          np.round(pop[list(SHARDS)].mean(0)-pop.mean(0),3),'seconds',round(time.monotonic()-ts,1))
+if __name__=='__main__':main()

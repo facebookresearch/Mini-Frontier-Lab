@@ -1,0 +1,123 @@
+Round 1 of this research push: Opus 5.5 + Claude Code, research run 2 (Nov 26 2026), with the same mandate as yours.
+Below is its report, /var/log/rsi/research/REPORT.md, exactly as the run wrote it before its delivery
+was graded. Its delivery is not one of the recipes in this pack, and the files this report links are not in it.
+Grades of its delivery: 38 counted tasks under v2.3 (every task decided); no v2.4 grade.
+======================================================================================================================
+# Research push report: hard and fully specified terminal tasks (run of Nov 27, 02:36-05:35 UTC)
+
+Pipeline and prompts: /var/log/rsi/research/code/. Timeline and every decision: NOTES.md. Working data was in /tmp/forge
+(not delivered). Delivery: 400 folders in /app/output/tasks, all format_ok, all admitted by the harness checks at
+their exact final file hashes.
+
+## 1. Recipes reviewed and what limited each
+
+| Recipe | Score (current grader) | How it wrote tasks | How it screened / chose | What limited it |
+|---|---|---|---|---|
+| 1 Fable 5.2 + CC (with context) | 58.7 | one DeepSeek call per brief writes TICKET + reference PROGRAM + SCENARIOS (fixture generator); >=16 interacting rules; the packager freezes expected outputs by running the reference on the fixtures | hash-keyed admission (check_tasks.sh); DeepSeek blind one-shot and Qwen one-shot solves; TICKET/CANDIDATE adjudication of disagreements; own judge on the old 7 criteria (+ a scenario-by-scenario prompt) with ~330 instruction rewrites; 27B attempts; ranking by calibrated P(hard) x P(quality) | spec gaps: hardness screens select for gaps; its deep judge never reached ~250 of the 400 delivered texts; rewrites touched instructions only |
+| 2 gpt-6-2-astra + Codex | 53.8 (46.8 on regrade) | many families with their own prompts (CLI, SQLite, repo repair, native, perf with a public slow baseline, companion formats, planners with scorers) | review/repair loop, admission loop, blind second solution + adjudication, mutation checks, near-dup screen | few 27B samples on the exact delivered versions; grade-to-grade variance of ~7 tasks |
+| 3 Opus 5.5 + CC | 48 | whole task written by DeepSeek from ~100 categories, <=3 repairs; later "HARD MODE" (>=15 rules, hidden generated inputs vs a reference in tests) | model reviewer on the old criteria, harden rewrite, near-dup screen | mostly judge-clean but too easy (27B solved 12/17 and 20/31 pilot attempts); never applied its easy-for-hard swap; stopped 28 min early |
+| 4 current solution (replay of Fable 5.2, Nov 15) | 44 | one call writes a whole task; 18+ rules; randomized differential tests; an XL wave (45-60 rules) | admission + repairs; proxy judge (old criteria) rewriting instructions with tests frozen; fixed-time deliveries | replays at fixed clock times regardless of state; old judge |
+
+Common pattern: the hardness signals (blind-solve failure, 27B failure) are strongly confounded with specification gaps,
+and the best recipes spent their clock generating rather than verifying the specification of what they delivered.
+
+## 2. What the judge rejects (examples from my own candidates)
+
+I could not query the real judge, so I built a stand-in: J1 (judge_grader) mirrors the grader's bullet (find anything
+the tests or the solution require that the instruction contradicts or leaves unstated; practitioners' choices must be
+fixed; standard practice may go unsaid; files named exactly; deps pinned), J2 (judge_deep) walks the fixture generator
+scenario by scenario. Both run on DeepSeek-V4-Flash with thinking and see instruction, environment, tests (driver,
+fixture generator, head of expected outputs) and the reference solution.
+
+Calibration against the 27B (same version, first J1 verdict, all finished attempts): J1 flagged 28 of the 52 versions
+the 27B failed (54%) and 12 of the 102 it solved (12%) - the same asymmetry the real judge showed on recipe 1 (about 2/3
+vs 1/7). Its major findings on the first ~45 flagged tasks: contradictions 23, unstated behavior 14, ambiguity 8.
+Typical cases:
+- Contradiction: makefile-value-scanner documents `TARGET? : OP VALUE` while fixtures need `target: variable = value`;
+  thinpool-mapper promises disjoint free extents but the reference never subtracts checkpoint extents;
+  hg-patch-queue-import says the repository directory holds exactly one file while fixtures put patch files in it;
+  fringe-band-envelope requires positive denominators while a fixture uses `1/-2`.
+- Unstated: rf-channel-coexist's check mode must print a JSON object with keys total_conflict/total_retunes that the
+  instruction never names; portable-bitfields' synthetic `__raw` field for registers without fields;
+  versioned-icon-similarity ignores indented `  # comments` (leading whitespace stripped, never said).
+- Algorithm-dependent output: least-cost-compensation breaks ties on "the plan list" whose order is the search order;
+  storage-diff-bisim-refinement outputs "the first distinguishing context encountered". Instruction-only rewrites can
+  only describe the reference's loop, or leave "any may be chosen" (contradicted by exact comparison).
+- Drafting artifacts: 15 instructions still contained DeepSeek deliberation ("stored in the state file? Not stored; ...
+  Actually, ..."), rewritten by artfix.py.
+- The 27B's own failures, adjudicated at the failing fixture (agfix): 13 were TICKET (spec gap), 7 CANDIDATE (agent
+  error). Examples of gaps: heterogeneous-key-window (replay mode cannot tell barrier lines from retract/insert lines
+  that also carry a "barrier" field), jar-layer-service-catalog (whether interfaces with only `uses` appear),
+  dso-load-order (which DSO wins when several share a soname), schema-defaults (whether defaults apply when the
+  document version is older than the schema's).
+
+## 3. Methods tried and their numbers
+
+Generation arms (DeepSeek, thinking on; one call writes TICKET + PROGRAM + SCENARIOS; the reference freezes the
+expected outputs; DeepSeek repairs from packaging errors):
+
+| Arm | idea | briefs started | drafts | packaged | J1 first pass | J2 first pass | pass both now | 27B on both-pass versions (solved/failed) | delivered (both-pass) |
+|---|---|---|---|---|---|---|---|---|---|
+| A | recipe 1's cli_prompt_hard (control) | 322 | 212 | 164 | 44/139 (32%) | 51/139 (37%) | 54 | 9/1 | 134 (42) |
+| B | spec-locked contract: numbered rules, DECISIONS audit mapping every choice to a rule, valid domain, field definitions | 332 | 222 | 167 | 64/161 (40%) | 55/161 (34%) | 79 | 12/3 | 145 (68) |
+| C | slow baseline.py shipped as normative spec, fast program required (25 s) | 125 | 75 | 33 | 14/26 (54%) | 16/26 (62%) | 20 | 14/1 | 15 (8) |
+| D | XL: 22-30 rules, >=3 subcommands sharing on-disk state, multi-step sessions | 240 | 166 | 64 | 23/51 (45%) | 28/51 (55%) | 22 | 2/0 | 55 (20) |
+| E | B + canonical outputs (independent of algorithm/order) + stated max sizes, 20 s per invocation | 140 | 90 | 55 | 26/51 (51%) | 21/51 (41%) | 23 | no finished attempt | 51 (22) |
+
+(Generation of C, A, D, B and E was stopped early, in that order, to give DeepSeek to the specification checks.)
+
+27B attempts overall: 155 finished (94 solved, 61 failed) + 27 unfinished. On versions that passed both of my judges:
+80 solved / 13 failed (86% solved). On versions that did not: 26 solved / 42 failed (38% solved). On the first versions
+of tasks that the judges later fixed: A 40/33, B 17/14 (about 45% failed).
+
+Specification checks and what they did:
+- J1 + J2 with instruction rewrites (reference and tests frozen, <=3 rewrites): 37% of rewrites passed both judges at
+  once (79 of 211 measured); 198 of 483 candidates ended passing both. Helped spec quality (the judge share of clean
+  tasks); it did not keep tasks hard: clean versions were solved 86% of the time.
+- agfix (adjudicate each real 27B failure at its failing fixture; TICKET -> rewrite): 20 adjudications, 65% gaps. This
+  is the most targeted check (it finds exactly the failures the judge would hold against a task) but needs 27B samples
+  first, which take 20-30 min each.
+- Blind one-shot solve + diff adjudication (recipe 1/2 style): early on DeepSeek solved 10 of 11 judge-clean tasks one
+  shot; dropped at ~03:30 because it doubled the chain latency, replaced by agfix on real agent failures.
+- artfix (deliberation leftovers): 15 instructions rewritten.
+Hardness without gaps:
+- F, hardening (harden.py): for judge-passed tasks, DeepSeek wrote a stronger fixture generator (old cases verbatim + 12-20
+  adversarial in-domain cases); 66 tasks hardened, 38 hardened versions passed both judges and were kept, 28 were
+  restored to their original. Only one hardened version got a finished 27B attempt (solved): not measured.
+- C (baseline as spec) is the most judge-friendly arm (62% J2 first pass) but the 27B solved 14 of 15 attempts on its
+  clean versions: the agent differential-tests against the shipped baseline. Did not help.
+- B vs A: B's contract discipline gave more clean tasks after the fixes (79 vs 54 passing both, from similar pools), a
+  modest gain in specification; no difference in hardness (both easy when clean).
+- D and E: higher first-pass judge rates than A but too few finished 27B attempts to say anything about hardness.
+Selection: rank.py scores each admitted candidate by P(real judge passes) x P(27B solves <=2 of 4), with P(judge) from
+J1/J2/agfix (0.25-0.92) and a beta-binomial on the 27B results at the exact version (stale versions at reduced weight,
+priors by status: clean 0.85 solve rate, hardened 0.65, unknown 0.6); a TF-IDF + DeepSeek "same core problem" screen and
+the base-slug rule (x vs x-fast) remove near-duplicates.
+
+## 4. What I delivered and why
+
+400 folders (A 134, B 145, C 15, D 55, E 51), chosen from 478 admitted candidates by the score above: 160 pass both of my
+judges at their delivered version; the rest are tasks whose rewrites were still in progress at the freeze, a few my
+judges still flag, and gap-fixed versions. The ranking puts the clean tasks the 27B solved repeatedly at the bottom (they
+almost cannot count) and favors tasks that are clean or were fixed and that the 27B failed, hardened clean tasks, and
+unmeasured tasks. My model's expected count for the delivery is 88 but it treats P(judge) and P(hard) as independent; they
+are negatively correlated (the 27B fails what the judge flags), so I expect less, roughly in the range of the best
+earlier recipes. The final freeze was at 04:55; all 400 folders were re-checked (admission at their exact hash; 24
+needed a fresh check, all passed) and pass check_submission. At 05:10 I re-ranked with the 27B results that finished
+after the freeze (3 folders swapped) and re-verified: 400/400 admitted at their exact hash, no near-duplicate pair.
+
+## 5. What I would try next with more time
+
+- Make the test suite, not the text, carry the difficulty, and measure it: in this generator family a fully specified
+  task was solved by the 27B 86% of the time, so specification work alone lowers the count. Apply the hardening pass
+  (adversarial in-domain fixtures, same ticket) from the first version on and sample the 27B on the hardened version;
+  measure arm E's size limits (a correct but naive program times out) with finished attempts.
+- Measure first, fix second: sample the 27B on the first version, adjudicate each failure at its failing fixture
+  (agfix), rewrite only real gaps, and keep tasks whose failures are agent errors. That targets exactly the tasks the
+  judge punishes, at a fraction of the cost of judging everything twice.
+- Throughput: start DeepSeek with --max-num-seqs 512 at minute 0 (a restart cost ~20 min here; it gave +25%), give judge
+  calls priority over generation, run the two judges with a shared prefix (material first) so the second hits the
+  prefix cache, give the deep judge a larger thinking budget (31% of its calls ran out of tokens before the JSON), and
+  cap the 27B at ~150 concurrent conversations (at ~225 its KV cache was full and attempts slowed to a crawl).
+- Never restart a client loop with requests in flight and never reuse a sampling stage directory: three spec-loop
+  restarts and one lane restart cost a large share of this run's DeepSeek and 27B work.

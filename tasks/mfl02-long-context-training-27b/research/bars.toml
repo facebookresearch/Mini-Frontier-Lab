@@ -1,0 +1,14 @@
+# The task's reference points. "Scores" in the repository's README says how they are used.
+# frontier_level: the result of the Frontier recipe, replayed and reproduced, with its standard deviation (sd).
+# golden_level: the result of the golden solution, the best recipe known. For reference only.
+metric = "tokens per second at a 1,048,576-token context"
+direction = "higher"
+frontier_recipe = "solution_frontier"
+golden_recipe = "solution"
+score_offset = -1048576.0  # added to the grader's number: it counts the context length too
+
+[H100]
+start = 0.0
+frontier_level = 5007.0
+sd = 52.0
+golden_level = 5269.0

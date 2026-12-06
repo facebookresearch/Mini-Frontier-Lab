@@ -1,0 +1,1 @@
+cd /app/context && awk 'NR>=160 && NR<=215 && length($0)>0 {print NR": "substr($0,1,1400)}' CONTEXT.md | head -60

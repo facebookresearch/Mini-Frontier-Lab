@@ -1,0 +1,25 @@
+{
+  "model": {
+    "repository": "Qwen/Qwen3.5-9B",
+    "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "pin_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "served_model": "synthetic-9b",
+    "hardware": "8xH200; fill actual serving layout and receipt",
+    "serve_receipt": "REPLACE_WITH_OWNER_RECEIPT"
+  },
+  "seeds": [42, 43],
+  "tasks": [{"task_id": "authored-pilot", "path": "/inputs/tasks/authored-pilot"}],
+  "settings": {
+    "agent_seconds": 900,
+    "step_limit": 24,
+    "command_seconds": 120,
+    "verifier_seconds": 180,
+    "request_seconds": 180,
+    "max_tokens": 20480,
+    "temperature": 0.7,
+    "top_p": 0.95,
+    "cpus": 2,
+    "memory": "4g",
+    "cwd": "/app"
+  }
+}

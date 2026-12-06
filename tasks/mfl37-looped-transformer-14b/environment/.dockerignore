@@ -1,0 +1,7 @@
+__pycache__
+**/__pycache__
+*.pyc
+**/*.pyc
+.git
+.DS_Store
+.daytona-dockerfile-*

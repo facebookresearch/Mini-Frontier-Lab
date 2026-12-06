@@ -1,0 +1,1 @@
+cd /work/forge && grep -n "first_audit\|model_repaired\|clean_now\|flagged_1_3\|flagged_4plus\|degenerate" stats.py | cut -c1-260

@@ -1,0 +1,17 @@
+"""config(N, D) -> base_train.py arguments for a model of about N parameters trained on D tokens."""
+import math
+
+V, SEQ = 32768, 2048
+DEPTHS = range(4, 33)
+
+
+def family_n(depth):
+    d = ((64 * depth + 127) // 128) * 128
+    h = d // 128
+    return depth * 12 * d * d + depth * 12 * h + V * d
+
+
+def config(N, D):
+    depth = min(DEPTHS, key=lambda k: abs(math.log(family_n(k) / N)))
+    dev_bs = 16 if depth >= 20 else 32
+    return [f"--depth={depth}", f"--target-tokens={int(round(D))}", f"--device-batch-size={dev_bs}"]

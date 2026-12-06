@@ -1,0 +1,1 @@
+cd /app/context/recipes/6-astra62-codex-research1/research/code; sed -n 1,70p sedcompile.py | cut -c1-900

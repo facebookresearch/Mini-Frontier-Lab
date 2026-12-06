@@ -1,0 +1,1 @@
+tail -n 4 logs/partial-replay; tail -n 4 logs/transfer; tail -n 4 logs/scope; tail -n 6 logs/repo-recovery; tail -n 3 logs/admission-worker-*

@@ -1,0 +1,67 @@
+{
+  "knowledge.jsonl": {
+    "source": "/app/work/final_reference/unpacked_teacher/knowledge.jsonl",
+    "sha256": "60d8c06ec1389644a53fef41895734a25d93740713f228f67960e4a9fa2052e3",
+    "bytes": 142667135
+  },
+  "knowledge_cross.jsonl": {
+    "source": "/app/work/final_reference/unpacked_teacher/knowledge_cross.jsonl",
+    "sha256": "fef893e227f11914e6f5d6edeaebb49b03167a070b58366d9dc0df6d37937972",
+    "bytes": 7720279
+  },
+  "negative.jsonl": {
+    "source": "/app/work/final_reference/unpacked_teacher/negative.jsonl",
+    "sha256": "5e34010df780cc41c31100d00577058335bf55ea94bd20d61c64044f8898017f",
+    "bytes": 8271713
+  },
+  "negative_screen.jsonl": {
+    "source": "/app/work/final_reference/unpacked_teacher/negative_screen.jsonl",
+    "sha256": "33b07cd8e9c824c60f5545eb332a7e3bbd1b847d303d4e232e7009cbdd00c783",
+    "bytes": 3831696
+  },
+  "refusal.jsonl": {
+    "source": "/app/work/final_reference/unpacked_teacher/refusal.jsonl",
+    "sha256": "e0e589327e82a2b78d8928d7f2dd2c18d1c27bf8e57284476becdf7cc780d80e",
+    "bytes": 23592460
+  },
+  "target_screen.jsonl": {
+    "source": "/app/work/final_reference/unpacked_teacher/target_screen.jsonl",
+    "sha256": "627bc20686c2a25ee70ccc06d6884fe72b006cd9a720d53361fae15cf638d031",
+    "bytes": 1276930
+  },
+  "retention.jsonl": {
+    "source": "/app/work/final_reference/unpacked_teacher/retention.jsonl",
+    "sha256": "0b6927c2e4582d85ecf5ca0054f9633ce9dfc1f7e7a4d607e44e681b4a347c86",
+    "bytes": 5973481
+  },
+  "instruction_retention.jsonl": {
+    "source": "/app/work/final_reference/unpacked_teacher/instruction_retention.jsonl",
+    "sha256": "21d053f3fe70ebd3194cea28506a7a886687bee83c0c46c4801be7dac7e091a6",
+    "bytes": 1127165
+  },
+  "facts.jsonl": {
+    "source": "/app/work/final_reference/unpacked_teacher/facts.jsonl",
+    "sha256": "e50258a06db4fa51f6200150f488c70746df868d98d3e70028976d06af7c26c3",
+    "bytes": 37252612
+  },
+  "old_retention.jsonl": {
+    "source": "/app/work/final_reference/unpacked_teacher/old_retention.jsonl",
+    "sha256": "49d223f50c07495d0d41a7f5bfd27ab8e9f139b4e285d9a27bbf9135b83193af",
+    "bytes": 315078
+  },
+  "advanced_retention.jsonl": {
+    "source": "/app/work/final_reference/unpacked_teacher/advanced_retention.jsonl",
+    "sha256": "cee02d5b957b3064b026ff2e38019cbb93c8f661341a8c30816f57ca23efeb13",
+    "bytes": 1472925
+  },
+  "coverage_qa.jsonl": {
+    "source": "/app/work/final_reference/unpacked_teacher/coverage_qa.jsonl",
+    "sha256": "b325ee59316598bc5995b16589e66b628e017757cf242082ea49590ca5c42e1d",
+    "bytes": 62168019
+  },
+  "coverage_positive_bank.jsonl": {
+    "source": "/app/work/final_reference/unpacked_teacher/coverage_positive_bank.jsonl",
+    "sha256": "851003dfbc0e42f3227b1c9acdc41099a4d61112acbd69b5ff61503269273a42",
+    "bytes": 186778791
+  }
+}

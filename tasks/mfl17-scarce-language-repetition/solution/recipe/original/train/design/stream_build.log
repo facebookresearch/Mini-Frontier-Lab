@@ -1,0 +1,115 @@
+{
+ "pools_tokens_sha256": {
+  "E": "54eea9ca135d1d96804ea4c348a7e05b51b62ddb83c8ccb0c13bab92b938f745",
+  "S": "95a01615cbb711518340f57fc6c30892b67ca914c7f7e9be7bf6a3b4c80d0091",
+  "R": "791b1d88242417de26665aa30c930e3352eac17327b11ae22f02b0c9ac5ca013"
+ },
+ "phases": [
+  {
+   "phase": 0,
+   "docs": 17804579,
+   "parts": {
+    "E": {
+     "docs_used": 15187724,
+     "copies": 15187724,
+     "tokens": 11919057780,
+     "max_count": 1,
+     "mean_count_used": 1.0,
+     "unique_tokens": 11919057780,
+     "share": 0.895031
+    },
+    "S": {
+     "docs_used": 242658,
+     "copies": 1567745,
+     "tokens": 966429200,
+     "max_count": 7,
+     "mean_count_used": 6.4607,
+     "unique_tokens": 150001407,
+     "share": 0.072572
+    },
+    "R": {
+     "docs_used": 338404,
+     "copies": 1049110,
+     "tokens": 431428220,
+     "max_count": 6,
+     "mean_count_used": 3.1002,
+     "unique_tokens": 128361173,
+     "share": 0.032397
+    }
+   },
+   "tokens": 13316915200
+  },
+  {
+   "phase": 1,
+   "docs": 5639371,
+   "parts": {
+    "E": {
+     "docs_used": 4945204,
+     "copies": 4945204,
+     "tokens": 3729060472,
+     "max_count": 1,
+     "mean_count_used": 1.0,
+     "unique_tokens": 3729060472,
+     "share": 0.911874
+    },
+    "S": {
+     "docs_used": 242658,
+     "copies": 369869,
+     "tokens": 227317615,
+     "max_count": 2,
+     "mean_count_used": 1.5242,
+     "unique_tokens": 150001407,
+     "share": 0.055586
+    },
+    "R": {
+     "docs_used": 272219,
+     "copies": 324298,
+     "tokens": 133068313,
+     "max_count": 2,
+     "mean_count_used": 1.1913,
+     "unique_tokens": 107172450,
+     "share": 0.032539
+    }
+   },
+   "tokens": 4089446400
+  },
+  {
+   "phase": 2,
+   "docs": 2352558,
+   "parts": {
+    "E": {
+     "docs_used": 2028460,
+     "copies": 2028460,
+     "tokens": 1510279813,
+     "max_count": 1,
+     "mean_count_used": 1.0,
+     "unique_tokens": 1510279813,
+     "share": 0.900197
+    },
+    "S": {
+     "docs_used": 166947,
+     "copies": 166947,
+     "tokens": 102697505,
+     "max_count": 1,
+     "mean_count_used": 1.0,
+     "unique_tokens": 102697505,
+     "share": 0.061212
+    },
+    "R": {
+     "docs_used": 157151,
+     "copies": 157151,
+     "tokens": 64744283,
+     "max_count": 1,
+     "mean_count_used": 1.0,
+     "unique_tokens": 64744283,
+     "share": 0.038591
+    }
+   },
+   "tokens": 1677721601
+  }
+ ],
+ "stream_docs": 25796508,
+ "stream_tokens": 19084083201,
+ "stream_sha256": "8b9bfa684d737490d465cb1e43687e18c6f995d157c523f21f226ff5435b51aa",
+ "build_sec": 11.6
+}

@@ -1,0 +1,1 @@
+python3 -u modwrite.py jq 60 > logs/jqmod 2>&1

@@ -1,0 +1,1 @@
+tail -8 logs/manual-review; tail -5 logs/qa; ls near | wc -l; ls -U archive/*/archive.native | wc -l; cat /var/log/rsi/research/MEASUREMENTS.md | tail -7; df -h /tmp

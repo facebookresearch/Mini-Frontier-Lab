@@ -1,0 +1,1 @@
+cd /work/forge && python3 trajstat.py samp/s1/run | awk '{printf "%-48s %s %s %s %s %s %s %s\n",$1,$2,$3,$4,$5,$6,$7,$8}'; python3 trajstat.py samp/s2/run | awk '{printf "%-48s %s %s %s %s %s %s %s\n",$1,$2,$3,$4,$5,$6,$7,$8}'; curl -s localhost:8001/metrics | grep -E "num_requests_running\{" | awk '{print $NF}' | tr '\n' ' '

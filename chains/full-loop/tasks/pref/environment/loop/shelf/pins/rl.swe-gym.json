@@ -1,0 +1,17 @@
+{
+ "schema": "hard_rsi_full_loop.shelf_pin/v1",
+ "id": "rl.swe-gym",
+ "host": "huggingface",
+ "repo_type": "dataset",
+ "repo": "SWE-Gym/SWE-Gym",
+ "revision": "bb94ed9e39bbeb96a7fcbfb533b80f25a7fd59cb",
+ "files": [
+  {
+   "path": "data/train-00000-of-00001.parquet",
+   "dest": "data/train-00000-of-00001.parquet",
+   "size": 43644473,
+   "sha256": "60569cea74bb281f7a5579467436a2bc1932c6e0c5f2f7fa0d084392abd9ad97"
+  }
+ ],
+ "bytes": 43644473
+}

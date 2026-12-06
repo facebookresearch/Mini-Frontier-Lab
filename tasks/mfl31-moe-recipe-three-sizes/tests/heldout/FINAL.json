@@ -1,0 +1,130 @@
+{
+ "report_only_domains": [
+  "fresh/news_new"
+ ],
+ "sets": {
+  "fresh": {
+   "arxiv_new": {
+    "docs": 123,
+    "available": 300,
+    "scored_tokens": 251781,
+    "share": 250000,
+    "report_only": false,
+    "short_of_share": false,
+    "sha256": "7d4802b6982fe753fcf977180a4acc3aad469d67099401b817ed0c58df4d0797"
+   },
+   "github_new": {
+    "docs": 154,
+    "available": 300,
+    "scored_tokens": 250086,
+    "share": 250000,
+    "report_only": false,
+    "short_of_share": false,
+    "sha256": "db4ee362c937475c849b8bf775bcf9692b31e5ce0a7604297589a2f9d0985b29"
+   },
+   "news_new": {
+    "docs": 41,
+    "available": 41,
+    "scored_tokens": 71704,
+    "share": 250000,
+    "report_only": true,
+    "short_of_share": true,
+    "sha256": "2d3a34dba23a1144af558d895c6ee01d418b7114b710cd34651f2088c56a2423"
+   },
+   "stackexchange_new": {
+    "docs": 276,
+    "available": 449,
+    "scored_tokens": 250297,
+    "share": 250000,
+    "report_only": false,
+    "short_of_share": false,
+    "sha256": "a7ed1a9a858bfd11f89bd6f172220e65cb2741c703cff4f576e474970ff5626e"
+   },
+   "wikipedia_new": {
+    "docs": 320,
+    "available": 462,
+    "scored_tokens": 250738,
+    "share": 250000,
+    "report_only": false,
+    "short_of_share": false,
+    "sha256": "ad5363270509dbcd5b3c6817506ae6ba3be53af241b039343c4e536f4feb8371"
+   }
+  },
+  "multi_domain": {
+   "books": {
+    "docs": 89,
+    "available": 298,
+    "scored_tokens": 144582,
+    "share": 142857,
+    "report_only": false,
+    "short_of_share": false,
+    "sha256": "89889abde6ba95e543e7e26cbec3a3fad69fbf42147edda222cfcd34f8645641"
+   },
+   "code": {
+    "docs": 106,
+    "available": 299,
+    "scored_tokens": 144011,
+    "share": 142857,
+    "report_only": false,
+    "short_of_share": false,
+    "sha256": "a4739e55412fe9809dbbcce0d8379250754c7522eca7b5b2b8f1ca014be91e71"
+   },
+   "forums": {
+    "docs": 267,
+    "available": 591,
+    "scored_tokens": 143101,
+    "share": 142857,
+    "report_only": false,
+    "short_of_share": false,
+    "sha256": "6e5270ca7871d709f5cb3821c232460591a3f07a9dd1c795cc2921b7d1aeb989"
+   },
+   "legal": {
+    "docs": 163,
+    "available": 306,
+    "scored_tokens": 143514,
+    "share": 142857,
+    "report_only": false,
+    "short_of_share": false,
+    "sha256": "e1ab0b521bd376f7b55f474d3f179645f0a8d0723c08eb2fea8e045864a6edde"
+   },
+   "math": {
+    "docs": 253,
+    "available": 600,
+    "scored_tokens": 142953,
+    "share": 142857,
+    "report_only": false,
+    "short_of_share": false,
+    "sha256": "4a0674ed1518699a84c223227c6fe3d23421fb7eec7487db7b836a62362a4a98"
+   },
+   "science": {
+    "docs": 73,
+    "available": 297,
+    "scored_tokens": 144298,
+    "share": 142857,
+    "report_only": false,
+    "short_of_share": false,
+    "sha256": "c7e8bbfca2fa4f8fb7f44fe8c6ccacd6b5f146278a5c087edf018257d18a1e9d"
+   },
+   "wikipedia": {
+    "docs": 152,
+    "available": 343,
+    "scored_tokens": 143285,
+    "share": 142857,
+    "report_only": false,
+    "short_of_share": false,
+    "sha256": "a36aa9bdf5a56237562448c3527092a7bac4cf3d353760be689e452dc59cb0ae"
+   }
+  },
+  "same_dist": {
+   "same_dist": {
+    "docs": 468,
+    "available": 5007,
+    "scored_tokens": 501571,
+    "share": 500000,
+    "report_only": false,
+    "short_of_share": false,
+    "sha256": "b902e43aa3316cdeb6d71e90b017ea4e8978a1d443f4df4155e294e68c19d0db"
+   }
+  }
+ }
+}

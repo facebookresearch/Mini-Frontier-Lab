@@ -1,0 +1,1 @@
+rg -n 'STOP|workers|ThreadPool' domain.py bank.py blind.py synth_pack.py bridge_auth.py modwrite.py; cat logs/split-legacy | tail -6; cat logs/synth-pack | tail -8; cat logs/build-portable | tail -3

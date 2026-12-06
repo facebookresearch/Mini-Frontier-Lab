@@ -1,0 +1,1 @@
+cat prompts/synth | head -65; cat bridge_auth.py; tail -8 logs/synth-ideas; cat build-synth/Dockerfile

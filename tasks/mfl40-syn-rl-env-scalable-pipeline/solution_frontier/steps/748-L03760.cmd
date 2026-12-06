@@ -1,0 +1,7 @@
+python3 - <<'PY'
+from pathlib import Path
+p=Path('select_rules.py');s=p.read_text().replace(" ln=read(R/'lineage'/n/(h+'.json'))", " old=read(R/'old-compat'/n/(h+'.json'))\n if old.get('hash')==h and old.get('ok') is False:return False,{},old\n ln=read(R/'lineage'/n/(h+'.json'))");s=s.replace("  if F>=2:value+=.15", "  if valid is True and st.get('audit_diagnostics_clarified') and st.get('oracle_repairs',0)>=2:value+=.095\n  if valid is True and st.get('dispatch_fix') and st['dispatch_fix'].get('new_compatibility',{}).get('different')==[]:value+=.075\n  if valid is True and st.get('batch_separation'):value+=.105\n  if F>=2:value+=.15");p.write_text(s)
+p=Path('final_report.py');s=p.read_text().replace("'Source-first archive': ('complete program modules'","'Legacy source assembly (salvaged and separately authored)': ('complete program modules'").replace("sum(bool(x.get('archive_docs')) for x in stmap.values())","sum(bool(x.get('archive_docs')) for x in stmap.values() if x.get('fam')=='archive')").replace("sum(bool(x.get('extended')) for x in stmap.values())","sum(bool(x.get('extended')) for x in stmap.values() if x.get('fam')=='archive')");p.write_text(s)
+PY
+python3 -m py_compile select_rules.py final_report.py
+python3 -u resume_lanes.py curate

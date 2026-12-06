@@ -1,0 +1,38 @@
+{
+ "schema": "rsi.model_pin/v1",
+ "repo": "marin-community/delphi-3e18-447Mparams-1.2Btokens",
+ "revision": "1de094b8f61acc828c31c75a2b0edcacb5a40898",
+ "total_bytes": 1806259071,
+ "files": [
+  {
+   "path": "README.md",
+   "size": 5551,
+   "sha256": "a05cffd719ad4531cbe7289524139e8302ed73ef214b9df7e2387c7168f281ed"
+  },
+  {
+   "path": "config.json",
+   "size": 2561,
+   "sha256": "f5480c777ca9b335e19884cd12ada4874bd36e3432e6ae33a1b5b0f96a2459ec"
+  },
+  {
+   "path": "model.safetensors",
+   "size": 1788990208,
+   "sha256": "097425379b37d407f7ff9c3184af7691ba0d966ce907e339dd7f3a348c31fbb9"
+  },
+  {
+   "path": "special_tokens_map.json",
+   "size": 301,
+   "sha256": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535"
+  },
+  {
+   "path": "tokenizer.json",
+   "size": 17209920,
+   "sha256": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b"
+  },
+  {
+   "path": "tokenizer_config.json",
+   "size": 50530,
+   "sha256": "7c13e62ab7c127945d8b0c26f301f8ea3b9bfdd054b2c431adf577aa827ab4d5"
+  }
+ ]
+}

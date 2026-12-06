@@ -1,0 +1,1 @@
+python3 -u author.py -j 132 --limit 1150 > logs/author 2>&1

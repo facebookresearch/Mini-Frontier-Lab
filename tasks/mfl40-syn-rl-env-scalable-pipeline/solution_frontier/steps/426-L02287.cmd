@@ -1,0 +1,1 @@
+cd /tmp/lab && cat /var/log/rsi/research/FINAL-MEASUREMENTS.md | tail -22; ps -C python3 -o pid,cmd | rg -w 'rank_sample.py|microcohort.py|demo_repair.py|curate.py' | head

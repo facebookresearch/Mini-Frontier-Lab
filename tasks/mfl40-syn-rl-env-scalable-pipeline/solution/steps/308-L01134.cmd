@@ -1,0 +1,1 @@
+cd /var/log/rsi/research && cat parts/4a.md | cut -c1-700

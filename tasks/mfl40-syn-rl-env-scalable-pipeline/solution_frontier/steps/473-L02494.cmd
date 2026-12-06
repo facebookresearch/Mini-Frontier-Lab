@@ -1,0 +1,1 @@
+cat /app/context/CONTEXT.md | head -58; ls -l /tmp/lab/logs/age-recheck; tail -n 9 logs/select6

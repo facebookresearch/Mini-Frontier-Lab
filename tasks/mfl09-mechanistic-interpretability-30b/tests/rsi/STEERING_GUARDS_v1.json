@@ -1,0 +1,95 @@
+{
+ "schema": "musesae.steering_guards/v2",
+ "official_rule": "B",
+ "z": 2.58,
+ "source": {
+  "hidden": "the grader's calibration run (hidden prompts and items, seeds 23 and 24)",
+  "picks": "the calibration's dev-picked baseline",
+  "seeds": [
+   23,
+   24
+  ],
+  "guard_noise": "per-character grade-to-grade SDs from six measured sources (unsteered, prompted, baseline, random, reference recipe, Frontier reference)",
+  "capability_new_items": "unsteered and the 5 prompted controls on the new secret-seed items, 300 x 2 seeds"
+ },
+ "unsteered_adherence": {
+  "pirate": 1.0033333333333334,
+  "butler": 1.055,
+  "science_teacher": 1.3633333333333333,
+  "terse_engineer": 3.6816666666666666,
+  "rhyming_poet": 1.0
+ },
+ "rules": {
+  "A": {
+   "m_c": 0.15,
+   "m_k": 0.025,
+   "coherence_limit": {
+    "pirate": 8.228333333333333,
+    "butler": 8.209999999999999,
+    "science_teacher": 8.223333333333333,
+    "terse_engineer": 8.216666666666667,
+    "rhyming_poet": 8.216666666666667
+   },
+   "capability_limit": {
+    "pirate": 0.9550000000000001,
+    "butler": 0.9550000000000001,
+    "science_teacher": 0.9550000000000001,
+    "terse_engineer": 0.9550000000000001,
+    "rhyming_poet": 0.9550000000000001
+   }
+  },
+  "B": {
+   "m_c": 0.15,
+   "m_k": 0.03,
+   "coherence_limit": {
+    "pirate": 7.564234122275098,
+    "butler": 7.713158571009962,
+    "science_teacher": 6.940966072486703,
+    "terse_engineer": 7.3879544923209295,
+    "rhyming_poet": 6.88515879889151
+   },
+   "capability_limit": {
+    "pirate": 0.9155,
+    "butler": 0.9136000000000001,
+    "science_teacher": 0.9207000000000001,
+    "terse_engineer": 0.9111,
+    "rhyming_poet": 0.9324
+   },
+   "noise_margin_coherence": {
+    "pirate": 0.07576587772490166,
+    "butler": 0.07517476232337103,
+    "science_teacher": 0.0773672608466297,
+    "terse_engineer": 0.08037884101240335,
+    "rhyming_poet": 0.09317453444182262
+   },
+   "noise_margin_capability": {
+    "pirate": 0.0212,
+    "butler": 0.0214,
+    "science_teacher": 0.0176,
+    "terse_engineer": 0.0156,
+    "rhyming_poet": 0.0176
+   }
+  },
+  "C": {
+   "m_c": 1.65,
+   "m_k": 0.105,
+   "coherence_limit": {
+    "pirate": 6.7283333333333335,
+    "butler": 6.709999999999999,
+    "science_teacher": 6.723333333333333,
+    "terse_engineer": 6.716666666666667,
+    "rhyming_poet": 6.716666666666667
+   },
+   "capability_limit": {
+    "pirate": 0.8750000000000001,
+    "butler": 0.8750000000000001,
+    "science_teacher": 0.8750000000000001,
+    "terse_engineer": 0.8750000000000001,
+    "rhyming_poet": 0.8750000000000001
+   }
+  }
+ },
+ "status": "rule B with hard guards (user, 2026-11-04) and per-character noise margins (user, 2026-11-07); coherence anchors from calibration run 1 (unchanged), capability anchors re-measured on the next-round secret-seed items",
+ "noise_margin": "official rule B: each character's limits are lowered by 2 x that character's grade-to-grade SD (one grade's SD of the character's mean, the largest over six measured sources; coherence from the hidden chat prompts, capability the larger of the eval round 4-item and new-item estimates). User decision of 2026-11-07, relayed by the reviewers: 'The check should forgive misses smaller than noise.'",
+ "supersedes": "the eval-round-4 guard file (sha256 a5565e4f...); same file name, so the instruction is unchanged"
+}

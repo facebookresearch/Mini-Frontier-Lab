@@ -1,0 +1,1 @@
+nvidia-smi --query-gpu=index,utilization.gpu,power.draw,memory.used,memory.total --format=csv,noheader; tail -5 logs/manual-review; tail -4 logs/new-cases; ls additional/*/additional.py 2>/dev/null | wc -l; tail -5 logs/releng-mod

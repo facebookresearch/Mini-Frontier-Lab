@@ -1,0 +1,1 @@
+cat evidence_ledger.py | sed -n '44,84p'; stat -c '%y %n' /tmp/lab/logs/final_report-refresh-* | tail -2; ls -t /tmp/lab/lineage-review | head -5; ls /tmp/lab/long-campaign | wc -l; find /tmp/lab/coupled-study -maxdepth 2 -type f -printf '%f\n' | sort | uniq -c

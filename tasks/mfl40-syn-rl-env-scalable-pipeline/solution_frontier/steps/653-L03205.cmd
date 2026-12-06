@@ -1,0 +1,1 @@
+ls /tmp/lab/build-archive*; rg -n 'def .*|model=|prompt|def api' /tmp/lab/resolve_v2.py /tmp/lab/manual_lane.py /tmp/lab/author.py; cat /tmp/lab/fieldbook/altimeter-calibration-bands-portable/ok.json; cat /tmp/lab/cand/ss-table-range-tombs-release-fieldbook/environment/work/case-1/EXAMPLE.md | head -32

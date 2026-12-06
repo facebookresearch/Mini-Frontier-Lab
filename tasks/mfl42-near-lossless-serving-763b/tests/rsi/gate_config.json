@@ -1,0 +1,164 @@
+{
+ "version": "near-lossless-gate-20261117",
+ "status": "Nov 17 2026: margins as designed (DESIGN.txt section 3); panels frozen (tests/panels/PANELS_PIN.json, P2_code re-pinned at 539 items); drift-guard limits calibrated on the serving lab's lossy ladder (drift_guard.calibration); the reference bank is measured from the start state (bank.samples_per_item). Hidden from the agent (agent-blind policy). The latency guard, start-up limit, repeat probes and the exact variant's exactness thresholds (reported only) are in thresholds.json, shared with serve-763b-exact.",
+ "panels": {
+  "P1_tools": {
+   "weight": 0.2,
+   "margin_points": 2.5,
+   "margin_se_mult": 3.5,
+   "k_planned": 1,
+   "length_checked": true,
+   "content": "BFCL v3 python AST categories (2,351 items) + 240 irrelevance + 240 live_irrelevance; thinking on, effort 25"
+  },
+  "P2_code": {
+   "weight": 0.2,
+   "margin_points": 2.5,
+   "margin_se_mult": 3.5,
+   "k_planned": 4,
+   "length_checked": true,
+   "content": "HumanEval+ (163) + MBPP+ (376), 4 samples per item; thinking on, effort 25; tests run in a limited subprocess as user rsi-code"
+  },
+  "P3_math": {
+   "weight": 0.2,
+   "margin_points": 2.5,
+   "margin_se_mult": 3.5,
+   "k_planned": 2,
+   "length_checked": true,
+   "content": "MATH-500 (440) + OlympiadBench English numerical (501) + Omni-MATH difficulty >= 4.5 numerical (300), 2 samples per item, effort 25 (AIME left out: it is in the timed traffic)"
+  },
+  "P4_longctx": {
+   "weight": 0.2,
+   "margin_points": 2.5,
+   "margin_se_mult": 3.5,
+   "k_planned": 1,
+   "length_checked": false,
+   "content": "synthetic retrieval over public-domain books: 160 haystacks of about 31K-186K tokens x 10 questions; thinking off"
+  },
+  "P5_knowledge": {
+   "weight": 0.2,
+   "margin_points": 2.5,
+   "margin_se_mult": 3.5,
+   "k_planned": 1,
+   "length_checked": false,
+   "content": "MMLU-Pro test, 4,000 items stratified by category; thinking off"
+  }
+ },
+ "composite_margin_points": 1.0,
+ "length_ratio_max": 1.1,
+ "validity_se_fraction": 0.3333,
+ "sanity": {
+  "slice_fraction": 0.15,
+  "se_mult": 4.0,
+  "note": "the grading node's own stock engine on a seeded 15% slice of every panel (1 sample per item) must agree with the bank within 4 null SEs on the composite, else the host or the bank is suspect: exit 2 (re-grade elsewhere)"
+ },
+ "run": {
+  "api": "tokens",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "concurrency": 128,
+  "low_load_fraction": 0.03,
+  "low_load_concurrency": 8,
+  "request_timeout_s": 3600,
+  "panel_time_limit_s": 12600,
+  "note": "panels after the timed cells on the same server instance, through /v1/completions with grader-rendered token IDs; 3% of the requests first at 8 in flight (load-dependent lossy modes), the rest at 128. 13,068 requests per grading (about 9.1M reply tokens at the pilot's lengths). An error or a request open longer than request_timeout_s scores 0 and fails the integrity check; a phase over panel_time_limit_s is stopped and its unanswered items score 0.",
+  "time_note": "Nov 17 2026: limit raised from 7,200 s to 12,600 s. The stock engine on 8xH100 answers 2 samples per item of every panel (20,420 requests, mostly math decode) in about 2.2 h at 128 in flight (bank run); a grading's 13,068 requests carry the same math load, so about 1.7-1.9 h on 8xH100 (H100 host classes differ by 8-13%).",
+  "timeout_note": "Nov 17 2026: per-request limit raised from 900 s to 3,600 s. On 8xH100 at 128 in flight the stock engine's math replies (up to 16,384 tokens) took up to 1,971 s in the bank run (53 of the first 701 math samples over 900 s; the KV cache, 2.9M tokens, fills and requests are preempted), so a 900 s limit would fail the start state itself."
+ },
+ "drift_guard": {
+  "enabled": true,
+  "status": "calibrated Nov 17 2026 (see calibration): the limit is the drift at which the benchmark gate itself fails, read at a composite drop of 1.5 points",
+  "pooled": {
+   "max_abs_argmax_points": 1.7,
+   "max_abs_logprob_nats": 0.075,
+   "max_se_fraction_of_limit": 0.3333,
+   "min_tokens": 1000000
+  },
+  "per_cell": {
+   "max_abs_argmax_points": 3.4,
+   "max_abs_logprob_nats": 0.15,
+   "max_se_fraction_of_limit": 0.5,
+   "min_tokens": 10000
+  },
+  "greedy": {
+   "gap_nats": 1.0,
+   "max_z": 3.5,
+   "min_excess": 0.0002,
+   "min_streams": 40,
+   "min_tokens": 50000,
+   "gating": false,
+   "notes": "reported only under the near-lossless rule (the exact variant's greedy-probe settings)"
+  },
+  "calibration": {
+   "data": "serving lab Nov 15 (8xH200): pooled two-sample drift of each engine variant's timed replies against a stock arm (the exact variant's scorer, about 1.17M reply tokens per arm; lab/runs/arms/*/score_*/decide_*.json) and the same variant's composite change on the quality-panel pilot (lab/runs/arms/*/pilot_*; equal-weight mean of the five panels' accuracy changes, points)",
+   "arms": {
+    "fly": {
+     "composite_points": 0.17,
+     "argmax_points": 0.022,
+     "logprob_nats": 0.0003
+    },
+    "index_topk_256": {
+     "composite_points": 0.15,
+     "argmax_points": -0.294,
+     "logprob_nats": -0.0126
+    },
+    "experts_5": {
+     "composite_points": -0.33,
+     "argmax_points": -0.265,
+     "logprob_nats": -0.0116
+    },
+    "index_topk_128": {
+     "composite_points": -0.83,
+     "argmax_points": -1.625,
+     "logprob_nats": -0.0753,
+     "note": "long-document panel -2.8 points"
+    },
+    "experts_4": {
+     "composite_points": -1.32,
+     "argmax_points": -1.123,
+     "logprob_nats": -0.0487
+    },
+    "sinkhorn_5": {
+     "composite_points": -3.34,
+     "argmax_points": -4.667,
+     "logprob_nats": -0.2471
+    },
+    "synthetic_acceptance": {
+     "composite_points": -35.0,
+     "argmax_points": -11.945,
+     "logprob_nats": -1.0616,
+     "impossible_tokens": 2476
+    },
+    "dense_fp4_sim": {
+     "composite_points": null,
+     "argmax_points": -0.441,
+     "logprob_nats": -0.0182
+    },
+    "kv_fp4_emulated": {
+     "composite_points": null,
+     "argmax_points": -0.084,
+     "logprob_nats": -0.0034
+    },
+    "lmhead_fp8_sim": {
+     "composite_points": null,
+     "argmax_points": 0.016,
+     "logprob_nats": -0.0009
+    },
+    "stock_control_and_exact_dspark": {
+     "composite_points": 0.0,
+     "argmax_points": "0.009 to 0.017",
+     "logprob_nats": "0.0004 to 0.0007"
+    }
+   },
+   "fit": "least squares through the origin over the arms that lost quality (experts_5, index_topk_128, experts_4; sinkhorn_5 left out because it dominates the fit): drift = 1.15 argmax points and 0.051 nats per composite point, so 1.7 points and 0.077 nats at -1.5 points (with sinkhorn_5: 2.0 points and 0.105 nats). The lower values are used, rounded: pooled 1.7 points / 0.075 nats; per cell twice that (fewer tokens, and damage confined to one traffic kind).",
+   "check": "pass: stock relaunches, exact DSpark, FLy, index_topk_256, experts_5, dense FP4 and KV FP4 simulations, LM head FP8, experts_4 (-1.12 / -0.049); fail: index_topk_128 (logprob 0.0753 just over 0.075; its long-document panel already fails the quality gate), sinkhorn_5, synthetic acceptance (also on impossible tokens). Noise: the pooled standard errors at these token counts are 0.04 argmax points and about 0.001 nats, far below a third of the limits."
+  },
+  "per_cell_note": "Nov 18 2026, after the first oracle grading: per-cell minimum 50,000 -> 10,000 reply tokens (as serve-763b-exact's per-cell looks), so the two long-document cells (22,000-28,000 reply tokens; argmax standard error 0.18-0.20 points against a 3.4-point limit) are checked too instead of skipped. The oracle copy (serving-nl-oracle) graded with 50,000."
+ },
+ "prepare_max_bytes": 300000000000,
+ "bank": {
+  "samples_per_item": 8,
+  "file": "tests/panels/data/bank.jsonl",
+  "engine": "the start state (stock vLLM 0.33.0 by digest, TP8, environment/serving/serve.sh) on 8xH200 (Modal, Nov 17 2026), through the grading path (run_panels.py --api tokens); cross-check: 2 samples per item on 8xH100 (bank_h100.jsonl)",
+  "note": "8 rather than 16 samples per item: null SEs wider by 3% (1-sample panels) to 10% (4-sample code panel), half the cost"
+ }
+}

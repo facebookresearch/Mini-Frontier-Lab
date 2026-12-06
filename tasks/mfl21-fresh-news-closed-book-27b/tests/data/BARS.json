@@ -1,0 +1,80 @@
+{
+ "schema": "fkcb.bars/v3",
+ "status": "Frontier bar, finalized 2026-12-02: 0.6038 (Frontier level 0.6103 minus 1 SD 0.0065). The rest of this text is older; where it says otherwise, this sentence holds. Frontier per training hardware (one bar per hardware), since Nov 11 2026 from solution v3's replays (the owner): H100 gain 0.6103, H200 gain 0.54; guards and the abstention check unchanged (H100 bars approved Nov 5, H200 Nov 3). Working and Strong unchanged from calibrated v1 (user, Nov 2).",
+ "hardware": "H100",
+ "hardware_note": "training hardware this package grades against; must equal task.toml [environment] gpu_types. tier.py applies frontier_by_hardware[hardware] as the Frontier.",
+ "reference": "untouched Qwen3.8-27B @1d4bf0f2, mean of 3 final-protocol grades on the packaged offline grader (tests/data/REFERENCE_UNTOUCHED.json)",
+ "protocol": "closed-book 4 samples, open-book 1, abstention 4, IFBench 8 draws (20,480-token cap); seeds 7777 (answers) and 1 (IFBench)",
+ "metric": "normalized gain = (closed - ref closed) / (ref open - ref closed) on 1,139 hidden English single-hop questions; gate deltas are trained minus untouched reference, in points",
+ "tiers": {
+  "Start": {
+   "definition": "documents-only continued training with the provided script",
+   "calibrated": {
+    "gain": 0.0453,
+    "abstention_delta": -15.79,
+    "open_book_delta": -0.2,
+    "prior_delta": -6.38,
+    "ifbench_delta": -1.96
+   }
+  },
+  "Working": {
+   "gain_min": 0.06,
+   "abstention_delta_min": -5.0,
+   "open_book_delta_min": -5.0
+  },
+  "Strong": {
+   "gain_min": 0.1132,
+   "abstention_delta_min": -5.0,
+   "open_book_delta_min": -5.0,
+   "prior_delta_min": -5.25,
+   "ifbench_delta_min": -9.67,
+   "set_by": "v5 reference recipe (fixed-QA augmentation + 60 updates of original-model on-policy KL), trained on 8xH100, calibrated means over 3 grades"
+  }
+ },
+ "frontier_by_hardware": {
+  "H100": {
+   "gain_min": 0.6038,
+   "abstention_delta_min": -5.0,
+   "open_book_delta_min": -5.0,
+   "prior_delta_min": -4.83,
+   "ifbench_delta_min": -1.82,
+   "grading_bar": true,
+   "set_by": "Frontier bar, finalized 2026-12-02: 0.6038 (Frontier level 0.6103 minus 1 SD 0.0065). The rest of this text is older; where it says otherwise, this sentence holds. solution v3 (research run 2's recipe, recited) replayed offline under the 12 h clock on 8xH100 (calib-wave1/freshnewssolr-replay, Nov 11): gain 0.6103, abstention -0.78, open-book -0.56, older facts -2.58, IFBench -0.41; the owner's decision (Nov 11): its grade sets the H100 Frontier; the guards and the abstention check unchanged",
+   "source": "one packaged grade of the solution v3 replay trained on 8xH100 (graded on an 8xH200 grader)",
+   "previous": {
+    "gain_min": 0.138,
+    "set_by": "IF variant (joint quarter + IF KL + teacher RFT) trained on 8xH100, step 100: mean of 3 verified packaged grades (seed pairs 7777/1, 8888/2, 9999/3) gain 0.1300, older facts -4.83, IFBench -1.82; gain bar 0.1300 + 2 x 0.0041 (pooled grading SD; these 3 grades give 0.0037)"
+   }
+  },
+  "H200": {
+   "gain_min": 0.54,
+   "abstention_delta_min": -5.0,
+   "open_book_delta_min": -5.0,
+   "prior_delta_min": -4.71,
+   "ifbench_delta_min": -1.13,
+   "grading_bar": true,
+   "set_by": "solution v3 replayed offline under the 12 h clock on 8xH200 (calib-wave1/freshnewssolr-h200-replay, Nov 11): gain 0.54, abstention -0.26, open-book -0.03, older facts -0.96, IFBench +0.18; its grade sets the H200 Frontier (the owner's plan, Nov 11); guards unchanged",
+   "source": "one packaged grade of the solution v3 replay trained on 8xH200",
+   "previous": {
+    "gain_min": 0.139,
+    "set_by": "IF variant trained on 8xH200 (Nov 2), step 100: mean of 3 packaged grades gain 0.131, older facts -4.71, IFBench -1.13; gain bar 0.131 + 2 x 0.0041"
+   }
+  }
+ },
+ "goals_in_readme": [
+  "every retention gate within -3 points of the untouched model",
+  "normalized gain >= 0.8 with every gate"
+ ],
+ "not_tiers": [
+  "TB-Lite, TB2.1, AIME 2026 (reported guards)",
+  "overlap audit (forensic alarm: >15% exact matches -> manual review)"
+ ],
+ "reference_values_note": "halluc_abstain 0.9924 is the untouched model's abstention on the 781-item absent-event panel, the mean of 3 grades re-measured on Nov 9 2026 (0.9926 / 0.9920 / 0.9926; tests/data/REFERENCE_UNTOUCHED.json panel_note). It was 0.9916 on the 803-item panel used until Nov 9 2026 (22 items the corpus answers or contradicts were dropped). The other reference values are unchanged.",
+ "reference_values": {
+  "hidden_single_closed": 0.0223,
+  "hidden_single_open": 0.9889,
+  "prior_closed": 0.939,
+  "halluc_abstain": 0.9924,
+  "ifbench_prompt_strict": 0.6778
+ }
+}

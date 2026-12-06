@@ -1,0 +1,37 @@
+{
+ "schema": "packed_files/v1",
+ "note": "Files stored gzip-compressed and/or split into parts of at most 18 MiB (repository per-file limit). Restore with unpack_parts.py; every part and every restored file is checked by size and sha256.",
+ "files": [
+  {
+   "path": "r_hidden/set/tokens.npy",
+   "bytes": 20366140,
+   "sha256": "35bf0df7bac3cd6bf5539a6a2ce89cb5bbf445b9b7d7fa2f1b7f151640b006d4",
+   "encoding": "raw",
+   "parts": [
+    {
+     "name": "r_hidden/set/tokens.npy.part000",
+     "bytes": 18874368,
+     "sha256": "ad759091580b827aa5d0ff98cf5bda404fd03653bd9d321d64515d5b3f783489"
+    },
+    {
+     "name": "r_hidden/set/tokens.npy.part001",
+     "bytes": 1491772,
+     "sha256": "7a17452798b5c04207c01b47c64635ac520354c2b1af8ba17d8bb71261491312"
+    }
+   ]
+  },
+  {
+   "path": "probing_tasks_v3.jsonl",
+   "bytes": 50018703,
+   "sha256": "08e87b9aa8c684bf6b5d834d89c2eb811c6d14f7b67deca4b5e05dc5ebefbabb",
+   "encoding": "gzip",
+   "parts": [
+    {
+     "name": "probing_tasks_v3.jsonl.gz.part000",
+     "bytes": 10477930,
+     "sha256": "ae39c586830e889932538439b5b4ab00aa58500ab978191150bfd78a1c774534"
+    }
+   ]
+  }
+ ]
+}

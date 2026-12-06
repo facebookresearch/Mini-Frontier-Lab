@@ -1,0 +1,1 @@
+ls -l /var/log/rsi/research/frozen-copy-repeat.json; du -sh /var/log/rsi/research /app/output/tasks; date -u

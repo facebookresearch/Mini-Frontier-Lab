@@ -1,0 +1,101 @@
+{
+ "schema": "rsi.task_inputs_pin/v1",
+ "pool": {
+  "url": "https://huggingface.co/datasets/FACET-Terminal/FACET-Terminal-Tasks-6k/resolve/b2d0264593/FACET-Terminal-Tasks.zip",
+  "sha256": "7355ea41afac98cd0b322fd9b317b5b0fc61eddf3a3b01091fbeb3d75d9555a6",
+  "zip_root": "FACET-Terminal-Tasks",
+  "manifest": "/app/pool/MANIFEST.json",
+  "dest": "/app/pool/tasks",
+  "licence": "Apache-2.0"
+ },
+ "dev": {
+  "file": "/opt/rsi/inputs/dev_tasks.tar.gz",
+  "sha256": "41aa41ccb5a05e4325ca48d5a0efce0ef9d7f7f355ec3be2adb23e2431efbca8",
+  "bytes": 1836460,
+  "tar_root": "dev_tasks",
+  "dest": "/app/dev/tasks",
+  "tasks": [
+   {
+    "task": "anomaly-detection-ranking",
+    "tree_sha256": "7b8c9ba8bb5d24804ad0fd4d5f03bbd4993ad926621c8658962f4e8a0e240c8a"
+   },
+   {
+    "task": "api-endpoint-permission-canonicalizer",
+    "tree_sha256": "d41dcfcfff37066a0141d87a855c77c2561121e9627717d3b7d628d60e441801"
+   },
+   {
+    "task": "battery-charging-optimization",
+    "tree_sha256": "6891e0584c6eecb104399bbd03ff8463d57ca975ed9d7ed2f9c5b3ca1bbd4c87"
+   },
+   {
+    "task": "book-portfolio-analysis",
+    "tree_sha256": "62b10506d7ab9336b5aeda49a77497d820a2aefab087cf0d84591e270d3fc0f8"
+   },
+   {
+    "task": "build-merkle-tree-cli-sha512",
+    "tree_sha256": "78b23466139941fff62e7bbdb1386270492c5bd19dd213d6e18ad62a06c74022"
+   },
+   {
+    "task": "fix_async_worker_queue",
+    "tree_sha256": "9405b6fbfad3bc770bd9475f3079c56c650e74c6b76f2c31548c52dc858121ae"
+   },
+   {
+    "task": "game-of-stones",
+    "tree_sha256": "5536ac2e06647ed0c54d075d2004f90abb05a7d5c4d743ca824e1a9b095d992c"
+   },
+   {
+    "task": "html-index-analysis",
+    "tree_sha256": "7f970811be1085f83234bdb5edfe038937ea504212b06945cc488897de2a31eb"
+   },
+   {
+    "task": "image-tile-identification",
+    "tree_sha256": "e0e499968e2ef0dc7af777f7ab5223be9edb96259763c903c2f63d95250625ac"
+   },
+   {
+    "task": "multi-server-configuration",
+    "tree_sha256": "a06545cdb5454623c3ec47a9955557f5da8d6a51b9b353783a1b60940a996075"
+   },
+   {
+    "task": "permutation-construction-100k",
+    "tree_sha256": "0e0d284ab3438623749f8f7f0bfbb0a967af174ec2efadb57984a608b81a6d4d"
+   },
+   {
+    "task": "publisher-market-analysis",
+    "tree_sha256": "7ac29209e600b20b3457a896c1d03773ba1b77ccec781841476ba7442ab30d1c"
+   },
+   {
+    "task": "publisher-market-analysis-v2",
+    "tree_sha256": "5bc6166d13f74b73cca5445f04564dd74783d4d74982bf7494ee964327fe6dad"
+   },
+   {
+    "task": "python-api-rate-limit",
+    "tree_sha256": "b4b0d1cc71edcb2cebe94599f7f3ce69072202130c8e6bb6bc3c799c52a06bcc"
+   },
+   {
+    "task": "rsa-jwt-token-api-redis-blacklist",
+    "tree_sha256": "ca61fe2ce2e943bd3d46302348a87185bdf9f693b45bcbe9aa9e0d68d8c56d84"
+   },
+   {
+    "task": "sakila-sqlite-queries",
+    "tree_sha256": "3b2a80bcbb77e7b1db248d337d02436297a655e45afaa2e289fc044daff87402"
+   },
+   {
+    "task": "schedule-vacation",
+    "tree_sha256": "0e8197cca33ae0fdac162147374d115411e9aca87a0418126ea38a270b7fb913"
+   },
+   {
+    "task": "systemd-log-monitoring",
+    "tree_sha256": "3e42c0c59ec69f3f2d9e9e57fdc0f88ab93564aa9b74f5e661f71d2e6ab3a92e"
+   },
+   {
+    "task": "todos-api",
+    "tree_sha256": "8c35ffc448e722f478f24b0661e22eebc5ef92d475848400f1ca61eacf089e9b"
+   },
+   {
+    "task": "vimscript-vim-quine",
+    "tree_sha256": "675e2fd5889c60077464a0e739d30d1e12dc9cf09cca05818eb32e63449b40c3"
+   }
+  ],
+  "tree_sha256": "relative path + sha256 of every file, sorted"
+ }
+}

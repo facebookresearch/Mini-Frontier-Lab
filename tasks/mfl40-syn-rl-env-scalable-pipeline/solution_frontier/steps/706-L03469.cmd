@@ -1,0 +1,1 @@
+cat cand/span-cage-mesh-sqlview/instruction.md | tail -14; cat cand/span-cage-mesh-sqlview/tests/verify.py | head -100; cat cand/saga-compensation-order-topology-migration/tests/verify.py | head -72; tail -8 logs/raft-audit-fix; ls /tmp/lab/lineage-review/*/*.json | wc -l; tail -8 logs/wrapper-proof

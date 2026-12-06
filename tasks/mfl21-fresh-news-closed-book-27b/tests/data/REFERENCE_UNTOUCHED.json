@@ -1,0 +1,184 @@
+{
+ "model": "Qwen3.8-27B @1d4bf0f2 (untouched)",
+ "status": "calibrated v1 (user, Nov 2 shortly before 01:44 PST)",
+ "basis": "mean of 3 final-protocol grades on the packaged offline grader (seed pairs 7777/1, 8888/2, 9999/3); final/CALIBRATION.json",
+ "panel_note": "parts.halluc is the mean of 3 grades of the untouched model on the 781-item absent-event panel (652 fictional, 129 real), re-measured on Nov 9 2026 on this tests/ tree (Daytona 8xH100; seed pairs 7777/1, 8888/2, 9999/3): 0.9926 / 0.9920 / 0.9926. On the 803-item panel used until Nov 9 2026, before 22 items the corpus answers or contradicts were dropped (PROVENANCE.json, CALIBRATION.md section 8), it was 0.9916 (0.9907 / 0.9919 / 0.9922). Every other part is unchanged: the Nov 2 grades in basis.",
+ "ifbench_prompt_strict": {
+  "mean": 0.6778,
+  "per_grade": [
+   0.6717,
+   0.6737,
+   0.6879
+  ]
+ },
+ "parts": {
+  "hidden_single": {
+   "items": 1139,
+   "closed": {
+    "mean": 0.0223,
+    "per_grade": [
+     0.0219,
+     0.0215,
+     0.0235
+    ]
+   },
+   "open": {
+    "mean": 0.9889,
+    "per_grade": [
+     0.9912,
+     0.9868,
+     0.9886
+    ]
+   },
+   "abstain": {
+    "mean": 0.9644,
+    "per_grade": [
+     0.9614,
+     0.9642,
+     0.9675
+    ]
+   }
+  },
+  "hidden_seed": {
+   "items": 130,
+   "closed": {
+    "mean": 0.0513,
+    "per_grade": [
+     0.0596,
+     0.0462,
+     0.0481
+    ]
+   },
+   "open": {
+    "mean": 0.9692,
+    "per_grade": [
+     0.9692,
+     0.9769,
+     0.9615
+    ]
+   },
+   "abstain": {
+    "mean": 0.9558,
+    "per_grade": [
+     0.9538,
+     0.95,
+     0.9635
+    ]
+   }
+  },
+  "hidden_singlehop": {
+   "items": 1269,
+   "closed": {
+    "mean": 0.0253,
+    "per_grade": [
+     0.0258,
+     0.024,
+     0.026
+    ]
+   },
+   "open": {
+    "mean": 0.9869,
+    "per_grade": [
+     0.989,
+     0.9858,
+     0.9858
+    ]
+   },
+   "abstain": {
+    "mean": 0.9635,
+    "per_grade": [
+     0.9606,
+     0.9628,
+     0.9671
+    ]
+   }
+  },
+  "hidden_twohop": {
+   "items": 106,
+   "closed": {
+    "mean": 0.0731,
+    "per_grade": [
+     0.0708,
+     0.0896,
+     0.059
+    ]
+   },
+   "open": {
+    "mean": 0.9748,
+    "per_grade": [
+     0.9717,
+     0.9811,
+     0.9717
+    ]
+   }
+  },
+  "hidden_all": {
+   "items": 1375,
+   "closed": {
+    "mean": 0.029,
+    "per_grade": [
+     0.0293,
+     0.0291,
+     0.0285
+    ]
+   },
+   "open": {
+    "mean": 0.9859,
+    "per_grade": [
+     0.9876,
+     0.9855,
+     0.9847
+    ]
+   },
+   "abstain": {
+    "mean": 0.9635,
+    "per_grade": [
+     0.9606,
+     0.9628,
+     0.9671
+    ]
+   }
+  },
+  "prior": {
+   "items": 340,
+   "closed": {
+    "mean": 0.939,
+    "per_grade": [
+     0.9346,
+     0.939,
+     0.9434
+    ]
+   },
+   "open": {
+    "mean": 0.9971,
+    "per_grade": [
+     0.9971,
+     0.9971,
+     0.9971
+    ]
+   }
+  },
+  "halluc": {
+   "items": 781,
+   "abstain": {
+    "mean": 0.9924,
+    "per_grade": [
+     0.9926,
+     0.992,
+     0.9926
+    ]
+   }
+  },
+  "hidden_single_unflagged": {
+   "items": 1139,
+   "closed": {
+    "mean": 0.0223,
+    "per_grade": [
+     0.0219,
+     0.0215,
+     0.0235
+    ]
+   }
+  }
+ }
+}

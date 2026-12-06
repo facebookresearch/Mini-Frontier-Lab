@@ -1,0 +1,1 @@
+sed -n '38,77p' /app/context/recipes/1-fable-cc-context/forge/judge.py; rg -n 'response_format|thinking_token_budget|chat\(' /app/context/recipes/2-astra62-codex/forge/{api.py,quality3.py,contract_review.py} | head -14; sed -n '1,22p' /tmp/lab/pack.py; cat /tmp/lab/logs/curate | tail -2

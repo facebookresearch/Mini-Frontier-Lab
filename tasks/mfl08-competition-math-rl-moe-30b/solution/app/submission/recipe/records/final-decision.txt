@@ -1,0 +1,15 @@
+  lam     s |  AIME%     n   se  cut% tokens |   dev%     n   se  cut% tokens |  score   se vs ref | jobs 2,3 | cut guard, repeats
+ 1.00  1.00 |  34.95  1920 0.71   9.3   3091 |  64.21  2048 0.65   2.0   1980 |  49.58 0.48  +0.00 |    49.56 | ok
+ 1.25  1.00 |  42.81   960 1.02  13.9   4172 |  68.55  1024 0.80   3.2   2635 |  55.68 0.65  +6.11 |          | ok
+ 1.38  1.00 |  44.11  1920 0.74  15.3   4373 |  69.82  2048 0.62   3.7   2873 |  56.97 0.48  +7.39 |    56.54 | ok
+ 1.50  1.00 |  44.17   960 1.04  16.8   4489 |  69.14  1024 0.81   5.6   3073 |  56.65 0.66  +7.08 |          | ok
+ 1.62  1.00 |  43.49  1920 0.73  19.4   4671 |  70.65  2048 0.59   7.8   3286 |  57.07 0.47  +7.49 |    57.35 | ok
+  lam 1.62 s 1.0: score 57.07 vs reference 49.58 (+7.49); jobs 2,3: 57.35 vs 49.56; AIME +8.54, dev +6.45; weight change 0.00141; full count: yes, weight change < 0.009: yes, cut guard: yes, score > reference + 1.0: yes, jobs 2,3 above reference: yes, no panel more than 1.5 below: yes -> qualifies
+  lam 1.38 s 1.0: score 56.97 vs reference 49.58 (+7.39); jobs 2,3: 56.54 vs 49.56; AIME +9.17, dev +5.62; weight change 0.00137; full count: yes, weight change < 0.009: yes, cut guard: yes, score > reference + 1.0: yes, jobs 2,3 above reference: yes, no panel more than 1.5 below: yes -> qualifies
+  lam 1.5 s 1.0: score 56.65 vs reference 49.58 (+7.08); jobs 2,3: nan vs 49.56; AIME +9.22, dev +4.93; weight change nan; full count: NO, weight change < 0.009: NO, cut guard: yes, score > reference + 1.0: yes, jobs 2,3 above reference: NO, no panel more than 1.5 below: yes
+  lam 1.25 s 1.0: score 55.68 vs reference 49.58 (+6.11); jobs 2,3: nan vs 49.56; AIME +7.86, dev +4.35; weight change nan; full count: NO, weight change < 0.009: NO, cut guard: yes, score > reference + 1.0: yes, jobs 2,3 above reference: NO, no panel more than 1.5 below: yes
+  check at the 20480 cap for lam 1.0 s 1.0: 480 of 480 replies, 4.4% reach the cap (limit 10.0%), accuracy 33.33%, mean 3845 tokens: passed
+  check at the 20480 cap for lam 1.62 s 1.0: 480 of 480 replies, 2.9% reach the cap (limit 10.0%), accuracy 45.83%, mean 5631 tokens: passed
+  check at the 20480 cap for lam 1.38 s 1.0: 480 of 480 replies, 2.9% reach the cap (limit 10.0%), accuracy 43.12%, mean 5221 tokens: passed
+DECISION: lam 1.62 s 1.0
+wrote recipe/selection.json {'inputs': [['a', 132], ['b', 132], ['c', 132]], 'displacement_scale': 1.62, 'final_norm_scale': 1.0, 'dither_seed': 20261127}

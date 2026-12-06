@@ -1,0 +1,1 @@
+cat /sys/fs/cgroup/memory.events; tail -n 5 logs/near-q; tail -n 4 logs/fieldbook; tail -n 3 logs/repo-independent; tail -n 3 logs/repo-pack

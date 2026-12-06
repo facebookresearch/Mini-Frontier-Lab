@@ -1,0 +1,1 @@
+ls /tmp/lab/sql-recovery | wc -l; tail -n 6 logs/near-q; tail -n 4 logs/repo-independent; tail -n 4 logs/age-recheck; tail -n 3 logs/microcohort-refresh-055003; tail -n 4 logs/sql-recovery; rg -n 'def study|def paced|def authored|wait|error' sql_recover.py

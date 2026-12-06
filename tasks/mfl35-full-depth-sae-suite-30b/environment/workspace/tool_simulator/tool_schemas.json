@@ -1,0 +1,282 @@
+{
+  "schema": "musesae.public_toy_tool_registry/v1",
+  "implementation_version": "musesae.public_toy_tools/v1",
+  "status": "pending_opus_leak_check",
+  "tools": [
+    {
+      "name": "public_decimal_operation",
+      "description": "Perform one bounded decimal operation.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "operation": {
+            "type": "string",
+            "enum": [
+              "add",
+              "subtract",
+              "multiply",
+              "divide"
+            ]
+          },
+          "left": {
+            "type": "string",
+            "pattern": "^-?(?:0|[1-9][0-9]{0,8})(?:\\.[0-9]{1,6})?$"
+          },
+          "right": {
+            "type": "string",
+            "pattern": "^-?(?:0|[1-9][0-9]{0,8})(?:\\.[0-9]{1,6})?$"
+          }
+        },
+        "required": [
+          "operation",
+          "left",
+          "right"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "decimal": {
+            "type": "string",
+            "description": "Canonical decimal string, rounded to 12 fractional places; no exponent or trailing zeros."
+          }
+        },
+        "required": [
+          "decimal"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "public_unit_scale",
+      "description": "Scale a quantity between published units of the same dimension.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "quantity": {
+            "type": "string",
+            "pattern": "^-?(?:0|[1-9][0-9]{0,8})(?:\\.[0-9]{1,6})?$"
+          },
+          "from_unit": {
+            "type": "string",
+            "enum": [
+              "m",
+              "cm",
+              "km",
+              "g",
+              "kg",
+              "s",
+              "min",
+              "h"
+            ]
+          },
+          "to_unit": {
+            "type": "string",
+            "enum": [
+              "m",
+              "cm",
+              "km",
+              "g",
+              "kg",
+              "s",
+              "min",
+              "h"
+            ]
+          }
+        },
+        "required": [
+          "quantity",
+          "from_unit",
+          "to_unit"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "quantity": {
+            "type": "string",
+            "description": "Canonical decimal string, rounded to 12 fractional places; no exponent or trailing zeros."
+          },
+          "unit": {
+            "type": "string"
+          },
+          "dimension": {
+            "type": "string",
+            "enum": [
+              "length",
+              "mass",
+              "duration"
+            ]
+          }
+        },
+        "required": [
+          "quantity",
+          "unit",
+          "dimension"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "public_calendar_shift",
+      "description": "Offset a Gregorian calendar date by a bounded number of days.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          },
+          "days": {
+            "type": "integer",
+            "minimum": -3650,
+            "maximum": 3650
+          }
+        },
+        "required": [
+          "date",
+          "days"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string"
+          },
+          "weekday": {
+            "type": "string",
+            "enum": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+              "Sunday"
+            ]
+          }
+        },
+        "required": [
+          "date",
+          "weekday"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "public_catalog_list",
+      "description": "List a seeded immutable in-memory toy catalog folder.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "folder": {
+            "type": "string",
+            "enum": [
+              "/toy/archive",
+              "/toy/notes",
+              "/toy/tables"
+            ]
+          }
+        },
+        "required": [
+          "folder"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "folder": {
+            "type": "string"
+          },
+          "entries": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "properties": {
+                "entry_name": {
+                  "type": "string"
+                },
+                "entry_kind": {
+                  "type": "string",
+                  "const": "file"
+                },
+                "size_bytes": {
+                  "type": "integer",
+                  "minimum": 32,
+                  "maximum": 8223
+                }
+              },
+              "required": [
+                "entry_name",
+                "entry_kind",
+                "size_bytes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "folder",
+          "entries"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "request": {
+    "type": "object",
+    "properties": {
+      "request_id": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_.-]{1,64}$"
+      },
+      "tool": {
+        "type": "string",
+        "enum": [
+          "public_decimal_operation",
+          "public_unit_scale",
+          "public_calendar_shift",
+          "public_catalog_list"
+        ]
+      },
+      "arguments": {
+        "type": "object"
+      }
+    },
+    "required": [
+      "request_id",
+      "tool",
+      "arguments"
+    ],
+    "additionalProperties": false
+  },
+  "error_result": {
+    "type": "object",
+    "properties": {
+      "code": {
+        "type": "string"
+      },
+      "message": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "code",
+      "message"
+    ],
+    "additionalProperties": false
+  },
+  "notes": [
+    "Per-tool parameters replace the generic arguments shape.",
+    "JSON type validation rejects boolean where integer is required.",
+    "Date validity and unit dimension matching are semantic checks.",
+    "All tool results are generated by the program; this artifact contains no assistant answers."
+  ]
+}

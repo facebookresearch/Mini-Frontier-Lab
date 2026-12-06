@@ -1,0 +1,92 @@
+{
+  "schema": "musesae.start_spec/v1.1",
+  "written": "2026-11-01 23:00 PST; v1 23:32 PST (full-depth batch rule after a measured OOM); v1.1 23:55 PST (three stale batch fields fixed, from the research notes)",
+  "status": "Pilot section MEASURED (a pilot run on 8xH200). Full-depth layout PROVISIONAL: it reuses the measured per-dictionary configuration; its 8-GPU step time and memory are confirmed by a 10-minute calibration before the official 3-h Start and 12-h null. Any change will bump this file's schema version and be noted in REPORT_TO_COORDINATOR.md.",
+  "trainer": {
+    "code": "EleutherAI/sparsify main@42c064525b1cdd2b97f4a4807e247e89025d552c (pip install --no-deps from git; module `sparsify`)",
+    "invocation": "torchrun --nproc_per_node W -m sparsify <muse_dir> <dataset_dir> --hookpoints language_model.layers.N ... --distribute_modules --batch_size B --ctx_len 2048 --k 64 --num_latents 53248 --auxk_alpha 0.03125 --init_seeds S --max_examples E --save_every 100000 --shuffle_seed 42 --log_to_wandb true; B = 1 at W = 8, B = 2 at W = 4 (the step-0 pilot used W = 4, B = 2, --save_every 400); wandb replaced by a local JSONL logger, no training-code change",
+    "environment": "vllm/vllm-openai:v0.32.0 image + transformers 5.19.0, datasets 5.1.0, torch 2.13.0+cu130; bitsandbytes ABSENT, so sparsify uses torch.optim.Adam (fp32 states), not Adam8bit",
+    "code_patches": "none"
+  },
+  "model": {
+    "pin": "meta-models/Muse-Glimmer-30B @ cec94fcfd6512f2cfe708138c32533b346ea4f69",
+    "loading": "sparsify's own AutoModel path -> MuseGlimmerModel (vision tower included), bf16, sdpa, one full replica per GPU (device_map {'': cuda:rank})",
+    "site": "hookpoint language_model.layers.N = output of model.language_model.layers[N] (same as the grader's site n)"
+  },
+  "data": {
+    "source": "HuggingFaceFW/fineweb-edu @ 87f09149ef4734204d70ed1d046ddc9ca3f2b8f9, sample/10BT/000_00000.parquet, first 250,000 documents",
+    "tokenization": "sparsify.data.chunk_and_tokenize(max_seq_len=2048) with Muse's tokenizer: 121,344 rows x 2,048 tokens = 248.5M tokens; every row starts with BOS (Muse's fast tokenizer adds BOS to each overflow chunk), then a mid-document continuation",
+    "order": "dataset.shuffle(42) by sparsify, then sharded across ranks; no exclude_tokens; position 0 (BOS) is trained on"
+  },
+  "dictionary": {
+    "architecture": "TopK: top_k(ReLU(W_enc (x - b_dec) + b_enc)), k = 64, 53,248 latents (8 x 6,656), fp32 parameters, bf16 autocast in forward",
+    "init": "sparsify default: nn.Linear init, zero encoder bias, W_dec = unit-norm rows of W_enc (tied), b_dec = mean of the first batch",
+    "decoder": "unit-norm rows, gradient component parallel to the rows removed each step",
+    "auxk": "alpha 1/32, k_aux = d/2 = 3,328, dead after 10M tokens by sparsify's local counter (open #119: under distribute_modules the threshold is effectively x world size)"
+  },
+  "optimizer": {
+    "type": "torch.optim.Adam (betas 0.9/0.999, eps 1e-8)",
+    "lr": "sparsify default 2e-4 / sqrt(53248 / 16384) = 1.109e-4",
+    "schedule": "1,000 warmup steps, linear decay to 0 at the end of the planned steps (planned steps = max_examples / (batch_size x world))",
+    "grad_acc_steps": 1,
+    "micro_acc_steps": 1
+  },
+  "batch": {
+    "per_rank_rows": {
+      "world_8": 1,
+      "world_4": 2,
+      "pilot_world_4": 2
+    },
+    "per_rank_tokens": {
+      "world_8": 2048,
+      "world_4": 4096
+    },
+    "tokens_per_dictionary_per_step": "16,384 in every pass (world 8 x 1 row x 2,048, or world 4 x 2 rows x 2,048), the same as the measured pilot",
+    "why_not_default": "sparsify's default batch_size 32 would give 262K-524K gathered tokens per dictionary step, about 56-111 GB of fp32 pre-activations at 53,248 latents",
+    "memory_limit": "sparsify's fused encoder backward builds grad_values x input as [gathered tokens, k, d] fp32: 27.9 GB at 16,384 tokens; at world 8 x 2 rows (32,768 tokens) it asked for 52 GiB and ran out of memory next to the 60 GB model replica (start-s0-1101 calibration, 2026-11-01 23:28 PST)"
+  },
+  "token_denominators": {
+    "tokens_per_dictionary": "model-input tokens (all 2,048 positions of each row, BOS included) that pass through one dictionary's training steps = steps x world x per_rank_rows x 2,048 = steps x 16,384 in every pass",
+    "tokens_per_site_per_second": "tokens_per_dictionary / wall-clock seconds of the training loop, measured between sparsify's logged steps (excludes model load, dataset load and calibration; includes every step, logging and checkpoint save inside that span)",
+    "model_input_tokens_per_gpu_per_second": "per_rank_tokens / seconds per step (how fast each GPU pushes text through Muse)",
+    "node_dictionary_tokens_per_second": "sum over all dictionaries being trained of tokens_per_site_per_second"
+  },
+  "pilot_measured": {
+    "run": "the pilot run (8xH200, 2026-11-01 21:43-22:47 PST)",
+    "layout": "two independent torchrun jobs side by side: GPUs 0-3 seed 0 and GPUs 4-7 seed 1; each job world 4, sites 15/26/27/39, one dictionary per GPU, identical data and order",
+    "seconds_per_step": {
+      "seed0": 1.276,
+      "seed1": 1.271
+    },
+    "tokens_per_site_per_second": {
+      "seed0": 12839,
+      "seed1": 12888
+    },
+    "model_input_tokens_per_gpu_per_second": 3210,
+    "node_dictionary_tokens_per_second": 102900,
+    "planned_steps": 2772,
+    "tokens_per_dictionary": 45416448,
+    "sparsify_logged_fvu_step_2319": {
+      "seed0": {
+        "15": 0.0171,
+        "26": 0.022,
+        "27": 0.0214,
+        "39": 0.0163
+      },
+      "seed1": {
+        "15": 0.0178,
+        "26": 0.0226,
+        "27": 0.0223,
+        "39": 0.0172
+      },
+      "note": "sparsify's own training-batch FVU incl. position 0; the grader recomputes FVU and splice KL independently"
+    }
+  },
+  "full_depth_start_provisional": {
+    "layout": "7 sequential passes, one dictionary per GPU: passes 1-6 train layers [0-7] ... [40-47] at world 8 with 1 row per rank; pass 7 trains layers 48-51 at world 4 with 2 rows per rank (GPUs 0-3; 4-7 idle); 16,384 gathered tokens per dictionary step in every pass",
+    "start_budget": "3 h of training-loop wall clock in total, 3h/7 = 25.7 min per pass; each pass's max_examples set from a short calibration so its LR schedule ends at the pass budget; tokens per dictionary recorded per pass",
+    "null_12h_budget": "the same recipe with 12 h in total (102.9 min per pass)",
+    "seeds": "init seed 0 (Start, 12-h null); a second Start seed for noise",
+    "hardware": "Modal 8xH200 (H100 gets its own calibration and bars if used)"
+  }
+}

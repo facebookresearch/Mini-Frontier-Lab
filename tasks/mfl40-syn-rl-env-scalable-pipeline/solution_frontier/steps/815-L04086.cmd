@@ -1,0 +1,1 @@
+head -1 /var/log/rsi/research/FINAL-MEASUREMENTS.md; tail -4 /var/log/rsi/research/rollout-receipts.tsv | cut -c1-95; ls -l /var/log/rsi/research/frozen* /var/log/rsi/research/final-val*; sed -n '14,26p' /tmp/lab/late_measures.py; date -u

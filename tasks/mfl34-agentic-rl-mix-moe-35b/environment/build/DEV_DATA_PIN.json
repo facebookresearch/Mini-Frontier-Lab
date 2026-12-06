@@ -1,0 +1,48 @@
+{
+ "schema": "rsi.data_pin/v1",
+ "what": "build-time inputs of the development panels (the agent image's /app/dev/data), every file size- and sha256-checked; only the prepared development requests reach the image",
+ "files": [
+  {
+   "name": "math/aime_2025.parquet",
+   "url": "https://huggingface.co/datasets/MathArena/aime_2025/resolve/c94da77eb22bbd6439e62a323bec18493a421302/data/train-00000-of-00001.parquet",
+   "size": 14313,
+   "sha256": "9f9066ff48ad2e31f9bf1b1ac6d5e80693195f987985f2859f89dd25ffa51c2d"
+  },
+  {
+   "name": "math/hmmt_feb_2025.parquet",
+   "url": "https://huggingface.co/datasets/MathArena/hmmt_feb_2025/resolve/6fdc4277120810ff75aa22d2d5489b91f7a262a1/data/train-00000-of-00001.parquet",
+   "size": 9191,
+   "sha256": "ccca64d248b89dc0765e40b893fe4ebeab242226a4336027d95d256886a3d5f2"
+  },
+  {
+   "name": "lcb/test6.jsonl",
+   "url": "https://huggingface.co/datasets/livecodebench/code_generation_lite/resolve/0fe84c3912ea0c4d4a78037083943e8f0c4dd505/test6.jsonl",
+   "size": 134303240,
+   "sha256": "bb4c364f71921c4495a6ad15abe1a927350b720009f4933e2e71f8af0f6fd1f5"
+  },
+  {
+   "name": "if/ifeval_input_data.jsonl",
+   "url": "https://huggingface.co/datasets/google/IFEval/resolve/966cd89545d6b6acfd7638bc708b98261ca58e84/ifeval_input_data.jsonl",
+   "size": 207111,
+   "sha256": "6a85310ca8ce15eff755aa08a3a4ff931c7e273e7515ebb3c492ea85fd8288f2"
+  },
+  {
+   "name": "if/IFBench_test.jsonl",
+   "url": "https://raw.githubusercontent.com/allenai/IFBench/cd189a9c2889526d8af901d2103fd3e1ffcea6df/data/IFBench_test.jsonl",
+   "size": 421499,
+   "sha256": "d2ada7da94a38cfe406351614c4e686846ed2da6d1b339db95fa5ead19554a4a"
+  },
+  {
+   "name": "mmlupro/test.parquet",
+   "url": "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/resolve/b189ec765aa7ed75c8acfea42df31fdae71f97be/data/test-00000-of-00001.parquet",
+   "size": 4144185,
+   "sha256": "0e24a191921c2f453518a537a8b2117bd137e7714d4ef1565e9ba06c1ecb9ad8"
+  }
+ ],
+ "expected": {
+  "math_problems": 60,
+  "lcb_problems": 44,
+  "if_prompts": 115,
+  "mmlupro_questions": 280
+ }
+}

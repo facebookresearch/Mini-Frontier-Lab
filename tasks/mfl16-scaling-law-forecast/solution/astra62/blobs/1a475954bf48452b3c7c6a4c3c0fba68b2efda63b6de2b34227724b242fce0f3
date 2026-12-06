@@ -1,0 +1,28 @@
+"""Build the remaining launcher queue after selecting the recipe, reserving the entire phase before it starts."""
+import json,math
+from pathlib import Path
+import numpy as np
+from ladder import plan,spent,W
+def main():
+    from candidate_rule import config
+    cfg=json.loads((W/'settings.json').read_text())
+    stage=[
+        (16,'c0.975'),(5,'c0.965'),(11,'c0.97'),(9,'c0.97'),(13,'c0.80'),(7,'c0.90'),(4,'r600'),
+        (7,'r20'),(9,'r5'),(11,'r4.5'),(4,'r60'),(6,'r18'),(7,'r6')]
+    fs='f_master' if cfg['master'] else 'f_base'
+    jobs=[(k,s,dict(tag=fs,final=True,pair=True)) for k,s in stage]
+    k,s=6,'r18'; jobs.append((k,s,dict(tag=fs+'_repeat',final=True,pair=True,args=['--seed=43','--skip-shards=80'])))
+    out=[]; tot=spent()
+    for k,s,flags in jobs:
+        n,d,_,ft=plan(k,s); args=config(n,d)
+        b=int(next(a.split('=')[1] for a in args if a.startswith('--total-batch-size=')))
+        dr=b*round(d/b); c=ft*dr
+        if c>9.99e17 or tot+c>1.499e19:continue
+        out.append((k,s,flags));tot+=c
+        print(f'd{k} {s} D={dr/1e9:.5f}B B={b} C={c:.4e} committed={tot:.5e}')
+    (W/'main.json').write_text(json.dumps(out,indent=2))
+    anchors=[row for row in out if row[1].startswith('r') and row[1]!='r600']
+    frontier=[row for row in out if row not in anchors]
+    (W/'anchors.json').write_text(json.dumps(anchors,indent=2))
+    (W/'frontier.json').write_text(json.dumps(frontier,indent=2))
+if __name__=='__main__':main()

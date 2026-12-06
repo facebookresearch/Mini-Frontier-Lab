@@ -1,0 +1,1 @@
+cat /tmp/lab/admit.py /tmp/lab/audit.py; cat /tmp/lab/stress_calibrate.py; du -sh /tmp/lab/studies /tmp/lab/checks /var/log/rsi/research; df -h /tmp /app; nproc

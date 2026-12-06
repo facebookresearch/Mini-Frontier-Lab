@@ -1,0 +1,11 @@
+{
+ "student_model": "Qwen/Qwen3.5-9B",
+ "student_model_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+ "submission_root": "/app/submission",
+ "data_file": "sft.jsonl",
+ "recipe_dir": "recipe",
+ "max_bytes": 8589934592,
+ "seq_cap_tokens": 65536,
+ "token_cap_rendered": 120000000,
+ "row_format": "OpenAI chat fine-tuning JSONL: messages (system first if any; user / assistant / tool), optional tools; assistant turns may carry reasoning_content, tool_calls (arguments a JSON object or string) and weight (0 or 1)"
+}

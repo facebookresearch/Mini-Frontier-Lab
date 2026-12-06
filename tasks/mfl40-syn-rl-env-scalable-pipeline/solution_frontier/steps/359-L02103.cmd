@@ -1,0 +1,1 @@
+cd /tmp/lab && python3 -u microcohort.py > logs/microcohort 2>&1

@@ -1,0 +1,1 @@
+cd /tmp/lab && true && python3 -u final_report.py loop > logs/final-report 2>&1

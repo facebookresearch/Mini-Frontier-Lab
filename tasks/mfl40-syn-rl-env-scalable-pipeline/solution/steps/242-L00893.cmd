@@ -1,0 +1,1 @@
+cd /work/forge && b=$(ls -t adm | grep '^b' | head -1); ls adm/$b/check_results/*/task.json 2>/dev/null | wc -l; ls adm/$b/check_results | wc -l; docker ps -q | wc -l; date -u +%H:%M:%S; ls -la --time-style=+%H:%M:%S adm/$b/check_results/summary.json | cut -c30-90

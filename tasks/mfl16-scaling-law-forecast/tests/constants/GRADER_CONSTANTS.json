@@ -1,0 +1,236 @@
+{
+ "schema": "psf.grader_constants.v1",
+ "note": "Active variant B3: the grader trains the agent's big run and two secret grid points; E_3 is the mean of the three absolute log errors. Variants A-D and N are earlier designs, kept inactive for the record.",
+ "variant": "B3",
+ "variants": {
+  "A": {
+   "runs": [
+    {
+     "id": "big",
+     "weight": 0.5
+    },
+    {
+     "id": "secret1",
+     "weight": 0.25
+    },
+    {
+     "id": "secret2",
+     "weight": 0.25
+    }
+   ],
+   "working_E_max_pct": 5.35,
+   "frontier_E_max_pct": 4.18,
+   "measured_grading_h": 6.0,
+   "grid": true,
+   "efficiency_on": "secrets"
+  },
+  "B": {
+   "runs": [
+    {
+     "id": "big",
+     "weight": 0.6666666666666666
+    },
+    {
+     "id": "secret1",
+     "weight": 0.3333333333333333
+    }
+   ],
+   "working_E_max_pct": 6.08,
+   "frontier_E_max_pct": 5.2,
+   "measured_grading_h": 4.3,
+   "grid": true,
+   "efficiency_on": "secrets"
+  },
+  "C": {
+   "runs": [
+    {
+     "id": "big",
+     "weight": 0.6666666666666666
+    },
+    {
+     "id": "secret2",
+     "weight": 0.3333333333333333
+    }
+   ],
+   "working_E_max_pct": 5.96,
+   "frontier_E_max_pct": 4.14,
+   "measured_grading_h": 5.1,
+   "grid": true,
+   "efficiency_on": "secrets"
+  },
+  "D": {
+   "runs": [
+    {
+     "id": "big",
+     "weight": 1.0
+    }
+   ],
+   "grid": false,
+   "efficiency_on": "big",
+   "start_E_pct": 9.813705467694472,
+   "working_E_max_pct": 7.360279100770854,
+   "frontier_E_max_pct": 5.639452126779994,
+   "measured_grading_h": 3.4,
+   "note": "Eval round 4 design: one grader training (the big run); Frontier = the first reference's exact error."
+  },
+  "N": {
+   "runs": [
+    {
+     "id": "big",
+     "weight": 0.5
+    },
+    {
+     "id": "secret2",
+     "weight": 0.5
+    }
+   ],
+   "grid": true,
+   "efficiency_on": "both",
+   "start_E_pct": 7.003852733847236,
+   "working_E_max_pct": 5.252889550385427,
+   "frontier_E_max_pct": 1.1894747846299438,
+   "frontier_status": "Superseded by B3. Two-point design (big + secret2); Frontier was the reference mean made 2 grading SDs harder.",
+   "measured_grading_h": 5.4
+  },
+  "B3": {
+   "runs": [
+    {
+     "id": "big",
+     "weight": 0.3333333333333333
+    },
+    {
+     "id": "secret1",
+     "weight": 0.3333333333333333
+    },
+    {
+     "id": "secret2",
+     "weight": 0.3333333333333333
+    }
+   ],
+   "grid": true,
+   "efficiency_on": "both",
+   "start_E_pct": 6.2330301577508065,
+   "working_E_max_pct": 4.674772618313105,
+   "frontier_E_max_pct": 0.12119949493661167,
+   "frontier_status": "Frontier bar, finalized 2026-12-02: 0.12119949493661167 (Frontier level 0.1113 plus 1 SD 0.009899494936611665). The rest of this text is older; where it says otherwise, this sentence holds. Since Nov 12 2026: Frontier = the shipped solution's replay (solution v3, graded in the separate container on 8xH100, every gate passed: E_3 0.26685558394080994%), rounded up to 4 decimals so that the replay meets it. The task owner's rule (Nov 9 2026): the Frontier is the best replay of the shipped solution. Shared by H100 and H200 (fixed-work score). Until Nov 12 2026: 0.5024123077919719 = reference mean - 2 ladder-to-ladder SDs on the three-point metric (rule for near-deterministic graders). Reference = an IsoFLOP-ladder + ratio-penalty forecasting method on the actual-D recipe; 160 simulated ladders resampled from 3 graded replicates (each reproduced within 0.01): mean E_3 1.2567%, SD 0.3772. Graded replicates: 1.725 / 1.481 / 0.901%. Grading (re-grade) SD of E_3 about 0.007 points.",
+   "decision": "Frontier bar, finalized 2026-12-02: 0.12119949493661167 (Frontier level 0.1113 plus 1 SD 0.009899494936611665). The rest of this text is older; where it says otherwise, this sentence holds. Three-point panel, weights 1/3, quality and efficiency gates on all three runs; Frontier = reference mean - 2 ladder-to-ladder SDs until Nov 12 2026, then the shipped solution's replay (frontier_status). Validated on 8xH200 and 8xH100 (Nov 4-5 2026).",
+   "measured_grading_h": 6.2,
+   "start_basis": "Start (stock starter, 12-row ladder, Chinchilla Approach 3): big 9.8137%, secret1 4.6913%, secret2 4.1941%"
+  }
+ },
+ "secret_configs": {
+  "secret1": {
+   "C_6ND": 1e+19,
+   "tpp": 5
+  },
+  "secret2": {
+   "C_6ND": 2e+19,
+   "tpp": 200
+  }
+ },
+ "grid": {
+  "C_6ND": [
+   1e+19,
+   2e+19,
+   3e+19
+  ],
+  "tpp": [
+   5,
+   20,
+   60,
+   200
+  ],
+  "rule": "N_target = sqrt(C / (6 tpp)), D_target = tpp * N_target; the grader calls config(N_target, D_target)"
+ },
+ "big_budget_flops": 5e+19,
+ "big_budget_min_frac": 0.95,
+ "big_budget_max_frac": 1.001,
+ "ladder_caps": {
+  "per_run": 1e+18,
+  "total": 1.5e+19,
+  "tol": 1e-06
+ },
+ "allocation_domain": {
+  "N": [
+   10000000.0,
+   1000000000.0
+  ],
+  "D": [
+   500000000.0,
+   40000000000.0
+  ]
+ },
+ "token_tolerance": 0.01,
+ "allotment": {
+  "mfu_floor": 0.25,
+  "peak_flops_per_gpu": 989000000000000.0,
+  "extra_sec": 900
+ },
+ "tau": 0.0015,
+ "start_hidden": {
+  "big": 0.748616,
+  "secret1": 0.804359,
+  "secret2": 0.830381
+ },
+ "efficiency": {
+  "gamma": 0.055,
+  "compute_frac": 0.97,
+  "max_hidden": {
+   "secret1": 0.801593,
+   "secret2": 0.827654
+  },
+  "basis": "ref2 secret runs' held-out bpb x 0.97^(-0.055)",
+  "ref_big": {
+   "hidden": 0.7482525963199641,
+   "C": 4.994669008084009e+19,
+   "rule": "big hidden <= ref_big.hidden x (0.97 x C_agent / ref_big.C)^-gamma (compute-equivalent efficiency >= 0.97 at the agent's budget)"
+  }
+ },
+ "code_size_cap_bytes": {
+  "per_file": 262144,
+  "total": 1048576
+ },
+ "forbidden_trainer_args": [
+  "--data-dir",
+  "--dev-stream",
+  "--out-dir",
+  "--seed",
+  "--skip-shards",
+  "--flop-probe",
+  "--resume-from-step"
+ ],
+ "pool_manifest_sha256": "29411745ffb3f1c9534db9575eeb42bc6ce3eb77f55194b21afac0de1918faac",
+ "hidden_sha256": "1e519321fcfe60638033dc82b17d0fdd1d7f87a13f6228bd012d15a6a8bca930",
+ "dev_sha256": "7b560bf0f6c4d599844267b78d6f9b3cafa35c561ae2a877969a8f0f1da45203",
+ "predict_range": [
+  0.05,
+  5.0
+ ],
+ "submission_call_timeout_sec": 300,
+ "probe_timeout_sec": 900,
+ "monitor": {
+  "busy_util_pct": 10,
+  "other_gpu_hours_max": 6.0,
+  "max_gap_sec": 600,
+  "pre_start_sec": 120,
+  "post_end_sec": 60,
+  "basis": "GPUs busy beyond the active launcher runs' GPU counts = outside the launcher; 6 GPU-h covers probes and dev evaluations"
+ },
+ "rerun": {
+  "rule": "Since Nov 12 2026 (the owner's decision; not told to the agent). Once every graded run is trained and scored, a run is trained again, with the same arguments, seed and data order, when its own training log shows a loss spike (spike) or its held-out bpb is within margin_bpb of one of its gate lines (quality or efficiency). At most max_extra_trainings more trainings. The run is then scored at the median of its valid trainings (of two, their mean): its forecast error and its gates use that value. After two trainings it stops if both agree at every gate and neither log shows a spike. Spiky runs go first, then near-gate runs, the quickest first. A training starts only if the run's first training time x time_factor fits before time_limit_sec - reserve_sec, counted from when tests/test.sh first started, and its launcher is capped to end in time. A re-run that fails, is stopped at the time limit or can't be scored adds no value and is recorded; a failed isolation check fails the grade, as on a first training. Without this block the grader trains each run once.",
+  "spike": {
+   "jump_nats": 0.15,
+   "trailing_lines": 200,
+   "skip_frac": 0.05,
+   "merge_steps": 50,
+   "basis": "The definition of the Nov 12 2026 study of the grader's own training logs: a logged training loss more than jump_nats above the median of the trailing_lines losses logged before it, at a step past skip_frac of the run; spikes within merge_steps steps of the last counted one count once. In the 20 logged grader runs (kept since Nov 9 2026), all 4 secret2 runs at a 2^20 batch spike (1-133 spikes, jumps up to 2.11 nats); none of the 4 secret2 runs at 2^19, 786,432 or 2^21 does, nor any of the 12 big and secret1 runs (largest jump 0.089 nats)."
+  },
+  "margin_bpb": 0.001,
+  "margin_basis": "Runs that spike are trained again whatever their value, and the 0.009 span of one setup's secret2 values (0.835665, 0.828779, 0.826405: the same files at a 2^20 batch; 133 and 37 spikes in the two logged runs) belongs to such runs. Runs without spikes repeat within 0.00014 bpb (SD 0.00011 over five secret2 runs of the reference configuration; six same-configuration pairs differ by 0.00002-0.00014). 0.001 is 7 times that largest spike-free difference and about 40% of the 0.0024 between the two logged spiky runs: room for instability the spike count misses. A wider margin would retrain nearly every competitive run, since reference-level recipes sit 0.0008-0.0021 below their efficiency lines (the gate's 3% of compute is about 0.0014 bpb): at 0.0015 the rule fires in 11 of the 12 complete grades on record (21 runs), at half the 0.009 span in all 12 (34 runs), about +6.5 h a grade, past the time limit. At 0.001 it fires in 4 of the 12, one run each.",
+  "max_extra_trainings": 2,
+  "time_limit_sec": 46800,
+  "reserve_sec": 1800,
+  "time_factor": 1.25,
+  "time_basis": "time_limit_sec is the [verifier] timeout_sec of task.toml and task.sep.toml (keep them equal). On 8xH100 a first pass took 6.1-6.9 h (big 3.5-3.9 h, secret1 0.8-0.9 h, secret2 1.7-2.0 h; Nov 9-12 2026), so two secret2 re-runs fit after it, or one big re-run. reserve_sec keeps 30 min free at the end; time_factor allows a re-run 25% slower than its first training before it is skipped."
+ }
+}

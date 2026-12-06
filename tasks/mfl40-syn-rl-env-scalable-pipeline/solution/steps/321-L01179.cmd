@@ -1,0 +1,1 @@
+true 2>/dev/null; sleep 4; for g in 584148 742098 1429105; do echo "pgid $g members $(pgrep -g $g | wc -l)"; done; docker ps --format '{{.Names}} {{.Image}}' | awk '{n[($1 ~ /^synthetic-rollout-/ && $2 ~ /^rsi-task-/) ? "rollout" : "other"]++} END{for(k in n) print k, n[k]}'; date -u +%H:%M:%S

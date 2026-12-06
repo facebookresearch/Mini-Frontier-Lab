@@ -1,0 +1,1 @@
+cat manual/driver.tpl | head -140; cat symengine.py | tail -60; ls -U confirm | wc -l

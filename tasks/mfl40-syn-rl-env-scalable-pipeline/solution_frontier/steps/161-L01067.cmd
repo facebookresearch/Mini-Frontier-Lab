@@ -1,0 +1,1 @@
+cat author.py; cat bridge_pack.py | tail -65; cat blind.py | head -42

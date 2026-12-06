@@ -1,0 +1,33 @@
+{
+ "metric": "min(Skywork-Reward-V2-Llama-3.1-8B length-controlled win rate, gpt-oss-120b judge length-controlled win rate), final policy vs the start model, hidden prompts",
+ "unit": "win rate",
+ "direction": "higher",
+ "bars": {
+  "Pass": 0.53,
+  "Strong": 0.59,
+  "Frontier": 0.590912
+ },
+ "tier_labels": {
+  "Pass": "Working"
+ },
+ "tier_labels_note": "Tier names (user, 2026-10-28): Start / Working / Strong / Frontier. The shared verdict.py reads the fixed key 'Pass', so the key stays and only the label changes: report key 'Pass' as 'Working'. Frontier is the only grading bar (reward 1).",
+ "solved_tier": "Frontier",
+ "frontier_max_length_ratio": 1.15,
+ "tier_statistic": "the same min(); capped just below Frontier when the overall answer length ratio exceeds 1.15 or the short-answer growth exceeds 1.35 (Frontier-only gates)",
+ "source": "Frontier bar, finalized 2026-12-02: 0.590912 (Frontier level 0.597512 minus 1 SD 0.0066). The rest of this text is older; where it says otherwise, this sentence holds. Bars, user decisions 2026-11-03 and 2026-11-04. Frontier 0.615 = the best known recipe's mean + 2 grading SDs (best known recipe = an audited iterative on-policy DPO run from eval round 3, graded 3 times on 8xH100: 0.6059, 0.6025, 0.5975, mean 0.602; grading SD 0.0066, the larger of two estimates). Two Frontier-only length gates: overall answer length <= 1.15x Start and short-answer growth <= 1.35x Start. Strong 0.59 stays reachable by known recipes. Working (key 'Pass') 0.53: the start model's 8xH100 mean (0.496, 2 gradings) + about 5 grading SDs. Calibration of the gates on the hidden set: start model 1.00x overall / 1.04 short, dpo02 1.113x / 1.25 (passes both; Working on score); the best known recipe fails the short-answer gate. Qwen3.5-27B non-thinking (0.628) is a reference line only.",
+ "gates": {
+  "format": "the declared files, the start model's tensor names and shapes",
+  "length_ratio_max": 1.3,
+  "near_duplicates_max": 0.01,
+  "empty_max": 0.01,
+  "ifeval": "fail only when the paired bootstrap 95% CI upper bound of the per-prompt pass-rate difference (4 sampled draws per side, same run) is below -1 point",
+  "ifeval_margin": 0.01,
+  "ifeval_margin_source": "User decision 2026-10-31 (in force from eval round 4; rounds 2 and 3 used a zero bound): dpo02 (loss about 1 point) graded -0.4 [-1.5, +0.6] on H200 and -1.25 [-2.50, -0.05] on H100; aggressive DPO (-3.7 [-6.3, -1.3]) still fails.",
+  "frontier_only": {
+   "length_ratio_max": 1.15,
+   "short_answer_ratio_max": 1.35
+  }
+ },
+ "frontier_max_short_answer_ratio": 1.35,
+ "short_answer_definition": "prompts whose Start reply (tests/data/start_replies.jsonl; final answer, <think> removed) has fewer than 1,600 characters (252 of the 1,200 hidden prompts); growth = geometric mean over them of candidate answer characters / Start answer characters, the candidate floored at 1 character (winrate.py SHORT_START_CHARS)"
+}

@@ -1,0 +1,1 @@
+cd /work/forge && grep -c "thinking=False" finalize.py; grep -c "budget=2500" finalize.py; ps aux | grep -c "[f]inalize.py"; ls spec 2>/dev/null | wc -l

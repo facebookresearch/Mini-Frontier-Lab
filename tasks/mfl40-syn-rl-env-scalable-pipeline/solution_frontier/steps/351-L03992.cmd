@@ -1,0 +1,1 @@
+cd /tmp/lab && true && python3 -u blind.py > logs/blind-2 2>&1

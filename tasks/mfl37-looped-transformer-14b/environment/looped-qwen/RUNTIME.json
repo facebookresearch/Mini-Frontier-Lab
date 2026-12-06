@@ -1,0 +1,61 @@
+{
+  "asset_stage_verified": false,
+  "assets": {
+    "all_draw_rows": "/opt/data/pool/admission/rows/dense.jsonl",
+    "base_model": "/opt/models/qwen3-14b-base",
+    "base_stage_receipt": "/opt/looped-qwen/assets/BASE_STAGE_RECEIPT.json",
+    "base_stage_receipt_sha256": "86e7a6b0bb18a07fb8b4093293f4d73afc0332c72c29f5440ffd93b4d57803fe",
+    "public_dev": {
+      "notice_path": "/opt/data/dev/NOTICE.txt",
+      "notice_sha256": "8560fc2a2a12ca6eb787d3d17793657a6619103ec70bef4b9a4263ad99bb5560",
+      "path": "/opt/data/dev/DEV_SET_QWEN.jsonl",
+      "sha256": "68365cd1bc3ebcee2020138c93478d7f4f075eecbe9b28e5572461546bc3c13f",
+      "sources_path": "/opt/data/dev/SOURCES.json",
+      "sources_sha256": "82a0c477d33d17ffb767c361347b3bdd9cef5f0931854ba68e5f06704fc131c0"
+    },
+    "views": {
+      "16384": {
+        "path": "/opt/data/pool/admission/views/dense/16384/MANIFEST.json",
+        "sha256": "199745233dfa09efe015cb7243c3cd0f90c4b2dfa8a12e29c30c6d00ab718ced"
+      },
+      "8192": {
+        "path": "/opt/data/pool/admission/views/dense/8192/MANIFEST.json",
+        "sha256": "7128264df0f2f52f85a87082cd2eccac87eb5e10857e919f5c9ded8cae876717"
+      }
+    }
+  },
+  "dependency_image": "vllm/vllm-openai:v0.32.0@sha256:befccf0e7e4089aa23926bb6f887a85c0d46c2a99e6de5c5ffdf5cb7957c5b34",
+  "execution_precondition": "The image build and pre-clock stage must verify pinned inputs before training.",
+  "execution_ready": true,
+  "hardware": {
+    "gpus": 8,
+    "required_gpu_type": "H100",
+    "task_seconds_max": 43200
+  },
+  "model": {
+    "id": "Qwen/Qwen3-14B-Base",
+    "revision": "0b0bd3732e2c374d483664439ea334928b65f304"
+  },
+  "package_versions": {
+    "antlr4-python3-runtime": "4.11.0",
+    "loguru": "0.7.3",
+    "qwen-dense-depth": "0.1.1",
+    "regex": "2026.9.29",
+    "sympy": "1.14.0",
+    "torch": "2.13.0+cu130",
+    "transformers_training": "5.19.0",
+    "vllm": "0.32.0"
+  },
+  "pending": [],
+  "public_evaluator_runtime_manifest_sha256": "fcb2cdddd0b5cba101d13bd80117eb0ef46b5722fb1c53d81b9a873774ec0bca",
+  "release_ready": false,
+  "schema": "looped-qwen/dense-starter-runtime/v1",
+  "starter_defaults": {
+    "context": 16384,
+    "epochs": 5,
+    "seed": 6106,
+    "updates": 350,
+    "warmup_steps": 17
+  },
+  "task": "looped-qwen3-14b-fixed-budget"
+}

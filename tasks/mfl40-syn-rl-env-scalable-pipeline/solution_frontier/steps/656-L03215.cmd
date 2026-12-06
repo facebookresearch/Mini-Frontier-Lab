@@ -1,0 +1,1 @@
+rg -n 'cython|legacy\.c|compile|source' archive_docs.py; cat /tmp/lab/compat_observe.py; cat /tmp/lab/resolve_v2.py | head -63; cat /tmp/lab/scope_probe.py | tail -40; cat /tmp/lab/build-archive/Dockerfile; cat /tmp/lab/revise.py | head -33

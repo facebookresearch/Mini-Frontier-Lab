@@ -1,0 +1,1 @@
+ps -eo pid,ppid,lstart,comm,args | rg '/tmp/lab| (curate|admit|stable_sample|report_write|metrics|evidence_ledger|crossqa|nearq|scope_probe|field_profiles|partial_replay|aged|final_report)\.py' | rg -v 'rg /tmp|bash -lc|docker exec|shared_harness' | tail -86

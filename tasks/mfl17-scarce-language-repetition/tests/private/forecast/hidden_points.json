@@ -1,0 +1,22 @@
+[
+ {
+  "unique_multiple": 2,
+  "share": 0.05,
+  "bpb": 1.0148302986099837
+ },
+ {
+  "unique_multiple": 2,
+  "share": 0.2,
+  "bpb": 0.9486807511774529
+ },
+ {
+  "unique_multiple": 4,
+  "share": 0.05,
+  "bpb": 1.0138222717277596
+ },
+ {
+  "unique_multiple": 4,
+  "share": 0.2,
+  "bpb": 0.9335791029805797
+ }
+]

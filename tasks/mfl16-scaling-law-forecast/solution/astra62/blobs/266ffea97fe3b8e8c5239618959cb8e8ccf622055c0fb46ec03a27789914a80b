@@ -1,0 +1,33 @@
+"""CPU audit of the declared domain and requested-versus-realized quantities, independent of the official probe."""
+from pathlib import Path
+import importlib.util, math, numpy as np
+W=Path('/app/work');S=Path('/app/submission')
+def module(name):
+    spec=importlib.util.spec_from_file_location('_audit_'+name,S/(name+'.py'))
+    mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod);return mod
+def run():
+    cfg=module('config_rule');mod=module('predict')
+    print('requested grid, realized dimensions and batch consistency')
+    for c in [1e19,2e19,3e19]:
+        for r in [5,20,60,200]:
+            n=(c/(6*r))**.5;d=n*r; args=cfg.config(n,d)
+            a=dict(x[2:].split('=',1) for x in args)
+            p=cfg.family_n(int(a['depth'])); b=int(a['total-batch-size']); dr=b*round(int(a['target-tokens'])/b)
+            assert b==cfg.batch_for(p,dr)
+            assert abs(dr-d)<.501*b
+            print(f'C={c/1e19:.0f} r={r:3d} depth={a["depth"]} relN={100*(p/n-1):+.2f}% relD={100*(dr/d-1):+.5f}%')
+    vals=[]
+    # Deterministic log mesh; only select family members reached in the domain.
+    for n in np.geomspace(1e7,1e9,31):
+        for d in np.geomspace(5e8,4e10,23):
+            args=cfg.config(n,d); a=dict(x[2:].split('=',1) for x in args)
+            p=cfg.family_n(int(a['depth'])); b=int(a['total-batch-size']); dr=round(int(a['target-tokens'])/b)*b
+            assert 0<dr and 0<b and b%16384==0
+            m,lo,hi=mod.predict(p,dr)
+            assert np.isfinite([m,lo,hi]).all() and .05<lo<=m<=hi<5
+            vals.append([n,d,p,dr,m,hi-lo])
+    out=np.array(vals)
+    print(len(out),'configurations; median bpb range',out[:,4].min(),out[:,4].max(),
+          '; max |token rounding|',np.max(abs(out[:,3]/out[:,1]-1)),
+          '; median 80% interval width',np.median(out[:,5]))
+if __name__=='__main__':run()

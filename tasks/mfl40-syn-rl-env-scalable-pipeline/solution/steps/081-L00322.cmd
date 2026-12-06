@@ -1,0 +1,1 @@
+grep -n -i -E "sed script|PostScript|counted once|same core|collaps|merged" CONTEXT.md | cut -c1-1500 | head -20

@@ -1,0 +1,118 @@
+{
+ "c": [
+  "python:3.12-slim-bookworm",
+  "build-essential"
+ ],
+ "cpp": [
+  "python:3.12-slim-bookworm",
+  "build-essential"
+ ],
+ "go": [
+  "golang:1.23-bookworm",
+  "python3"
+ ],
+ "rust": [
+  "rust:1.83-slim-bookworm",
+  "python3"
+ ],
+ "js": [
+  "node:22-bookworm-slim",
+  "python3"
+ ],
+ "py": [
+  "python:3.12-slim-bookworm",
+  ""
+ ],
+ "git": [
+  "python:3.12-slim-bookworm",
+  "git"
+ ],
+ "sqlite": [
+  "python:3.12-slim-bookworm",
+  "sqlite3"
+ ],
+ "make": [
+  "python:3.12-slim-bookworm",
+  "build-essential ninja-build cmake pkg-config"
+ ],
+ "fs": [
+  "python:3.12-slim-bookworm",
+  "rsync acl attr tar unzip zip"
+ ],
+ "nginx": [
+  "python:3.12-slim-bookworm",
+  "nginx"
+ ],
+ "redis": [
+  "python:3.12-slim-bookworm",
+  "redis-server redis-tools"
+ ],
+ "ruby": [
+  "python:3.12-slim-bookworm",
+  "ruby"
+ ],
+ "media": [
+  "python:3.12-slim-bookworm",
+  "ffmpeg"
+ ],
+ "postgres": [
+  "python:3.12-slim-bookworm",
+  "postgresql postgresql-client"
+ ],
+ "unixpack": [
+  "python:3.12-slim-bookworm",
+  "dpkg-dev tar xz-utils cpio rsync"
+ ],
+ "extimg": [
+  "python:3.12-slim-bookworm",
+  "e2fsprogs dosfstools mtools squashfs-tools genisoimage attr acl"
+ ],
+ "proxy": [
+  "python:3.12-slim-bookworm",
+  "haproxy curl"
+ ],
+ "apache": [
+  "python:3.12-slim-bookworm",
+  "apache2 apache2-utils curl"
+ ],
+ "rotation": [
+  "python:3.12-slim-bookworm",
+  "logrotate gzip rsync acl"
+ ],
+ "svnhg": [
+  "python:3.12-slim-bookworm",
+  "subversion mercurial git"
+ ],
+ "parser": [
+  "python:3.12-slim-bookworm",
+  "build-essential bison flex"
+ ],
+ "elf": [
+  "python:3.12-slim-bookworm",
+  "build-essential binutils elfutils"
+ ],
+ "shellops": [
+  "python:3.12-slim-bookworm",
+  "gawk jq rsync acl attr"
+ ],
+ "sox": [
+  "python:3.12-slim-bookworm",
+  "sox ffmpeg"
+ ],
+ "rstats": [
+  "python:3.12-slim-bookworm",
+  "r-base-core"
+ ],
+ "proc": [
+  "python:3.12-slim-bookworm",
+  "supervisor procps"
+ ],
+ "docs": [
+  "python:3.12-slim-bookworm",
+  "pandoc jq"
+ ],
+ "sqlitec": [
+  "python:3.12-slim-bookworm",
+  "build-essential libsqlite3-dev sqlite3"
+ ]
+}

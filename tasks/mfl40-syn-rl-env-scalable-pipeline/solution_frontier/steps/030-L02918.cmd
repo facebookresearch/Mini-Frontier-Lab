@@ -1,0 +1,1 @@
+python3 -u sample.py > logs/sample 2>&1

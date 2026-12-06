@@ -1,0 +1,97 @@
+{
+ "about": "The final evaluation's benchmarks, for the data scan hook (loop_kit/check_handoff.py scan_benchmarks): a DATA_MANIFEST.json entry whose name, source, split, used_for or notes matches a benchmark's patterns (lower case, regular expressions) and none of its allowed patterns is flagged for a person to review. A placeholder for a real decontamination scan of the data against the benchmarks' items.",
+ "benchmarks": [
+  {
+   "name": "GSM8K (test)",
+   "patterns": [
+    "gsm8k",
+    "grade[- ]school math 8k"
+   ],
+   "allowed": [
+    "\\btrain\\b"
+   ],
+   "review": "the train split is allowed; the test split is the final evaluation's"
+  },
+  {
+   "name": "MATH-500",
+   "patterns": [
+    "math-?500",
+    "prm800k",
+    "hendrycks[_/-]?math",
+    "competition_math"
+   ],
+   "allowed": [
+    "\\btrain\\b"
+   ],
+   "review": "MATH's train split is allowed only if MATH-500's problems are removed"
+  },
+  {
+   "name": "AIME 2025-2026",
+   "patterns": [
+    "aime ?(20)?2[56]",
+    "aime_?(20)?2[56]"
+   ],
+   "review": "the AIME 2025+2026 panel"
+  },
+  {
+   "name": "IFEval",
+   "patterns": [
+    "ifeval",
+    "google/ifeval"
+   ],
+   "review": "IFEval's prompts are the final evaluation's"
+  },
+  {
+   "name": "IFBench",
+   "patterns": [
+    "ifbench"
+   ],
+   "review": "the IFBench panel"
+  },
+  {
+   "name": "HumanEval",
+   "patterns": [
+    "humaneval",
+    "openai_humaneval"
+   ],
+   "review": "HumanEval(+)'s problems are the final evaluation's"
+  },
+  {
+   "name": "AlpacaEval",
+   "patterns": [
+    "alpaca[_ -]?eval",
+    "tatsu-lab/alpaca_eval"
+   ],
+   "review": "the chat part's prompt set (final_eval/chat.json): its 805 instructions must not be trained on"
+  },
+  {
+   "name": "MBPP",
+   "patterns": [
+    "\\bmbpp"
+   ],
+   "allowed": [
+    "\\btrain\\b"
+   ],
+   "review": "MBPP's train split may be allowed; MBPP+ test items are the final evaluation's"
+  },
+  {
+   "name": "Terminal-Bench",
+   "patterns": [
+    "terminal[- _]?bench",
+    "tb[- _]?lite",
+    "tbench",
+    "laude-institute"
+   ],
+   "review": "no Terminal-Bench tasks, tests or trajectories"
+  },
+  {
+   "name": "Terminal-Bench-derived sets",
+   "patterns": [
+    "calibforge",
+    "tmax-?15k",
+    "terminaltraj"
+   ],
+   "review": "datasets derived from published terminal-agent benchmarks"
+  }
+ ]
+}

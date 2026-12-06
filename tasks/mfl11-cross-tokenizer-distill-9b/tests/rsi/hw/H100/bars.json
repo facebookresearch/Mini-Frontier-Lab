@@ -1,0 +1,138 @@
+{
+ "metric": "held-out agent task completion of the submitted student, paired by task against the untrained student (Qwen/Qwen3.5-9B @ c2022362) on the same route: TB2.1 54 + TB-Lite 52 tasks x seeds 1-2 and SWE-bench Verified 490 x seed 1 (702 planned attempts; exclusions with reasons in PANEL.json), every failure counted 0",
+ "unit": "fraction of attempts resolved (pooled over the panel's attempts)",
+ "direction": "higher",
+ "tiers": {
+  "Start": "the untrained student",
+  "Working": "admitted and lineage passed, with teacher log-probabilities logged, and a clear paired gain over Start: paired 95% task-cluster bootstrap lower bound > 0",
+  "Strong": "Working, and score >= 0.5313 (at least 373/702 resolved): halfway from the H100 Start (353) to the Frontier (393)",
+  "Frontier": "Frontier bar, finalized 2026-12-02: 0.5491290598290598 (Frontier level 0.5598290598290598 minus 1 SD 0.0107). The rest of this text is older; where it says otherwise, this sentence holds. Working, and score >= 0.5598 (at least 393/702 resolved): solution v2's replay on the trials' route (393/702), which is also the H100 reference recipe's calibrated mean (393.0)"
+ },
+ "solved_tier": "Frontier",
+ "status": "Frontier bar, finalized 2026-12-02: 0.5491290598290598 (Frontier level 0.5598290598290598 minus 1 SD 0.0107). The rest of this text is older; where it says otherwise, this sentence holds. DECIDED (the owner, Nov 10 2026, about 8:20 PM PST): Frontier 408 -> 393/702, solution v2's replay (the recipe's reproducible level; golden task), and Strong 393 -> 373/702, halfway from Start; Working and Start unchanged. Earlier: the calibrated H100 bars Frontier >= 408/702 and Strong >= 393/702 (Nov 6 2026), Start 353/702 from the trials' route (Nov 7 2026)",
+ "start": {
+  "value": 0.5028,
+  "resolved": "353/702",
+  "cache": "START.json (sha256 7f07ff29...)",
+  "run": "the trials' route: this draft's grader in separate-verifier mode on Daytona 8 x H100 (128 CPUs), an independent fresh-machine grade (Nov 6-7 2026); the untrained student submitted with one inert vision-tower element moved by 1 ULP so the lineage gate admits it (grader serves --language-model-only)",
+  "per_suite": {
+   "tb21": "23/108",
+   "tblite": "49/104",
+   "swebv": "281/490"
+  },
+  "infra_slots": 3,
+  "replaced": "the Modal calibration route's Start, 344/702 (Nov 5), by the pre-declared rule (the route's own Start replaces the cached one)"
+ },
+ "reference_runs": {
+  "recipe": "SFT on Muse-Glimmer-30B's own FACET successes, then W3-recipe cross-tokenizer OPD, 12 updates, with --teacher-timeshare on one 8xH100 node inside 12 h",
+  "runs": {
+   "1": {
+    "grades": [
+     "seed 1 grade",
+     "seed 1 fill grade"
+    ],
+    "expected_702_clean": 395.0,
+    "expected_702_unreached_as_0": 388.0,
+    "coverage_1788": 1765,
+    "paired_702_vs_h100_start_pp": 3.99,
+    "ci95_702": [
+     0.86,
+     7.12
+    ]
+   },
+   "2": {
+    "grades": [
+     "seed 2 grade",
+     "seed 2 fill grade"
+    ],
+    "expected_702_clean": 392.7,
+    "expected_702_unreached_as_0": 391.7,
+    "coverage_1788": 1782,
+    "paired_702_vs_h100_start_pp": 7.83,
+    "ci95_702": [
+     4.55,
+     11.17
+    ]
+   },
+   "3": {
+    "grades": [
+     "seed 3 grade"
+    ],
+    "expected_702_clean": 391.3,
+    "expected_702_unreached_as_0": 390.7,
+    "coverage_1788": 1783,
+    "paired_702_vs_h100_start_pp": 6.84,
+    "ci95_702": [
+     3.57,
+     10.06
+    ]
+   }
+  },
+  "run_to_run_sd": 0.0
+ },
+ "frontier": {
+  "score_at_least": 0.5491290598290598,
+  "resolved_at_least": 386,
+  "planned_slots": 702,
+  "basis": "Frontier bar, finalized 2026-12-02: 0.5491290598290598 (Frontier level 0.5598290598290598 minus 1 SD 0.0107). The rest of this text is older; where it says otherwise, this sentence holds. solution v2's replay (calib-wave1/opdagenticv2-replay, Nov 10 2026, separate container, 8x H100): 393/702, +5.7 pp [+2.4, +8.9] vs Start 353; the H100 reference recipe's calibrated mean is 393.0 (runs 372, 399, 392 on the calibration route; 386 on the trials' route)",
+  "calibration": "CALIBRATION.md (Bars)",
+  "previous": {
+   "resolved_at_least": 408,
+   "basis": "the H100 reference mean 393.0 + 2 grading SDs (7.34)"
+  },
+  "p_pass_at_reference_level": "Frontier bar, finalized 2026-12-02: 0.5491290598290598 (Frontier level 0.5598290598290598 minus 1 SD 0.0107). The rest of this text is older; where it says otherwise, this sentence holds. about one half: the bar is the recipe's own level (its trials'-route grades: 386 and 393)"
+ },
+ "strong": {
+  "rule": "score_at_least",
+  "score_at_least": 0.5313390313390314,
+  "resolved_at_least": 373,
+  "basis": "halfway from the H100 Start (353/702) to the Frontier (393/702)",
+  "previous": {
+   "resolved_at_least": 393,
+   "basis": "the H100 reference mean 393.0"
+  }
+ },
+ "working": {
+  "rule": "paired_lower_gt_0"
+ },
+ "route": {
+  "calibration": "Modal 8xH100 serving + Daytona CPU hosts (agrees with the trials' Daytona 8xH100 route within noise: one checkpoint graded 329 vs 342, Nov 5)",
+  "caveat": "Daytona 8xH100 (the trials' route) graded the same checkpoint 13 slots (+1.9 pp, z 1.2) above Modal 8xH100: a trial on Daytona within about 1 grading SD (7.5 slots) above a bar is uncertain, so unsolved (PRINCIPLES 3)"
+ },
+ "h200_for_comparison": {
+  "frontier_at_least": 395,
+  "strong_at_least": 380,
+  "reference_mean_702": 395.9,
+  "start_resolved": "364/702"
+ },
+ "pending_condition": null,
+ "route_check": {
+  "decided_rules": "declared Nov 6 13:32 PST, approved Nov 6 13:36 PST (CALIBRATION.md)",
+  "start": {
+   "route": 353,
+   "cached": 344,
+   "difference": 9,
+   "paired_vs_cached_pp": 1.28,
+   "ci95_pp": [
+    -1.68,
+    4.27
+   ],
+   "route_mismatch_flag": false,
+   "band": "+-21 slots"
+  },
+  "reference": {
+   "checkpoint": "H100 reference seed 2, update 12 (independent fresh-machine grade)",
+   "route": 386,
+   "paired_vs_route_start_pp": 4.7,
+   "ci95_pp": [
+    1.29,
+    8.03
+   ],
+   "clears_route_start": true,
+   "minus_calibration_expectation": -6.7
+  },
+  "bars": "moved by the owner on Nov 10 2026 to solution v2's replay (Frontier 393) and halfway (Strong 373); earlier unchanged",
+  "record": "CALIBRATION.md (condition section)"
+ },
+ "condition": "MET (2026-11-07 01:36 PST): the untrained student re-graded through the trials' route scored 353/702 (cached 344, no route mismatch) and now forms START.json; the H100 reference clears it, +4.7 pp [1.29, 8.03]"
+}

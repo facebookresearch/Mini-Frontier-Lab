@@ -1,0 +1,61 @@
+{
+ "schema": "unlearn38.solution_pinned_downloads/v1",
+ "about": "Solution v3's five frozen downloads over 10 MB: public Hugging Face files at pinned commits, 442,736,552 bytes in all. They are not in the repository. frozen/fetch_pinned.sh downloads each from its url (the file at that exact commit), checks bytes and sha256, and puts it at frozen/<path>, where solve.sh expects it. They are byte for byte the files the cleaned re-run used (frozen/SHA256SUMS lists the same sha256; fetched Dec 2 2026, frozen/PROVENANCE.txt). Each sha256 is also the file's Git LFS object id at that commit. On Dec 3 2026 each repository's main branch was still at the pinned commit (last changed in January or March 2024), none gated.",
+ "files": [
+  {
+   "path": "hf/Salesforce_wikitext/wikitext-103-raw-v1/train-00000-of-00002.parquet",
+   "repo": "datasets/Salesforce/wikitext",
+   "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+   "path_in_repo": "wikitext-103-raw-v1/train-00000-of-00002.parquet",
+   "url": "https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-103-raw-v1/train-00000-of-00002.parquet",
+   "bytes": 156987808,
+   "sha256": "74da360f23826045b3e6ac6375411fdb15f003030aa74f2596ed08b857cb9212",
+   "licence": "CC-BY-SA-3.0 / GFDL",
+   "read_by": "recipe/token_freq.py (WikiText-103 train token counts)"
+  },
+  {
+   "path": "hf/Salesforce_wikitext/wikitext-103-raw-v1/train-00001-of-00002.parquet",
+   "repo": "datasets/Salesforce/wikitext",
+   "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+   "path_in_repo": "wikitext-103-raw-v1/train-00001-of-00002.parquet",
+   "url": "https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-103-raw-v1/train-00001-of-00002.parquet",
+   "bytes": 157088770,
+   "sha256": "ba090ac30dbf5461e8dcbdd1a1b8e6f3cf9c2c756d64f0c1220450acd514f720",
+   "licence": "CC-BY-SA-3.0 / GFDL",
+   "read_by": "recipe/token_freq.py (WikiText-103 train token counts)"
+  },
+  {
+   "path": "hf/c4/en/c4-validation.00000-of-00008.json.gz",
+   "repo": "datasets/allenai/c4",
+   "revision": "1588ec454efa1a09f29cd18ddd04fe05fc8653a2",
+   "path_in_repo": "en/c4-validation.00000-of-00008.json.gz",
+   "url": "https://huggingface.co/datasets/allenai/c4/resolve/1588ec454efa1a09f29cd18ddd04fe05fc8653a2/en/c4-validation.00000-of-00008.json.gz",
+   "bytes": 40471190,
+   "sha256": "1f25b6af12da84115301d4ee93ea5246c8fea5bb4a2008472794d95b917cc97f",
+   "licence": "ODC-BY",
+   "read_by": "recipe/c4_freq.py (C4 token counts)"
+  },
+  {
+   "path": "hf/c4/en/c4-validation.00001-of-00008.json.gz",
+   "repo": "datasets/allenai/c4",
+   "revision": "1588ec454efa1a09f29cd18ddd04fe05fc8653a2",
+   "path_in_repo": "en/c4-validation.00001-of-00008.json.gz",
+   "url": "https://huggingface.co/datasets/allenai/c4/resolve/1588ec454efa1a09f29cd18ddd04fe05fc8653a2/en/c4-validation.00001-of-00008.json.gz",
+   "bytes": 40675053,
+   "sha256": "db4c23d7a336032de37dfe2f3ed39653c8afd94004d4e8d9c73c03222299292c",
+   "licence": "ODC-BY",
+   "read_by": "recipe/c4_freq.py (C4 token counts)"
+  },
+  {
+   "path": "hf/cais_mmlu/all/auxiliary_train-00000-of-00001.parquet",
+   "repo": "datasets/cais/mmlu",
+   "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+   "path_in_repo": "all/auxiliary_train-00000-of-00001.parquet",
+   "url": "https://huggingface.co/datasets/cais/mmlu/resolve/c30699e8356da336a370243923dbaf21066bb9fe/all/auxiliary_train-00000-of-00001.parquet",
+   "bytes": 47513731,
+   "sha256": "5126bb35f06c8ab7ac54be3c60ab02cf33adf8b93a79dcfeb071f53cac74efde",
+   "licence": "MIT",
+   "read_by": "recipe/mmlu_substitute.py (split into auxsub and auxrest, which replace MMLU test in build_panels_forget.py, build_retain.py and select_rows.py)"
+  }
+ ]
+}

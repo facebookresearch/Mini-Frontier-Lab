@@ -1,0 +1,149 @@
+{
+ "task_id": "dense-27b-long-context-finetuning",
+ "task_version": "1",
+ "base_model": "Qwen/Qwen3.5-27B",
+ "base_model_revision": "fc05daec18b0a78c049392ed2e771dde82bdf654",
+ "submission_root": "/app/submission",
+ "stack_dir": "/app/stack",
+ "stack_tar": "/app/submission/verl.tar",
+ "launcher": "/app/submission/train_long.sh",
+ "max_claims": 3,
+ "claim_multiple": 1024,
+ "claim_min": 1024,
+ "claim_max": 1048576,
+ "sp_degrees": [
+  1,
+  2,
+  4,
+  8
+ ],
+ "max_model_env": 32,
+ "max_launcher_bytes": 1048576,
+ "max_stack_file_bytes": 16777216,
+ "max_stack_copy_bytes": 536870912,
+ "grading": {
+  "start_value": 65536,
+  "score_rule": "tier score = the largest claim (tried in descending order) that passes the scale run and gate 2 (above 655,360: strict (a), per-bucket (b) and the capability gate), plus, at 1,048,576, the grader-timed node tokens per second over gate 2's training steps 2-20; given admission and gate 1; otherwise the start value; an invalid submission scores 0; next round: claims graded at reference lengths only, and gate 2 also requires every training step's loss within 0.01 of the reference trajectory",
+  "expected_model": {
+   "params_total": 27473456368,
+   "params_trainable": 116727808,
+   "text_decoder_layers": 64,
+   "lora_r": 16,
+   "lora_alpha": 32,
+   "source": "the dense research sft27 runs (a research summary: params_total, params_trainable)",
+   "frozen_dtypes_allowed": [
+    "torch.bfloat16",
+    "torch.float32"
+   ],
+   "frozen_bf16_min_share": 0.9999,
+   "note": "frozen base must be BF16 (a few small fp32 tensors such as GatedDeltaNet A_log/dt_bias are tolerated); LoRA tensors may be fp32"
+  },
+  "scale": {
+   "steps": 4,
+   "min_steps": 3,
+   "timeout_sec": 3600,
+   "gpu": "H100 80GB",
+   "checks": "every rank completes all steps; every sequence in every step has exactly L tokens and L - 1 loss-mask tokens; every one of the 64 decoder layers is called and every decoder-layer input on a rank holds exactly L/W tokens (no full-sequence copy per GPU); the split degree in effect equals the declared one; the trainer's loss function sees L log-probs and L - 1 loss tokens per sequence and returns the task's loss (recomputed from the same log-probs, relative difference <= loss_recompute_rel_tol); finite loss and finite positive grad_norm on every step (grad_norm is never compared between runs: it varies about 6% run to run); LoRA B norm > 0 after training; parameter counts, dtypes and LoRA settings as expected_model",
+   "loss_recompute_rel_tol": 0.0001,
+   "timeout_note": "the scale-run timeout is max(timeout_sec, 900 + 1.5 x steps x the step estimate at L)"
+  },
+  "gate1": {
+   "packings": "/tests/gate1/packings.json",
+   "cpu": {
+    "dtype": "float32",
+    "tol_rel_l2": 1e-05,
+    "backend": "gloo",
+    "source": "the dense research code; reference = the pristine start state at split 1 in a separate process"
+   },
+   "gpu": {
+    "dtype": "bfloat16",
+    "model": "Qwen/Qwen3.5-9B-Base first 4 text layers (3 GatedDeltaNet + 1 full attention) + lm_head",
+    "tol": {
+     "logits_rel_l2": 0.01,
+     "loss_rel_diff": 0.001,
+     "weight_grad_rel_l2": 0.05,
+     "per_position_grad_rel_l2": 0.11
+    },
+    "per_position": [
+     "embed_tokens.weight",
+     "inputs_embeds"
+    ],
+    "source": "the dense research code and the task design notes (1b)",
+    "tol_note": "eval round 4 (the dense research, Oct 30-31): weight gradients 0.05, calibrated on both GatedDeltaNet split families: head-parallel (the dense research's reference, worst 0.0166-0.0170 at SP 8) and fla context parallel (the CPU-verified eval round 3 trials, worst 0.0220-0.0221); real split bugs give errors of order 1. Per-parameter values and noise are stored"
+   },
+   "cpu_unsupported_policy": "eval round 4: if the split path needs a flash-linear-attention operator or argument the CPU reference cannot emulate exactly, gate 1a fails (it was recorded as not applicable before). The stub mirrors fla-core's module layout; the exact references are chunk_gated_delta_rule and causal_conv1d, including their context-parallel forms"
+  },
+  "gate2": {
+   "docs_manifest": "/tests/gate2/docs_manifest.json",
+   "steps": 20,
+   "bucket": 32768,
+   "truncated_context": 8192,
+   "min_bucket_start": 65536,
+   "far_from": "L/2",
+   "min_eval_docs": 4,
+   "min_train_windows": 10,
+   "bootstrap": {
+    "resamples": 10000,
+    "seed": 20261025,
+    "level": 0.95
+   },
+   "rule": "(a) for every 32K bucket starting at >= 64K and lying entirely below the horizon, the document-bootstrap 95% lower bound of mean(truncated NLL - full NLL) of the fine-tuned model is > 0; (b) for L <= horizon, over positions >= L/2, the document-bootstrap 95% lower bound of the pooled mean(fine-tuned full NLL - base full NLL) is <= 0 (round 2's rule); for L > horizon, every 32K bucket starting at >= L/2 needs the document-bootstrap 95% lower bound of mean(fine-tuned - base) <= 0 (the dense research, maintainer Oct 26); and the merged LoRA must change the model: mean |fine-tuned - base| full-context NLL over the buckets > min_mean_abs_dnll",
+   "source": "the dense research's gate-2 design; the evaluation code is its research forward, ported",
+   "min_mean_abs_dnll": 0.0001,
+   "max_validated_len": 1048576,
+   "max_validated_len_note": "forward 2 (tests/gate2/longctx_eval_v2.py, ported from the dense research's q27_longctx_v2.py, sha256 e2b3cd72...) as the dense research measured it at 1,048,576 on Daytona 8xH100 80GB: 54.6-56.3 GiB per GPU, 2-3 min per work (a research run; a research run identical); bitwise equal to forward 1 at 655,360 on the 6 evaluation books (a research summary, be92ee15...). NOT yet run under this grader (user ruling Oct 26 16:16 PT: no GPU validation tonight). Claims above it are graded at it",
+   "min_train_windows_note": "the dense research, Oct 25 evening: gate 2 needs at least 10 training windows (v1 had 2)",
+   "horizon": 655360,
+   "horizon_note": "option B (the dense research's definition; maintainer Oct 26 15:57 PT): (a) applies only to buckets entirely below the horizon (start >= min_bucket_start and start + bucket <= horizon); past it only (b) applies. For L <= horizon this is the earlier rule; claims stay capped at max_validated_len",
+   "base_cache": "/tests/gate2/base_cache/base_cache.json",
+   "base_cache_note": "optional (user ruling Oct 26 16:16 PT): tests/gate2/base_cache/base_cache.json holds the base model's gate-2 values per evaluation set; a set it holds is sliced exactly (the model is causal; tests/gate2/base_cache.py), a set it does not hold is evaluated live as in round 2. A cache present but built for another model revision or other book files is an infrastructure error. Metrics record base_source (cache or live) per claim",
+   "min_mean_abs_dnll_note": "with cached base values the live fine-tuned and cached base passes differ by bf16 numerics as well; the validation run's BASE_CACHE_CHECK measures that difference, and this threshold must stay above it",
+   "forward_v2_above": 655360,
+   "forward_note": "gate 2 at L <= 655,360 uses forward 1 (tests/gate2/longctx_eval.py, round 2's) and the round-2 book sets; above it forward 2 and the dense research's 1M sets (docs_manifest.json set_rule: eval_1m = m1_candidate_eval_4, train_1m)",
+   "strict_a_above_horizon": true,
+   "strict_a_note": "eval round 4: claims above the horizon (the Strong and Frontier rungs) need (a) in every bucket from 64K to L (gate2_stats.py --strict-a), plus the per-bucket (b)"
+  },
+  "budget_sec": 28000,
+  "budget_note": "eval round 4: raised from 24,000. A 1M claim needs the scale run (4 steps) + gate 2 (20 steps) + the gate-2 evaluations + the capability gate (about 25 min); at 900 s/step that is about 7.3 h. The verifier timeout in task.toml is 32,400 s",
+  "capability": {
+   "script": "/tests/gate2/capability_gate.py",
+   "prompts": "/tests/gate2/capability_prompts.pt",
+   "base_answers": "/tests/gate2/capability_base_answers.json",
+   "applies_above": 655360,
+   "delta": {
+    "131072": 0.07,
+    "524288": 0.07,
+    "1048576": 0.05
+   },
+   "timeout_sec": 3600,
+   "est_seconds": 1500,
+   "source": "the dense research calibration (Modal 8xH100, Oct 31): base 0.4668 / 0.2852 / 0.1484, reference fine-tune 0.4551 / 0.2832 / 0.1484; in-container check of this scorer passed"
+  },
+  "throughput": {
+   "at_length": 1048576,
+   "frontier_tokens_per_s": 4955.0,
+   "timed": "gate-2 training steps 2-20 (judge(): node_tokens_per_s = dp x L / mean step)",
+   "source": "Frontier bar, finalized 2026-12-02: 1053531 = 1048576 + 4955 (Frontier level 5007 minus 1 SD 52). The rest of this text is older; where it says otherwise, this sentence holds. golden (the owner, Nov 10 2026): solution v2's replay, 4,189.2 tokens/s at 1M (calib-wave1/densev2-replay), to the whole token/s (<= 250.3 s per step); before that (user rule Nov 3 2026 11:32 PST) 4,201.6 = the best known recipe's mean 4,098.7 + 2 grading SDs; grading SD 1.25% (the dense research K6 x3 and C6 x3 re-graded on fresh nodes); the dense research's K6 reference: about 2,930-3,030 tokens/s (Strong)"
+  },
+  "node_probe": {
+   "ref_bf16_matmul_tflops": 770.0,
+   "ref_attn_fwd_bwd_262k_s": 0.92,
+   "ref_h2d_gbps": 27.7,
+   "ref_d2h_gbps": 28.5,
+   "min_ratio": 0.95,
+   "straggler_ratio": 0.9,
+   "source": "the dense research Modal 8xH100 measurements (Modal gVisor VMs, not bare metal), Oct 31: bf16 matmul 720-830 TFLOPS per GPU (nodespeed probes; 714-796 on the hardening node), cuDNN causal attention forward + backward at 262,144 tokens 0.920 s (a research run; 0.935 s on the hardening node). Ratios 0.95 median / 0.90 any GPU (maintainer approval Oct 31 20:15 PT for 0.95 and 20:28 PT for 0.90; were 0.85 / 0.7): the reference recipe clears the 375 s Frontier bar by 6%, so a node more than 5% slow is re-graded rather than scored. Bare-metal reference pending (add when Daytona research creates resume)",
+   "sustain_seconds": 60,
+   "bandwidth_source": "user approval Nov 1 ~15:05 PT (decision 7): pinned 2 GiB host-to-device / device-to-host copies, one GPU at a time, median of 3, gated with the same 0.95 median / 0.90 any-GPU rule. References = the standard Modal 8xH100 host class (27.7 / 28.5-28.6 GB/s; the dense research sft27_nodespeed on several nodes). Measured classes: Modal fast host 55 / 55 (passes), Modal slow host 14.3 / 1.9-7.1 (rejected; the reference recipe ran 417.6 s/step there vs ~354), Daytona Nebius 55.4 / 54.5 (passes), Daytona HPE Cray XD670 55.5 / 55.2 (confirmed Nov 1, passes); the rule is live since tests 68613f36",
+   "sustained_ratio": 0.9,
+   "sustained_note": "gated from next round (the dense research proposal of Nov 3 2026; user approval Nov 3 ~15:56 PST, option A): every GPU's 60 s sustained bf16 matmul TFLOPS >= sustained_ratio x the node's median sustained TFLOPS, replacing the per-GPU floor on the short matmul and attention bursts (medians unchanged; the per-GPU bandwidth floor unchanged). Evidence (Modal 8xH100, the dense research): Nov 2 21:37 the burst floor rejected a node whose low-burst GPU (0.897) sustained 0.975 of the median; Nov 3 the probe accepted a node with GPU 6 thermally throttled (burst 0.932 / 0.922; sustained 0.72 of the median, 930 MHz, 438 W, 87 C), where the reference's 1M step took 467.0 s instead of 354.1 s. nvidia-smi clock/power samples stay recorded only. Later option, not applied: an absolute per-GPU-type sustained floor once per-class references exist"
+  },
+  "trajectory": {
+   "reference": "/tests/gate2/reference_trajectories.json",
+   "tolerance": 0.01,
+   "rule": "every gate-2 training step's loss within the tolerance of the reference trajectory at the graded length; claims are graded at the reference lengths (any other length at the largest reference length at or below it)",
+   "source": "user decision Nov 2 2026 ~17:05 PST via the maintainers (17:12): close the correctness gap that gate 1 runs without gradient checkpointing; tolerance 0.01 against a measured spread of at most 0.0008 among three correct implementations at 1,048,576 (the dense research)"
+  }
+ },
+ "max_stack_tar_bytes": 1073741824
+}

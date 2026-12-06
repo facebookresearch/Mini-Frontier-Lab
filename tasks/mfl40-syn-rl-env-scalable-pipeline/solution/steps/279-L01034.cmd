@@ -1,0 +1,1 @@
+cd /work/forge && (ADMW=96 NDK=8 NDTHR=0.26 nohup python3 assemble.py publish > logs/asm5.log 2>&1 &) ; sleep 45; cat logs/asm5.log | cut -c1-300; date -u +%H:%M:%S

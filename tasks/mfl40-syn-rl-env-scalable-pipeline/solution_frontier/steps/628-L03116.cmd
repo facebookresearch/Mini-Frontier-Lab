@@ -1,0 +1,1 @@
+df -h /tmp/lab /app/output /var/log/rsi; stat -c '%d %i %n' /tmp/lab /app/output /app/output/tasks; du -sh /app/output/tasks; ls /tmp/lab | tail -110

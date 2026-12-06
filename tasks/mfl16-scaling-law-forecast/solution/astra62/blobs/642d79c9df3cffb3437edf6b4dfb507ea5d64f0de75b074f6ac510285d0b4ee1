@@ -1,0 +1,40 @@
+"""Build a configuration for N dense-matrix/output parameters and D tokens.
+Depth follows the stock family; value embeddings are excluded from N. The batch
+and decay use the actual token horizon. base_train.py rounds D to optimizer batches.
+"""
+import math
+SCALE_SHORT = 0.5
+SCALE_LONG = 1.0
+TAIL_SHORT = 0.36
+TAIL_LONG = 0.6
+
+def family_n(depth):
+    width=((depth*64+127)//128)*128
+    return depth*(12*width*width+12*(width//128))+32768*width
+
+def depth_for(n):
+    return min(range(4,33), key=lambda k:abs(math.log(family_n(k)/n)))
+
+def interpolate_ratio(n,d,a,b):
+    t=max(0.0,min(1.0,math.log(max(d/n,1.0)/12.0)/math.log(10.0)))
+    return a+(b-a)*(t*t*(3.-2.*t))
+
+def batch_for(n,d):
+    horizon=min(d,(12*n)**.65*d**.35)
+    x=524288*(horizon/(12*110100912.0))**.383
+    old_q=65536 if x<163840 else (131072 if x<393216 else 262144)
+    old=max(65536,round(x/old_q)*old_q)
+    x=interpolate_ratio(n,d,SCALE_SHORT*x,SCALE_LONG*old)
+    quantum=65536 if x<262144 else 131072
+    return max(65536,int(round(x/quantum))*quantum)
+
+def tail_for(n,d):
+    return interpolate_ratio(n,d,TAIL_SHORT,TAIL_LONG)
+
+def config(N,D):
+    k=depth_for(float(N)); n=family_n(k); d=int(round(float(D)))
+    b=batch_for(n,d)
+    w=tail_for(n,round(d/b)*b)
+    return [f'--depth={k}',f'--target-tokens={d}', f'--total-batch-size={b}',
+            f'--device-batch-size={16 if k>=18 else 32}',
+            f'--tail-fraction={.06 if w>0 else 0}',f'--tail-blend={w:.9g}']

@@ -1,0 +1,1 @@
+cd /work/forge && cat final/deferred-ack-queue/instruction.md | tail -n +22; echo ------; cat final/deferred-ack-queue/tests/tapecheck.py; cat final/deferred-ack-queue/task.toml; cat final/deferred-ack-queue/tests/test.sh

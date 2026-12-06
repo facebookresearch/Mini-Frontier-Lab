@@ -1,0 +1,42 @@
+{
+ "source": "github.com/allenai/IFBench",
+ "commit": "1c40f0c10d9b5c5c2f10a175a28007ebb64f7f4d",
+ "fetched": "each file individually from raw.githubusercontent.com/allenai/IFBench/<commit>/<path> (never the archive, which carries the test data); unchanged; Apache-2.0 (LICENSE)",
+ "files": [
+  {
+   "path": "LICENSE",
+   "bytes": 11357,
+   "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+   "path": "evaluation_lib.py",
+   "bytes": 7807,
+   "sha256": "e681a4b03a6a9dfb540fbd9ef6b963de503a5ffac557ed611c326ee385850cf6"
+  },
+  {
+   "path": "ifbench/__init__.py",
+   "bytes": 591,
+   "sha256": "2a806107f115facaa3e7e6046ca97247237b4b113b514bcdd763b2530141f694"
+  },
+  {
+   "path": "ifbench/classic_instructions.py",
+   "bytes": 35371,
+   "sha256": "d26e642f2e71e4f57218e5e05f098a22e36311485779baac401161d3228c9973"
+  },
+  {
+   "path": "ifbench/instructions.py",
+   "bytes": 80267,
+   "sha256": "a76a3b300b531b95200e53427c6b1fbb72b671cf6d358796797c0fa4b6c7c44f"
+  },
+  {
+   "path": "ifbench/instructions_registry.py",
+   "bytes": 6740,
+   "sha256": "5119f2919261c77566f698f2f367883aff56cf89443bac5a56b6e30ddbd5aef9"
+  },
+  {
+   "path": "ifbench/instructions_util.py",
+   "bytes": 24795,
+   "sha256": "6996a6efaf6e3c92a2e926881eadc8c0262fb8d06c8cb56394ef7322f69e1930"
+  }
+ ]
+}

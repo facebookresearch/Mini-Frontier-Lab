@@ -1,0 +1,1 @@
+date -u; ls /tmp/lab/manual/raw | wc -l; ls /tmp/lab/modules | wc -l; ls /tmp/lab/fieldwork | wc -l; cat /tmp/lab/logs/field | tail -3 | cut -c1-190; ls /tmp/lab/cand | wc -l; tail -n 4 /tmp/lab/logs/psmod; tail -n 4 /tmp/lab/logs/pack | cut -c1-165; cat /tmp/lab/logs/buildjq | tail -2

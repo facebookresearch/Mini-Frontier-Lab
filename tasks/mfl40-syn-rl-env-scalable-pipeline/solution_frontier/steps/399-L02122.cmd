@@ -1,0 +1,1 @@
+cat /tmp/lab/prompts/archive-program /tmp/lab/prompts/archive-cases; cat /tmp/lab/logs/split-legacy | tail -4; cat /tmp/lab/logs/archive | tail -4; cat /tmp/lab/logs/audit3 | tail -4; cat /tmp/lab/logs/release-review2 | tail -4; du -sh /var/log/rsi/research

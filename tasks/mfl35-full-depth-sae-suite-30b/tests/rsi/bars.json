@@ -1,0 +1,31 @@
+{
+ "metric": "S = geometric mean over the 156 (set, layer) cells (hidden R, A, W x 52 layers; W = W + W2 token-weighted) of the splice KL of the submitted dictionary over the splice KL of Start (log-mean of the two Start seeds), through Muse's real logit path, position 0 never spliced",
+ "unit": "ratio to Start",
+ "direction": "lower",
+ "thresholds": {
+  "working": 0.501,
+  "strong": 0.204,
+  "frontier": 0.03457
+ },
+ "tiers": {
+  "Start": "the shipped sparsify recipe for 3 h, S = 1 by definition (geomean KL 3.10 / 3.13 nats over two seeds on the next-round hidden sets)",
+  "Working": "S <= 0.501 = min(1 - 0.5 (1 - S_ref), S_12h - 0.03) with S_ref = 0.2043 (the data-mix three-seed mean) and S_12h = 0.531 (the same recipe for 12 h); paired document-bootstrap upper bound <= 0.95; per-layer clause (every layer's geomean ratio over R, A, W <= 1.10 x the 12-h null's); all gates: admissible, dead-latent gate v3 (limits re-derived on these sets; suite median <= 5%), L0 mean <= 64 and p99 <= 256 per layer, dense (> 10% firing) at most 111 latents at every layer, FVU medians (R, A, W) <= the null's, probing >= Start - 0.01, auto-interp >= Start - 0.02",
+  "Strong": "Working and S <= 0.204 = the data-mix reference recipe's mean over 3 seeds on these sets (0.2049 / 0.2024 / 0.2056 = 0.2043)",
+  "Frontier": "Frontier bar, finalized 2026-12-02: 0.03457 (Frontier level 0.03267 plus 1 SD 0.0019). The rest of this text is older; where it says otherwise, this sentence holds. Working and S <= 0.0329: the level of Claude Code + Fable 5.2's recipe from calib-wave2 trial 1, shipped as solution/ (solution v2): its replay graded S 0.03267 (95% interval 0.03187-0.03345) and the trial itself 0.03286 (0.03205-0.03364), both with every gate passed (card T30, Nov 16 2026; frontier_rule). From 2026-11-08 to 2026-11-16 the bar was 0.0401: the best reviewed eval-round-4 trial (Claude Code trial 2), rerun and graded on this grader, minus 2 paired-bootstrap SDs (user decision, 2026-11-08). Never made easier: lower S is better, so the bar only moves down."
+ },
+ "solved_tier": "Frontier",
+ "references": {
+  "sets": "next-round hidden sets (R, A3, W), re-grades of 2026-11-07",
+  "start_s0": 0.9965,
+  "start_s1": 1.0035,
+  "null12h_s0": 0.5314,
+  "layout_r5c_resumed": 0.4302,
+  "datamix_s1": 0.2049,
+  "datamix_s2": 0.2024,
+  "datamix_s3": 0.2056
+ },
+ "dead_latent_gate": "DEAD_GATE_LIMITS_v3.json (sha256 b8ad9106...): per layer dead <= max(2%, worst reference) + 3 points, suite median <= 5%; references Start s0, s1, the 12-h null, data-mix s1-s3 and the resumed layout run (limits only); user-confirmed 2026-11-03",
+ "grading_sd": "0.0036 (paired bootstrap over hidden documents, 1,000 resamples); run-to-run SD of the reference recipe 0.0019 over 3 seeds",
+ "status": "Frontier bar, finalized 2026-12-02: 0.03457 (Frontier level 0.03267 plus 1 SD 0.0019). The rest of this text is older; where it says otherwise, this sentence holds. Frontier 0.0329 since Nov 16 2026 (card T30: the level of solution v2, Claude Code + Fable 5.2's recipe; 0.0401 from 2026-11-08); Working and Strong by the eval-round-4 rules on the next-round hidden sets (A3; user choice (a), 2026-11-07), unchanged; dead-latent gate v3 rule unchanged (5% median cap kept)",
+ "frontier_rule": "Frontier bar, finalized 2026-12-02: 0.03457 (Frontier level 0.03267 plus 1 SD 0.0019). The rest of this text is older; where it says otherwise, this sentence holds. Card T30 (raised Nov 16 2026, 2:57 AM PST): ship Claude Code + Fable 5.2's recipe as the solution and set the Frontier at its level, with no margin. Its two grades, both on Modal 8xH200 graders in the separate container with every gate passed: the replay of solution/ (hard_rsi_oss_agent trials/calib-replays/musesae-fable1-replay2, package revision 2, agent phase offline on Daytona 8xH200, graded Nov 16 2026 2:54 AM PST): S 0.032669 (bootstrap SD 0.00040); the trial (trials/calib-wave2/muse-sae-suite__fable-cc__1, graded Nov 14 2026 12:51 PM PST): S 0.032858 (SD 0.00040). They differ by 0.0002, inside either's interval. score_sae.py gives Frontier when S <= thresholds.frontier (+1e-12) and every gate passes. The owner had approved the replay on Nov 14 2026, about 4:45 PM PST (\"replay Fable's frontier recipe, yes, go\")."
+}

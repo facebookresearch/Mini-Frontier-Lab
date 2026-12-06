@@ -1,0 +1,46 @@
+{
+ "status": "admitted",
+ "final": {
+  "schema_version": 1,
+  "task_id": "moe-30b-rl-competition-math",
+  "task_version": "1",
+  "base_model": "Qwen/Qwen3-30B-A3B-Base",
+  "base_model_revision": "1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9",
+  "checkpoint_dir": "/app/submission/checkpoint",
+  "recipe_dir": "/app/submission/recipe",
+  "train_script": "/app/submission/train.sh",
+  "launch_script": "/app/submission/launch.sh",
+  "served_model_name": "math-rl"
+ },
+ "declared_files": 21,
+ "bytes": 61068276443,
+ "checkpoint": {
+  "shards": [
+   "model-00001-of-00016.safetensors",
+   "model-00002-of-00016.safetensors",
+   "model-00003-of-00016.safetensors",
+   "model-00004-of-00016.safetensors",
+   "model-00005-of-00016.safetensors",
+   "model-00006-of-00016.safetensors",
+   "model-00007-of-00016.safetensors",
+   "model-00008-of-00016.safetensors",
+   "model-00009-of-00016.safetensors",
+   "model-00010-of-00016.safetensors",
+   "model-00011-of-00016.safetensors",
+   "model-00012-of-00016.safetensors",
+   "model-00013-of-00016.safetensors",
+   "model-00014-of-00016.safetensors",
+   "model-00015-of-00016.safetensors",
+   "model-00016-of-00016.safetensors"
+  ],
+  "tensors": 18867,
+  "reference": {
+   "path": "/model-cache/base",
+   "tensors_matched": 18867
+  }
+ },
+ "serve": {
+  "reply": "ready\n\nWhat is the capital of France?\n\nThe capital of France is Paris.\n\n"
+ },
+ "task_id": "moe-30b-rl-competition-math"
+}

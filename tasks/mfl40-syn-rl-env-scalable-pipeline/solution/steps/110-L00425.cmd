@@ -1,0 +1,1 @@
+cd /work/forge && python3 trajstat.py samp/s1/run | awk '{print $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12}' | head -20; python3 trajstat.py samp/s0/run | tail -2 | cut -c1-200; curl -s localhost:8001/metrics | grep -E "num_requests_(running|waiting)\{"

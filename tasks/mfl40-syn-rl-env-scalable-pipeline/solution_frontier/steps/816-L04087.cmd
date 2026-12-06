@@ -1,0 +1,1 @@
+ls -la /tmp/lab/age-batches | tail -3; ls /var/log/rsi/research/code/prompts | head -30; cat /app/context/recipes/1-fable-cc-context/forge/WORKING.md 2>/dev/null | head -c 350

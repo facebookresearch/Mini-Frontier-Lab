@@ -1,0 +1,1 @@
+cd /work/forge && timeout 60 python3 stats.py 2>/dev/null | head -c 3000; date -u +%H:%M:%S; tail -n 2 logs/asm4.log

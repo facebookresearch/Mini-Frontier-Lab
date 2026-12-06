@@ -1,0 +1,1 @@
+cd /work/forge/final && n=$(ls | grep -v '^ps-' | head -1); p=$(ls | grep '^ps-' | head -1); for t in $n $p; do echo "== $t"; find $t -type f | xargs wc -c | sort -k2 | cut -c1-120; done; echo; cat $n/tests/test.sh | cut -c1-200 | head -40

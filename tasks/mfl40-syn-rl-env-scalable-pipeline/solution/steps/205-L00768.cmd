@@ -1,0 +1,1 @@
+cd /work/forge/final && awk '/^## Deliverable/,0' ps-puzzle-piece-arrangement/instruction.md | cut -c1-2600; echo =====; cat ps-puzzle-piece-arrangement/tests/presscheck.py | cut -c1-1700; echo =====; cat ps-puzzle-piece-arrangement/tests/verify.py; cat ps-puzzle-piece-arrangement/environment/Dockerfile

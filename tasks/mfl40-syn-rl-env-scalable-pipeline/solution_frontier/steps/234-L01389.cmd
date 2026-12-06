@@ -1,0 +1,1 @@
+head -85 /app/harness/shared_harness/agent.py 2>/dev/null; head -45 /app/harness/sample.sh; tail -2 /var/log/rsi/vllm_qwen_8001.log | cut -c1-430; rg -n 'vLLM Runner|Engine 000' /var/log/rsi/vllm_qwen_8001.log | tail -2 | cut -c1-420

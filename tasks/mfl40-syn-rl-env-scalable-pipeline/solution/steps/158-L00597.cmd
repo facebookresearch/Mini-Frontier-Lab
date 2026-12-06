@@ -1,0 +1,1 @@
+cd /app/context && grep -n -i "postscript\|press" ROUND1_REPORT_gpt-6-2-astra_run1.txt | cut -c1-420 | head -40

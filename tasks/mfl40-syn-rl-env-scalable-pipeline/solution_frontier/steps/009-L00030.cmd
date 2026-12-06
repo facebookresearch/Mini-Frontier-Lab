@@ -1,0 +1,1 @@
+cat /app/context/recipes/2-astra62-codex/forge/WORKING.md | tail -48; cat /app/context/recipes/{3-opus-cc,4-current-solution}/ABOUT.txt; cat /app/context/recipes/3-opus-cc/gen/{review.py,harden.py} | head -150

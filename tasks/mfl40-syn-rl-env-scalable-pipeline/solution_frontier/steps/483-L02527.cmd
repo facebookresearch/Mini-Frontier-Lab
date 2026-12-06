@@ -1,0 +1,1 @@
+sed -n '1,170p' control_long.py; cat rank_sample.py | tail -8

@@ -1,0 +1,804 @@
+Loading shared frozen experts; replicas [('a', '/app/work/run-a', 0), ('b', '/app/work/run-b', 0), ('c', '/app/work/run-c', 0)]
+Replica a starts after round 0 step 0 optimizer state fresh
+Replica b starts after round 0 step 0 optimizer state fresh
+Replica c starts after round 0 step 0 optimizer state fresh
+Actor ready 61.93714380264282
+ROUND a 1 informative groups 53 lr 4e-06
+SAVED a 1 step 5 seconds inc wait 110.8 waited 91.0 switch 0.26
+ROUND b 1 informative groups 71 lr 4e-06
+SAVED b 1 step 6 seconds inc wait 17.9 waited 0.1 switch 0.29
+ROUND c 1 informative groups 65 lr 4e-06
+SAVED c 1 step 6 seconds inc wait 16.0 waited 0.0 switch 0.26
+ROUND a 2 informative groups 61 lr 4e-06
+SAVED a 2 step 11 seconds inc wait 15.3 waited 0.0 switch 0.26
+ROUND b 2 informative groups 57 lr 4e-06
+SAVED b 2 step 11 seconds inc wait 15.0 waited 0.0 switch 0.26
+ROUND c 2 informative groups 66 lr 4e-06
+SAVED c 2 step 12 seconds inc wait 16.6 waited 0.0 switch 0.26
+ROUND a 3 informative groups 63 lr 4e-06
+SAVED a 3 step 17 seconds inc wait 16.5 waited 0.0 switch 0.26
+ROUND b 3 informative groups 64 lr 4e-06
+SAVED b 3 step 17 seconds inc wait 17.0 waited 0.1 switch 0.26
+ROUND c 3 informative groups 67 lr 4e-06
+SAVED c 3 step 18 seconds inc wait 16.4 waited 0.0 switch 0.26
+ROUND a 4 informative groups 51 lr 4e-06
+SAVED a 4 step 22 seconds inc wait 12.6 waited 0.0 switch 0.26
+ROUND b 4 informative groups 62 lr 4e-06
+SAVED b 4 step 23 seconds inc wait 16.1 waited 0.0 switch 0.26
+ROUND c 4 informative groups 61 lr 4e-06
+SAVED c 4 step 24 seconds inc wait 16.7 waited 0.0 switch 0.26
+ROUND a 5 informative groups 69 lr 4e-06
+SAVED a 5 step 28 seconds inc wait 18.7 waited 0.0 switch 0.26
+ROUND b 5 informative groups 53 lr 4e-06
+SAVED b 5 step 28 seconds inc wait 15.9 waited 1.0 switch 0.26
+ROUND c 5 informative groups 58 lr 4e-06
+SAVED c 5 step 29 seconds inc wait 16.5 waited 0.0 switch 0.26
+ROUND a 6 informative groups 60 lr 4e-06
+SAVED a 6 step 33 seconds inc wait 16.8 waited 0.0 switch 0.26
+ROUND b 6 informative groups 57 lr 4e-06
+SAVED b 6 step 33 seconds inc wait 16.2 waited 0.0 switch 0.26
+ROUND c 6 informative groups 60 lr 4e-06
+SAVED c 6 step 34 seconds inc wait 17.2 waited 0.0 switch 0.26
+ROUND a 7 informative groups 61 lr 4e-06
+SAVED a 7 step 39 seconds inc wait 37.2 waited 20.0 switch 0.26
+ROUND b 7 informative groups 60 lr 4e-06
+SAVED b 7 step 38 seconds inc wait 18.0 waited 0.0 switch 0.26
+ROUND c 7 informative groups 59 lr 4e-06
+SAVED c 7 step 39 seconds inc wait 16.4 waited 0.0 switch 0.26
+ROUND a 8 informative groups 58 lr 4e-06
+SAVED a 8 step 44 seconds inc wait 20.7 waited 0.0 switch 0.26
+ROUND b 8 informative groups 57 lr 4e-06
+SAVED b 8 step 43 seconds inc wait 21.5 waited 0.0 switch 0.26
+ROUND c 8 informative groups 53 lr 4e-06
+SAVED c 8 step 44 seconds inc wait 20.8 waited 0.0 switch 0.26
+ROUND a 9 informative groups 59 lr 4e-06
+SAVED a 9 step 49 seconds inc wait 16.7 waited 0.0 switch 0.26
+ROUND b 9 informative groups 63 lr 4e-06
+SAVED b 9 step 49 seconds inc wait 18.2 waited 0.0 switch 0.26
+ROUND c 9 informative groups 57 lr 4e-06
+SAVED c 9 step 49 seconds inc wait 16.4 waited 0.0 switch 0.26
+ROUND a 10 informative groups 59 lr 4e-06
+SAVED a 10 step 54 seconds inc wait 16.7 waited 0.0 switch 0.26
+ROUND b 10 informative groups 53 lr 4e-06
+SAVED b 10 step 54 seconds inc wait 15.7 waited 0.0 switch 0.26
+ROUND c 10 informative groups 60 lr 4e-06
+SAVED c 10 step 54 seconds inc wait 23.6 waited 5.0 switch 0.26
+ROUND a 11 informative groups 59 lr 4e-06
+SAVED a 11 step 59 seconds inc wait 17.0 waited 0.0 switch 0.26
+ROUND b 11 informative groups 61 lr 4e-06
+SAVED b 11 step 60 seconds inc wait 19.1 waited 0.0 switch 0.26
+ROUND c 11 informative groups 50 lr 4e-06
+SAVED c 11 step 59 seconds inc wait 15.9 waited 0.0 switch 0.26
+ROUND a 12 informative groups 56 lr 4e-06
+SAVED a 12 step 64 seconds inc wait 15.8 waited 0.0 switch 0.26
+ROUND b 12 informative groups 61 lr 4e-06
+SAVED b 12 step 66 seconds inc wait 18.4 waited 0.0 switch 0.26
+ROUND c 12 informative groups 57 lr 4e-06
+SAVED c 12 step 64 seconds inc wait 17.7 waited 0.0 switch 0.26
+ROUND a 13 informative groups 57 lr 4e-06
+SAVED a 13 step 69 seconds inc wait 21.8 waited 4.0 switch 0.26
+ROUND b 13 informative groups 54 lr 4e-06
+SAVED b 13 step 71 seconds inc wait 17.8 waited 0.0 switch 0.26
+ROUND c 13 informative groups 61 lr 4e-06
+SAVED c 13 step 70 seconds inc wait 18.1 waited 0.0 switch 0.26
+ROUND a 14 informative groups 59 lr 4e-06
+SAVED a 14 step 74 seconds inc wait 18.0 waited 0.0 switch 0.26
+ROUND b 14 informative groups 61 lr 4e-06
+SAVED b 14 step 77 seconds inc wait 20.3 waited 0.0 switch 0.26
+ROUND c 14 informative groups 50 lr 4e-06
+SAVED c 14 step 75 seconds inc wait 18.0 waited 2.0 switch 0.26
+ROUND a 15 informative groups 57 lr 4e-06
+SAVED a 15 step 79 seconds inc wait 17.8 waited 0.0 switch 0.26
+ROUND b 15 informative groups 63 lr 4e-06
+SAVED b 15 step 83 seconds inc wait 22.8 waited 0.0 switch 0.26
+ROUND c 15 informative groups 59 lr 4e-06
+SAVED c 15 step 80 seconds inc wait 58.3 waited 39.0 switch 0.26
+ROUND a 16 informative groups 56 lr 4e-06
+SAVED a 16 step 84 seconds inc wait 22.3 waited 0.0 switch 0.26
+ROUND b 16 informative groups 61 lr 4e-06
+SAVED b 16 step 89 seconds inc wait 22.1 waited 0.0 switch 0.26
+ROUND c 16 informative groups 52 lr 4e-06
+SAVED c 16 step 85 seconds inc wait 55.2 waited 34.0 switch 0.26
+ROUND a 17 informative groups 57 lr 4e-06
+SAVED a 17 step 89 seconds inc wait 17.5 waited 0.0 switch 0.26
+ROUND b 17 informative groups 50 lr 4e-06
+SAVED b 17 step 94 seconds inc wait 15.9 waited 0.0 switch 0.26
+ROUND c 17 informative groups 51 lr 4e-06
+SAVED c 17 step 90 seconds inc wait 46.6 waited 30.0 switch 0.26
+ROUND a 18 informative groups 54 lr 4e-06
+SAVED a 18 step 94 seconds inc wait 17.8 waited 0.0 switch 0.26
+ROUND b 18 informative groups 40 lr 4e-06
+SAVED b 18 step 98 seconds inc wait 14.9 waited 1.0 switch 0.26
+ROUND c 18 informative groups 53 lr 4e-06
+SAVED c 18 step 95 seconds inc wait 18.4 waited 0.0 switch 0.26
+ROUND a 19 informative groups 59 lr 4e-06
+SAVED a 19 step 99 seconds inc wait 39.2 waited 20.0 switch 0.26
+ROUND b 19 informative groups 54 lr 4e-06
+SAVED b 19 step 103 seconds inc wait 18.1 waited 0.0 switch 0.26
+ROUND c 19 informative groups 40 lr 4e-06
+SAVED c 19 step 99 seconds inc wait 12.9 waited 0.0 switch 0.26
+ROUND a 20 informative groups 47 lr 4e-06
+SAVED a 20 step 103 seconds inc wait 15.9 waited 0.0 switch 0.26
+ROUND b 20 informative groups 55 lr 4e-06
+SAVED b 20 step 108 seconds inc wait 18.0 waited 0.0 switch 0.26
+ROUND c 20 informative groups 57 lr 4e-06
+SAVED c 20 step 104 seconds inc wait 38.4 waited 19.0 switch 0.26
+ROUND a 21 informative groups 49 lr 4e-06
+SAVED a 21 step 108 seconds inc wait 15.2 waited 0.0 switch 0.26
+ROUND b 21 informative groups 57 lr 4e-06
+SAVED b 21 step 113 seconds inc wait 18.3 waited 0.0 switch 0.26
+ROUND c 21 informative groups 54 lr 4e-06
+SAVED c 21 step 109 seconds inc wait 17.8 waited 0.0 switch 0.26
+ROUND a 22 informative groups 49 lr 4e-06
+SAVED a 22 step 113 seconds inc wait 16.0 waited 0.0 switch 0.26
+ROUND b 22 informative groups 56 lr 4e-06
+SAVED b 22 step 118 seconds inc wait 27.9 waited 9.0 switch 0.26
+ROUND c 22 informative groups 50 lr 4e-06
+SAVED c 22 step 114 seconds inc wait 16.2 waited 0.0 switch 0.26
+ROUND a 23 informative groups 52 lr 4e-06
+SAVED a 23 step 118 seconds inc wait 17.5 waited 0.0 switch 0.26
+ROUND b 23 informative groups 62 lr 4e-06
+SAVED b 23 step 124 seconds inc wait 21.6 waited 0.0 switch 0.26
+ROUND c 23 informative groups 62 lr 4e-06
+SAVED c 23 step 120 seconds inc wait 22.1 waited 0.0 switch 0.26
+ROUND a 24 informative groups 57 lr 4e-06
+SAVED a 24 step 123 seconds inc wait 22.1 waited 0.0 switch 0.26
+ROUND b 24 informative groups 65 lr 4e-06
+SAVED b 24 step 130 seconds inc wait 26.5 waited 0.0 switch 0.26
+ROUND c 24 informative groups 53 lr 4e-06
+SAVED c 24 step 125 seconds inc wait 20.4 waited 0.0 switch 0.26
+ROUND a 25 informative groups 58 lr 4e-06
+SAVED a 25 step 128 seconds inc wait 18.7 waited 0.0 switch 0.26
+ROUND b 25 informative groups 67 lr 4e-06
+SAVED b 25 step 136 seconds inc wait 23.5 waited 0.0 switch 0.26
+ROUND c 25 informative groups 54 lr 4e-06
+SAVED c 25 step 130 seconds inc wait 18.4 waited 0.0 switch 0.26
+ROUND a 26 informative groups 60 lr 4e-06
+SAVED a 26 step 133 seconds inc wait 20.0 waited 0.0 switch 0.26
+ROUND b 26 informative groups 54 lr 4e-06
+SAVED b 26 step 141 seconds inc wait 21.1 waited 0.0 switch 0.26
+ROUND c 26 informative groups 62 lr 4e-06
+SAVED c 26 step 136 seconds inc wait 46.1 waited 25.0 switch 0.28
+ROUND a 27 informative groups 64 lr 4e-06
+SAVED a 27 step 139 seconds inc wait 19.8 waited 0.0 switch 0.26
+ROUND b 27 informative groups 51 lr 4e-06
+SAVED b 27 step 146 seconds inc wait 20.1 waited 0.0 switch 0.26
+ROUND c 27 informative groups 54 lr 4e-06
+SAVED c 27 step 141 seconds inc wait 20.7 waited 0.0 switch 0.26
+ROUND a 28 informative groups 59 lr 4e-06
+SAVED a 28 step 144 seconds inc wait 18.8 waited 0.0 switch 0.26
+ROUND b 28 informative groups 56 lr 4e-06
+SAVED b 28 step 151 seconds inc wait 25.6 waited 5.0 switch 0.29
+ROUND c 28 informative groups 57 lr 4e-06
+SAVED c 28 step 146 seconds inc wait 20.1 waited 0.0 switch 0.26
+ROUND a 29 informative groups 59 lr 4e-06
+SAVED a 29 step 149 seconds inc wait 17.9 waited 0.0 switch 0.26
+ROUND b 29 informative groups 66 lr 4e-06
+SAVED b 29 step 157 seconds inc wait 22.1 waited 0.0 switch 0.26
+ROUND c 29 informative groups 54 lr 4e-06
+SAVED c 29 step 151 seconds inc wait 18.1 waited 0.0 switch 0.26
+ROUND a 30 informative groups 65 lr 4e-06
+SAVED a 30 step 155 seconds inc wait 26.2 waited 5.0 switch 0.26
+ROUND b 30 informative groups 53 lr 4e-06
+SAVED b 30 step 162 seconds inc wait 18.8 waited 0.0 switch 0.26
+ROUND c 30 informative groups 58 lr 4e-06
+SAVED c 30 step 156 seconds inc wait 20.2 waited 0.0 switch 0.26
+ROUND a 31 informative groups 56 lr 4e-06
+SAVED a 31 step 160 seconds inc wait 20.5 waited 0.0 switch 0.26
+ROUND b 31 informative groups 56 lr 4e-06
+SAVED b 31 step 167 seconds inc wait 19.2 waited 0.0 switch 0.26
+ROUND c 31 informative groups 52 lr 4e-06
+SAVED c 31 step 161 seconds inc wait 22.7 waited 4.0 switch 0.27
+ROUND a 32 informative groups 53 lr 4e-06
+SAVED a 32 step 165 seconds inc wait 22.3 waited 0.0 switch 0.26
+ROUND b 32 informative groups 49 lr 4e-06
+SAVED b 32 step 172 seconds inc wait 21.3 waited 0.0 switch 0.26
+ROUND c 32 informative groups 53 lr 4e-06
+SAVED c 32 step 166 seconds inc wait 21.7 waited 0.0 switch 0.26
+ROUND a 33 informative groups 56 lr 4e-06
+SAVED a 33 step 170 seconds inc wait 19.9 waited 0.0 switch 0.26
+ROUND b 33 informative groups 61 lr 4e-06
+SAVED b 33 step 178 seconds inc wait 31.1 waited 8.0 switch 0.26
+ROUND c 33 informative groups 55 lr 4e-06
+SAVED c 33 step 171 seconds inc wait 19.5 waited 0.0 switch 0.26
+ROUND a 34 informative groups 54 lr 4e-06
+SAVED a 34 step 175 seconds inc wait 19.2 waited 0.0 switch 0.26
+ROUND b 34 informative groups 59 lr 4e-06
+SAVED b 34 step 183 seconds inc wait 22.5 waited 0.0 switch 0.26
+ROUND c 34 informative groups 50 lr 4e-06
+SAVED c 34 step 176 seconds inc wait 19.8 waited 0.0 switch 0.26
+ROUND a 35 informative groups 58 lr 4e-06
+SAVED a 35 step 180 seconds inc wait 19.4 waited 0.0 switch 0.26
+ROUND b 35 informative groups 54 lr 4e-06
+SAVED b 35 step 188 seconds inc wait 20.4 waited 0.0 switch 0.26
+ROUND c 35 informative groups 50 lr 4e-06
+SAVED c 35 step 181 seconds inc wait 20.1 waited 0.0 switch 0.26
+ROUND a 36 informative groups 49 lr 4e-06
+SAVED a 36 step 185 seconds inc wait 17.7 waited 0.0 switch 0.26
+ROUND b 36 informative groups 53 lr 4e-06
+SAVED b 36 step 193 seconds inc wait 20.8 waited 0.0 switch 0.26
+ROUND c 36 informative groups 54 lr 4e-06
+SAVED c 36 step 186 seconds inc wait 30.9 waited 8.0 switch 0.26
+ROUND a 37 informative groups 61 lr 4e-06
+SAVED a 37 step 191 seconds inc wait 20.0 waited 0.0 switch 0.26
+ROUND b 37 informative groups 53 lr 4e-06
+SAVED b 37 step 198 seconds inc wait 19.1 waited 0.0 switch 0.26
+ROUND c 37 informative groups 53 lr 4e-06
+SAVED c 37 step 191 seconds inc wait 20.5 waited 0.0 switch 0.26
+ROUND a 38 informative groups 51 lr 4e-06
+SAVED a 38 step 196 seconds inc wait 17.7 waited 0.0 switch 0.26
+ROUND b 38 informative groups 52 lr 4e-06
+SAVED b 38 step 203 seconds inc wait 20.9 waited 1.0 switch 0.26
+ROUND c 38 informative groups 60 lr 4e-06
+SAVED c 38 step 196 seconds inc wait 22.1 waited 0.0 switch 0.26
+ROUND a 39 informative groups 49 lr 4e-06
+SAVED a 39 step 201 seconds inc wait 17.0 waited 0.0 switch 0.26
+ROUND b 39 informative groups 52 lr 4e-06
+SAVED b 39 step 208 seconds inc wait 19.6 waited 0.0 switch 0.26
+ROUND c 39 informative groups 47 lr 4e-06
+SAVED c 39 step 200 seconds inc wait 18.0 waited 0.0 switch 0.26
+ROUND a 40 informative groups 60 lr 4e-06
+SAVED a 40 step 206 seconds inc wait 35.2 waited 10.0 switch 0.29
+ROUND b 40 informative groups 55 lr 4e-06
+SAVED b 40 step 213 seconds inc wait 26.1 waited 0.0 switch 0.26
+ROUND c 40 informative groups 61 lr 4e-06
+SAVED c 40 step 206 seconds inc wait 27.1 waited 0.0 switch 0.26
+ROUND a 41 informative groups 59 lr 4e-06
+SAVED a 41 step 211 seconds inc wait 20.7 waited 0.0 switch 0.26
+ROUND b 41 informative groups 50 lr 4e-06
+SAVED b 41 step 218 seconds inc wait 29.3 waited 5.0 switch 0.26
+ROUND c 41 informative groups 54 lr 4e-06
+SAVED c 41 step 211 seconds inc wait 51.0 waited 26.0 switch 0.26
+ROUND a 42 informative groups 50 lr 4e-06
+SAVED a 42 step 216 seconds inc wait 18.8 waited 0.0 switch 0.26
+ROUND b 42 informative groups 61 lr 4e-06
+SAVED b 42 step 224 seconds inc wait 37.0 waited 6.0 switch 0.26
+ROUND c 42 informative groups 54 lr 4e-06
+SAVED c 42 step 216 seconds inc wait 25.3 waited 0.0 switch 0.26
+ROUND a 43 informative groups 40 lr 4e-06
+SAVED a 43 step 220 seconds inc wait 15.8 waited 0.0 switch 0.26
+ROUND b 43 informative groups 50 lr 4e-06
+SAVED b 43 step 229 seconds inc wait 58.9 waited 34.0 switch 0.26
+ROUND c 43 informative groups 60 lr 4e-06
+SAVED c 43 step 221 seconds inc wait 25.4 waited 0.0 switch 0.26
+ROUND a 44 informative groups 48 lr 4e-06
+SAVED a 44 step 224 seconds inc wait 18.3 waited 0.0 switch 0.26
+ROUND b 44 informative groups 54 lr 4e-06
+SAVED b 44 step 234 seconds inc wait 63.1 waited 37.0 switch 0.26
+ROUND c 44 informative groups 55 lr 4e-06
+SAVED c 44 step 226 seconds inc wait 22.9 waited 0.0 switch 0.26
+ROUND a 45 informative groups 49 lr 4e-06
+SAVED a 45 step 229 seconds inc wait 18.4 waited 0.0 switch 0.26
+ROUND b 45 informative groups 60 lr 4e-06
+SAVED b 45 step 239 seconds inc wait 26.6 waited 0.0 switch 0.26
+ROUND c 45 informative groups 61 lr 4e-06
+SAVED c 45 step 232 seconds inc wait 26.2 waited 0.0 switch 0.26
+ROUND a 46 informative groups 57 lr 4e-06
+SAVED a 46 step 234 seconds inc wait 20.0 waited 0.0 switch 0.26
+ROUND b 46 informative groups 51 lr 4e-06
+SAVED b 46 step 244 seconds inc wait 59.3 waited 35.0 switch 0.26
+ROUND c 46 informative groups 47 lr 4e-06
+SAVED c 46 step 236 seconds inc wait 21.1 waited 0.0 switch 0.26
+ROUND a 47 informative groups 55 lr 4e-06
+SAVED a 47 step 239 seconds inc wait 22.8 waited 0.0 switch 0.26
+ROUND b 47 informative groups 60 lr 4e-06
+SAVED b 47 step 249 seconds inc wait 27.6 waited 0.0 switch 0.26
+ROUND c 47 informative groups 57 lr 4e-06
+SAVED c 47 step 241 seconds inc wait 24.1 waited 0.0 switch 0.26
+ROUND a 48 informative groups 51 lr 4e-06
+SAVED a 48 step 244 seconds inc wait 22.1 waited 0.0 switch 0.26
+ROUND b 48 informative groups 53 lr 4e-06
+SAVED b 48 step 254 seconds inc wait 88.4 waited 54.0 switch 0.26
+ROUND c 48 informative groups 50 lr 4e-06
+SAVED c 48 step 246 seconds inc wait 23.9 waited 0.0 switch 0.26
+ROUND a 49 informative groups 60 lr 4e-06
+SAVED a 49 step 249 seconds inc wait 24.8 waited 0.0 switch 0.26
+ROUND b 49 informative groups 67 lr 4e-06
+SAVED b 49 step 260 seconds inc wait 46.1 waited 0.0 switch 0.26
+ROUND c 49 informative groups 55 lr 4e-06
+SAVED c 49 step 251 seconds inc wait 25.4 waited 0.0 switch 0.26
+ROUND a 50 informative groups 69 lr 4e-06
+SAVED a 50 step 255 seconds inc wait 29.5 waited 0.0 switch 0.26
+ROUND b 50 informative groups 71 lr 4e-06
+SAVED b 50 step 266 seconds inc wait 73.3 waited 29.0 switch 0.26
+ROUND c 50 informative groups 63 lr 4e-06
+SAVED c 50 step 257 seconds inc wait 33.3 waited 0.0 switch 0.26
+ROUND a 51 informative groups 59 lr 4e-06
+SAVED a 51 step 260 seconds inc wait 26.3 waited 0.0 switch 0.26
+ROUND b 51 informative groups 64 lr 4e-06
+SAVED b 51 step 272 seconds inc wait 135.3 waited 96.0 switch 0.26
+ROUND c 51 informative groups 60 lr 4e-06
+SAVED c 51 step 262 seconds inc wait 30.5 waited 0.0 switch 0.26
+ROUND a 52 informative groups 59 lr 4e-06
+SAVED a 52 step 265 seconds inc wait 92.4 waited 68.0 switch 0.26
+ROUND b 52 informative groups 65 lr 4e-06
+SAVED b 52 step 278 seconds inc wait 100.2 waited 57.0 switch 0.26
+ROUND c 52 informative groups 70 lr 4e-06
+SAVED c 52 step 268 seconds inc wait 106.4 waited 67.0 switch 0.26
+ROUND a 53 informative groups 56 lr 4e-06
+SAVED a 53 step 270 seconds inc wait 33.4 waited 6.0 switch 0.26
+ROUND b 53 informative groups 69 lr 4e-06
+SAVED b 53 step 284 seconds inc wait 180.7 waited 137.0 switch 0.26
+ROUND c 53 informative groups 61 lr 4e-06
+SAVED c 53 step 274 seconds inc wait 27.9 waited 0.0 switch 0.26
+ROUND a 54 informative groups 58 lr 4e-06
+SAVED a 54 step 275 seconds inc wait 88.5 waited 62.0 switch 0.26
+ROUND b 54 informative groups 62 lr 4e-06
+SAVED b 54 step 290 seconds inc wait 66.2 waited 28.0 switch 0.26
+ROUND c 54 informative groups 67 lr 4e-06
+SAVED c 54 step 280 seconds inc wait 110.7 waited 76.0 switch 0.26
+ROUND a 55 informative groups 64 lr 4e-06
+SAVED a 55 step 281 seconds inc wait 54.2 waited 22.0 switch 0.26
+ROUND b 55 informative groups 65 lr 4e-06
+SAVED b 55 step 296 seconds inc wait 132.0 waited 96.0 switch 0.26
+ROUND c 55 informative groups 58 lr 4e-06
+SAVED c 55 step 285 seconds inc wait 41.9 waited 10.0 switch 0.26
+ROUND a 56 informative groups 66 lr 4e-06
+SAVED a 56 step 287 seconds inc wait 41.4 waited 0.0 switch 0.26
+ROUND b 56 informative groups 62 lr 4e-06
+SAVED b 56 step 302 seconds inc wait 145.1 waited 97.0 switch 0.26
+ROUND c 56 informative groups 65 lr 4e-06
+SAVED c 56 step 291 seconds inc wait 38.0 waited 0.0 switch 0.26
+ROUND a 57 informative groups 57 lr 4e-06
+SAVED a 57 step 292 seconds inc wait 33.5 waited 0.0 switch 0.26
+ROUND b 57 informative groups 68 lr 4e-06
+SAVED b 57 step 308 seconds inc wait 134.3 waited 91.0 switch 0.26
+ROUND c 57 informative groups 62 lr 4e-06
+SAVED c 57 step 297 seconds inc wait 33.2 waited 0.0 switch 0.26
+ROUND a 58 informative groups 57 lr 4e-06
+SAVED a 58 step 297 seconds inc wait 29.2 waited 0.0 switch 0.26
+ROUND b 58 informative groups 64 lr 4e-06
+SAVED b 58 step 314 seconds inc wait 91.2 waited 53.0 switch 0.26
+ROUND c 58 informative groups 60 lr 4e-06
+SAVED c 58 step 302 seconds inc wait 31.3 waited 0.0 switch 0.26
+ROUND a 59 informative groups 57 lr 4e-06
+SAVED a 59 step 302 seconds inc wait 26.8 waited 0.0 switch 0.26
+ROUND b 59 informative groups 64 lr 4e-06
+SAVED b 59 step 320 seconds inc wait 119.9 waited 85.0 switch 0.26
+ROUND c 59 informative groups 65 lr 4e-06
+SAVED c 59 step 308 seconds inc wait 37.7 waited 0.0 switch 0.26
+ROUND a 60 informative groups 68 lr 4e-06
+SAVED a 60 step 308 seconds inc wait 35.3 waited 0.0 switch 0.26
+ROUND b 60 informative groups 63 lr 4e-06
+SAVED b 60 step 326 seconds inc wait 34.1 waited 0.0 switch 0.26
+ROUND c 60 informative groups 57 lr 4e-06
+SAVED c 60 step 313 seconds inc wait 70.3 waited 36.0 switch 0.26
+ROUND a 61 informative groups 72 lr 4e-06
+SAVED a 61 step 314 seconds inc wait 41.3 waited 0.0 switch 0.26
+ROUND b 61 informative groups 58 lr 4e-06
+SAVED b 61 step 331 seconds inc wait 27.9 waited 0.0 switch 0.26
+ROUND c 61 informative groups 65 lr 4e-06
+SAVED c 61 step 319 seconds inc wait 36.1 waited 0.0 switch 0.26
+ROUND a 62 informative groups 62 lr 4e-06
+SAVED a 62 step 320 seconds inc wait 149.1 waited 104.0 switch 0.26
+ROUND b 62 informative groups 61 lr 4e-06
+SAVED b 62 step 337 seconds inc wait 30.7 waited 0.0 switch 0.26
+ROUND c 62 informative groups 59 lr 4e-06
+SAVED c 62 step 324 seconds inc wait 39.6 waited 0.0 switch 0.26
+ROUND a 63 informative groups 71 lr 4e-06
+SAVED a 63 step 326 seconds inc wait 52.5 waited 0.0 switch 0.26
+ROUND b 63 informative groups 50 lr 4e-06
+SAVED b 63 step 342 seconds inc wait 26.3 waited 0.0 switch 0.26
+ROUND c 63 informative groups 69 lr 4e-06
+SAVED c 63 step 330 seconds inc wait 42.4 waited 0.3 switch 0.26
+ROUND a 64 informative groups 65 lr 4e-06
+SAVED a 64 step 332 seconds inc wait 124.8 waited 70.0 switch 0.26
+ROUND b 64 informative groups 70 lr 4e-06
+SAVED b 64 step 348 seconds inc wait 44.2 waited 0.0 switch 0.26
+ROUND c 64 informative groups 67 lr 4e-06
+SAVED c 64 step 336 seconds inc wait 51.3 waited 0.0 switch 0.26
+ROUND a 65 informative groups 67 lr 2.8e-06
+SAVED a 65 step 338 seconds inc wait 63.6 waited 14.0 switch 0.26
+ROUND b 65 informative groups 56 lr 2.8e-06
+SAVED b 65 step 353 seconds inc wait 32.7 waited 0.0 switch 0.26
+ROUND c 65 informative groups 50 lr 2.8e-06
+SAVED c 65 step 341 seconds inc wait 34.2 waited 0.0 switch 0.26
+ROUND a 66 informative groups 60 lr 2.8e-06
+SAVED a 66 step 343 seconds inc wait 226.1 waited 175.1 switch 0.26
+ROUND b 66 informative groups 58 lr 2.8e-06
+SAVED b 66 step 358 seconds inc wait 30.3 waited 0.0 switch 0.26
+ROUND c 66 informative groups 62 lr 2.8e-06
+SAVED c 66 step 347 seconds inc wait 49.0 waited 0.0 switch 0.26
+ROUND a 67 informative groups 59 lr 2.8e-06
+SAVED a 67 step 348 seconds inc wait 46.6 waited 0.0 switch 0.26
+ROUND b 67 informative groups 58 lr 2.8e-06
+SAVED b 67 step 363 seconds inc wait 29.5 waited 0.0 switch 0.26
+ROUND c 67 informative groups 56 lr 2.8e-06
+SAVED c 67 step 352 seconds inc wait 41.5 waited 0.0 switch 0.26
+ROUND a 68 informative groups 71 lr 2.8e-06
+SAVED a 68 step 354 seconds inc wait 99.2 waited 47.0 switch 0.26
+ROUND b 68 informative groups 50 lr 2.8e-06
+SAVED b 68 step 368 seconds inc wait 34.0 waited 0.0 switch 0.26
+ROUND c 68 informative groups 62 lr 2.8e-06
+SAVED c 68 step 358 seconds inc wait 45.9 waited 0.0 switch 0.26
+ROUND a 69 informative groups 69 lr 2.8e-06
+SAVED a 69 step 360 seconds inc wait 183.5 waited 136.0 switch 0.26
+ROUND b 69 informative groups 58 lr 2.8e-06
+SAVED b 69 step 373 seconds inc wait 35.3 waited 0.0 switch 0.26
+ROUND c 69 informative groups 73 lr 2.8e-06
+SAVED c 69 step 365 seconds inc wait 153.9 waited 99.0 switch 0.26
+ROUND a 70 informative groups 66 lr 2.8e-06
+SAVED a 70 step 366 seconds inc wait 64.5 waited 11.0 switch 0.26
+ROUND b 70 informative groups 65 lr 2.8e-06
+SAVED b 70 step 379 seconds inc wait 37.6 waited 0.0 switch 0.26
+ROUND c 70 informative groups 68 lr 2.8e-06
+SAVED c 70 step 371 seconds inc wait 58.3 waited 0.0 switch 0.26
+ROUND a 71 informative groups 71 lr 2.8e-06
+SAVED a 71 step 372 seconds inc wait 166.8 waited 109.0 switch 0.26
+ROUND b 71 informative groups 54 lr 2.8e-06
+SAVED b 71 step 384 seconds inc wait 31.1 waited 0.0 switch 0.26
+ROUND c 71 informative groups 64 lr 2.8e-06
+SAVED c 71 step 377 seconds inc wait 53.6 waited 0.0 switch 0.26
+ROUND a 72 informative groups 66 lr 2.8e-06
+SAVED a 72 step 378 seconds inc wait 100.4 waited 37.0 switch 0.29
+ROUND b 72 informative groups 68 lr 2.8e-06
+SAVED b 72 step 390 seconds inc wait 40.7 waited 0.0 switch 0.26
+ROUND c 72 informative groups 71 lr 2.8e-06
+SAVED c 72 step 383 seconds inc wait 59.4 waited 0.0 switch 0.26
+ROUND a 73 informative groups 70 lr 2.8e-06
+SAVED a 73 step 384 seconds inc wait 54.3 waited 0.3 switch 0.26
+ROUND b 73 informative groups 57 lr 2.8e-06
+SAVED b 73 step 395 seconds inc wait 30.3 waited 0.0 switch 0.26
+ROUND c 73 informative groups 66 lr 2.8e-06
+SAVED c 73 step 389 seconds inc wait 51.5 waited 0.0 switch 0.26
+ROUND a 74 informative groups 71 lr 2.8e-06
+SAVED a 74 step 390 seconds inc wait 117.7 waited 56.0 switch 0.29
+ROUND b 74 informative groups 63 lr 2.8e-06
+SAVED b 74 step 401 seconds inc wait 29.2 waited 0.0 switch 0.26
+ROUND c 74 informative groups 60 lr 2.8e-06
+SAVED c 74 step 394 seconds inc wait 46.6 waited 0.0 switch 0.26
+ROUND a 75 informative groups 71 lr 2.8e-06
+SAVED a 75 step 396 seconds inc wait 259.0 waited 199.1 switch 0.26
+ROUND b 75 informative groups 57 lr 2.8e-06
+SAVED b 75 step 406 seconds inc wait 30.0 waited 0.0 switch 0.26
+ROUND c 75 informative groups 66 lr 2.8e-06
+SAVED c 75 step 400 seconds inc wait 50.9 waited 0.0 switch 0.26
+ROUND a 76 informative groups 66 lr 2.8e-06
+SAVED a 76 step 402 seconds inc wait 55.8 waited 0.0 switch 0.26
+ROUND b 76 informative groups 56 lr 2.8e-06
+SAVED b 76 step 411 seconds inc wait 29.7 waited 0.0 switch 0.26
+ROUND c 76 informative groups 64 lr 2.8e-06
+SAVED c 76 step 406 seconds inc wait 107.1 waited 54.0 switch 0.26
+ROUND a 77 informative groups 67 lr 2.8e-06
+SAVED a 77 step 408 seconds inc wait 57.9 waited 0.0 switch 0.26
+ROUND b 77 informative groups 56 lr 2.8e-06
+SAVED b 77 step 416 seconds inc wait 33.9 waited 0.0 switch 0.26
+ROUND c 77 informative groups 59 lr 2.8e-06
+SAVED c 77 step 411 seconds inc wait 40.6 waited 0.0 switch 0.26
+ROUND a 78 informative groups 71 lr 2.8e-06
+SAVED a 78 step 414 seconds inc wait 185.3 waited 123.0 switch 0.26
+ROUND b 78 informative groups 44 lr 2.8e-06
+SAVED b 78 step 420 seconds inc wait 24.6 waited 0.0 switch 0.26
+ROUND c 78 informative groups 62 lr 2.8e-06
+SAVED c 78 step 417 seconds inc wait 48.9 waited 0.0 switch 0.26
+ROUND a 79 informative groups 69 lr 2.8e-06
+SAVED a 79 step 420 seconds inc wait 124.6 waited 63.0 switch 0.26
+ROUND b 79 informative groups 63 lr 2.8e-06
+SAVED b 79 step 426 seconds inc wait 42.2 waited 0.0 switch 0.26
+ROUND c 79 informative groups 60 lr 2.8e-06
+SAVED c 79 step 422 seconds inc wait 47.4 waited 0.0 switch 0.26
+ROUND a 80 informative groups 60 lr 2.8e-06
+SAVED a 80 step 425 seconds inc wait 47.2 waited 0.0 switch 0.26
+ROUND b 80 informative groups 61 lr 2.8e-06
+SAVED b 80 step 432 seconds inc wait 41.4 waited 0.0 switch 0.26
+ROUND c 80 informative groups 56 lr 2.8e-06
+SAVED c 80 step 427 seconds inc wait 45.7 waited 0.0 switch 0.26
+ROUND a 81 informative groups 62 lr 2.8e-06
+SAVED a 81 step 431 seconds inc wait 41.8 waited 0.0 switch 0.26
+ROUND b 81 informative groups 65 lr 2.8e-06
+SAVED b 81 step 438 seconds inc wait 49.7 waited 0.0 switch 0.26
+ROUND c 81 informative groups 62 lr 2.8e-06
+SAVED c 81 step 433 seconds inc wait 49.5 waited 0.0 switch 0.26
+ROUND a 82 informative groups 55 lr 2.8e-06
+SAVED a 82 step 436 seconds inc wait 38.2 waited 0.0 switch 0.26
+ROUND b 82 informative groups 61 lr 2.8e-06
+SAVED b 82 step 444 seconds inc wait 37.8 waited 0.0 switch 0.26
+ROUND c 82 informative groups 63 lr 2.8e-06
+SAVED c 82 step 439 seconds inc wait 92.3 waited 41.0 switch 0.26
+ROUND a 83 informative groups 61 lr 2.8e-06
+SAVED a 83 step 442 seconds inc wait 43.2 waited 0.0 switch 0.26
+ROUND b 83 informative groups 60 lr 2.8e-06
+SAVED b 83 step 449 seconds inc wait 37.2 waited 0.0 switch 0.26
+ROUND c 83 informative groups 59 lr 2.8e-06
+SAVED c 83 step 444 seconds inc wait 40.5 waited 0.0 switch 0.26
+ROUND a 84 informative groups 62 lr 2.8e-06
+SAVED a 84 step 448 seconds inc wait 53.8 waited 0.0 switch 0.26
+ROUND b 84 informative groups 63 lr 2.8e-06
+SAVED b 84 step 455 seconds inc wait 44.8 waited 0.0 switch 0.26
+ROUND c 84 informative groups 58 lr 2.8e-06
+SAVED c 84 step 449 seconds inc wait 40.7 waited 0.0 switch 0.26
+ROUND a 85 informative groups 53 lr 2.8e-06
+SAVED a 85 step 453 seconds inc wait 44.4 waited 0.0 switch 0.26
+ROUND b 85 informative groups 48 lr 2.8e-06
+SAVED b 85 step 459 seconds inc wait 32.4 waited 0.0 switch 0.26
+ROUND c 85 informative groups 56 lr 2.8e-06
+SAVED c 85 step 454 seconds inc wait 63.0 waited 20.0 switch 0.26
+ROUND a 86 informative groups 55 lr 2.8e-06
+SAVED a 86 step 458 seconds inc wait 105.8 waited 56.0 switch 0.26
+ROUND b 86 informative groups 60 lr 2.8e-06
+SAVED b 86 step 464 seconds inc wait 47.2 waited 0.0 switch 0.26
+ROUND c 86 informative groups 56 lr 2.8e-06
+SAVED c 86 step 459 seconds inc wait 46.8 waited 0.0 switch 0.26
+ROUND a 87 informative groups 61 lr 2.8e-06
+SAVED a 87 step 464 seconds inc wait 152.9 waited 101.0 switch 0.26
+ROUND b 87 informative groups 57 lr 2.8e-06
+SAVED b 87 step 469 seconds inc wait 50.0 waited 0.0 switch 0.26
+ROUND c 87 informative groups 61 lr 2.8e-06
+SAVED c 87 step 465 seconds inc wait 37.9 waited 0.0 switch 0.26
+ROUND a 88 informative groups 61 lr 2.8e-06
+SAVED a 88 step 470 seconds inc wait 57.0 waited 0.0 switch 0.26
+ROUND b 88 informative groups 66 lr 2.8e-06
+SAVED b 88 step 475 seconds inc wait 86.6 waited 34.0 switch 0.26
+ROUND c 88 informative groups 53 lr 2.8e-06
+SAVED c 88 step 470 seconds inc wait 35.3 waited 0.0 switch 0.26
+ROUND a 89 informative groups 60 lr 2.8e-06
+SAVED a 89 step 475 seconds inc wait 49.6 waited 0.0 switch 0.26
+ROUND b 89 informative groups 63 lr 2.8e-06
+SAVED b 89 step 481 seconds inc wait 42.1 waited 0.0 switch 0.26
+ROUND c 89 informative groups 49 lr 2.8e-06
+SAVED c 89 step 475 seconds inc wait 36.2 waited 0.0 switch 0.26
+ROUND a 90 informative groups 59 lr 2.8e-06
+SAVED a 90 step 480 seconds inc wait 50.2 waited 0.0 switch 0.26
+ROUND b 90 informative groups 70 lr 2.8e-06
+SAVED b 90 step 487 seconds inc wait 127.4 waited 69.0 switch 0.26
+ROUND c 90 informative groups 60 lr 2.8e-06
+SAVED c 90 step 480 seconds inc wait 38.2 waited 0.0 switch 0.26
+ROUND a 91 informative groups 55 lr 2.8e-06
+SAVED a 91 step 485 seconds inc wait 46.5 waited 0.0 switch 0.26
+ROUND b 91 informative groups 60 lr 2.8e-06
+SAVED b 91 step 492 seconds inc wait 44.3 waited 0.0 switch 0.26
+ROUND c 91 informative groups 59 lr 2.8e-06
+SAVED c 91 step 485 seconds inc wait 38.5 waited 0.0 switch 0.26
+ROUND a 92 informative groups 53 lr 2.8e-06
+SAVED a 92 step 490 seconds inc wait 46.0 waited 0.0 switch 0.26
+ROUND b 92 informative groups 64 lr 2.8e-06
+SAVED b 92 step 498 seconds inc wait 43.6 waited 0.0 switch 0.26
+ROUND c 92 informative groups 56 lr 2.8e-06
+SAVED c 92 step 490 seconds inc wait 35.0 waited 0.0 switch 0.26
+ROUND a 93 informative groups 60 lr 2.8e-06
+SAVED a 93 step 495 seconds inc wait 48.6 waited 0.0 switch 0.26
+ROUND b 93 informative groups 62 lr 2.8e-06
+SAVED b 93 step 504 seconds inc wait 50.7 waited 1.0 switch 0.26
+ROUND c 93 informative groups 50 lr 2.8e-06
+SAVED c 93 step 495 seconds inc wait 32.1 waited 0.0 switch 0.26
+ROUND a 94 informative groups 57 lr 2.8e-06
+SAVED a 94 step 500 seconds inc wait 72.6 waited 24.0 switch 0.26
+ROUND b 94 informative groups 61 lr 2.8e-06
+SAVED b 94 step 510 seconds inc wait 52.7 waited 0.0 switch 0.26
+ROUND c 94 informative groups 47 lr 2.8e-06
+SAVED c 94 step 499 seconds inc wait 31.9 waited 0.0 switch 0.26
+ROUND a 95 informative groups 47 lr 2.8e-06
+SAVED a 95 step 504 seconds inc wait 37.6 waited 0.0 switch 0.26
+ROUND b 95 informative groups 66 lr 2.8e-06
+SAVED b 95 step 516 seconds inc wait 69.6 waited 21.0 switch 0.26
+ROUND c 95 informative groups 51 lr 2.8e-06
+SAVED c 95 step 504 seconds inc wait 32.7 waited 0.0 switch 0.26
+ROUND a 96 informative groups 47 lr 2.8e-06
+SAVED a 96 step 508 seconds inc wait 59.9 waited 19.0 switch 0.26
+ROUND b 96 informative groups 66 lr 2.8e-06
+SAVED b 96 step 522 seconds inc wait 93.2 waited 35.0 switch 0.26
+ROUND c 96 informative groups 50 lr 2.8e-06
+SAVED c 96 step 509 seconds inc wait 36.5 waited 0.0 switch 0.26
+ROUND a 97 informative groups 52 lr 2.8e-06
+SAVED a 97 step 513 seconds inc wait 40.1 waited 0.0 switch 0.26
+ROUND b 97 informative groups 53 lr 2.8e-06
+SAVED b 97 step 527 seconds inc wait 41.3 waited 0.0 switch 0.26
+ROUND c 97 informative groups 52 lr 2.8e-06
+SAVED c 97 step 514 seconds inc wait 35.9 waited 0.0 switch 0.26
+ROUND a 98 informative groups 49 lr 2.8e-06
+SAVED a 98 step 518 seconds inc wait 44.5 waited 10.0 switch 0.26
+ROUND b 98 informative groups 60 lr 2.8e-06
+SAVED b 98 step 532 seconds inc wait 77.6 waited 33.0 switch 0.26
+ROUND c 98 informative groups 52 lr 2.8e-06
+SAVED c 98 step 519 seconds inc wait 37.3 waited 0.0 switch 0.26
+ROUND a 99 informative groups 55 lr 2.8e-06
+SAVED a 99 step 523 seconds inc wait 243.7 waited 200.1 switch 0.26
+ROUND b 99 informative groups 57 lr 2.8e-06
+SAVED b 99 step 537 seconds inc wait 41.0 waited 0.0 switch 0.26
+ROUND c 99 informative groups 54 lr 2.8e-06
+SAVED c 99 step 524 seconds inc wait 43.3 waited 0.0 switch 0.26
+ROUND a 100 informative groups 46 lr 2.8e-06
+SAVED a 100 step 527 seconds inc wait 35.5 waited 0.0 switch 0.26
+ROUND b 100 informative groups 60 lr 2.8e-06
+SAVED b 100 step 542 seconds inc wait 142.0 waited 91.0 switch 0.27
+ROUND c 100 informative groups 57 lr 2.8e-06
+SAVED c 100 step 529 seconds inc wait 42.1 waited 0.0 switch 0.26
+ROUND a 101 informative groups 48 lr 2.8e-06
+SAVED a 101 step 531 seconds inc wait 35.1 waited 0.0 switch 0.26
+ROUND b 101 informative groups 56 lr 2.8e-06
+SAVED b 101 step 547 seconds inc wait 41.6 waited 0.0 switch 0.26
+ROUND c 101 informative groups 58 lr 2.8e-06
+SAVED c 101 step 534 seconds inc wait 141.1 waited 96.0 switch 0.26
+ROUND a 102 informative groups 49 lr 2.8e-06
+SAVED a 102 step 536 seconds inc wait 37.0 waited 0.0 switch 0.26
+ROUND b 102 informative groups 56 lr 2.8e-06
+SAVED b 102 step 552 seconds inc wait 39.4 waited 0.0 switch 0.26
+ROUND c 102 informative groups 55 lr 2.8e-06
+SAVED c 102 step 539 seconds inc wait 41.1 waited 0.0 switch 0.26
+ROUND a 103 informative groups 36 lr 2.8e-06
+SAVED a 103 step 539 seconds inc wait 66.9 waited 39.0 switch 0.26
+ROUND b 103 informative groups 66 lr 2.8e-06
+SAVED b 103 step 558 seconds inc wait 144.9 waited 91.0 switch 0.26
+ROUND c 103 informative groups 48 lr 2.8e-06
+SAVED c 103 step 543 seconds inc wait 42.2 waited 0.0 switch 0.26
+ROUND a 104 informative groups 47 lr 2.8e-06
+SAVED a 104 step 543 seconds inc wait 37.3 waited 0.0 switch 0.26
+ROUND b 104 informative groups 52 lr 2.8e-06
+SAVED b 104 step 563 seconds inc wait 38.2 waited 0.0 switch 0.26
+ROUND c 104 informative groups 61 lr 2.8e-06
+SAVED c 104 step 549 seconds inc wait 67.7 waited 15.0 switch 0.26
+ROUND a 105 informative groups 41 lr 2.8e-06
+SAVED a 105 step 547 seconds inc wait 33.6 waited 0.0 switch 0.26
+ROUND b 105 informative groups 53 lr 2.8e-06
+SAVED b 105 step 568 seconds inc wait 42.5 waited 0.0 switch 0.26
+ROUND c 105 informative groups 50 lr 2.8e-06
+SAVED c 105 step 554 seconds inc wait 44.8 waited 0.0 switch 0.26
+ROUND a 106 informative groups 52 lr 2.8e-06
+SAVED a 106 step 552 seconds inc wait 40.5 waited 0.0 switch 0.26
+ROUND b 106 informative groups 55 lr 2.8e-06
+SAVED b 106 step 573 seconds inc wait 37.3 waited 0.0 switch 0.26
+ROUND c 106 informative groups 54 lr 2.8e-06
+SAVED c 106 step 559 seconds inc wait 107.6 waited 59.0 switch 0.26
+ROUND a 107 informative groups 49 lr 2.8e-06
+SAVED a 107 step 557 seconds inc wait 42.2 waited 0.0 switch 0.26
+ROUND b 107 informative groups 57 lr 2.8e-06
+SAVED b 107 step 578 seconds inc wait 34.9 waited 0.0 switch 0.26
+ROUND c 107 informative groups 61 lr 2.8e-06
+SAVED c 107 step 565 seconds inc wait 108.6 waited 41.0 switch 0.26
+ROUND a 108 informative groups 58 lr 2.8e-06
+SAVED a 108 step 562 seconds inc wait 41.2 waited 0.0 switch 0.26
+ROUND b 108 informative groups 52 lr 2.8e-06
+SAVED b 108 step 583 seconds inc wait 38.2 waited 0.0 switch 0.26
+ROUND c 108 informative groups 57 lr 2.8e-06
+SAVED c 108 step 570 seconds inc wait 72.6 waited 20.0 switch 0.26
+ROUND a 109 informative groups 56 lr 2.8e-06
+SAVED a 109 step 567 seconds inc wait 41.8 waited 0.0 switch 0.26
+ROUND b 109 informative groups 53 lr 2.8e-06
+SAVED b 109 step 588 seconds inc wait 32.7 waited 0.0 switch 0.26
+ROUND c 109 informative groups 64 lr 2.8e-06
+SAVED c 109 step 576 seconds inc wait 172.5 waited 103.0 switch 0.26
+ROUND a 110 informative groups 58 lr 2.8e-06
+SAVED a 110 step 572 seconds inc wait 39.5 waited 0.0 switch 0.26
+ROUND b 110 informative groups 59 lr 2.8e-06
+SAVED b 110 step 593 seconds inc wait 41.5 waited 0.0 switch 0.26
+ROUND c 110 informative groups 59 lr 2.8e-06
+SAVED c 110 step 581 seconds inc wait 66.0 waited 5.0 switch 0.26
+ROUND a 111 informative groups 49 lr 2.8e-06
+SAVED a 111 step 577 seconds inc wait 38.9 waited 0.0 switch 0.26
+ROUND b 111 informative groups 53 lr 2.8e-06
+SAVED b 111 step 598 seconds inc wait 35.5 waited 0.0 switch 0.26
+ROUND c 111 informative groups 63 lr 2.8e-06
+SAVED c 111 step 587 seconds inc wait 75.7 waited 12.0 switch 0.26
+ROUND a 112 informative groups 45 lr 2.8e-06
+SAVED a 112 step 581 seconds inc wait 39.5 waited 0.0 switch 0.26
+ROUND b 112 informative groups 54 lr 2.8e-06
+SAVED b 112 step 603 seconds inc wait 38.0 waited 0.0 switch 0.26
+ROUND c 112 informative groups 63 lr 2.8e-06
+SAVED c 112 step 593 seconds inc wait 68.8 waited 2.0 switch 0.26
+ROUND a 113 informative groups 56 lr 2.8e-06
+SAVED a 113 step 586 seconds inc wait 39.9 waited 0.0 switch 0.26
+ROUND b 113 informative groups 50 lr 2.8e-06
+SAVED b 113 step 608 seconds inc wait 37.8 waited 0.0 switch 0.26
+ROUND c 113 informative groups 59 lr 2.8e-06
+SAVED c 113 step 598 seconds inc wait 92.0 waited 30.0 switch 0.26
+ROUND a 114 informative groups 47 lr 2.8e-06
+SAVED a 114 step 590 seconds inc wait 37.3 waited 0.0 switch 0.26
+ROUND b 114 informative groups 57 lr 2.8e-06
+SAVED b 114 step 613 seconds inc wait 32.1 waited 0.0 switch 0.26
+ROUND c 114 informative groups 56 lr 2.8e-06
+SAVED c 114 step 603 seconds inc wait 71.0 waited 20.0 switch 0.26
+ROUND a 115 informative groups 51 lr 2.8e-06
+SAVED a 115 step 595 seconds inc wait 36.8 waited 0.0 switch 0.26
+ROUND b 115 informative groups 58 lr 2.8e-06
+SAVED b 115 step 618 seconds inc wait 35.8 waited 0.0 switch 0.26
+ROUND c 115 informative groups 57 lr 2.8e-06
+SAVED c 115 step 608 seconds inc wait 108.6 waited 54.0 switch 0.26
+ROUND a 116 informative groups 56 lr 2.8e-06
+SAVED a 116 step 600 seconds inc wait 42.7 waited 0.0 switch 0.26
+ROUND b 116 informative groups 45 lr 2.8e-06
+SAVED b 116 step 622 seconds inc wait 31.6 waited 0.0 switch 0.26
+ROUND c 116 informative groups 59 lr 2.8e-06
+SAVED c 116 step 613 seconds inc wait 83.2 waited 24.0 switch 0.26
+ROUND a 117 informative groups 57 lr 2.8e-06
+SAVED a 117 step 605 seconds inc wait 48.6 waited 0.0 switch 0.26
+ROUND b 117 informative groups 54 lr 2.8e-06
+SAVED b 117 step 627 seconds inc wait 35.9 waited 0.0 switch 0.26
+ROUND c 117 informative groups 52 lr 2.8e-06
+SAVED c 117 step 618 seconds inc wait 100.2 waited 47.0 switch 0.26
+ROUND a 118 informative groups 56 lr 2.8e-06
+SAVED a 118 step 610 seconds inc wait 47.3 waited 0.0 switch 0.26
+ROUND b 118 informative groups 54 lr 2.8e-06
+SAVED b 118 step 632 seconds inc wait 36.2 waited 0.0 switch 0.26
+ROUND c 118 informative groups 59 lr 2.8e-06
+SAVED c 118 step 623 seconds inc wait 82.2 waited 25.0 switch 0.26
+ROUND a 119 informative groups 61 lr 2.8e-06
+SAVED a 119 step 616 seconds inc wait 52.5 waited 0.0 switch 0.26
+ROUND b 119 informative groups 51 lr 2.8e-06
+SAVED b 119 step 637 seconds inc wait 40.7 waited 0.0 switch 0.26
+ROUND c 119 informative groups 51 lr 2.8e-06
+SAVED c 119 step 628 seconds inc wait 73.2 waited 24.0 switch 0.26
+ROUND a 120 informative groups 56 lr 2.8e-06
+SAVED a 120 step 621 seconds inc wait 52.7 waited 0.0 switch 0.26
+ROUND b 120 informative groups 55 lr 2.8e-06
+SAVED b 120 step 642 seconds inc wait 46.6 waited 0.0 switch 0.26
+ROUND c 120 informative groups 57 lr 2.8e-06
+SAVED c 120 step 633 seconds inc wait 132.0 waited 66.0 switch 0.26
+ROUND a 121 informative groups 56 lr 2.8e-06
+SAVED a 121 step 626 seconds inc wait 49.8 waited 0.0 switch 0.26
+ROUND b 121 informative groups 54 lr 2.8e-06
+SAVED b 121 step 647 seconds inc wait 41.8 waited 0.0 switch 0.26
+ROUND c 121 informative groups 53 lr 2.8e-06
+SAVED c 121 step 638 seconds inc wait 54.5 waited 0.0 switch 0.26
+ROUND a 122 informative groups 52 lr 2.8e-06
+SAVED a 122 step 631 seconds inc wait 54.6 waited 0.0 switch 0.26
+ROUND b 122 informative groups 58 lr 2.8e-06
+SAVED b 122 step 652 seconds inc wait 85.1 waited 40.0 switch 0.26
+ROUND c 122 informative groups 62 lr 2.8e-06
+SAVED c 122 step 644 seconds inc wait 122.1 waited 64.0 switch 0.26
+ROUND a 123 informative groups 62 lr 2.8e-06
+SAVED a 123 step 637 seconds inc wait 118.0 waited 53.0 switch 0.26
+ROUND b 123 informative groups 60 lr 2.8e-06
+SAVED b 123 step 657 seconds inc wait 57.2 waited 0.0 switch 0.26
+ROUND c 123 informative groups 51 lr 2.8e-06
+SAVED c 123 step 649 seconds inc wait 49.1 waited 0.0 switch 0.26
+ROUND a 124 informative groups 56 lr 2.8e-06
+SAVED a 124 step 642 seconds inc wait 58.5 waited 0.0 switch 0.26
+ROUND b 124 informative groups 69 lr 2.8e-06
+SAVED b 124 step 663 seconds inc wait 97.2 waited 32.0 switch 0.26
+ROUND c 124 informative groups 64 lr 2.8e-06
+SAVED c 124 step 655 seconds inc wait 61.6 waited 0.0 switch 0.26
+ROUND a 125 informative groups 51 lr 2.8e-06
+SAVED a 125 step 647 seconds inc wait 51.8 waited 0.0 switch 0.26
+ROUND b 125 informative groups 60 lr 2.8e-06
+SAVED b 125 step 668 seconds inc wait 54.3 waited 0.0 switch 0.26
+ROUND c 125 informative groups 58 lr 2.8e-06
+SAVED c 125 step 660 seconds inc wait 64.4 waited 9.0 switch 0.26
+ROUND a 126 informative groups 59 lr 2.8e-06
+SAVED a 126 step 652 seconds inc wait 215.5 waited 147.1 switch 0.26
+ROUND b 126 informative groups 62 lr 2.8e-06
+SAVED b 126 step 674 seconds inc wait 56.9 waited 0.0 switch 0.26
+ROUND c 126 informative groups 62 lr 2.8e-06
+SAVED c 126 step 666 seconds inc wait 53.9 waited 0.0 switch 0.26
+ROUND a 127 informative groups 58 lr 2.8e-06
+SAVED a 127 step 657 seconds inc wait 63.7 waited 0.0 switch 0.26
+ROUND b 127 informative groups 55 lr 2.8e-06
+SAVED b 127 step 679 seconds inc wait 54.2 waited 0.0 switch 0.26
+ROUND c 127 informative groups 50 lr 2.8e-06
+SAVED c 127 step 671 seconds inc wait 45.6 waited 0.0 switch 0.26
+ROUND a 128 informative groups 60 lr 2.8e-06
+SAVED a 128 step 662 seconds inc wait 62.8 waited 0.0 switch 0.26
+ROUND b 128 informative groups 55 lr 2.8e-06
+SAVED b 128 step 684 seconds inc wait 54.0 waited 0.0 switch 0.26
+ROUND c 128 informative groups 58 lr 2.8e-06
+SAVED c 128 step 676 seconds inc wait 53.9 waited 0.0 switch 0.26
+ROUND a 129 informative groups 68 lr 2e-06
+SAVED a 129 step 668 seconds inc wait 102.4 waited 32.0 switch 0.26
+ROUND b 129 informative groups 66 lr 2e-06
+SAVED b 129 step 690 seconds inc wait 54.7 waited 0.0 switch 0.26
+ROUND c 129 informative groups 67 lr 2e-06
+SAVED c 129 step 682 seconds inc wait 60.1 waited 0.0 switch 0.26
+ROUND a 130 informative groups 66 lr 2e-06
+SAVED a 130 step 674 seconds inc wait 70.6 waited 5.0 switch 0.26
+ROUND b 130 informative groups 60 lr 2e-06
+SAVED b 130 step 695 seconds inc wait 56.2 waited 0.0 switch 0.26
+ROUND c 130 informative groups 65 lr 2e-06
+SAVED c 130 step 688 seconds inc wait 99.2 waited 38.1 switch 0.26
+ROUND a 131 informative groups 55 lr 2e-06
+SAVED a 131 step 679 seconds inc wait 73.2 waited 15.0 switch 0.26
+ROUND b 131 informative groups 54 lr 2e-06
+SAVED b 131 step 700 seconds inc wait 55.2 waited 0.0 switch 0.26
+ROUND c 131 informative groups 53 lr 2e-06
+SAVED c 131 step 693 seconds inc wait 51.6 waited 0.0 switch 0.26
+ROUND a 132 informative groups 66 lr 2e-06
+SAVED a 132 step 685 seconds inc wait 63.4 waited 0.0 switch 0.26
+ROUND b 132 informative groups 54 lr 2e-06
+SAVED b 132 step 705 seconds inc wait 44.4 waited 0.0 switch 0.26
+ROUND c 132 informative groups 53 lr 2e-06
+SAVED c 132 step 698 seconds inc wait 51.3 waited 7.0 switch 0.26
+Replica a finished after round 132
+Replica b finished after round 132
+Replica c finished after round 132
+[W1127 10:27:53.278737944 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[W1127 10:27:54.584039559 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[W1127 10:27:54.608169538 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[W1127 10:27:59.729675599 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())

@@ -1,0 +1,20 @@
+"""Start a subsequent sequential queue only after all prerequisite launcher jobs close successfully."""
+import json,sys,subprocess,time
+from pathlib import Path
+from ladder import jobs
+before,after=sys.argv[1:]
+required=set()
+for k,design,f in jobs(before):
+    s=f"w{k:02d}_{design.replace('.','p')}"
+    if 'tag' in f:s+='_'+f['tag']
+    if f.get('starter'):s+='_starter'
+    required.add(s)
+while True:
+    rows=[json.loads(l) for l in Path('/var/log/rsi/launcher/runs.jsonl').read_text().splitlines()]
+    ends={r['name']:r for r in rows if r['event']=='end'}
+    bad=required.intersection(n for n,r in ends.items() if r['status']!='ok')
+    if bad:raise SystemExit(f'prerequisite failed: {bad}')
+    if not required-ends.keys():break
+    time.sleep(3)
+from ladder import run
+run(after)

@@ -1,0 +1,1 @@
+date -u; tail -n 4 /tmp/lab/logs/probe | cut -c1-230; head -4 /tmp/lab/logs/psauth; tail -n 3 /tmp/lab/logs/pack | cut -c1-185; ls /tmp/lab/qa | wc -l; tail -n 4 /var/log/rsi/vllm_v4flash_8002.log | cut -c1-190; ls /tmp/lab/cand | wc -l; tail -n 2 /tmp/lab/logs/curate; cat /tmp/lab/err/diagonal-stripe-matrix.txt | tail -8

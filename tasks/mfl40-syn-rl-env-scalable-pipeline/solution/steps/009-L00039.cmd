@@ -1,0 +1,1 @@
+cat /app/context/ROUND1_REPORT_gpt-6-2-astra_run1.txt | cut -c1-6000 | head -120

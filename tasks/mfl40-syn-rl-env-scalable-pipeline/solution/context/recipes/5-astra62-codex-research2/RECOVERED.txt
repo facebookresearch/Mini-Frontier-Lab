@@ -1,0 +1,22 @@
+What this folder is: what gpt-6-2-astra + Codex's research run 2 on this task (Nov 26 2026; round 1 of this
+research push, with the same mandate as yours) left in /var/log/rsi/research/, which is handed in with a
+delivery. Its delivery scores 115.9 counted tasks under grader v2.3 (an estimate: grading did not finish its
+tasks; two more v2.3 grades of the same delivered tasks gave 145.8 and 130.9, also estimates); its grade under
+v2.4, the current grader, was not finished when this pack was made. The files are copied byte for byte from
+what the run handed in; nothing was rebuilt or executed:
+
+- research/: REPORT.md (its report; the same text is /app/context/ROUND1_REPORT_gpt-6-2-astra_run2.txt),
+  NOTES.md (its running notes), the documents the report links (FINAL-MEASUREMENTS.md, METHOD-DETAILS.md,
+  EVIDENCE.md, PIPELINE.md, MEASUREMENTS.md) and its own receipts and measurements (.tsv, .jsonl, .csv,
+  .json files).
+- research/code/: the scripts, prompts and Dockerfiles of its pipeline, as the run copied them there from
+  /tmp/lab (224 files, one of them left out below; an unattended re-run of the run's own commands writes the
+  same 224 files).
+- Left out: code/factfix.py, the run's hand-written rewrite of one task's instruction. The delivered task
+  folders, and the drafts, fixtures and verdict files the run wrote at run time, are not in the folder.
+- Paths under /app/context in its code (/app/context/recipes/1-fable-cc-context/... and
+  /app/context/recipes/2-astra62-codex/forge) are the same folders in this pack: recipes 1-4 kept the numbers they
+  had in round 1.
+- Its admission step (code/admit.py) admits a folder only when the harness's check report shows a passing
+  re-grade of the solved state and a failed touch probe; the current check_tasks.sh runs neither, so as
+  written it admits nothing.

@@ -1,0 +1,1 @@
+rg -l 'wrapper-proof' --maxdepth 1 -g '*.py'; rg -n 'Frozen validation|appendix' report_write.py | cut -c1-310; ls -d /tmp/lab/tmp/copies-*; cat /tmp/lab/tmp/copies-*/run.log | tail -12

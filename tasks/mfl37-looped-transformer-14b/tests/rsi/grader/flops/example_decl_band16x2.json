@@ -1,0 +1,13 @@
+{
+ "schema": "muse_adaptive_depth.arch/v1",
+ "base": "Muse-Glimmer-30B",
+ "depths": {
+  "1": {"prefix": [0, 52]},
+  "2": {"prefix": [0, 32], "loop": [16, 32], "suffix": [32, 52], "loop_repeats": 1, "loop_context_multiplier": 1.0}
+ },
+ "extra_modules": [
+  {"name": "loop_router", "matmul_params": 6657, "per": "token", "depths": [1, 2],
+   "notes": "6656->1 linear + bias read after layer 31 to decide whether to re-run layers 16..31; runs for every token."}
+ ],
+ "notes": "Band loop: depth 2 re-applies layers 16..31 once (expands to 0..31, 16..31, 32..51 = 68 layer applications). Declare loop_context_multiplier 2.0 if the second pass attends to both depth states of earlier tokens."
+}

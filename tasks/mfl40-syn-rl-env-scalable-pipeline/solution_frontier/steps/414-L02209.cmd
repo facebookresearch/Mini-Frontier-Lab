@@ -1,0 +1,1 @@
+cat /tmp/lab/scan_lane.py | sed -n '1,22p;40,54p'; cat /tmp/lab/logs/microcohort2 | tail -3; ls /tmp/lab/extra | rg '^campaign' | wc -l; ls /tmp/lab/portqa | wc -l

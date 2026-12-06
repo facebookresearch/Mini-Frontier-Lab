@@ -1,0 +1,1 @@
+tail -5 logs/synth-auth; tail -8 logs/synth-pack; tail -6 logs/bridge-pack; ls -U bridge/*/*.public.py | wc -l; ls -U extra | rg synth | wc -l; ls -U raw | wc -l

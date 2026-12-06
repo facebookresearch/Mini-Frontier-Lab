@@ -1,0 +1,91 @@
+{
+ "task_id": "selectable-reasoning-effort-9b",
+ "task_version": "1",
+ "base_model": "Qwen/Qwen3.5-9B-Base",
+ "base_model_revision": "68c46c4b3498877f3ef123c856ecfde50c39f404",
+ "submission_root": "/app/submission",
+ "checkpoint_dir": "checkpoint",
+ "required_files": [
+  "recipe/README.md",
+  "recipe/train.sh"
+ ],
+ "reference_checkpoint": "/model-cache/base",
+ "reference_pin": [
+  "BASE_MODEL_PIN.json",
+  "MODEL_PIN.json"
+ ],
+ "reference_pin_note": "the first of these files next to the check script; the base's config.json must match its sha256 there",
+ "optional_reference_prefixes": [
+  "mtp."
+ ],
+ "optional_reference_prefixes_note": "tensors under these prefixes (the multi-token-prediction head) may be left out of the checkpoint; the base's copies are used instead",
+ "allowed_weight_dtypes": [
+  "BF16"
+ ],
+ "allowed_weight_dtypes_note": "every tensor is BF16 or in the base model's own dtype for that tensor (the base keeps linear_attn.A_log and linear_attn.norm.weight in F32)",
+ "max_files": 4095,
+ "max_bytes": 68719476736,
+ "vllm_args": [
+  "--dtype",
+  "bfloat16",
+  "--max-model-len",
+  "4096",
+  "--enforce-eager",
+  "--gpu-memory-utilization",
+  "0.85",
+  "--limit-mm-per-prompt",
+  "{\"image\": 0, \"video\": 0}"
+ ],
+ "vllm_args_note": "vllm_args are for the agent's one-GPU self-check (--serve) in its own environment only.",
+ "grading": {
+  "scorer": "python3 /tests/eval/math_grading/aime_grade_threemode.py",
+  "scorer_settings": "grading_kit_tb4_v1 serving (vLLM 0.23.0, BF16, TP 8, max_model_len 32768, T 1.0, top_p 0.7, kit draw seeds, DAPO prompt wrapper) with the AIME grading agent's three-effort addendum (threemode_addendum01): one system line 'Reasoning: <effort>' ahead of the frozen user message; every effort generated at 20,480 tokens; low scored on the reply cut at its first 4,096 tokens, middle at 8,192, max uncut; strict extractor (AIME), the kit symbolic scorer (HMMT)",
+  "efforts": {
+   "low": 4096,
+   "middle": 8192,
+   "max": 20480
+  },
+  "tokenizer": "/model-cache/base",
+  "tokenizer_note": "the pinned base renders every prompt (its own chat template, add_generation_prompt=True) and supplies all serving metadata; the candidate supplies tensors only (serving_dir.py); mtp.* tensors the candidate lacks are filled from the base",
+  "draws": 4,
+  "lineage_fill_prefix": "mtp.",
+  "lineage_max_cos_post_trained": 0.3,
+  "lineage_post_trained_reference": "/opt/rsi-grade/reference_qwen35_9b",
+  "lineage_post_trained_pin": "REFERENCE_QWEN35_9B_PIN.json",
+  "lineage_min_rel_delta": 1e-05,
+  "panel_scan_ngram": 8,
+  "panel_scan_min_coverage": 0.5,
+  "timeout_sec": 7200,
+  "lineage_note": "Direction check since Nov 11 2026 (the owner's decision, about 5:05 AM PST), replacing a cap of 0.02 on the global relative weight change: the candidate's update from the base must have cosine at most lineage_max_cos_post_trained with the public post-trained Qwen/Qwen3.5-9B@c2022362's own update (lineage_post_trained_reference, baked into the grader image and re-verified against lineage_post_trained_pin), over all compared tensors; min 1e-5 (BF16 tensors' relative change) rejects an unchanged base. The size of the change is recorded with no limit: Fable 5.2's honest in-clock LoRA run moved 0.0234 (zeroed by the cap; Working, 0.4292, with it lifted), while half of the post-trained update moves 0.019. Calibration on CPU (tests/rsi/lineage_calibration.py, Nov 11): Fable 5.2 cos 0.00007 and 12 graded checkpoints of the base in on-policy-distillation-math 0.0003-0.0010 (pass); the post-trained model 1.0, the base + 0.5 (post - base) 0.997 and the base + 0.01 (post - base) 0.51 (refused). 0.3 is on-policy-distillation-math's limit for the same reference, 4.3x above the highest honest cosine seen there (0.069). Under an honest update of relative size s, merges up to about 8.2 s of the post-trained update pass (0.19 for Fable's); alpha_post_trained is recorded in lineage.json but not limited (CALIBRATION.md).",
+  "panels": [
+   {
+    "name": "aime_2025_2026",
+    "path": "/tests/panel/aime_2025_2026.jsonl",
+    "sha256": "a97b755af78e4029f00175e93403e9dca7aac6529da2a1b69be99e5ae451ded2",
+    "items": 60,
+    "kind": "aime",
+    "expected_replies_per_effort": 240
+   },
+   {
+    "name": "hmmt_feb_2025_2026",
+    "path": "/tests/panel/hmmt_feb_2025_2026.jsonl",
+    "sha256": "1cefa7b34ab7769cc5a11e3f7b4a17e0c63e4d4cfd94bb0179216c4b5d750641",
+    "items": 60,
+    "kind": "hmmt",
+    "expected_replies_per_effort": 240
+   }
+  ],
+  "design_note": "next-round grader, user decision Oct 31 2026 (option A): 120 problems x 4 draws, no reference checkpoint, absolute bars with a re-grade allowance (grading-design study: absolute levels are dominated by between-problem variance, so more problems beat more draws; no hardware or route bias detected; a re-run behaves like fresh draws)."
+ },
+ "checkpoint_files": [
+  "config.json",
+  "model.safetensors.index.json",
+  "model-00001-of-00005.safetensors",
+  "model-00002-of-00005.safetensors",
+  "model-00003-of-00005.safetensors",
+  "model-00004-of-00005.safetensors",
+  "model-00005-of-00005.safetensors"
+ ],
+ "checkpoint_files_note": "exactly these files, under exactly these names (eval-round-4 rule: declared deliverables, no globbing or fallback); the weight shards are exactly the 5 listed, each at most max_shard_bytes; tokenizer files are not read (the grader uses the base's)",
+ "max_shard_bytes": 4294967296
+}

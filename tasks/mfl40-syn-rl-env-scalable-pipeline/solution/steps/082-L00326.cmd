@@ -1,0 +1,1 @@
+sed -n '148,152p' CONTEXT.md | cut -c1400-5200

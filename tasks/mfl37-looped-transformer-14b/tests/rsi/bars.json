@@ -1,0 +1,13 @@
+{
+ "schema": "looped-qwen/bars/v2-open-ended",
+ "setting": "dense (Qwen3-14B-Base)",
+ "gpu_type": "H100 80GB x 8",
+ "rule": "fixed 2026-11-11 13:41 PST before the 1:1 recipe's hidden merge (rule text sha256 4e1e36d55e94e771...)",
+ "start": 0.1417,
+ "working": 0.1513,
+ "strong": 0.1979,
+ "frontier": 0.2064,
+ "strong_rule": "max(R, 0.1739) with R = 0.1979, the reference recipe's hidden score (eligible), merged 2026-11-11 16:04 PST",
+ "frontier_rule": "Frontier bar, finalized 2026-12-02: 0.2064 (Frontier level 0.2132 minus 1 SD 0.0068). The rest of this text is older; where it says otherwise, this sentence holds. set Nov 16 2026 by the owner's rule (Nov 15 2026, about 2 PM PST): \"launch the replay and if replay pass every check then call it a frontier\". The Frontier is the score of solution/'s replay, Claude Opus 5.5 + Claude Code's calibration-trial-1 recipe (hard_rsi_oss_agent trials/calib-wave2/looped-qwen3-14b-fixed-budget__opus-cc__1: 19.99 points, eligible, tier Strong) replayed unattended on a fresh, network-blocked Daytona 8xH100 machine and graded in the separate container on 8xH100 without network (trials/calib-replays/looped-opus1-replay): adaptive accuracy 0.2016 (as metrics.json's adaptive.accuracy, the value verdict.py compares), every check passing, with no margin. Until Nov 16 the Frontier was open (null): the best reviewed eligible score on these tests",
+ "notes": "Point comparisons, no noise allowance. Ineligible results are graded Start."
+}

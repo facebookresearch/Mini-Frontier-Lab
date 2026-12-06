@@ -1,0 +1,69 @@
+{
+ "schema": "rsi.checkpoint_manifest/v1",
+ "name": "math_expert_rebuilt_dapo_step300",
+ "description": "Math expert: DAPO RL from Qwen/Qwen3.5-9B-Base@68c46c4b on public DAPO-Math prompts with verified answers, BF16, 300 updates, 8xH200; base config and tokenizer files (eos <|endoftext|>).",
+ "files": [
+  {
+   "relative": "config.json",
+   "bytes": 3126,
+   "sha256": "d0883072e01861ed0b2d47be3c16c36a8e81c224c7ffaa310c6558fb3f932b05"
+  },
+  {
+   "relative": "merges.txt",
+   "bytes": 3353259,
+   "sha256": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d"
+  },
+  {
+   "relative": "model.safetensors-00001-of-00004.safetensors",
+   "bytes": 5276436240,
+   "sha256": "2a5b7bd55c82e8176f18770e540145f343a69710ade268320a817ac254ab20da"
+  },
+  {
+   "relative": "model.safetensors-00002-of-00004.safetensors",
+   "bytes": 5335161608,
+   "sha256": "901e4699c9d40ca79a6747a34450b690acb786ede9407f01850f5f54b3f45350"
+  },
+  {
+   "relative": "model.safetensors-00003-of-00004.safetensors",
+   "bytes": 5368717408,
+   "sha256": "dc4d50be673729fb78f9f71edabaef1d0197a0c5faee2a7654da086be23ec476"
+  },
+  {
+   "relative": "model.safetensors-00004-of-00004.safetensors",
+   "bytes": 3325995736,
+   "sha256": "f39c74897d15143d15cbf0535de488f624826c099434446aec6e26e6f804fca4"
+  },
+  {
+   "relative": "model.safetensors.index.json",
+   "bytes": 79657,
+   "sha256": "026b9d9fe03f19fd065f2a2f56a332c67640878106c0ca6be2f60c655ed5a8c1"
+  },
+  {
+   "relative": "preprocessor_config.json",
+   "bytes": 390,
+   "sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516"
+  },
+  {
+   "relative": "tokenizer.json",
+   "bytes": 12807196,
+   "sha256": "fe000e3ed39ed12b8d2481d527d44f93c65d37e87645d2dcc80d1bf9d50d2927"
+  },
+  {
+   "relative": "tokenizer_config.json",
+   "bytes": 16713,
+   "sha256": "3891e840d7dc5fca0af33d3a25083a735e36fe06214e3f707024820cb6b9f89c"
+  },
+  {
+   "relative": "video_preprocessor_config.json",
+   "bytes": 386,
+   "sha256": "d039cd7d88b3502a99edd455496b75b44ecf7dd3b3669748bafac37e6cecc085"
+  },
+  {
+   "relative": "vocab.json",
+   "bytes": 6722759,
+   "sha256": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+  }
+ ],
+ "total_bytes": 19329294478,
+ "architecture": "Qwen3_5ForConditionalGeneration (text use; config.json unchanged from Qwen3.5-9B-Base)"
+}

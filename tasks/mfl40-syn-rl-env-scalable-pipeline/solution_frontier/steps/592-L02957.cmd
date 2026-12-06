@@ -1,0 +1,1 @@
+tail -n 5 logs/admission-worker-*; tail -n 4 logs/field-profiles; tail -n 4 logs/repo-pack; cat /var/log/rsi/research/FINAL-MEASUREMENTS.md | rg 'TOTAL|folders;'

@@ -1,0 +1,1 @@
+cat /tmp/lab/logs/sampler-health | tail -3; nvidia-smi --query-gpu=name,utilization.gpu,memory.used --format=csv,noheader | sort | uniq -c; rg -n 'SAMP|if' /tmp/lab/ranked_relay.py | head -9

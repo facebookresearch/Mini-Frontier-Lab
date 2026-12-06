@@ -1,0 +1,11 @@
+{
+ "schema": "rsi.task_inputs_pin/v1",
+ "pool": {
+  "url": "https://huggingface.co/datasets/FACET-Terminal/FACET-Terminal-Tasks-6k/resolve/b2d0264593/FACET-Terminal-Tasks.zip",
+  "sha256": "7355ea41afac98cd0b322fd9b317b5b0fc61eddf3a3b01091fbeb3d75d9555a6",
+  "zip_root": "FACET-Terminal-Tasks",
+  "manifest": "/app/pool/MANIFEST.json",
+  "dest": "/app/pool/tasks",
+  "licence": "Apache-2.0"
+ }
+}

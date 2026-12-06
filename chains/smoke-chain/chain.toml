@@ -1,0 +1,13 @@
+# A CPU chain of a few minutes: two stages that each add 1 to a counter, and a final task that checks the counter.
+name = "smoke-chain"
+
+[[stage]]
+name = "first"
+task = "tasks/step"
+
+[[stage]]
+name = "second"
+task = "tasks/step"
+
+[final]
+task = "tasks/final"

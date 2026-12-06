@@ -1,0 +1,1006 @@
+== rollout-p0.log
+ENGINE_LAYOUT {"tp": 1, "devices": "0", "model": "/app/work/fp8-experts", "max_num_seqs": 512, "batch_rng": true, "seed": 740, "max_model_len": 24576, "moe_configs": "/app/work/recipe/moe-configs"}
+GENERATE rl-0002-a weights /app/work/run-a/states/actor-0000.safetensors policy temperature 1.0
+RESULT rl-0002-a 88.69 s
+GENERATE rl-0003-a weights /app/work/run-a/states/actor-0000.safetensors policy temperature 1.0
+RESULT rl-0003-a 76.42 s
+GENERATE rl-0005-a weights /app/work/run-a/states/actor-0002.safetensors policy temperature 1.0
+RESULT rl-0005-a 80.62 s
+GENERATE rl-0006-b weights /app/work/run-b/states/actor-0003.safetensors policy temperature 1.0
+RESULT rl-0006-b 83.41 s
+GENERATE rl-0007-b weights /app/work/run-b/states/actor-0004.safetensors policy temperature 1.0
+RESULT rl-0007-b 78.32 s
+GENERATE rl-0009-a weights /app/work/run-a/states/actor-0006.safetensors policy temperature 1.0
+RESULT rl-0009-a 78.4 s
+GENERATE rl-0010-b weights /app/work/run-b/states/actor-0007.safetensors policy temperature 1.0
+RESULT rl-0010-b 81.9 s
+GENERATE rl-0012-a weights /app/work/run-a/states/actor-0009.safetensors policy temperature 1.0
+RESULT rl-0012-a 73.44 s
+GENERATE rl-0013-b weights /app/work/run-b/states/actor-0010.safetensors policy temperature 1.0
+RESULT rl-0013-b 92.09 s
+GENERATE rl-0014-c weights /app/work/run-c/states/actor-0011.safetensors policy temperature 1.0
+RESULT rl-0014-c 93.27 s
+GENERATE rl-0016-a weights /app/work/run-a/states/actor-0013.safetensors policy temperature 1.0
+RESULT rl-0016-a 103.31 s
+GENERATE rl-0017-a weights /app/work/run-a/states/actor-0014.safetensors policy temperature 1.0
+RESULT rl-0017-a 94.89 s
+GENERATE rl-0018-a weights /app/work/run-a/states/actor-0015.safetensors policy temperature 1.0
+RESULT rl-0018-a 95.41 s
+GENERATE rl-0019-c weights /app/work/run-c/states/actor-0016.safetensors policy temperature 1.0
+RESULT rl-0019-c 97.91 s
+GENERATE rl-0021-b weights /app/work/run-b/states/actor-0018.safetensors policy temperature 1.0
+RESULT rl-0021-b 93.41 s
+GENERATE rl-0023-a weights /app/work/run-a/states/actor-0020.safetensors policy temperature 1.0
+RESULT rl-0023-a 90.41 s
+GENERATE rl-0024-c weights /app/work/run-c/states/actor-0021.safetensors policy temperature 1.0
+RESULT rl-0024-c 96.13 s
+GENERATE rl-0026-b weights /app/work/run-b/states/actor-0023.safetensors policy temperature 1.0
+RESULT rl-0026-b 117.09 s
+GENERATE rl-0027-c weights /app/work/run-c/states/actor-0024.safetensors policy temperature 1.0
+RESULT rl-0027-c 107.52 s
+GENERATE rl-0029-c weights /app/work/run-c/states/actor-0026.safetensors policy temperature 1.0
+RESULT rl-0029-c 107.21 s
+GENERATE rl-0031-b weights /app/work/run-b/states/actor-0028.safetensors policy temperature 1.0
+RESULT rl-0031-b 97.11 s
+GENERATE rl-0033-a weights /app/work/run-a/states/actor-0030.safetensors policy temperature 1.0
+RESULT rl-0033-a 100.91 s
+GENERATE rl-0034-c weights /app/work/run-c/states/actor-0031.safetensors policy temperature 1.0
+RESULT rl-0034-c 113.16 s
+GENERATE rl-0036-b weights /app/work/run-b/states/actor-0033.safetensors policy temperature 1.0
+RESULT rl-0036-b 121.26 s
+GENERATE rl-0038-a weights /app/work/run-a/states/actor-0035.safetensors policy temperature 1.0
+RESULT rl-0038-a 100.4 s
+GENERATE rl-0039-c weights /app/work/run-c/states/actor-0036.safetensors policy temperature 1.0
+RESULT rl-0039-c 106.61 s
+GENERATE rl-0041-b weights /app/work/run-b/states/actor-0038.safetensors policy temperature 1.0
+RESULT rl-0041-b 154.29 s
+GENERATE rl-0043-a weights /app/work/run-a/states/actor-0040.safetensors policy temperature 1.0
+RESULT rl-0043-a 131.53 s
+GENERATE rl-0044-c weights /app/work/run-c/states/actor-0041.safetensors policy temperature 1.0
+RESULT rl-0044-c 142.06 s
+GENERATE rl-0046-a weights /app/work/run-a/states/actor-0043.safetensors policy temperature 1.0
+RESULT rl-0046-a 120.57 s
+GENERATE rl-0047-c weights /app/work/run-c/states/actor-0044.safetensors policy temperature 1.0
+RESULT rl-0047-c 144.12 s
+GENERATE rl-0049-a weights /app/work/run-a/states/actor-0046.safetensors policy temperature 1.0
+RESULT rl-0049-a 142.06 s
+GENERATE rl-0050-a weights /app/work/run-a/states/actor-0047.safetensors policy temperature 1.0
+RESULT rl-0050-a 146.27 s
+GENERATE eval-p5-aime24-m048-l200-s100-t100p070-n32-20480-s1000 weights /app/work/cands/m048-l200-s100.safetensors policy temperature 1.0
+ENGINE_LAYOUT {"tp": 1, "devices": "0", "model": "/app/work/fp8-experts", "max_num_seqs": 512, "batch_rng": true, "seed": 740, "max_model_len": 24576, "moe_configs": "/app/work/recipe/moe-configs"}
+GENERATE eval-p5-aime24-m048-l200-s100-t100p070-n8-8192-s1000 weights /app/work/cands/m048-l200-s100.safetensors policy temperature 1.0
+RESULT eval-p5-aime24-m048-l200-s100-t100p070-n8-8192-s1000 222.8 s
+GENERATE rl-0066-a weights /app/work/run-a/states/actor-0063.safetensors policy temperature 1.0
+RESULT rl-0066-a 320.79 s
+GENERATE rl-0068-a weights /app/work/run-a/states/actor-0065.safetensors policy temperature 1.0
+RESULT rl-0068-a 294.51 s
+GENERATE eval-p5-aime24-m048-l300-s080-t100p070-n8-8192-s1000 weights /app/work/cands/m048-l300-s080.safetensors policy temperature 1.0
+RESULT eval-p5-aime24-m048-l300-s080-t100p070-n8-8192-s1000 393.13 s
+GENERATE eval-p5-aime24-m048-l200-s125-t100p070-n8-8192-s1000 weights /app/work/cands/m048-l200-s125.safetensors policy temperature 1.0
+RESULT eval-p5-aime24-m048-l200-s125-t100p070-n8-8192-s1000 291.41 s
+GENERATE rl-0072-c weights /app/work/run-c/states/actor-0069.safetensors policy temperature 1.0
+RESULT rl-0072-c 322.2 s
+GENERATE rl-0074-c weights /app/work/run-c/states/actor-0071.safetensors policy temperature 1.0
+RESULT rl-0074-c 289.89 s
+GENERATE rl-0075-a weights /app/work/run-a/states/actor-0072.safetensors policy temperature 1.0
+RESULT rl-0075-a 346.84 s
+GENERATE rl-0077-b weights /app/work/run-b/states/actor-0074.safetensors policy temperature 1.0
+RESULT rl-0077-b 192.63 s
+GENERATE eval-p5-aime24-m072-l150-s100-t100p070-n4-20480-s1001 weights /app/work/cands/m072-l150-s100.safetensors policy temperature 1.0
+RESULT eval-p5-aime24-m072-l150-s100-t100p070-n4-20480-s1001 365.29 s
+GENERATE rl-0079-c weights /app/work/run-c/states/actor-0076.safetensors policy temperature 1.0
+RESULT rl-0079-c 287.67 s
+GENERATE rl-0082-a weights /app/work/run-a/states/actor-0079.safetensors policy temperature 1.0
+RESULT rl-0082-a 238.71 s
+GENERATE rl-0083-a weights /app/work/run-a/states/actor-0080.safetensors policy temperature 1.0
+RESULT rl-0083-a 246.74 s
+GENERATE rl-0085-b weights /app/work/run-b/states/actor-0082.safetensors policy temperature 1.0
+RESULT rl-0085-b 199.69 s
+GENERATE rl-0086-b weights /app/work/run-b/states/actor-0083.safetensors policy temperature 1.0
+RESULT rl-0086-b 279.18 s
+GENERATE rl-0087-c weights /app/work/run-c/states/actor-0084.safetensors policy temperature 1.0
+RESULT rl-0087-c 213.56 s
+GENERATE rl-0088-c weights /app/work/run-c/states/actor-0085.safetensors policy temperature 1.0
+RESULT rl-0088-c 190.32 s
+GENERATE rl-0090-a weights /app/work/run-a/states/actor-0087.safetensors policy temperature 1.0
+RESULT rl-0090-a 307.85 s
+GENERATE rl-0091-c weights /app/work/run-c/states/actor-0088.safetensors policy temperature 1.0
+RESULT rl-0091-c 214.89 s
+GENERATE rl-0093-b weights /app/work/run-b/states/actor-0090.safetensors policy temperature 1.0
+RESULT rl-0093-b 304.43 s
+GENERATE rl-0095-b weights /app/work/run-b/states/actor-0092.safetensors policy temperature 1.0
+RESULT rl-0095-b 297.08 s
+GENERATE rl-0097-a weights /app/work/run-a/states/actor-0094.safetensors policy temperature 1.0
+RESULT rl-0097-a 234.65 s
+GENERATE eval-0096-b weights /app/work/run-b/states/actor-0096.safetensors policy temperature 1.0
+RESULT eval-0096-b 65.04 s
+GENERATE eval-0096-c weights /app/work/run-c/states/actor-0096.safetensors policy temperature 1.0
+RESULT eval-0096-c 68.04 s
+GENERATE eval-p5-aime24-m096-l125-s100-t100p070-n8-8192-s1000 weights /app/work/cands/m096-l125-s100.safetensors policy temperature 1.0
+RESULT eval-p5-aime24-m096-l125-s100-t100p070-n8-8192-s1000 190.61 s
+GENERATE rl-0099-c weights /app/work/run-c/states/actor-0096.safetensors policy temperature 1.0
+RESULT rl-0099-c 271.34 s
+GENERATE rl-0101-b weights /app/work/run-b/states/actor-0098.safetensors policy temperature 1.0
+RESULT rl-0101-b 231.4 s
+GENERATE rl-0102-c weights /app/work/run-c/states/actor-0099.safetensors policy temperature 1.0
+RESULT rl-0102-c 243.65 s
+GENERATE rl-0104-b weights /app/work/run-b/states/actor-0101.safetensors policy temperature 1.0
+RESULT rl-0104-b 216.19 s
+GENERATE rl-0105-b weights /app/work/run-b/states/actor-0102.safetensors policy temperature 1.0
+RESULT rl-0105-b 271.81 s
+GENERATE rl-0107-a weights /app/work/run-a/states/actor-0104.safetensors policy temperature 1.0
+RESULT rl-0107-a 279.68 s
+GENERATE rl-0108-c weights /app/work/run-c/states/actor-0105.safetensors policy temperature 1.0
+RESULT rl-0108-c 340.81 s
+GENERATE rl-0110-c weights /app/work/run-c/states/actor-0107.safetensors policy temperature 1.0
+RESULT rl-0110-c 385.31 s
+GENERATE rl-0113-a weights /app/work/run-a/states/actor-0110.safetensors policy temperature 1.0
+RESULT rl-0113-a 240.87 s
+GENERATE rl-0114-b weights /app/work/run-b/states/actor-0111.safetensors policy temperature 1.0
+RESULT rl-0114-b 194.67 s
+GENERATE rl-0115-c weights /app/work/run-c/states/actor-0112.safetensors policy temperature 1.0
+RESULT rl-0115-c 357.41 s
+GENERATE rl-0118-a weights /app/work/run-a/states/actor-0115.safetensors policy temperature 1.0
+RESULT rl-0118-a 308.73 s
+GENERATE rl-0119-b weights /app/work/run-b/states/actor-0116.safetensors policy temperature 1.0
+RESULT rl-0119-b 245.52 s
+GENERATE rl-0121-a weights /app/work/run-a/states/actor-0118.safetensors policy temperature 1.0
+RESULT rl-0121-a 321.76 s
+GENERATE eval-0120-a weights /app/work/run-a/states/actor-0120.safetensors policy temperature 1.0
+RESULT eval-0120-a 81.43 s
+GENERATE rl-0122-c weights /app/work/run-c/states/actor-0119.safetensors policy temperature 1.0
+RESULT rl-0122-c 349.3 s
+GENERATE rl-0124-b weights /app/work/run-b/states/actor-0121.safetensors policy temperature 1.0
+RESULT rl-0124-b 372.9 s
+GENERATE rl-0126-a weights /app/work/run-a/states/actor-0123.safetensors policy temperature 1.0
+RESULT rl-0126-a 442.84 s
+GENERATE rl-0128-b weights /app/work/run-b/states/actor-0125.safetensors policy temperature 1.0
+RESULT rl-0128-b 305.2 s
+GENERATE rl-0129-c weights /app/work/run-c/states/actor-0126.safetensors policy temperature 1.0
+RESULT rl-0129-c 346.24 s
+GENERATE rl-0131-b weights /app/work/run-b/states/actor-0128.safetensors policy temperature 1.0
+RESULT rl-0131-b 352.17 s
+GENERATE eval-p1-aime24-f-l138-s100-t100p070-n16-8192-s1000 weights /app/work/cands/f-l138-s100.safetensors policy temperature 1.0
+RESULT eval-p1-aime24-f-l138-s100-t100p070-n16-8192-s1000 522.87 s
+GENERATE eval-p1-dev-f-l125-s100-t100p070-n2-8192-s1000 weights /app/work/cands/f-l125-s100.safetensors policy temperature 1.0
+RESULT eval-p1-dev-f-l125-s100-t100p070-n2-8192-s1000 283.18 s
+GENERATE eval-p1-dev-f-l162-s100-t100p070-n2-8192-s1000 weights /app/work/cands/f-l162-s100.safetensors policy temperature 1.0
+RESULT eval-p1-dev-f-l162-s100-t100p070-n2-8192-s1000 395.54 s
+GENERATE eval-p2-aime24-f-l138-s100-t100p070-n16-8192-s1002 weights /app/work/cands/f-l138-s100.safetensors policy temperature 1.0
+RESULT eval-p2-aime24-f-l138-s100-t100p070-n16-8192-s1002 534.98 s
+GENERATE eval-p2-dev-f-l138-s100-t100p070-n2-8192-s1002 weights /app/work/cands/f-l138-s100.safetensors policy temperature 1.0
+RESULT eval-p2-dev-f-l138-s100-t100p070-n2-8192-s1002 326.52 s
+== rollout-p1.log
+ENGINE_LAYOUT {"tp": 1, "devices": "1", "model": "/app/work/fp8-experts", "max_num_seqs": 512, "batch_rng": true, "seed": 757, "max_model_len": 24576, "moe_configs": "/app/work/recipe/moe-configs"}
+GENERATE rl-0002-b weights /app/work/run-b/states/actor-0000.safetensors policy temperature 1.0
+RESULT rl-0002-b 89.12 s
+GENERATE rl-0003-b weights /app/work/run-b/states/actor-0000.safetensors policy temperature 1.0
+RESULT rl-0003-b 74.8 s
+GENERATE rl-0004-c weights /app/work/run-c/states/actor-0001.safetensors policy temperature 1.0
+RESULT rl-0004-c 74.21 s
+GENERATE rl-0005-c weights /app/work/run-c/states/actor-0002.safetensors policy temperature 1.0
+RESULT rl-0005-c 80.59 s
+GENERATE eval-0004-b weights /app/work/run-b/states/actor-0004.safetensors policy temperature 1.0
+RESULT eval-0004-b 45.11 s
+GENERATE rl-0008-a weights /app/work/run-a/states/actor-0005.safetensors policy temperature 1.0
+RESULT rl-0008-a 80.31 s
+GENERATE rl-0009-c weights /app/work/run-c/states/actor-0006.safetensors policy temperature 1.0
+RESULT rl-0009-c 77.33 s
+GENERATE eval-0008-c weights /app/work/run-c/states/actor-0008.safetensors policy temperature 1.0
+RESULT eval-0008-c 44.63 s
+GENERATE rl-0011-c weights /app/work/run-c/states/actor-0008.safetensors policy temperature 1.0
+RESULT rl-0011-c 83.72 s
+GENERATE rl-0013-c weights /app/work/run-c/states/actor-0010.safetensors policy temperature 1.0
+RESULT rl-0013-c 96.47 s
+GENERATE rl-0015-b weights /app/work/run-b/states/actor-0012.safetensors policy temperature 1.0
+RESULT rl-0015-b 101.56 s
+GENERATE rl-0016-b weights /app/work/run-b/states/actor-0013.safetensors policy temperature 1.0
+RESULT rl-0016-b 96.24 s
+GENERATE rl-0017-b weights /app/work/run-b/states/actor-0014.safetensors policy temperature 1.0
+RESULT rl-0017-b 97.11 s
+GENERATE rl-0018-b weights /app/work/run-b/states/actor-0015.safetensors policy temperature 1.0
+RESULT rl-0018-b 97.37 s
+GENERATE rl-0020-a weights /app/work/run-a/states/actor-0017.safetensors policy temperature 1.0
+RESULT rl-0020-a 95.96 s
+GENERATE rl-0021-c weights /app/work/run-c/states/actor-0018.safetensors policy temperature 1.0
+RESULT rl-0021-c 101.35 s
+GENERATE rl-0023-b weights /app/work/run-b/states/actor-0020.safetensors policy temperature 1.0
+RESULT rl-0023-b 100.74 s
+GENERATE rl-0025-a weights /app/work/run-a/states/actor-0022.safetensors policy temperature 1.0
+RESULT rl-0025-a 95.1 s
+GENERATE eval-0024-a weights /app/work/run-a/states/actor-0024.safetensors policy temperature 1.0
+RESULT eval-0024-a 43.98 s
+GENERATE eval-0024-c weights /app/work/run-c/states/actor-0024.safetensors policy temperature 1.0
+RESULT eval-0024-c 46.85 s
+GENERATE rl-0028-a weights /app/work/run-a/states/actor-0025.safetensors policy temperature 1.0
+RESULT rl-0028-a 95.77 s
+GENERATE rl-0029-b weights /app/work/run-b/states/actor-0026.safetensors policy temperature 1.0
+RESULT rl-0029-b 101.83 s
+GENERATE rl-0031-a weights /app/work/run-a/states/actor-0028.safetensors policy temperature 1.0
+RESULT rl-0031-a 102.78 s
+GENERATE rl-0032-c weights /app/work/run-c/states/actor-0029.safetensors policy temperature 1.0
+RESULT rl-0032-c 101.78 s
+GENERATE rl-0034-b weights /app/work/run-b/states/actor-0031.safetensors policy temperature 1.0
+RESULT rl-0034-b 111.64 s
+GENERATE rl-0036-a weights /app/work/run-a/states/actor-0033.safetensors policy temperature 1.0
+RESULT rl-0036-a 100.54 s
+GENERATE rl-0037-c weights /app/work/run-c/states/actor-0034.safetensors policy temperature 1.0
+RESULT rl-0037-c 114.12 s
+GENERATE rl-0039-b weights /app/work/run-b/states/actor-0036.safetensors policy temperature 1.0
+RESULT rl-0039-b 115.88 s
+GENERATE rl-0041-a weights /app/work/run-a/states/actor-0038.safetensors policy temperature 1.0
+RESULT rl-0041-a 126.97 s
+GENERATE rl-0042-c weights /app/work/run-c/states/actor-0039.safetensors policy temperature 1.0
+RESULT rl-0042-c 158.96 s
+GENERATE rl-0044-b weights /app/work/run-b/states/actor-0041.safetensors policy temperature 1.0
+RESULT rl-0044-b 181.24 s
+GENERATE rl-0046-b weights /app/work/run-b/states/actor-0043.safetensors policy temperature 1.0
+RESULT rl-0046-b 175.01 s
+GENERATE rl-0048-b weights /app/work/run-b/states/actor-0045.safetensors policy temperature 1.0
+RESULT rl-0048-b 195.38 s
+GENERATE rl-0050-b weights /app/work/run-b/states/actor-0047.safetensors policy temperature 1.0
+RESULT rl-0050-b 212.93 s
+GENERATE rl-0051-b weights /app/work/run-b/states/actor-0048.safetensors policy temperature 1.0
+RESULT rl-0051-b 199.47 s
+GENERATE rl-0052-a weights /app/work/run-a/states/actor-0049.safetensors policy temperature 1.0
+RESULT rl-0052-a 136.72 s
+GENERATE rl-0052-c weights /app/work/run-c/states/actor-0049.safetensors policy temperature 1.0
+RESULT rl-0052-c 191.61 s
+GENERATE rl-0053-b weights /app/work/run-b/states/actor-0050.safetensors policy temperature 1.0
+RESULT rl-0053-b 209.36 s
+GENERATE rl-0054-b weights /app/work/run-b/states/actor-0051.safetensors policy temperature 1.0
+RESULT rl-0054-b 186.99 s
+GENERATE rl-0055-a weights /app/work/run-a/states/actor-0052.safetensors policy temperature 1.0
+RESULT rl-0055-a 170.25 s
+GENERATE rl-0055-c weights /app/work/run-c/states/actor-0052.safetensors policy temperature 1.0
+RESULT rl-0055-c 173.76 s
+GENERATE rl-0056-c weights /app/work/run-c/states/actor-0053.safetensors policy temperature 1.0
+RESULT rl-0056-c 172.54 s
+GENERATE rl-0057-c weights /app/work/run-c/states/actor-0054.safetensors policy temperature 1.0
+RESULT rl-0057-c 172.84 s
+GENERATE rl-0058-b weights /app/work/run-b/states/actor-0055.safetensors policy temperature 1.0
+RESULT rl-0058-b 193.48 s
+GENERATE rl-0060-a weights /app/work/run-a/states/actor-0057.safetensors policy temperature 1.0
+RESULT rl-0060-a 172.83 s
+GENERATE rl-0060-c weights /app/work/run-c/states/actor-0057.safetensors policy temperature 1.0
+RESULT rl-0060-c 184.6 s
+GENERATE rl-0062-b weights /app/work/run-b/states/actor-0059.safetensors policy temperature 1.0
+RESULT rl-0062-b 166.72 s
+GENERATE rl-0063-b weights /app/work/run-b/states/actor-0060.safetensors policy temperature 1.0
+RESULT rl-0063-b 152.14 s
+GENERATE rl-0064-b weights /app/work/run-b/states/actor-0061.safetensors policy temperature 1.0
+RESULT rl-0064-b 193.61 s
+GENERATE eval-p5-aime24-m048-l300-s100-t100p070-n8-8192-s1000 weights /app/work/cands/m048-l300-s100.safetensors policy temperature 1.0
+RESULT eval-p5-aime24-m048-l300-s100-t100p070-n8-8192-s1000 396.54 s
+GENERATE rl-0067-c weights /app/work/run-c/states/actor-0064.safetensors policy temperature 1.0
+RESULT rl-0067-c 232.04 s
+GENERATE eval-p4-topp-100 weights /app/work/run-a/states/actor-0066.safetensors policy temperature 1.0
+RESULT eval-p4-topp-100 308.96 s
+GENERATE rl-0069-c weights /app/work/run-c/states/actor-0066.safetensors policy temperature 1.0
+RESULT rl-0069-c 297.36 s
+GENERATE rl-0071-a weights /app/work/run-a/states/actor-0068.safetensors policy temperature 1.0
+RESULT rl-0071-a 323.65 s
+GENERATE rl-0073-a weights /app/work/run-a/states/actor-0070.safetensors policy temperature 1.0
+RESULT rl-0073-a 321.35 s
+GENERATE eval-0072-a weights /app/work/run-a/states/actor-0072.safetensors policy temperature 1.0
+RESULT eval-0072-a 70.53 s
+GENERATE eval-p5-aime24-m072-l100-s100-t100p070-n8-8192-s1000 weights /app/work/cands/m072-l100-s100.safetensors policy temperature 1.0
+RESULT eval-p5-aime24-m072-l100-s100-t100p070-n8-8192-s1000 188.79 s
+GENERATE rl-0075-c weights /app/work/run-c/states/actor-0072.safetensors policy temperature 1.0
+RESULT rl-0075-c 306.72 s
+GENERATE rl-0077-c weights /app/work/run-c/states/actor-0074.safetensors policy temperature 1.0
+RESULT rl-0077-c 217.49 s
+GENERATE rl-0078-a weights /app/work/run-a/states/actor-0075.safetensors policy temperature 1.0
+RESULT rl-0078-a 352.76 s
+GENERATE rl-0080-a weights /app/work/run-a/states/actor-0077.safetensors policy temperature 1.0
+RESULT rl-0080-a 251.56 s
+GENERATE rl-0081-c weights /app/work/run-c/states/actor-0078.safetensors policy temperature 1.0
+RESULT rl-0081-c 304.02 s
+GENERATE rl-0084-a weights /app/work/run-a/states/actor-0081.safetensors policy temperature 1.0
+RESULT rl-0084-a 325.29 s
+GENERATE rl-0085-c weights /app/work/run-c/states/actor-0082.safetensors policy temperature 1.0
+RESULT rl-0085-c 268.05 s
+GENERATE eval-p5-dev-m072-l150-s100-t100p070-n2-8192-s1000 weights /app/work/cands/m072-l150-s100.safetensors policy temperature 1.0
+RESULT eval-p5-dev-m072-l150-s100-t100p070-n2-8192-s1000 274.17 s
+GENERATE rl-0088-b weights /app/work/run-b/states/actor-0085.safetensors policy temperature 1.0
+RESULT rl-0088-b 299.9 s
+GENERATE rl-0090-b weights /app/work/run-b/states/actor-0087.safetensors policy temperature 1.0
+RESULT rl-0090-b 334.53 s
+GENERATE rl-0092-c weights /app/work/run-c/states/actor-0089.safetensors policy temperature 1.0
+RESULT rl-0092-c 199.07 s
+GENERATE rl-0094-b weights /app/work/run-b/states/actor-0091.safetensors policy temperature 1.0
+RESULT rl-0094-b 336.01 s
+GENERATE rl-0096-a weights /app/work/run-a/states/actor-0093.safetensors policy temperature 1.0
+RESULT rl-0096-a 261.62 s
+GENERATE rl-0097-c weights /app/work/run-c/states/actor-0094.safetensors policy temperature 1.0
+RESULT rl-0097-c 228.26 s
+GENERATE eval-p5-aime24-m096-l100-s100-t100p070-n8-8192-s1000 weights /app/work/cands/m096-l100-s100.safetensors policy temperature 1.0
+RESULT eval-p5-aime24-m096-l100-s100-t100p070-n8-8192-s1000 170.83 s
+GENERATE rl-0099-b weights /app/work/run-b/states/actor-0096.safetensors policy temperature 1.0
+RESULT rl-0099-b 236.73 s
+GENERATE rl-0100-c weights /app/work/run-c/states/actor-0097.safetensors policy temperature 1.0
+RESULT rl-0100-c 251.11 s
+GENERATE eval-p5-dev-m096-l150-s100-t100p070-n2-8192-s1000 weights /app/work/cands/m096-l150-s100.safetensors policy temperature 1.0
+RESULT eval-p5-dev-m096-l150-s100-t100p070-n2-8192-s1000 288.07 s
+GENERATE rl-0104-a weights /app/work/run-a/states/actor-0101.safetensors policy temperature 1.0
+RESULT rl-0104-a 235.74 s
+GENERATE rl-0105-a weights /app/work/run-a/states/actor-0102.safetensors policy temperature 1.0
+RESULT rl-0105-a 251.96 s
+GENERATE rl-0106-b weights /app/work/run-b/states/actor-0103.safetensors policy temperature 1.0
+RESULT rl-0106-b 220.12 s
+GENERATE rl-0108-a weights /app/work/run-a/states/actor-0105.safetensors policy temperature 1.0
+RESULT rl-0108-a 242.61 s
+GENERATE rl-0109-b weights /app/work/run-b/states/actor-0106.safetensors policy temperature 1.0
+RESULT rl-0109-b 205.9 s
+GENERATE rl-0111-a weights /app/work/run-a/states/actor-0108.safetensors policy temperature 1.0
+RESULT rl-0111-a 242.14 s
+GENERATE rl-0112-b weights /app/work/run-b/states/actor-0109.safetensors policy temperature 1.0
+RESULT rl-0112-b 198.46 s
+GENERATE rl-0113-b weights /app/work/run-b/states/actor-0110.safetensors policy temperature 1.0
+RESULT rl-0113-b 245.59 s
+GENERATE rl-0115-a weights /app/work/run-a/states/actor-0112.safetensors policy temperature 1.0
+RESULT rl-0115-a 242.48 s
+GENERATE rl-0116-b weights /app/work/run-b/states/actor-0113.safetensors policy temperature 1.0
+RESULT rl-0116-b 210.38 s
+GENERATE rl-0117-c weights /app/work/run-c/states/actor-0114.safetensors policy temperature 1.0
+RESULT rl-0117-c 363.0 s
+GENERATE rl-0120-a weights /app/work/run-a/states/actor-0117.safetensors policy temperature 1.0
+RESULT rl-0120-a 319.35 s
+GENERATE rl-0121-b weights /app/work/run-b/states/actor-0118.safetensors policy temperature 1.0
+RESULT rl-0121-b 263.06 s
+GENERATE rl-0122-b weights /app/work/run-b/states/actor-0119.safetensors policy temperature 1.0
+RESULT rl-0122-b 273.36 s
+GENERATE rl-0124-a weights /app/work/run-a/states/actor-0121.safetensors policy temperature 1.0
+RESULT rl-0124-a 376.68 s
+GENERATE rl-0125-c weights /app/work/run-c/states/actor-0122.safetensors policy temperature 1.0
+RESULT rl-0125-c 345.97 s
+GENERATE rl-0127-b weights /app/work/run-b/states/actor-0124.safetensors policy temperature 1.0
+RESULT rl-0127-b 347.13 s
+GENERATE rl-0129-a weights /app/work/run-a/states/actor-0126.safetensors policy temperature 1.0
+RESULT rl-0129-a 399.83 s
+GENERATE rl-0130-c weights /app/work/run-c/states/actor-0127.safetensors policy temperature 1.0
+RESULT rl-0130-c 348.53 s
+GENERATE rl-0132-b weights /app/work/run-b/states/actor-0129.safetensors policy temperature 1.0
+RESULT rl-0132-b 266.08 s
+GENERATE eval-p1-aime24-f-l100-s100-t100p070-n16-8192-s1000 weights /app/work/cands/f-l100-s100.safetensors policy temperature 1.0
+RESULT eval-p1-aime24-f-l100-s100-t100p070-n16-8192-s1000 364.46 s
+GENERATE eval-p1-aime24-f-l162-s100-t100p070-n16-8192-s1001 weights /app/work/cands/f-l162-s100.safetensors policy temperature 1.0
+RESULT eval-p1-aime24-f-l162-s100-t100p070-n16-8192-s1001 602.1 s
+GENERATE eval-p2-aime24-f-l162-s100-t100p070-n16-8192-s1002 weights /app/work/cands/f-l162-s100.safetensors policy temperature 1.0
+RESULT eval-p2-aime24-f-l162-s100-t100p070-n16-8192-s1002 605.27 s
+GENERATE eval-p2-dev-f-l162-s100-t100p070-n2-8192-s1002 weights /app/work/cands/f-l162-s100.safetensors policy temperature 1.0
+RESULT eval-p2-dev-f-l162-s100-t100p070-n2-8192-s1002 410.16 s
+GENERATE eval-p8-aime24-single-c-t100p070-n16-8192-s1000 weights /app/work/cands/single-c.safetensors policy temperature 1.0
+RESULT eval-p8-aime24-single-c-t100p070-n16-8192-s1000 399.98 s
+GENERATE eval-p8-aime24-rec-n162-t100p070-n16-8192-s1000 weights /app/work/cands/rec-n162.safetensors policy temperature 1.0
+RESULT eval-p8-aime24-rec-n162-t100p070-n16-8192-s1000 672.83 s
+== rollout-p2.log
+ENGINE_LAYOUT {"tp": 1, "devices": "2", "model": "/app/work/fp8-experts", "max_num_seqs": 512, "batch_rng": true, "seed": 774, "max_model_len": 24576, "moe_configs": "/app/work/recipe/moe-configs"}
+GENERATE rl-0001-a weights /app/work/run-a/states/actor-0000.safetensors policy temperature 1.0
+RESULT rl-0001-a 89.59 s
+GENERATE rl-0003-c weights /app/work/run-c/states/actor-0000.safetensors policy temperature 1.0
+RESULT rl-0003-c 72.5 s
+GENERATE rl-0004-b weights /app/work/run-b/states/actor-0001.safetensors policy temperature 1.0
+RESULT rl-0004-b 79.38 s
+GENERATE rl-0006-a weights /app/work/run-a/states/actor-0003.safetensors policy temperature 1.0
+RESULT rl-0006-a 77.75 s
+GENERATE eval-0004-c weights /app/work/run-c/states/actor-0004.safetensors policy temperature 1.0
+RESULT eval-0004-c 47.19 s
+GENERATE rl-0008-b weights /app/work/run-b/states/actor-0005.safetensors policy temperature 1.0
+RESULT rl-0008-b 80.18 s
+GENERATE rl-0010-a weights /app/work/run-a/states/actor-0007.safetensors policy temperature 1.0
+RESULT rl-0010-a 84.06 s
+GENERATE rl-0011-a weights /app/work/run-a/states/actor-0008.safetensors policy temperature 1.0
+RESULT rl-0011-a 74.08 s
+GENERATE rl-0012-b weights /app/work/run-b/states/actor-0009.safetensors policy temperature 1.0
+RESULT rl-0012-b 83.93 s
+GENERATE rl-0014-b weights /app/work/run-b/states/actor-0011.safetensors policy temperature 1.0
+RESULT rl-0014-b 95.85 s
+GENERATE eval-p5-aime24-m008-l20-s125-t100p070-n8-20480-s1000 weights /app/work/cands/m008-l20-s125.safetensors policy temperature 1.0
+RESULT eval-p5-aime24-m008-l20-s125-t100p070-n8-20480-s1000 309.71 s
+GENERATE rl-0019-a weights /app/work/run-a/states/actor-0016.safetensors policy temperature 1.0
+RESULT rl-0019-a 96.79 s
+GENERATE rl-0020-c weights /app/work/run-c/states/actor-0017.safetensors policy temperature 1.0
+RESULT rl-0020-c 103.31 s
+GENERATE rl-0022-c weights /app/work/run-c/states/actor-0019.safetensors policy temperature 1.0
+RESULT rl-0022-c 94.48 s
+GENERATE rl-0024-b weights /app/work/run-b/states/actor-0021.safetensors policy temperature 1.0
+RESULT rl-0024-b 102.32 s
+GENERATE rl-0026-a weights /app/work/run-a/states/actor-0023.safetensors policy temperature 1.0
+RESULT rl-0026-a 101.06 s
+GENERATE rl-0027-a weights /app/work/run-a/states/actor-0024.safetensors policy temperature 1.0
+RESULT rl-0027-a 93.05 s
+GENERATE rl-0028-c weights /app/work/run-c/states/actor-0025.safetensors policy temperature 1.0
+RESULT rl-0028-c 109.59 s
+GENERATE rl-0030-b weights /app/work/run-b/states/actor-0027.safetensors policy temperature 1.0
+RESULT rl-0030-b 105.59 s
+GENERATE rl-0032-b weights /app/work/run-b/states/actor-0029.safetensors policy temperature 1.0
+RESULT rl-0032-b 99.91 s
+GENERATE rl-0034-a weights /app/work/run-a/states/actor-0031.safetensors policy temperature 1.0
+RESULT rl-0034-a 97.59 s
+GENERATE rl-0035-a weights /app/work/run-a/states/actor-0032.safetensors policy temperature 1.0
+RESULT rl-0035-a 96.48 s
+GENERATE rl-0036-c weights /app/work/run-c/states/actor-0033.safetensors policy temperature 1.0
+RESULT rl-0036-c 117.81 s
+GENERATE rl-0038-c weights /app/work/run-c/states/actor-0035.safetensors policy temperature 1.0
+RESULT rl-0038-c 108.52 s
+GENERATE rl-0040-b weights /app/work/run-b/states/actor-0037.safetensors policy temperature 1.0
+RESULT rl-0040-b 119.54 s
+GENERATE rl-0042-b weights /app/work/run-b/states/actor-0039.safetensors policy temperature 1.0
+RESULT rl-0042-b 182.4 s
+GENERATE rl-0044-a weights /app/work/run-a/states/actor-0041.safetensors policy temperature 1.0
+RESULT rl-0044-a 129.74 s
+GENERATE rl-0045-c weights /app/work/run-c/states/actor-0042.safetensors policy temperature 1.0
+RESULT rl-0045-c 148.61 s
+GENERATE rl-0047-b weights /app/work/run-b/states/actor-0044.safetensors policy temperature 1.0
+RESULT rl-0047-b 163.65 s
+GENERATE rl-0049-b weights /app/work/run-b/states/actor-0046.safetensors policy temperature 1.0
+RESULT rl-0049-b 220.22 s
+GENERATE eval-0048-c weights /app/work/run-c/states/actor-0048.safetensors policy temperature 1.0
+RESULT eval-0048-c 51.14 s
+GENERATE eval-p5-aime24-m048-l100-s100-t100p070-n32-20480-s1000 weights /app/work/cands/m048-l100-s100.safetensors policy temperature 1.0
+RESULT eval-p5-aime24-m048-l100-s100-t100p070-n32-20480-s1000 1189.57 s
+GENERATE rl-0056-a weights /app/work/run-a/states/actor-0053.safetensors policy temperature 1.0
+RESULT rl-0056-a 184.58 s
+GENERATE rl-0057-a weights /app/work/run-a/states/actor-0054.safetensors policy temperature 1.0
+RESULT rl-0057-a 187.03 s
+GENERATE rl-0058-a weights /app/work/run-a/states/actor-0055.safetensors policy temperature 1.0
+RESULT rl-0058-a 163.3 s
+GENERATE rl-0058-c weights /app/work/run-c/states/actor-0055.safetensors policy temperature 1.0
+RESULT rl-0058-c 160.83 s
+GENERATE rl-0059-b weights /app/work/run-b/states/actor-0056.safetensors policy temperature 1.0
+RESULT rl-0059-b 184.81 s
+GENERATE rl-0061-a weights /app/work/run-a/states/actor-0058.safetensors policy temperature 1.0
+RESULT rl-0061-a 191.74 s
+GENERATE rl-0062-c weights /app/work/run-c/states/actor-0059.safetensors policy temperature 1.0
+RESULT rl-0062-c 198.91 s
+GENERATE rl-0063-c weights /app/work/run-c/states/actor-0060.safetensors policy temperature 1.0
+RESULT rl-0063-c 205.61 s
+GENERATE rl-0065-a weights /app/work/run-a/states/actor-0062.safetensors policy temperature 1.0
+RESULT rl-0065-a 294.03 s
+GENERATE rl-0066-b weights /app/work/run-b/states/actor-0063.safetensors policy temperature 1.0
+RESULT rl-0066-b 166.34 s
+GENERATE rl-0067-b weights /app/work/run-b/states/actor-0064.safetensors policy temperature 1.0
+RESULT rl-0067-b 166.2 s
+GENERATE rl-0068-c weights /app/work/run-c/states/actor-0065.safetensors policy temperature 1.0
+RESULT rl-0068-c 265.52 s
+GENERATE rl-0069-a weights /app/work/run-a/states/actor-0066.safetensors policy temperature 1.0
+RESULT rl-0069-a 254.53 s
+GENERATE rl-0070-b weights /app/work/run-b/states/actor-0067.safetensors policy temperature 1.0
+RESULT rl-0070-b 188.99 s
+GENERATE rl-0071-b weights /app/work/run-b/states/actor-0068.safetensors policy temperature 1.0
+RESULT rl-0071-b 176.14 s
+GENERATE rl-0072-b weights /app/work/run-b/states/actor-0069.safetensors policy temperature 1.0
+RESULT rl-0072-b 184.62 s
+GENERATE rl-0073-b weights /app/work/run-b/states/actor-0070.safetensors policy temperature 1.0
+RESULT rl-0073-b 167.63 s
+GENERATE rl-0074-b weights /app/work/run-b/states/actor-0071.safetensors policy temperature 1.0
+RESULT rl-0074-b 146.76 s
+GENERATE eval-0072-b weights /app/work/run-b/states/actor-0072.safetensors policy temperature 1.0
+RESULT eval-0072-b 57.65 s
+GENERATE eval-p5-aime24-m072-l150-s100-t100p070-n8-8192-s1000 weights /app/work/cands/m072-l150-s100.safetensors policy temperature 1.0
+RESULT eval-p5-aime24-m072-l150-s100-t100p070-n8-8192-s1000 234.8 s
+GENERATE rl-0076-a weights /app/work/run-a/states/actor-0073.safetensors policy temperature 1.0
+RESULT rl-0076-a 330.94 s
+GENERATE eval-p5-aime24-m072-l150-s100-t100p070-n4-20480-s1000 weights /app/work/cands/m072-l150-s100.safetensors policy temperature 1.0
+RESULT eval-p5-aime24-m072-l150-s100-t100p070-n4-20480-s1000 315.71 s
+GENERATE rl-0079-a weights /app/work/run-a/states/actor-0076.safetensors policy temperature 1.0
+RESULT rl-0079-a 357.05 s
+GENERATE rl-0081-a weights /app/work/run-a/states/actor-0078.safetensors policy temperature 1.0
+RESULT rl-0081-a 224.88 s
+GENERATE rl-0082-c weights /app/work/run-c/states/actor-0079.safetensors policy temperature 1.0
+RESULT rl-0082-c 317.18 s
+GENERATE rl-0085-a weights /app/work/run-a/states/actor-0082.safetensors policy temperature 1.0
+RESULT rl-0085-a 287.52 s
+GENERATE eval-p5-dev-m072-l100-s100-t100p070-n2-8192-s1000 weights /app/work/cands/m072-l100-s100.safetensors policy temperature 1.0
+RESULT eval-p5-dev-m072-l100-s100-t100p070-n2-8192-s1000 173.82 s
+GENERATE rl-0087-a weights /app/work/run-a/states/actor-0084.safetensors policy temperature 1.0
+RESULT rl-0087-a 289.05 s
+GENERATE rl-0089-a weights /app/work/run-a/states/actor-0086.safetensors policy temperature 1.0
+RESULT rl-0089-a 292.76 s
+GENERATE rl-0091-a weights /app/work/run-a/states/actor-0088.safetensors policy temperature 1.0
+RESULT rl-0091-a 298.58 s
+GENERATE rl-0093-a weights /app/work/run-a/states/actor-0090.safetensors policy temperature 1.0
+RESULT rl-0093-a 309.59 s
+GENERATE rl-0094-c weights /app/work/run-c/states/actor-0091.safetensors policy temperature 1.0
+RESULT rl-0094-c 201.53 s
+GENERATE rl-0096-b weights /app/work/run-b/states/actor-0093.safetensors policy temperature 1.0
+RESULT rl-0096-b 335.36 s
+GENERATE rl-0098-a weights /app/work/run-a/states/actor-0095.safetensors policy temperature 1.0
+RESULT rl-0098-a 221.13 s
+GENERATE eval-p5-aime24-m096-l150-s100-t100p070-n8-8192-s1000 weights /app/work/cands/m096-l150-s100.safetensors policy temperature 1.0
+RESULT eval-p5-aime24-m096-l150-s100-t100p070-n8-8192-s1000 213.32 s
+GENERATE rl-0100-a weights /app/work/run-a/states/actor-0097.safetensors policy temperature 1.0
+RESULT rl-0100-a 253.67 s
+GENERATE eval-p5-dev-m096-l100-s100-t100p070-n2-8192-s1000 weights /app/work/cands/m096-l100-s100.safetensors policy temperature 1.0
+RESULT eval-p5-dev-m096-l100-s100-t100p070-n2-8192-s1000 183.7 s
+GENERATE rl-0102-b weights /app/work/run-b/states/actor-0099.safetensors policy temperature 1.0
+RESULT rl-0102-b 218.91 s
+GENERATE rl-0103-c weights /app/work/run-c/states/actor-0100.safetensors policy temperature 1.0
+RESULT rl-0103-c 280.53 s
+GENERATE rl-0105-c weights /app/work/run-c/states/actor-0102.safetensors policy temperature 1.0
+RESULT rl-0105-c 279.76 s
+GENERATE rl-0107-b weights /app/work/run-b/states/actor-0104.safetensors policy temperature 1.0
+RESULT rl-0107-b 183.65 s
+GENERATE rl-0108-b weights /app/work/run-b/states/actor-0105.safetensors policy temperature 1.0
+RESULT rl-0108-b 237.85 s
+GENERATE rl-0110-a weights /app/work/run-a/states/actor-0107.safetensors policy temperature 1.0
+RESULT rl-0110-a 230.62 s
+GENERATE rl-0111-b weights /app/work/run-b/states/actor-0108.safetensors policy temperature 1.0
+RESULT rl-0111-b 222.69 s
+GENERATE rl-0112-c weights /app/work/run-c/states/actor-0109.safetensors policy temperature 1.0
+RESULT rl-0112-c 375.72 s
+GENERATE rl-0114-c weights /app/work/run-c/states/actor-0111.safetensors policy temperature 1.0
+RESULT rl-0114-c 324.93 s
+GENERATE rl-0117-a weights /app/work/run-a/states/actor-0114.safetensors policy temperature 1.0
+RESULT rl-0117-a 310.84 s
+GENERATE rl-0118-b weights /app/work/run-b/states/actor-0115.safetensors policy temperature 1.0
+RESULT rl-0118-b 207.85 s
+GENERATE rl-0119-c weights /app/work/run-c/states/actor-0116.safetensors policy temperature 1.0
+RESULT rl-0119-c 336.52 s
+GENERATE rl-0121-c weights /app/work/run-c/states/actor-0118.safetensors policy temperature 1.0
+RESULT rl-0121-c 339.32 s
+GENERATE rl-0123-a weights /app/work/run-a/states/actor-0120.safetensors policy temperature 1.0
+RESULT rl-0123-a 400.66 s
+GENERATE rl-0125-b weights /app/work/run-b/states/actor-0122.safetensors policy temperature 1.0
+RESULT rl-0125-b 334.52 s
+GENERATE rl-0126-c weights /app/work/run-c/states/actor-0123.safetensors policy temperature 1.0
+RESULT rl-0126-c 326.72 s
+GENERATE rl-0128-a weights /app/work/run-a/states/actor-0125.safetensors policy temperature 1.0
+RESULT rl-0128-a 374.93 s
+GENERATE rl-0130-a weights /app/work/run-a/states/actor-0127.safetensors policy temperature 1.0
+RESULT rl-0130-a 403.4 s
+GENERATE rl-0132-a weights /app/work/run-a/states/actor-0129.safetensors policy temperature 1.0
+RESULT rl-0132-a 373.56 s
+GENERATE eval-p1-aime24-f-l100-s100-t100p070-n16-8192-s1001 weights /app/work/cands/f-l100-s100.safetensors policy temperature 1.0
+RESULT eval-p1-aime24-f-l100-s100-t100p070-n16-8192-s1001 357.8 s
+GENERATE eval-p1-aime24-f-l162-s100-t100p070-n16-8192-s1000 weights /app/work/cands/f-l162-s100.safetensors policy temperature 1.0
+RESULT eval-p1-aime24-f-l162-s100-t100p070-n16-8192-s1000 559.27 s
+GENERATE eval-p2-aime24-f-l100-s100-t100p070-n16-8192-s1003 weights /app/work/cands/f-l100-s100.safetensors policy temperature 1.0
+RESULT eval-p2-aime24-f-l100-s100-t100p070-n16-8192-s1003 346.13 s
+GENERATE eval-p2-aime24-f-l162-s100-t100p070-n8-20480-s1000 weights /app/work/cands/f-l162-s100.safetensors policy temperature 1.0
+RESULT eval-p2-aime24-f-l162-s100-t100p070-n8-20480-s1000 523.41 s
+GENERATE eval-p8-aime24-single-b-t100p070-n16-8192-s1000 weights /app/work/cands/single-b.safetensors policy temperature 1.0
+RESULT eval-p8-aime24-single-b-t100p070-n16-8192-s1000 406.56 s
+GENERATE eval-p8-dev-rec-d175-t100p070-n2-8192-s1000 weights /app/work/cands/rec-d175.safetensors policy temperature 1.0
+RESULT eval-p8-dev-rec-d175-t100p070-n2-8192-s1000 421.29 s
+== rollout-p3.log
+ENGINE_LAYOUT {"tp": 1, "devices": "3", "model": "/app/work/fp8-experts", "max_num_seqs": 512, "batch_rng": true, "seed": 791, "max_model_len": 24576, "moe_configs": "/app/work/recipe/moe-configs"}
+GENERATE rl-0001-c weights /app/work/run-c/states/actor-0000.safetensors policy temperature 1.0
+RESULT rl-0001-c 88.5 s
+GENERATE rl-0002-c weights /app/work/run-c/states/actor-0000.safetensors policy temperature 1.0
+RESULT rl-0002-c 71.11 s
+GENERATE eval-0002-a weights /app/work/run-a/states/actor-0002.safetensors policy temperature 1.0
+RESULT eval-0002-a 44.49 s
+GENERATE eval-0002-c weights /app/work/run-c/states/actor-0002.safetensors policy temperature 1.0
+RESULT eval-0002-c 45.62 s
+GENERATE rl-0006-c weights /app/work/run-c/states/actor-0003.safetensors policy temperature 1.0
+RESULT rl-0006-c 78.3 s
+GENERATE rl-0007-a weights /app/work/run-a/states/actor-0004.safetensors policy temperature 1.0
+RESULT rl-0007-a 77.08 s
+GENERATE rl-0008-c weights /app/work/run-c/states/actor-0005.safetensors policy temperature 1.0
+RESULT rl-0008-c 79.38 s
+GENERATE eval-0008-a weights /app/work/run-a/states/actor-0008.safetensors policy temperature 1.0
+RESULT eval-0008-a 42.92 s
+GENERATE rl-0010-c weights /app/work/run-c/states/actor-0007.safetensors policy temperature 1.0
+RESULT rl-0010-c 79.76 s
+GENERATE rl-0012-c weights /app/work/run-c/states/actor-0009.safetensors policy temperature 1.0
+RESULT rl-0012-c 81.05 s
+GENERATE rl-0014-a weights /app/work/run-a/states/actor-0011.safetensors policy temperature 1.0
+RESULT rl-0014-a 91.3 s
+GENERATE eval-p5-aime24-m008-l10-t100p070-n8-20480-s1000 weights /app/work/cands/m008-l10.safetensors policy temperature 1.0
+RESULT eval-p5-aime24-m008-l10-t100p070-n8-20480-s1000 271.87 s
+GENERATE rl-0018-c weights /app/work/run-c/states/actor-0015.safetensors policy temperature 1.0
+RESULT rl-0018-c 97.25 s
+GENERATE rl-0020-b weights /app/work/run-b/states/actor-0017.safetensors policy temperature 1.0
+RESULT rl-0020-b 104.34 s
+GENERATE rl-0022-a weights /app/work/run-a/states/actor-0019.safetensors policy temperature 1.0
+RESULT rl-0022-a 92.3 s
+GENERATE rl-0023-c weights /app/work/run-c/states/actor-0020.safetensors policy temperature 1.0
+RESULT rl-0023-c 97.8 s
+GENERATE rl-0025-b weights /app/work/run-b/states/actor-0022.safetensors policy temperature 1.0
+RESULT rl-0025-b 105.88 s
+GENERATE eval-0024-b weights /app/work/run-b/states/actor-0024.safetensors policy temperature 1.0
+RESULT eval-0024-b 46.33 s
+GENERATE rl-0027-b weights /app/work/run-b/states/actor-0024.safetensors policy temperature 1.0
+RESULT rl-0027-b 111.8 s
+GENERATE rl-0029-a weights /app/work/run-a/states/actor-0026.safetensors policy temperature 1.0
+RESULT rl-0029-a 89.16 s
+GENERATE rl-0030-c weights /app/work/run-c/states/actor-0027.safetensors policy temperature 1.0
+RESULT rl-0030-c 101.65 s
+GENERATE rl-0032-a weights /app/work/run-a/states/actor-0029.safetensors policy temperature 1.0
+RESULT rl-0032-a 101.68 s
+GENERATE rl-0033-c weights /app/work/run-c/states/actor-0030.safetensors policy temperature 1.0
+RESULT rl-0033-c 104.15 s
+GENERATE rl-0035-c weights /app/work/run-c/states/actor-0032.safetensors policy temperature 1.0
+RESULT rl-0035-c 114.1 s
+GENERATE rl-0037-b weights /app/work/run-b/states/actor-0034.safetensors policy temperature 1.0
+RESULT rl-0037-b 106.53 s
+GENERATE rl-0039-a weights /app/work/run-a/states/actor-0036.safetensors policy temperature 1.0
+RESULT rl-0039-a 98.23 s
+GENERATE rl-0040-c weights /app/work/run-c/states/actor-0037.safetensors policy temperature 1.0
+RESULT rl-0040-c 114.19 s
+GENERATE rl-0042-a weights /app/work/run-a/states/actor-0039.safetensors policy temperature 1.0
+RESULT rl-0042-a 127.28 s
+GENERATE rl-0043-b weights /app/work/run-b/states/actor-0040.safetensors policy temperature 1.0
+RESULT rl-0043-b 164.27 s
+GENERATE rl-0045-b weights /app/work/run-b/states/actor-0042.safetensors policy temperature 1.0
+RESULT rl-0045-b 151.55 s
+GENERATE rl-0047-a weights /app/work/run-a/states/actor-0044.safetensors policy temperature 1.0
+RESULT rl-0047-a 141.29 s
+GENERATE rl-0048-c weights /app/work/run-c/states/actor-0045.safetensors policy temperature 1.0
+RESULT rl-0048-c 143.68 s
+GENERATE eval-0048-a weights /app/work/run-a/states/actor-0048.safetensors policy temperature 1.0
+RESULT eval-0048-a 49.77 s
+GENERATE rl-0050-c weights /app/work/run-c/states/actor-0047.safetensors policy temperature 1.0
+RESULT rl-0050-c 170.8 s
+GENERATE eval-p5-aime24-m048-l300-s100-t100p070-n32-20480-s1000 weights /app/work/cands/m048-l300-s100.safetensors policy temperature 1.0
+ENGINE_LAYOUT {"tp": 1, "devices": "3", "model": "/app/work/fp8-experts", "max_num_seqs": 512, "batch_rng": true, "seed": 791, "max_model_len": 24576, "moe_configs": "/app/work/recipe/moe-configs"}
+GENERATE rl-0060-b weights /app/work/run-b/states/actor-0057.safetensors policy temperature 1.0
+RESULT rl-0060-b 181.34 s
+GENERATE rl-0061-b weights /app/work/run-b/states/actor-0058.safetensors policy temperature 1.0
+RESULT rl-0061-b 159.27 s
+GENERATE rl-0062-a weights /app/work/run-a/states/actor-0059.safetensors policy temperature 1.0
+RESULT rl-0062-a 256.79 s
+GENERATE rl-0064-a weights /app/work/run-a/states/actor-0061.safetensors policy temperature 1.0
+RESULT rl-0064-a 305.36 s
+GENERATE rl-0065-b weights /app/work/run-b/states/actor-0062.safetensors policy temperature 1.0
+RESULT rl-0065-b 180.14 s
+GENERATE rl-0066-c weights /app/work/run-c/states/actor-0063.safetensors policy temperature 1.0
+RESULT rl-0066-c 299.39 s
+GENERATE rl-0068-b weights /app/work/run-b/states/actor-0065.safetensors policy temperature 1.0
+RESULT rl-0068-b 187.48 s
+GENERATE eval-p5-aime24-m048-l200-s080-t100p070-n8-8192-s1000 weights /app/work/cands/m048-l200-s080.safetensors policy temperature 1.0
+RESULT eval-p5-aime24-m048-l200-s080-t100p070-n8-8192-s1000 282.5 s
+GENERATE rl-0070-a weights /app/work/run-a/states/actor-0067.safetensors policy temperature 1.0
+RESULT rl-0070-a 314.5 s
+GENERATE rl-0071-c weights /app/work/run-c/states/actor-0068.safetensors policy temperature 1.0
+RESULT rl-0071-c 329.79 s
+GENERATE rl-0073-c weights /app/work/run-c/states/actor-0070.safetensors policy temperature 1.0
+RESULT rl-0073-c 296.73 s
+GENERATE eval-0072-c weights /app/work/run-c/states/actor-0072.safetensors policy temperature 1.0
+RESULT eval-0072-c 64.5 s
+GENERATE eval-p5-aime24-m072-l200-s100-t100p070-n8-8192-s1000 weights /app/work/cands/m072-l200-s100.safetensors policy temperature 1.0
+RESULT eval-p5-aime24-m072-l200-s100-t100p070-n8-8192-s1000 400.94 s
+GENERATE rl-0076-c weights /app/work/run-c/states/actor-0073.safetensors policy temperature 1.0
+RESULT rl-0076-c 316.22 s
+GENERATE rl-0078-b weights /app/work/run-b/states/actor-0075.safetensors policy temperature 1.0
+RESULT rl-0078-b 166.3 s
+GENERATE rl-0079-b weights /app/work/run-b/states/actor-0076.safetensors policy temperature 1.0
+RESULT rl-0079-b 220.63 s
+GENERATE rl-0080-c weights /app/work/run-c/states/actor-0077.safetensors policy temperature 1.0
+RESULT rl-0080-c 235.93 s
+GENERATE rl-0082-b weights /app/work/run-b/states/actor-0079.safetensors policy temperature 1.0
+RESULT rl-0082-b 197.09 s
+GENERATE rl-0083-c weights /app/work/run-c/states/actor-0080.safetensors policy temperature 1.0
+RESULT rl-0083-c 214.35 s
+GENERATE rl-0084-c weights /app/work/run-c/states/actor-0081.safetensors policy temperature 1.0
+RESULT rl-0084-c 234.61 s
+GENERATE rl-0086-c weights /app/work/run-c/states/actor-0083.safetensors policy temperature 1.0
+RESULT rl-0086-c 260.46 s
+GENERATE rl-0087-b weights /app/work/run-b/states/actor-0084.safetensors policy temperature 1.0
+RESULT rl-0087-b 316.82 s
+GENERATE rl-0089-b weights /app/work/run-b/states/actor-0086.safetensors policy temperature 1.0
+RESULT rl-0089-b 208.58 s
+GENERATE rl-0090-c weights /app/work/run-c/states/actor-0087.safetensors policy temperature 1.0
+RESULT rl-0090-c 213.56 s
+GENERATE rl-0092-a weights /app/work/run-a/states/actor-0089.safetensors policy temperature 1.0
+RESULT rl-0092-a 290.2 s
+GENERATE rl-0094-a weights /app/work/run-a/states/actor-0091.safetensors policy temperature 1.0
+RESULT rl-0094-a 309.85 s
+GENERATE rl-0095-c weights /app/work/run-c/states/actor-0092.safetensors policy temperature 1.0
+RESULT rl-0095-c 210.6 s
+GENERATE rl-0097-b weights /app/work/run-b/states/actor-0094.safetensors policy temperature 1.0
+RESULT rl-0097-b 228.03 s
+GENERATE rl-0098-c weights /app/work/run-c/states/actor-0095.safetensors policy temperature 1.0
+RESULT rl-0098-c 230.65 s
+GENERATE rl-0099-a weights /app/work/run-a/states/actor-0096.safetensors policy temperature 1.0
+RESULT rl-0099-a 267.68 s
+GENERATE rl-0101-a weights /app/work/run-a/states/actor-0098.safetensors policy temperature 1.0
+RESULT rl-0101-a 244.06 s
+GENERATE rl-0101-c weights /app/work/run-c/states/actor-0098.safetensors policy temperature 1.0
+RESULT rl-0101-c 274.7 s
+GENERATE rl-0103-b weights /app/work/run-b/states/actor-0100.safetensors policy temperature 1.0
+RESULT rl-0103-b 320.12 s
+GENERATE rl-0106-a weights /app/work/run-a/states/actor-0103.safetensors policy temperature 1.0
+RESULT rl-0106-a 276.69 s
+GENERATE rl-0107-c weights /app/work/run-c/states/actor-0104.safetensors policy temperature 1.0
+RESULT rl-0107-c 386.5 s
+GENERATE rl-0109-c weights /app/work/run-c/states/actor-0106.safetensors policy temperature 1.0
+RESULT rl-0109-c 396.31 s
+GENERATE rl-0112-a weights /app/work/run-a/states/actor-0109.safetensors policy temperature 1.0
+RESULT rl-0112-a 243.48 s
+GENERATE rl-0113-c weights /app/work/run-c/states/actor-0110.safetensors policy temperature 1.0
+RESULT rl-0113-c 376.13 s
+GENERATE rl-0116-a weights /app/work/run-a/states/actor-0113.safetensors policy temperature 1.0
+RESULT rl-0116-a 260.0 s
+GENERATE rl-0117-b weights /app/work/run-b/states/actor-0114.safetensors policy temperature 1.0
+RESULT rl-0117-b 215.5 s
+GENERATE rl-0118-c weights /app/work/run-c/states/actor-0115.safetensors policy temperature 1.0
+RESULT rl-0118-c 357.14 s
+GENERATE rl-0120-c weights /app/work/run-c/states/actor-0117.safetensors policy temperature 1.0
+RESULT rl-0120-c 387.74 s
+GENERATE eval-0120-b weights /app/work/run-b/states/actor-0120.safetensors policy temperature 1.0
+RESULT eval-0120-b 67.93 s
+GENERATE eval-0120-c weights /app/work/run-c/states/actor-0120.safetensors policy temperature 1.0
+RESULT eval-0120-c 69.41 s
+GENERATE rl-0123-b weights /app/work/run-b/states/actor-0120.safetensors policy temperature 1.0
+RESULT rl-0123-b 349.11 s
+GENERATE rl-0124-c weights /app/work/run-c/states/actor-0121.safetensors policy temperature 1.0
+RESULT rl-0124-c 353.85 s
+GENERATE rl-0126-b weights /app/work/run-b/states/actor-0123.safetensors policy temperature 1.0
+RESULT rl-0126-b 345.06 s
+GENERATE rl-0127-c weights /app/work/run-c/states/actor-0124.safetensors policy temperature 1.0
+RESULT rl-0127-c 297.85 s
+GENERATE rl-0129-b weights /app/work/run-b/states/actor-0126.safetensors policy temperature 1.0
+RESULT rl-0129-b 333.55 s
+GENERATE rl-0131-a weights /app/work/run-a/states/actor-0128.safetensors policy temperature 1.0
+RESULT rl-0131-a 383.42 s
+GENERATE rl-0132-c weights /app/work/run-c/states/actor-0129.safetensors policy temperature 1.0
+RESULT rl-0132-c 280.02 s
+GENERATE eval-p1-aime24-f-l125-s100-t100p070-n16-8192-s1001 weights /app/work/cands/f-l125-s100.safetensors policy temperature 1.0
+RESULT eval-p1-aime24-f-l125-s100-t100p070-n16-8192-s1001 498.96 s
+GENERATE eval-p1-dev-f-l100-s100-t100p070-n2-8192-s1001 weights /app/work/cands/f-l100-s100.safetensors policy temperature 1.0
+RESULT eval-p1-dev-f-l100-s100-t100p070-n2-8192-s1001 203.23 s
+GENERATE eval-p1-dev-f-l150-s100-t100p070-n2-8192-s1001 weights /app/work/cands/f-l150-s100.safetensors policy temperature 1.0
+RESULT eval-p1-dev-f-l150-s100-t100p070-n2-8192-s1001 363.35 s
+GENERATE eval-p2-aime24-f-l162-s100-t100p070-n16-8192-s1003 weights /app/work/cands/f-l162-s100.safetensors policy temperature 1.0
+RESULT eval-p2-aime24-f-l162-s100-t100p070-n16-8192-s1003 576.1 s
+GENERATE eval-p2-dev-f-l138-s100-t100p070-n2-8192-s1003 weights /app/work/cands/f-l138-s100.safetensors policy temperature 1.0
+RESULT eval-p2-dev-f-l138-s100-t100p070-n2-8192-s1003 316.01 s
+GENERATE eval-p8-dev-single-a-t100p070-n2-8192-s1000 weights /app/work/cands/single-a.safetensors policy temperature 1.0
+RESULT eval-p8-dev-single-a-t100p070-n2-8192-s1000 312.04 s
+GENERATE eval-p8-aime24-rec-d175-t100p070-n16-8192-s1000 weights /app/work/cands/rec-d175.safetensors policy temperature 1.0
+RESULT eval-p8-aime24-rec-d175-t100p070-n16-8192-s1000 597.83 s
+== rollout-p4.log
+ENGINE_LAYOUT {"tp": 1, "devices": "4", "model": "/app/work/fp8-experts", "max_num_seqs": 512, "batch_rng": true, "seed": 808, "max_model_len": 24576, "moe_configs": "/app/work/recipe/moe-configs"}
+GENERATE rl-0001-b weights /app/work/run-b/states/actor-0000.safetensors policy temperature 1.0
+RESULT rl-0001-b 89.67 s
+GENERATE rl-0004-a weights /app/work/run-a/states/actor-0001.safetensors policy temperature 1.0
+RESULT rl-0004-a 70.84 s
+GENERATE eval-0002-b weights /app/work/run-b/states/actor-0002.safetensors policy temperature 1.0
+RESULT eval-0002-b 47.53 s
+GENERATE rl-0005-b weights /app/work/run-b/states/actor-0002.safetensors policy temperature 1.0
+RESULT rl-0005-b 75.29 s
+GENERATE eval-0004-a weights /app/work/run-a/states/actor-0004.safetensors policy temperature 1.0
+RESULT eval-0004-a 43.18 s
+GENERATE rl-0007-c weights /app/work/run-c/states/actor-0004.safetensors policy temperature 1.0
+RESULT rl-0007-c 76.59 s
+GENERATE rl-0009-b weights /app/work/run-b/states/actor-0006.safetensors policy temperature 1.0
+RESULT rl-0009-b 84.53 s
+GENERATE eval-0008-b weights /app/work/run-b/states/actor-0008.safetensors policy temperature 1.0
+RESULT eval-0008-b 43.28 s
+GENERATE rl-0011-b weights /app/work/run-b/states/actor-0008.safetensors policy temperature 1.0
+RESULT rl-0011-b 84.37 s
+GENERATE rl-0013-a weights /app/work/run-a/states/actor-0010.safetensors policy temperature 1.0
+RESULT rl-0013-a 97.53 s
+GENERATE rl-0015-a weights /app/work/run-a/states/actor-0012.safetensors policy temperature 1.0
+RESULT rl-0015-a 91.83 s
+GENERATE rl-0015-c weights /app/work/run-c/states/actor-0012.safetensors policy temperature 1.0
+RESULT rl-0015-c 96.72 s
+GENERATE rl-0016-c weights /app/work/run-c/states/actor-0013.safetensors policy temperature 1.0
+RESULT rl-0016-c 96.67 s
+GENERATE rl-0017-c weights /app/work/run-c/states/actor-0014.safetensors policy temperature 1.0
+RESULT rl-0017-c 84.65 s
+GENERATE rl-0019-b weights /app/work/run-b/states/actor-0016.safetensors policy temperature 1.0
+RESULT rl-0019-b 100.93 s
+GENERATE rl-0021-a weights /app/work/run-a/states/actor-0018.safetensors policy temperature 1.0
+RESULT rl-0021-a 84.84 s
+GENERATE rl-0022-b weights /app/work/run-b/states/actor-0019.safetensors policy temperature 1.0
+RESULT rl-0022-b 98.78 s
+GENERATE rl-0024-a weights /app/work/run-a/states/actor-0021.safetensors policy temperature 1.0
+RESULT rl-0024-a 88.12 s
+GENERATE rl-0025-c weights /app/work/run-c/states/actor-0022.safetensors policy temperature 1.0
+RESULT rl-0025-c 101.25 s
+GENERATE rl-0026-c weights /app/work/run-c/states/actor-0023.safetensors policy temperature 1.0
+RESULT rl-0026-c 101.9 s
+GENERATE rl-0028-b weights /app/work/run-b/states/actor-0025.safetensors policy temperature 1.0
+RESULT rl-0028-b 105.11 s
+GENERATE rl-0030-a weights /app/work/run-a/states/actor-0027.safetensors policy temperature 1.0
+RESULT rl-0030-a 102.9 s
+GENERATE rl-0031-c weights /app/work/run-c/states/actor-0028.safetensors policy temperature 1.0
+RESULT rl-0031-c 103.72 s
+GENERATE rl-0033-b weights /app/work/run-b/states/actor-0030.safetensors policy temperature 1.0
+RESULT rl-0033-b 111.35 s
+GENERATE rl-0035-b weights /app/work/run-b/states/actor-0032.safetensors policy temperature 1.0
+RESULT rl-0035-b 107.48 s
+GENERATE rl-0037-a weights /app/work/run-a/states/actor-0034.safetensors policy temperature 1.0
+RESULT rl-0037-a 94.11 s
+GENERATE rl-0038-b weights /app/work/run-b/states/actor-0035.safetensors policy temperature 1.0
+RESULT rl-0038-b 108.67 s
+GENERATE rl-0040-a weights /app/work/run-a/states/actor-0037.safetensors policy temperature 1.0
+RESULT rl-0040-a 106.44 s
+GENERATE rl-0041-c weights /app/work/run-c/states/actor-0038.safetensors policy temperature 1.0
+RESULT rl-0041-c 153.02 s
+GENERATE rl-0043-c weights /app/work/run-c/states/actor-0040.safetensors policy temperature 1.0
+RESULT rl-0043-c 146.97 s
+GENERATE rl-0045-a weights /app/work/run-a/states/actor-0042.safetensors policy temperature 1.0
+RESULT rl-0045-a 125.48 s
+GENERATE rl-0046-c weights /app/work/run-c/states/actor-0043.safetensors policy temperature 1.0
+RESULT rl-0046-c 145.76 s
+GENERATE rl-0048-a weights /app/work/run-a/states/actor-0045.safetensors policy temperature 1.0
+RESULT rl-0048-a 123.45 s
+GENERATE rl-0049-c weights /app/work/run-c/states/actor-0046.safetensors policy temperature 1.0
+RESULT rl-0049-c 148.14 s
+GENERATE eval-0048-b weights /app/work/run-b/states/actor-0048.safetensors policy temperature 1.0
+RESULT eval-0048-b 55.16 s
+GENERATE rl-0051-a weights /app/work/run-a/states/actor-0048.safetensors policy temperature 1.0
+RESULT rl-0051-a 143.23 s
+GENERATE rl-0051-c weights /app/work/run-c/states/actor-0048.safetensors policy temperature 1.0
+RESULT rl-0051-c 159.43 s
+GENERATE rl-0052-b weights /app/work/run-b/states/actor-0049.safetensors policy temperature 1.0
+RESULT rl-0052-b 212.45 s
+GENERATE rl-0053-a weights /app/work/run-a/states/actor-0050.safetensors policy temperature 1.0
+RESULT rl-0053-a 154.87 s
+GENERATE rl-0053-c weights /app/work/run-c/states/actor-0050.safetensors policy temperature 1.0
+RESULT rl-0053-c 152.8 s
+GENERATE rl-0054-a weights /app/work/run-a/states/actor-0051.safetensors policy temperature 1.0
+RESULT rl-0054-a 144.39 s
+GENERATE rl-0054-c weights /app/work/run-c/states/actor-0051.safetensors policy temperature 1.0
+RESULT rl-0054-c 168.02 s
+GENERATE rl-0055-b weights /app/work/run-b/states/actor-0052.safetensors policy temperature 1.0
+RESULT rl-0055-b 184.35 s
+GENERATE rl-0056-b weights /app/work/run-b/states/actor-0053.safetensors policy temperature 1.0
+RESULT rl-0056-b 215.82 s
+GENERATE rl-0057-b weights /app/work/run-b/states/actor-0054.safetensors policy temperature 1.0
+RESULT rl-0057-b 210.05 s
+GENERATE rl-0059-a weights /app/work/run-a/states/actor-0056.safetensors policy temperature 1.0
+RESULT rl-0059-a 155.35 s
+GENERATE rl-0059-c weights /app/work/run-c/states/actor-0056.safetensors policy temperature 1.0
+RESULT rl-0059-c 189.4 s
+GENERATE rl-0061-c weights /app/work/run-c/states/actor-0058.safetensors policy temperature 1.0
+RESULT rl-0061-c 188.06 s
+GENERATE rl-0063-a weights /app/work/run-a/states/actor-0060.safetensors policy temperature 1.0
+RESULT rl-0063-a 307.07 s
+GENERATE rl-0064-c weights /app/work/run-c/states/actor-0061.safetensors policy temperature 1.0
+RESULT rl-0064-c 252.34 s
+GENERATE rl-0065-c weights /app/work/run-c/states/actor-0062.safetensors policy temperature 1.0
+RESULT rl-0065-c 200.09 s
+GENERATE rl-0067-a weights /app/work/run-a/states/actor-0064.safetensors policy temperature 1.0
+RESULT rl-0067-a 298.28 s
+GENERATE eval-p4-topp-070 weights /app/work/run-a/states/actor-0066.safetensors policy temperature 1.0
+RESULT eval-p4-topp-070 312.76 s
+GENERATE rl-0069-b weights /app/work/run-b/states/actor-0066.safetensors policy temperature 1.0
+RESULT rl-0069-b 186.33 s
+GENERATE rl-0070-c weights /app/work/run-c/states/actor-0067.safetensors policy temperature 1.0
+RESULT rl-0070-c 328.83 s
+GENERATE rl-0072-a weights /app/work/run-a/states/actor-0069.safetensors policy temperature 1.0
+RESULT rl-0072-a 348.46 s
+GENERATE rl-0074-a weights /app/work/run-a/states/actor-0071.safetensors policy temperature 1.0
+RESULT rl-0074-a 354.91 s
+GENERATE rl-0075-b weights /app/work/run-b/states/actor-0072.safetensors policy temperature 1.0
+RESULT rl-0075-b 159.83 s
+GENERATE rl-0076-b weights /app/work/run-b/states/actor-0073.safetensors policy temperature 1.0
+RESULT rl-0076-b 164.67 s
+GENERATE rl-0077-a weights /app/work/run-a/states/actor-0074.safetensors policy temperature 1.0
+RESULT rl-0077-a 335.13 s
+GENERATE rl-0078-c weights /app/work/run-c/states/actor-0075.safetensors policy temperature 1.0
+RESULT rl-0078-c 272.8 s
+GENERATE rl-0080-b weights /app/work/run-b/states/actor-0077.safetensors policy temperature 1.0
+RESULT rl-0080-b 198.76 s
+GENERATE rl-0081-b weights /app/work/run-b/states/actor-0078.safetensors policy temperature 1.0
+RESULT rl-0081-b 296.22 s
+GENERATE rl-0083-b weights /app/work/run-b/states/actor-0080.safetensors policy temperature 1.0
+RESULT rl-0083-b 194.33 s
+GENERATE rl-0084-b weights /app/work/run-b/states/actor-0081.safetensors policy temperature 1.0
+RESULT rl-0084-b 226.52 s
+GENERATE rl-0086-a weights /app/work/run-a/states/actor-0083.safetensors policy temperature 1.0
+RESULT rl-0086-a 321.4 s
+GENERATE rl-0088-a weights /app/work/run-a/states/actor-0085.safetensors policy temperature 1.0
+RESULT rl-0088-a 312.59 s
+GENERATE rl-0089-c weights /app/work/run-c/states/actor-0086.safetensors policy temperature 1.0
+RESULT rl-0089-c 232.07 s
+GENERATE rl-0091-b weights /app/work/run-b/states/actor-0088.safetensors policy temperature 1.0
+RESULT rl-0091-b 219.98 s
+GENERATE rl-0092-b weights /app/work/run-b/states/actor-0089.safetensors policy temperature 1.0
+RESULT rl-0092-b 214.28 s
+GENERATE rl-0093-c weights /app/work/run-c/states/actor-0090.safetensors policy temperature 1.0
+RESULT rl-0093-c 198.65 s
+GENERATE rl-0095-a weights /app/work/run-a/states/actor-0092.safetensors policy temperature 1.0
+RESULT rl-0095-a 267.42 s
+GENERATE rl-0096-c weights /app/work/run-c/states/actor-0093.safetensors policy temperature 1.0
+RESULT rl-0096-c 202.18 s
+GENERATE eval-0096-a weights /app/work/run-a/states/actor-0096.safetensors policy temperature 1.0
+RESULT eval-0096-a 71.32 s
+GENERATE rl-0098-b weights /app/work/run-b/states/actor-0095.safetensors policy temperature 1.0
+RESULT rl-0098-b 250.64 s
+GENERATE eval-p5-aime24-m096-l175-s100-t100p070-n8-8192-s1000 weights /app/work/cands/m096-l175-s100.safetensors policy temperature 1.0
+RESULT eval-p5-aime24-m096-l175-s100-t100p070-n8-8192-s1000 223.55 s
+GENERATE rl-0100-b weights /app/work/run-b/states/actor-0097.safetensors policy temperature 1.0
+RESULT rl-0100-b 312.05 s
+GENERATE rl-0102-a weights /app/work/run-a/states/actor-0099.safetensors policy temperature 1.0
+RESULT rl-0102-a 240.3 s
+GENERATE rl-0103-a weights /app/work/run-a/states/actor-0100.safetensors policy temperature 1.0
+RESULT rl-0103-a 225.23 s
+GENERATE rl-0104-c weights /app/work/run-c/states/actor-0101.safetensors policy temperature 1.0
+RESULT rl-0104-c 305.38 s
+GENERATE rl-0106-c weights /app/work/run-c/states/actor-0103.safetensors policy temperature 1.0
+RESULT rl-0106-c 309.36 s
+GENERATE rl-0109-a weights /app/work/run-a/states/actor-0106.safetensors policy temperature 1.0
+RESULT rl-0109-a 256.7 s
+GENERATE rl-0110-b weights /app/work/run-b/states/actor-0107.safetensors policy temperature 1.0
+RESULT rl-0110-b 222.21 s
+GENERATE rl-0111-c weights /app/work/run-c/states/actor-0108.safetensors policy temperature 1.0
+RESULT rl-0111-c 385.53 s
+GENERATE rl-0114-a weights /app/work/run-a/states/actor-0111.safetensors policy temperature 1.0
+RESULT rl-0114-a 238.51 s
+GENERATE rl-0115-b weights /app/work/run-b/states/actor-0112.safetensors policy temperature 1.0
+RESULT rl-0115-b 207.53 s
+GENERATE rl-0116-c weights /app/work/run-c/states/actor-0113.safetensors policy temperature 1.0
+RESULT rl-0116-c 352.16 s
+GENERATE rl-0119-a weights /app/work/run-a/states/actor-0116.safetensors policy temperature 1.0
+RESULT rl-0119-a 309.77 s
+GENERATE rl-0120-b weights /app/work/run-b/states/actor-0117.safetensors policy temperature 1.0
+RESULT rl-0120-b 252.14 s
+GENERATE rl-0122-a weights /app/work/run-a/states/actor-0119.safetensors policy temperature 1.0
+RESULT rl-0122-a 354.78 s
+GENERATE rl-0123-c weights /app/work/run-c/states/actor-0120.safetensors policy temperature 1.0
+RESULT rl-0123-c 323.05 s
+GENERATE rl-0125-a weights /app/work/run-a/states/actor-0122.safetensors policy temperature 1.0
+RESULT rl-0125-a 361.82 s
+GENERATE rl-0127-a weights /app/work/run-a/states/actor-0124.safetensors policy temperature 1.0
+RESULT rl-0127-a 411.57 s
+GENERATE rl-0128-c weights /app/work/run-c/states/actor-0125.safetensors policy temperature 1.0
+RESULT rl-0128-c 309.99 s
+GENERATE rl-0130-b weights /app/work/run-b/states/actor-0127.safetensors policy temperature 1.0
+RESULT rl-0130-b 346.25 s
+GENERATE rl-0131-c weights /app/work/run-c/states/actor-0128.safetensors policy temperature 1.0
+RESULT rl-0131-c 347.24 s
+GENERATE eval-p1-aime24-f-l125-s100-t100p070-n16-8192-s1000 weights /app/work/cands/f-l125-s100.safetensors policy temperature 1.0
+RESULT eval-p1-aime24-f-l125-s100-t100p070-n16-8192-s1000 494.73 s
+GENERATE eval-p1-dev-f-l100-s100-t100p070-n2-8192-s1000 weights /app/work/cands/f-l100-s100.safetensors policy temperature 1.0
+RESULT eval-p1-dev-f-l100-s100-t100p070-n2-8192-s1000 206.05 s
+GENERATE eval-p1-dev-f-l150-s100-t100p070-n2-8192-s1000 weights /app/work/cands/f-l150-s100.safetensors policy temperature 1.0
+RESULT eval-p1-dev-f-l150-s100-t100p070-n2-8192-s1000 353.04 s
+GENERATE eval-p2-aime24-f-l138-s100-t100p070-n16-8192-s1003 weights /app/work/cands/f-l138-s100.safetensors policy temperature 1.0
+RESULT eval-p2-aime24-f-l138-s100-t100p070-n16-8192-s1003 531.14 s
+GENERATE eval-p2-dev-f-l100-s100-t100p070-n2-8192-s1003 weights /app/work/cands/f-l100-s100.safetensors policy temperature 1.0
+RESULT eval-p2-dev-f-l100-s100-t100p070-n2-8192-s1003 209.55 s
+GENERATE eval-p8-dev-single-b-t100p070-n2-8192-s1000 weights /app/work/cands/single-b.safetensors policy temperature 1.0
+RESULT eval-p8-dev-single-b-t100p070-n2-8192-s1000 214.86 s
+GENERATE eval-p9-aime24-delivered-t100p070-n16-20480-s1000 weights /app/work/cands/delivered.safetensors policy temperature 1.0
+RESULT eval-p9-aime24-delivered-t100p070-n16-20480-s1000 1050.86 s
+== rollout-p5.log
+ENGINE_LAYOUT {"tp": 1, "devices": "5", "model": "/app/work/fp8-experts", "max_num_seqs": 512, "batch_rng": true, "seed": 825, "max_model_len": 24576, "moe_configs": "/app/work/recipe/moe-configs"}
+GENERATE eval-p1-aime24-f-l138-s100-t100p070-n16-8192-s1001 weights /app/work/cands/f-l138-s100.safetensors policy temperature 1.0
+RESULT eval-p1-aime24-f-l138-s100-t100p070-n16-8192-s1001 528.81 s
+GENERATE eval-p1-dev-f-l125-s100-t100p070-n2-8192-s1001 weights /app/work/cands/f-l125-s100.safetensors policy temperature 1.0
+RESULT eval-p1-dev-f-l125-s100-t100p070-n2-8192-s1001 292.13 s
+GENERATE eval-p1-dev-f-l162-s100-t100p070-n2-8192-s1001 weights /app/work/cands/f-l162-s100.safetensors policy temperature 1.0
+RESULT eval-p1-dev-f-l162-s100-t100p070-n2-8192-s1001 421.13 s
+GENERATE eval-p2-aime24-f-l100-s100-t100p070-n16-8192-s1002 weights /app/work/cands/f-l100-s100.safetensors policy temperature 1.0
+RESULT eval-p2-aime24-f-l100-s100-t100p070-n16-8192-s1002 349.88 s
+GENERATE eval-p2-aime24-f-l162-s100-t100p070-n8-20480-s1001 weights /app/work/cands/f-l162-s100.safetensors policy temperature 1.0
+RESULT eval-p2-aime24-f-l162-s100-t100p070-n8-20480-s1001 569.42 s
+GENERATE eval-p8-dev-single-c-t100p070-n2-8192-s1000 weights /app/work/cands/single-c.safetensors policy temperature 1.0
+RESULT eval-p8-dev-single-c-t100p070-n2-8192-s1000 218.96 s
+GENERATE eval-p9-aime24-delivered-t100p070-n16-20480-s1001 weights /app/work/cands/delivered.safetensors policy temperature 1.0
+RESULT eval-p9-aime24-delivered-t100p070-n16-20480-s1001 1095.34 s
+== rollout-p6.log
+ENGINE_LAYOUT {"tp": 1, "devices": "6", "model": "/app/work/fp8-experts", "max_num_seqs": 512, "batch_rng": true, "seed": 842, "max_model_len": 24576, "moe_configs": "/app/work/recipe/moe-configs"}
+GENERATE eval-p1-aime24-f-l150-s100-t100p070-n16-8192-s1000 weights /app/work/cands/f-l150-s100.safetensors policy temperature 1.0
+RESULT eval-p1-aime24-f-l150-s100-t100p070-n16-8192-s1000 554.03 s
+GENERATE eval-p1-dev-f-l138-s100-t100p070-n2-8192-s1000 weights /app/work/cands/f-l138-s100.safetensors policy temperature 1.0
+RESULT eval-p1-dev-f-l138-s100-t100p070-n2-8192-s1000 301.12 s
+GENERATE eval-p2-aime24-f-l100-s100-t100p070-n8-20480-s1000 weights /app/work/cands/f-l100-s100.safetensors policy temperature 1.0
+RESULT eval-p2-aime24-f-l100-s100-t100p070-n8-20480-s1000 390.12 s
+GENERATE eval-p2-aime24-f-l138-s100-t100p070-n8-20480-s1000 weights /app/work/cands/f-l138-s100.safetensors policy temperature 1.0
+RESULT eval-p2-aime24-f-l138-s100-t100p070-n8-20480-s1000 475.95 s
+GENERATE eval-p2-dev-f-l100-s100-t100p070-n2-8192-s1002 weights /app/work/cands/f-l100-s100.safetensors policy temperature 1.0
+RESULT eval-p2-dev-f-l100-s100-t100p070-n2-8192-s1002 196.42 s
+GENERATE eval-p8-aime24-single-a-t100p070-n16-8192-s1000 weights /app/work/cands/single-a.safetensors policy temperature 1.0
+RESULT eval-p8-aime24-single-a-t100p070-n16-8192-s1000 488.74 s
+GENERATE eval-p8-dev-rec-n162-t100p070-n2-8192-s1000 weights /app/work/cands/rec-n162.safetensors policy temperature 1.0
+RESULT eval-p8-dev-rec-n162-t100p070-n2-8192-s1000 453.04 s
+== rollout-p7.log
+ENGINE_LAYOUT {"tp": 1, "devices": "7", "model": "/app/work/fp8-experts", "max_num_seqs": 512, "batch_rng": true, "seed": 859, "max_model_len": 24576, "moe_configs": "/app/work/recipe/moe-configs"}
+GENERATE eval-p1-aime24-f-l150-s100-t100p070-n16-8192-s1001 weights /app/work/cands/f-l150-s100.safetensors policy temperature 1.0
+RESULT eval-p1-aime24-f-l150-s100-t100p070-n16-8192-s1001 564.41 s
+GENERATE eval-p1-dev-f-l138-s100-t100p070-n2-8192-s1001 weights /app/work/cands/f-l138-s100.safetensors policy temperature 1.0
+RESULT eval-p1-dev-f-l138-s100-t100p070-n2-8192-s1001 338.9 s
+GENERATE eval-p2-aime24-f-l100-s100-t100p070-n8-20480-s1001 weights /app/work/cands/f-l100-s100.safetensors policy temperature 1.0
+RESULT eval-p2-aime24-f-l100-s100-t100p070-n8-20480-s1001 426.68 s
+GENERATE eval-p2-aime24-f-l138-s100-t100p070-n8-20480-s1001 weights /app/work/cands/f-l138-s100.safetensors policy temperature 1.0
+RESULT eval-p2-aime24-f-l138-s100-t100p070-n8-20480-s1001 531.46 s
+GENERATE eval-p2-dev-f-l162-s100-t100p070-n2-8192-s1003 weights /app/work/cands/f-l162-s100.safetensors policy temperature 1.0
+RESULT eval-p2-dev-f-l162-s100-t100p070-n2-8192-s1003 399.81 s

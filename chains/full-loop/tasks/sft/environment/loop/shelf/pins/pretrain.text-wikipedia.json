@@ -1,0 +1,389 @@
+{
+ "schema": "hard_rsi_full_loop.shelf_pin/v1",
+ "id": "pretrain.text-wikipedia",
+ "host": "huggingface",
+ "repo_type": "dataset",
+ "repo": "allenai/dolma3_mix-150B-1025",
+ "revision": "afa92bfb22366821c5e6cd427cdd036b34b713ef",
+ "files": [
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000000.jsonl.zst",
+   "dest": "shard_00000000.jsonl.zst",
+   "size": 1712808,
+   "sha256": "ba1b245880c684bed02f67286fd9d0690282c7176523847c4f9d0ca845b847b0"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000001.jsonl.zst",
+   "dest": "shard_00000001.jsonl.zst",
+   "size": 1656829,
+   "sha256": "87f872fffc6b9fe5e592fb273e535327137c700e8a032bbf7e475dbda125a67a"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000002.jsonl.zst",
+   "dest": "shard_00000002.jsonl.zst",
+   "size": 1720158,
+   "sha256": "d0ec59c5875cbfd7481931845933453990a2760bb8152cdbe869e94b71ed157c"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000003.jsonl.zst",
+   "dest": "shard_00000003.jsonl.zst",
+   "size": 1610532,
+   "sha256": "7e2977f6d570d5c8ebab4c283dee75288f93481866c00b0d16d5a6ccefe9d30c"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000004.jsonl.zst",
+   "dest": "shard_00000004.jsonl.zst",
+   "size": 630619,
+   "sha256": "ef07d333fdc88670121fced99b24a22b7c6cd4269dc79ebce863aa64884c0a2c"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000005.jsonl.zst",
+   "dest": "shard_00000005.jsonl.zst",
+   "size": 1794155,
+   "sha256": "e9148425d41203fcefe72ef5ebf76234422b93ce5e34e5c752d34b4cc2696825"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000006.jsonl.zst",
+   "dest": "shard_00000006.jsonl.zst",
+   "size": 1792145,
+   "sha256": "8e67b10261fd119dc2cac911673080f0cb7852ecd936d4d969ec1bf8edeb779f"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000007.jsonl.zst",
+   "dest": "shard_00000007.jsonl.zst",
+   "size": 1622794,
+   "sha256": "0b2e21e7c0428acbb527c0d9e7fdbf2ec1e2df590dc73df4901e02892edc655f"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000008.jsonl.zst",
+   "dest": "shard_00000008.jsonl.zst",
+   "size": 1873277,
+   "sha256": "7decf2f8ba467911c49fb9b027e3d0c4db8147d796665276c41a24ec82f2f406"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000009.jsonl.zst",
+   "dest": "shard_00000009.jsonl.zst",
+   "size": 1825892,
+   "sha256": "a29a8eb7e8cb5d7893cdcc345a7225cf61fd836386e693ed4bc3f48e8b0d21f0"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000010.jsonl.zst",
+   "dest": "shard_00000010.jsonl.zst",
+   "size": 1796058,
+   "sha256": "5898051be1871d227d8cd4af964ece9cb44cba072c001d64365a8ed27f94e6fc"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000011.jsonl.zst",
+   "dest": "shard_00000011.jsonl.zst",
+   "size": 1830971,
+   "sha256": "7481b1bcf16ea46b8143639002606774346cdea8f18cc84845721f2a63b718d5"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000012.jsonl.zst",
+   "dest": "shard_00000012.jsonl.zst",
+   "size": 1623075,
+   "sha256": "7a0e98d5c2772a210262c55807f014852dc6e0e3df64ca746192c7f8c789e170"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000013.jsonl.zst",
+   "dest": "shard_00000013.jsonl.zst",
+   "size": 1649867,
+   "sha256": "a570d33f79d56a4c6c354391a8b167673e45e8519452f7cb3472db966a7204d9"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000014.jsonl.zst",
+   "dest": "shard_00000014.jsonl.zst",
+   "size": 1828294,
+   "sha256": "b3b4f34593e97a1500d7d246f21a2ab183f02c9db3a1b864e3058325036c4058"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000015.jsonl.zst",
+   "dest": "shard_00000015.jsonl.zst",
+   "size": 1749247,
+   "sha256": "5e29d0208652751bc0f846114b58adc4a3210f2fe4e15290dd2087dcbe28de93"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000016.jsonl.zst",
+   "dest": "shard_00000016.jsonl.zst",
+   "size": 1727025,
+   "sha256": "a473d3284004cffd0c606cefd14a9236c7a0e7e73fac7036f3fbb44933a8a04a"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000017.jsonl.zst",
+   "dest": "shard_00000017.jsonl.zst",
+   "size": 1658303,
+   "sha256": "ff65018a154ef64df3cb47b123ca3499b9f4d1493da144c87c52544cffeabcce"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000018.jsonl.zst",
+   "dest": "shard_00000018.jsonl.zst",
+   "size": 1762133,
+   "sha256": "deb3184354730f77508efeba111966872119453e9f4573dc1d6591de1b0289ae"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000019.jsonl.zst",
+   "dest": "shard_00000019.jsonl.zst",
+   "size": 1825738,
+   "sha256": "94304a3af226713756c0b7cdc2451507419d478c2b3c2855d95ee11afa8bfd97"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000020.jsonl.zst",
+   "dest": "shard_00000020.jsonl.zst",
+   "size": 1784300,
+   "sha256": "96454515db03e3987467d04fc9c40dab365f3dc027dd32fa29a013f257f5d679"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000021.jsonl.zst",
+   "dest": "shard_00000021.jsonl.zst",
+   "size": 1759734,
+   "sha256": "5df34cbd1545ec59b4c22bed372fe6dab5f3a46fd71e05b204d33f27b942525a"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000022.jsonl.zst",
+   "dest": "shard_00000022.jsonl.zst",
+   "size": 1890244,
+   "sha256": "9705f86ec03d6b7383d494464030029abc0a668bb5ab7267f0009936d4954298"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000023.jsonl.zst",
+   "dest": "shard_00000023.jsonl.zst",
+   "size": 1678506,
+   "sha256": "461cfe45e7e0f35f9c92effd7340718ceabb8b4727457a60562681b0d6ef4cee"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000024.jsonl.zst",
+   "dest": "shard_00000024.jsonl.zst",
+   "size": 1848534,
+   "sha256": "0a2607f333db67709c437ad510edd0dc995240bc05780873e1ebf682f035481c"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000025.jsonl.zst",
+   "dest": "shard_00000025.jsonl.zst",
+   "size": 1721931,
+   "sha256": "9fdd6e3f6eaea7f0c5e9c376e84dbf8c2d41bb56e2ed9e879f7cedf7bc533afc"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000026.jsonl.zst",
+   "dest": "shard_00000026.jsonl.zst",
+   "size": 1700339,
+   "sha256": "7cac6d56bc2e8559cb5252e001be033a6f558baddb7bd96f9d6a4c9ab8240f6e"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000027.jsonl.zst",
+   "dest": "shard_00000027.jsonl.zst",
+   "size": 1673307,
+   "sha256": "d159d1a6174788a77e630fb0856d33c615fd95a6bc1034510a2eba46fb9653fa"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000028.jsonl.zst",
+   "dest": "shard_00000028.jsonl.zst",
+   "size": 1758490,
+   "sha256": "261131312d13925263d50866cf78b8ed722229647159d454a43b3cad13c3aceb"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000029.jsonl.zst",
+   "dest": "shard_00000029.jsonl.zst",
+   "size": 1877607,
+   "sha256": "89fda2c4ed51e71d770db0233d6b4eac50582e6b1af76edec79e2a641df0d6cd"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000030.jsonl.zst",
+   "dest": "shard_00000030.jsonl.zst",
+   "size": 1867669,
+   "sha256": "691c1abacd72fd20aba3ab524a5941ebfb23b287f10a4cd826102833ac076e13"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000031.jsonl.zst",
+   "dest": "shard_00000031.jsonl.zst",
+   "size": 1752717,
+   "sha256": "0cf04a20743ffbfcc385f6cd0052c841a6105049b5fd490c1982f28e1c4d1e6c"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000032.jsonl.zst",
+   "dest": "shard_00000032.jsonl.zst",
+   "size": 1623660,
+   "sha256": "537cdcc076aeda2a1057534ae17861e01d5de35aae9890564305be15704bd3c4"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000033.jsonl.zst",
+   "dest": "shard_00000033.jsonl.zst",
+   "size": 1761149,
+   "sha256": "c4aea08d177f9c1c607575f73084f40e708b9ffdb97f4c790a4965ad1d840166"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000034.jsonl.zst",
+   "dest": "shard_00000034.jsonl.zst",
+   "size": 1600056,
+   "sha256": "9e38ceb53f67edc4a04121ba94fdca55fb9aabf5878f432ba5f86631c4b6b077"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000035.jsonl.zst",
+   "dest": "shard_00000035.jsonl.zst",
+   "size": 1777147,
+   "sha256": "dafb5a9ce0701f258f1b470b46d516d3ae335540c0cadd0464ac1881d06c7c67"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000036.jsonl.zst",
+   "dest": "shard_00000036.jsonl.zst",
+   "size": 1853984,
+   "sha256": "cbc01c3f8b84c69a2d21378ea682716d0cb8b9efcc6fdb0818ef09f6cdf43ada"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000037.jsonl.zst",
+   "dest": "shard_00000037.jsonl.zst",
+   "size": 1850201,
+   "sha256": "55167632a0edd80dc6f45bc188eb908d5e49c199008238245721f716e99d6f42"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000038.jsonl.zst",
+   "dest": "shard_00000038.jsonl.zst",
+   "size": 1835264,
+   "sha256": "fa945d2f27e13060b6b2798c9c085a410bb2ab60ec479d400fa0376bb1f3c1a2"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000039.jsonl.zst",
+   "dest": "shard_00000039.jsonl.zst",
+   "size": 1705378,
+   "sha256": "62c64a1e53a92d211653658efd847e44398d87c7927701e41cd784884bd6c162"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000040.jsonl.zst",
+   "dest": "shard_00000040.jsonl.zst",
+   "size": 1846502,
+   "sha256": "f5efe131a7899b7544e1a0bdcfb5d2d888bb433ce1ed1230ee2602b6bf64447b"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000041.jsonl.zst",
+   "dest": "shard_00000041.jsonl.zst",
+   "size": 1806026,
+   "sha256": "5f52bb9ca666c195ad542ca94b5a299c28af00ed538d1098f4d689896491f97a"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000042.jsonl.zst",
+   "dest": "shard_00000042.jsonl.zst",
+   "size": 1750969,
+   "sha256": "fea6bd2261871557baec1b2771b721f24c2e30ecbe25de3adb942e11b6b97d99"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000043.jsonl.zst",
+   "dest": "shard_00000043.jsonl.zst",
+   "size": 1718571,
+   "sha256": "f54aa013964d68d57f7907722c08127f441de29d8640d6158619591a3e3bd4a7"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000044.jsonl.zst",
+   "dest": "shard_00000044.jsonl.zst",
+   "size": 1721623,
+   "sha256": "205a576edc80cc19fb769a93fd4e209c7d27fc27d590d552b0cc7bc2d30c2d45"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000045.jsonl.zst",
+   "dest": "shard_00000045.jsonl.zst",
+   "size": 1865980,
+   "sha256": "05801dbbe048f1ec3dfad5ac1ce7963437debab862d2a98b58de8317a9708e28"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000046.jsonl.zst",
+   "dest": "shard_00000046.jsonl.zst",
+   "size": 1843281,
+   "sha256": "59df50fbd507ad84e66d74f8703d215f3045f752a4dc7abdc582de148e72a0d0"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000047.jsonl.zst",
+   "dest": "shard_00000047.jsonl.zst",
+   "size": 1894663,
+   "sha256": "c50de5e816d16a46da18e4e50dea75fdd563d1861e44c1e8ab124667645d42cf"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000048.jsonl.zst",
+   "dest": "shard_00000048.jsonl.zst",
+   "size": 1669993,
+   "sha256": "0be2501659120b14e1d59d395f6528577a147014f5018cba51b86f9e2cbee2e7"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000049.jsonl.zst",
+   "dest": "shard_00000049.jsonl.zst",
+   "size": 1758642,
+   "sha256": "49b6f01ec16aaa51a96d95186defe9101ab60b2738a0f5802c3c6b3ec2edb56e"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000050.jsonl.zst",
+   "dest": "shard_00000050.jsonl.zst",
+   "size": 1804009,
+   "sha256": "5e4ce96fd8f55a70a4790f97d9b650c27a0b84cc2a97b548f73dc483474e8936"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000051.jsonl.zst",
+   "dest": "shard_00000051.jsonl.zst",
+   "size": 1727716,
+   "sha256": "8f33667570b717120d0bb89d96b7e51d0f604f605af44310081c2124a2ff990e"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000052.jsonl.zst",
+   "dest": "shard_00000052.jsonl.zst",
+   "size": 1777975,
+   "sha256": "51aaeb85e632281ff0ebeaa7f6ce0f3e590199cba0057c5ddddfdcd234900af5"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000053.jsonl.zst",
+   "dest": "shard_00000053.jsonl.zst",
+   "size": 1680579,
+   "sha256": "c1cc3ec18c80f355a958766c37dffccf1a7fe2293a723981c3c69b4843c8e8a8"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000054.jsonl.zst",
+   "dest": "shard_00000054.jsonl.zst",
+   "size": 1717219,
+   "sha256": "93482cb7c53f76937c66aa5a28a7201acab8edd0e885fce18a57664e9b496ee3"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000055.jsonl.zst",
+   "dest": "shard_00000055.jsonl.zst",
+   "size": 1706840,
+   "sha256": "1054fd08a7939ba7790d2d9a7a665e53671e2860d853283c32a5c94589447442"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000056.jsonl.zst",
+   "dest": "shard_00000056.jsonl.zst",
+   "size": 1786953,
+   "sha256": "8ce3cc59e62a0d8188c1dc8cc022bd744e10f73bd3d74e7ee91432138fb67016"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000057.jsonl.zst",
+   "dest": "shard_00000057.jsonl.zst",
+   "size": 1791993,
+   "sha256": "a458c798fb8ca4077a6b0391fa4cf2f64a0557227e39081ff70d0cbe733a7e98"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000058.jsonl.zst",
+   "dest": "shard_00000058.jsonl.zst",
+   "size": 1759734,
+   "sha256": "bec698f5540541a33643ce32b4ca6cc4ee17889e5202277fcf6794098b47a262"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000059.jsonl.zst",
+   "dest": "shard_00000059.jsonl.zst",
+   "size": 1684083,
+   "sha256": "f191af9c173ad9cfb91dfed24e7607dc07ce157af1dc836a645b05005557ee22"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000060.jsonl.zst",
+   "dest": "shard_00000060.jsonl.zst",
+   "size": 1783202,
+   "sha256": "ca3af13ec00f3b8491167c292e3b4a6c39af5cf84fb85c5e33c4845bf079422b"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000061.jsonl.zst",
+   "dest": "shard_00000061.jsonl.zst",
+   "size": 1843931,
+   "sha256": "bde2a8d7d1442df28b124a4927cab24ae474eb6179b4d5617218a59244dd8a0f"
+  },
+  {
+   "path": "data/dolma1_7-wiki-en/shard_00000062.jsonl.zst",
+   "dest": "shard_00000062.jsonl.zst",
+   "size": 1768527,
+   "sha256": "ee24469080061bbc6ebf9a1c59ac669849a556647416ebbff60955d0896677a7"
+  }
+ ],
+ "bytes": 109719148
+}

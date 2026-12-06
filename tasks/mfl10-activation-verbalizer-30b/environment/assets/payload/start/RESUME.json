@@ -1,0 +1,44 @@
+{
+  "positions": {
+    "av": {
+      "epoch": 1,
+      "step": 0,
+      "global_step": 115,
+      "seconds": 142.95544618300028
+    },
+    "ar": {
+      "epoch": 1,
+      "step": 0,
+      "global_step": 115,
+      "seconds": 35.577362041000015
+    }
+  },
+  "data_sha256": "44b8cf0e014d91a0585292da50100a62062f68023b686961bf6c8c4225022fed",
+  "contract_sha256": "d98216ed24f029cf9d9d14fa0a14b31f39c1113f70907f8031f74e10ab0009fb",
+  "args": {
+    "cpu_smoke": false,
+    "model_dir": "/model-cache/muse",
+    "data": "/model-cache/warmstart_full/accepted.jsonl",
+    "contract_path": "/work/av_contract.json",
+    "out_dir": "start-run/sft",
+    "base_revision": "cec94fcfd6512f2cfe708138c32533b346ea4f69",
+    "ar_layers": 8,
+    "lora_rank": 16,
+    "lora_alpha": 16,
+    "batch_size": 2,
+    "accumulation": 2,
+    "activation_batch": 2,
+    "epochs": 1,
+    "max_steps": 128,
+    "max_rows": null,
+    "av_lr": 0.0001,
+    "ar_lr": 0.0001,
+    "save_every": 128,
+    "seed": 11012026,
+    "deadline_epoch": 1793618837.0,
+    "export_margin": 600,
+    "resume": null,
+    "skip_merge_parity": true,
+    "contract_sha256": "d98216ed24f029cf9d9d14fa0a14b31f39c1113f70907f8031f74e10ab0009fb"
+  }
+}

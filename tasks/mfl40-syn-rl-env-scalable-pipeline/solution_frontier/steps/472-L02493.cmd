@@ -1,0 +1,1 @@
+sed -n '1,150p' /app/harness/sample.sh; cat scheduler.json; cat extra_author.py

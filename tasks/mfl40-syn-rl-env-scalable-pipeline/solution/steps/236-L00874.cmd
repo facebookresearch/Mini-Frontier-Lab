@@ -1,0 +1,1 @@
+cd /work/forge; sleep 45; date -u +%H:%M:%S; b=$(ls -t adm | grep '^b' | head -1); cut -c1-200 adm/$b/check_results/summary.json 2>/dev/null | tr '\n' ' '; echo; uptime | cut -c1-120; cat logs/ndwide1.log | tail -2; cat logs/wj3t.log | cut -c1-100 | tail -5

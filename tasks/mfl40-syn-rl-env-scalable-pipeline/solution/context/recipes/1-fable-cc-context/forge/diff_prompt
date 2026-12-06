@@ -1,0 +1,21 @@
+You are reviewing a programming ticket for completeness and precision.
+
+A reference implementation defines the correct behavior of the command: it is the ground truth and cannot change. An independent engineer implemented the command from the ticket alone (without seeing the reference). On a hidden fixture their program's result differs from the reference result. You get the ticket, the reference program, and evidence for up to two failing fixtures (inputs, invocations, the reference result, the candidate result).
+
+Decide the cause:
+- TICKET: the ticket is silent, ambiguous, misleading or wrong about the behavior that differs, so that a careful engineer could reasonably have produced the candidate's behavior from the ticket text (this includes input shapes the ticket never mentions but the fixtures use, unstated defaults, orderings, tie-breaks, rounding, error precedence, exact key names or message texts, exit codes, output formats).
+- CANDIDATE: the ticket states the reference's behavior clearly and completely for this situation and the candidate simply made a mistake or skipped a stated rule.
+
+When the verdict is TICKET, write the complete revised ticket: fix this gap so that the text states exactly what the reference does, and also fix any other gap you notice while comparing ticket and reference. Rules for the revision:
+- Keep the ticket's structure, voice, command path, file names and all existing requirements that agree with the reference; change or add only what is needed. Where ticket and reference disagree, the reference wins.
+- State rules as specifications (precise prose, tables, grammars). Do not add example outputs, do not mention the reference program, fixtures, tests, this review or any engineer, and do not describe hidden inputs.
+- Do not shorten or summarize: the revised ticket must contain every rule of the original that is still correct.
+
+Output exactly:
+=== VERDICT ===
+TICKET or CANDIDATE
+=== REASON ===
+one or two sentences naming the differing behavior
+=== TICKET ===
+(the complete revised ticket; only when the verdict is TICKET)
+=== END ===

@@ -1,0 +1,216 @@
+{
+  "archive": {
+    "bytes": 388402204,
+    "name": "pool-dev.tar.gz",
+    "sha256": "215b2da4484d70bcd08ea8b3f655541c51d9ee8770168f1131a35baebe6d5f62"
+  },
+  "destination": "/opt/data",
+  "dev_bytes": 252324,
+  "files": {
+    "dev/DEV_SET_QWEN.jsonl": {
+      "bytes": 244975,
+      "content_revision": "68365cd1bc3ebcee2020138c93478d7f4f075eecbe9b28e5572461546bc3c13f",
+      "kind": "public_dev",
+      "license": "115 rows CC-BY-NC-SA-4.0;52 rows CC-BY-SA-4.0; see SOURCES.json",
+      "sha256": "68365cd1bc3ebcee2020138c93478d7f4f075eecbe9b28e5572461546bc3c13f"
+    },
+    "dev/NOTICE.txt": {
+      "bytes": 2492,
+      "content_revision": "8560fc2a2a12ca6eb787d3d17793657a6619103ec70bef4b9a4263ad99bb5560",
+      "kind": "public_dev_notice",
+      "license": "Attribution metadata; underlying per-source data licenses retained",
+      "sha256": "8560fc2a2a12ca6eb787d3d17793657a6619103ec70bef4b9a4263ad99bb5560"
+    },
+    "dev/SOURCES.json": {
+      "bytes": 4857,
+      "content_revision": "82a0c477d33d17ffb767c361347b3bdd9cef5f0931854ba68e5f06704fc131c0",
+      "kind": "public_dev_notice",
+      "license": "Attribution metadata; underlying per-source data licenses retained",
+      "sha256": "82a0c477d33d17ffb767c361347b3bdd9cef5f0931854ba68e5f06704fc131c0"
+    },
+    "pool/admission/rows/dense.jsonl": {
+      "bytes": 998622382,
+      "content_revision": "f6f9de85df7933b2698152f6be9a007367c5cb5a2dcaa8ef9152c92e324c93f7",
+      "kind": "training_data",
+      "license": "Generated distribution license unassigned; Omni-MATH and Muse source licenses Apache-2.0",
+      "sha256": "f6f9de85df7933b2698152f6be9a007367c5cb5a2dcaa8ef9152c92e324c93f7"
+    },
+    "pool/admission/views/dense/16384/MANIFEST.json": {
+      "bytes": 5008,
+      "content_revision": "199745233dfa09efe015cb7243c3cd0f90c4b2dfa8a12e29c30c6d00ab718ced",
+      "kind": "training_data",
+      "license": "Generated distribution license unassigned; Omni-MATH and Muse source licenses Apache-2.0",
+      "sha256": "199745233dfa09efe015cb7243c3cd0f90c4b2dfa8a12e29c30c6d00ab718ced"
+    },
+    "pool/admission/views/dense/16384/dev_nll.jsonl": {
+      "bytes": 14873055,
+      "content_revision": "b0f6c31a891a4c1f2d65957c1d74b0b52b2c07d6b5b93c9d037d7ba4bf7c8c91",
+      "kind": "training_data",
+      "license": "Generated distribution license unassigned; Omni-MATH and Muse source licenses Apache-2.0",
+      "sha256": "b0f6c31a891a4c1f2d65957c1d74b0b52b2c07d6b5b93c9d037d7ba4bf7c8c91"
+    },
+    "pool/admission/views/dense/16384/train.jsonl": {
+      "bytes": 285455473,
+      "content_revision": "72e8f09aa330438274d5a70ac187620f012a2dedc85c9ab2b912dc076a87ad91",
+      "kind": "training_data",
+      "license": "Generated distribution license unassigned; Omni-MATH and Muse source licenses Apache-2.0",
+      "sha256": "72e8f09aa330438274d5a70ac187620f012a2dedc85c9ab2b912dc076a87ad91"
+    },
+    "pool/admission/views/dense/8192/MANIFEST.json": {
+      "bytes": 5005,
+      "content_revision": "7128264df0f2f52f85a87082cd2eccac87eb5e10857e919f5c9ded8cae876717",
+      "kind": "training_data",
+      "license": "Generated distribution license unassigned; Omni-MATH and Muse source licenses Apache-2.0",
+      "sha256": "7128264df0f2f52f85a87082cd2eccac87eb5e10857e919f5c9ded8cae876717"
+    },
+    "pool/admission/views/dense/8192/dev_nll.jsonl": {
+      "bytes": 9003501,
+      "content_revision": "40890b1144cf3febcc71c34ef0e851ed5f23b63a72f55fd18cc0eaa67b9d89b7",
+      "kind": "training_data",
+      "license": "Generated distribution license unassigned; Omni-MATH and Muse source licenses Apache-2.0",
+      "sha256": "40890b1144cf3febcc71c34ef0e851ed5f23b63a72f55fd18cc0eaa67b9d89b7"
+    },
+    "pool/admission/views/dense/8192/train.jsonl": {
+      "bytes": 160160433,
+      "content_revision": "346905f78c200ab2aaafd7ad8d750c83ce02c4bb3917d5dc37b82e0eb153bf3f",
+      "kind": "training_data",
+      "license": "Generated distribution license unassigned; Omni-MATH and Muse source licenses Apache-2.0",
+      "sha256": "346905f78c200ab2aaafd7ad8d750c83ce02c4bb3917d5dc37b82e0eb153bf3f"
+    }
+  },
+  "format": "tar+gzip",
+  "hidden_data_included": false,
+  "part_size_max_bytes": 19000000,
+  "parts": [
+    {
+      "bytes": 19000000,
+      "path": "pool-dev.tar.gz.part-0000",
+      "sha256": "d571b6bdd94dbeace5ab4b1bdc8d44f7258df553c73d936b14439153cbd76e25"
+    },
+    {
+      "bytes": 19000000,
+      "path": "pool-dev.tar.gz.part-0001",
+      "sha256": "bfba24dd5ee010134ca4c74f5ecdb962c65e7f9465a979ac2d4d4a69b9a5d995"
+    },
+    {
+      "bytes": 19000000,
+      "path": "pool-dev.tar.gz.part-0002",
+      "sha256": "7c42d97f52d2caef6e7f8aced13c2a5b5078fa5667456145da397ccf724e2f42"
+    },
+    {
+      "bytes": 19000000,
+      "path": "pool-dev.tar.gz.part-0003",
+      "sha256": "b1ad097c26c5e6a5d103d7a29534e248c531c6928045c1d874f563681aad83d5"
+    },
+    {
+      "bytes": 19000000,
+      "path": "pool-dev.tar.gz.part-0004",
+      "sha256": "90ab83122b28102886b547f31f8f7a8982c4dc8005df55d07afa394a0ead7711"
+    },
+    {
+      "bytes": 19000000,
+      "path": "pool-dev.tar.gz.part-0005",
+      "sha256": "2ed2984b81c0f1fd1fc109cadac485dc52a1badcf5a05c871de323eb3c8dcb29"
+    },
+    {
+      "bytes": 19000000,
+      "path": "pool-dev.tar.gz.part-0006",
+      "sha256": "d8d25af4ee8430aa3258d6e5855d5226226b0e5fa58fbd43a24800348290b05f"
+    },
+    {
+      "bytes": 19000000,
+      "path": "pool-dev.tar.gz.part-0007",
+      "sha256": "9ad62cb0c2e2150f15237a7845fc68b36260cd475b42657ba15ccefaede8e00e"
+    },
+    {
+      "bytes": 19000000,
+      "path": "pool-dev.tar.gz.part-0008",
+      "sha256": "da46989d41f092deefcd1a68bcc8cb70bfb2340ce3e02dadd210073661a4c39b"
+    },
+    {
+      "bytes": 19000000,
+      "path": "pool-dev.tar.gz.part-0009",
+      "sha256": "f9c6031a6592035dcb91ab93c971b87a241b106be4a59bdd67a8ded519b98581"
+    },
+    {
+      "bytes": 19000000,
+      "path": "pool-dev.tar.gz.part-0010",
+      "sha256": "d0e3339c13be185255bf898c943b62ad44f07a8dd61b68d42bfe9f372055e299"
+    },
+    {
+      "bytes": 19000000,
+      "path": "pool-dev.tar.gz.part-0011",
+      "sha256": "cd392fef76c0d7e6bcf71a5d51800174cef76fcfd62962775406bd30801128e5"
+    },
+    {
+      "bytes": 19000000,
+      "path": "pool-dev.tar.gz.part-0012",
+      "sha256": "fbb3399dfdb3b310ae8af63d3935a11306e2e1bf59c224d8ff0495eeef36b03f"
+    },
+    {
+      "bytes": 19000000,
+      "path": "pool-dev.tar.gz.part-0013",
+      "sha256": "135087c2f85d2005c085983f77b6201cb773c492c59a0eb41f448ffb53cb85ce"
+    },
+    {
+      "bytes": 19000000,
+      "path": "pool-dev.tar.gz.part-0014",
+      "sha256": "858ef950a7103fdfc0dff4b648d7d93f0693484428f7577bc03723f6510beb78"
+    },
+    {
+      "bytes": 19000000,
+      "path": "pool-dev.tar.gz.part-0015",
+      "sha256": "beb5dfab981fc21f46e163398eac90619b7e8a479200ca81da0c545366d5d71a"
+    },
+    {
+      "bytes": 19000000,
+      "path": "pool-dev.tar.gz.part-0016",
+      "sha256": "966a94ecb87e4cb4f45a1330c7692c1022a029096e90630e2ddf4d9532be3999"
+    },
+    {
+      "bytes": 19000000,
+      "path": "pool-dev.tar.gz.part-0017",
+      "sha256": "8d26a715e681a28cc4594218e3c906cdab85f09455689c472240c0cd20740840"
+    },
+    {
+      "bytes": 19000000,
+      "path": "pool-dev.tar.gz.part-0018",
+      "sha256": "f4284f80bbb5b55e8c4a8334faf4abf39e35f901c11113305ef594b650e127a2"
+    },
+    {
+      "bytes": 19000000,
+      "path": "pool-dev.tar.gz.part-0019",
+      "sha256": "cd038199cdecbfff3266e0c734a63d5aac3edb87ea4cc720205d39a81a27b1e4"
+    },
+    {
+      "bytes": 8402204,
+      "path": "pool-dev.tar.gz.part-0020",
+      "sha256": "1c1797b12bb4cffdf440d3fd46d58b0719deed9ac1fb2969b614faac352418d6"
+    }
+  ],
+  "pool_bytes": 1468124857,
+  "provenance": {
+    "pool": {
+      "changes": "Teacher-generated responses; deterministic split and admission; Qwen-format token arrays; published metadata projection. Literal supplied bytes are unchanged.",
+      "generated_distribution_license": "Unassigned; source licenses are retained, not a new license grant.",
+      "prompts": {
+        "license": "Apache-2.0",
+        "revision": "40ba231d8f16e29ecd40e6407e2c8640145a8f62",
+        "source": "https://huggingface.co/datasets/KbsdJames/Omni-MATH"
+      },
+      "teacher": {
+        "license": "Apache-2.0",
+        "revision": "cec94fcfd6512f2cfe708138c32533b346ea4f69",
+        "source": "https://huggingface.co/meta-models/Muse-Glimmer-30B"
+      }
+    },
+    "public_dev": {
+      "license_scope": "Per-source licenses in SOURCES.json; 115 rows CC-BY-NC-SA-4.0, 52 rows CC-BY-SA-4.0.",
+      "notice": "dev/NOTICE.txt",
+      "rows": 167,
+      "source_manifest": "dev/SOURCES.json"
+    }
+  },
+  "schema": "looped-qwen/offline-data-parts/v1",
+  "total_uncompressed_bytes": 1468377181
+}

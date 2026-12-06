@@ -1,0 +1,1 @@
+cat c_reading.py | head -155; cat symengine.py | head -84; cat cparse_lane.py | tail -28; for n in adaptive-threshold-mux belt-driven-paper-advance-timing hierarchical-shaper-weight-solver; do ls -a synth/$n | head -7; done; cat scan_profile.py | head -15

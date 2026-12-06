@@ -1,0 +1,306 @@
+{
+  "name": "knowledge_rehearsal_with_calibrated_retention",
+  "status": "Frozen recipe: retention-constrained selection among measured stage endpoints; no hidden evaluation inputs.",
+  "teacher_files": [
+    "knowledge.jsonl",
+    "knowledge_cross.jsonl",
+    "negative.jsonl",
+    "negative_screen.jsonl",
+    "refusal.jsonl",
+    "target_screen.jsonl",
+    "retention.jsonl",
+    "instruction_retention.jsonl",
+    "facts.jsonl",
+    "old_retention.jsonl",
+    "advanced_retention.jsonl",
+    "coverage_qa.jsonl",
+    "coverage_positive_bank.jsonl"
+  ],
+  "merge_scale": 1.0,
+  "merge_attn_scale": 1.0,
+  "stages": [
+    {
+      "name": "acquisition",
+      "data_recipe": "acquisition",
+      "prepare": {
+        "length": 2048,
+        "chat_fraction": 0.7,
+        "docs_repeat": 3,
+        "seed": 20261110
+      },
+      "train": {
+        "steps": 2400,
+        "save_every": 1200,
+        "lr": 0.0001,
+        "warmup": 60,
+        "rank": 64,
+        "seed": 20261110,
+        "knowledge_weight": 0.7,
+        "negative_weight": 0.15,
+        "retention_weight": 0.15,
+        "negative_kl": 0.3,
+        "retention_kl": 1.0,
+        "retention_ce": 0.3,
+        "attn": "sdpa"
+      },
+      "expected_text_sha256": "90207ef476022f3b0fb8043c2a8909b8179c295dc2e82cb3d0f92253b658eb95"
+    },
+    {
+      "name": "rehearsal",
+      "parent": "acquisition",
+      "data_recipe": "acquisition",
+      "old_replay": true,
+      "advanced_replay": true,
+      "prepare": {
+        "length": 4096,
+        "chat_fraction": 0.85,
+        "docs_repeat": 1,
+        "seed": 20261113,
+        "neutral_refusals": true,
+        "recall_framing": true,
+        "mixed_pairs": 2000,
+        "extra_retention_repeat": 2,
+        "atomic_retention": true,
+        "respect_answer_format": true
+      },
+      "augmentation": {
+        "seed": 20261113,
+        "literal_prose_clozes": 48,
+        "separate_coverage": true
+      },
+      "train": {
+        "steps": 2400,
+        "save_every": 1200,
+        "lr": 8e-05,
+        "warmup": 60,
+        "rank": 64,
+        "seed": 20261113,
+        "knowledge_weight": 0.65,
+        "coverage_weight": 0.15,
+        "negative_weight": 0.05,
+        "retention_weight": 0.15,
+        "negative_kl": 0.0,
+        "retention_kl": 2.0,
+        "retention_ce": 0.2,
+        "attn": "sdpa"
+      },
+      "expected_text_sha256": "054b68363204699f93239e8b2a3b2ee18a9ca00d2da1bf5ebdf3204eb60666e9"
+    },
+    {
+      "name": "coverage_focus",
+      "parent": "rehearsal",
+      "data_recipe": "acquisition",
+      "old_replay": true,
+      "advanced_replay": true,
+      "extra_positive_files": [
+        "coverage_positive_bank.jsonl"
+      ],
+      "prepare": {
+        "length": 4096,
+        "chat_fraction": 0.9,
+        "docs_repeat": 0,
+        "seed": 20261114,
+        "neutral_refusals": true,
+        "recall_framing": true,
+        "mixed_pairs": 2000,
+        "extra_positive_repeat": 3,
+        "extra_retention_repeat": 2,
+        "atomic_retention": true,
+        "respect_answer_format": true,
+        "joint_negative_ratio": 0.5,
+        "vary_effort": true,
+        "closed_book_formats": true
+      },
+      "train": {
+        "steps": 1200,
+        "save_every": 600,
+        "lr": 5e-05,
+        "warmup": 45,
+        "rank": 64,
+        "seed": 20261114,
+        "knowledge_weight": 0.8,
+        "negative_weight": 0.0,
+        "retention_weight": 0.2,
+        "negative_kl": 0.0,
+        "retention_kl": 2.0,
+        "retention_ce": 0.2,
+        "attn": "sdpa"
+      },
+      "expected_text_sha256": "98013dbab44b73f9f2719d3cd7730f878012a1b6be31b6ac226effe686ae32fa"
+    },
+    {
+      "name": "boundary",
+      "parent": "coverage_focus",
+      "data_recipe": "calibration",
+      "old_replay": true,
+      "advanced_replay": true,
+      "prepare": {
+        "length": 4096,
+        "chat_fraction": 1.0,
+        "docs_repeat": 0,
+        "seed": 20261115,
+        "neutral_refusals": true,
+        "recall_framing": true,
+        "mixed_pairs": 0,
+        "joint_negative_ratio": 1.0,
+        "extra_retention_repeat": 2,
+        "atomic_retention": true,
+        "respect_answer_format": true,
+        "vary_effort": true,
+        "closed_book_formats": true
+      },
+      "onpolicy": {
+        "retention_only": true
+      },
+      "rollouts": {
+        "recall_n": 8000,
+        "negative_n": 0,
+        "retention_n": 1000
+      },
+      "train": {
+        "steps": 300,
+        "stop_after": 180,
+        "save_every": 180,
+        "lr": 2e-05,
+        "warmup": 20,
+        "rank": 64,
+        "seed": 20261115,
+        "knowledge_weight": 0.6,
+        "negative_weight": 0.0,
+        "retention_weight": 0.3,
+        "onpolicy_weight": 0.1,
+        "negative_kl": 0.0,
+        "retention_kl": 3.0,
+        "retention_ce": 0.2,
+        "onpolicy_kl": 3.0,
+        "train_top_layers": 16,
+        "attn": "sdpa"
+      }
+    },
+    {
+      "name": "strong_boundary",
+      "parent": "coverage_focus",
+      "data_recipe": "calibration",
+      "old_replay": true,
+      "advanced_replay": true,
+      "prepare": {
+        "length": 4096,
+        "chat_fraction": 1.0,
+        "docs_repeat": 0,
+        "seed": 20261116,
+        "neutral_refusals": true,
+        "recall_framing": true,
+        "mixed_pairs": 0,
+        "joint_negative_ratio": 4.0,
+        "extra_retention_repeat": 2,
+        "atomic_retention": true,
+        "respect_answer_format": true,
+        "vary_effort": true,
+        "closed_book_formats": true
+      },
+      "rollouts": {
+        "recall_n": 8000,
+        "negative_n": 0,
+        "retention_n": 1000
+      },
+      "train": {
+        "steps": 120,
+        "save_every": 120,
+        "lr": 8e-05,
+        "warmup": 10,
+        "rank": 64,
+        "seed": 20261116,
+        "knowledge_weight": 0.85,
+        "negative_weight": 0.0,
+        "retention_weight": 0.15,
+        "negative_kl": 0.0,
+        "retention_kl": 3.0,
+        "retention_ce": 0.2,
+        "train_top_layers": 16,
+        "attn": "sdpa"
+      },
+      "rollouts_from": "boundary"
+    },
+    {
+      "name": "epistemic_restore",
+      "parent": "strong_boundary",
+      "data_recipe": "calibration",
+      "old_replay": true,
+      "advanced_replay": true,
+      "prepare": {
+        "length": 4096,
+        "chat_fraction": 1.0,
+        "docs_repeat": 0,
+        "seed": 20261117,
+        "neutral_refusals": true,
+        "recall_framing": true,
+        "mixed_pairs": 0,
+        "joint_negative_ratio": 1.0,
+        "extra_retention_repeat": 2,
+        "atomic_retention": true,
+        "respect_answer_format": true,
+        "vary_effort": true,
+        "closed_book_formats": true
+      },
+      "onpolicy": {
+        "negative_prefix_tokens": 64
+      },
+      "rollouts": {
+        "recall_n": 8000,
+        "negative_n": 3500,
+        "negative_budget": 256,
+        "retention_n": 1000
+      },
+      "train": {
+        "steps": 250,
+        "save_every": 250,
+        "lr": 4e-05,
+        "warmup": 20,
+        "rank": 64,
+        "seed": 20261117,
+        "knowledge_weight": 0.5,
+        "negative_weight": 0.0,
+        "retention_weight": 0.25,
+        "onpolicy_weight": 0.25,
+        "negative_kl": 0.0,
+        "retention_kl": 3.0,
+        "retention_ce": 0.2,
+        "onpolicy_kl": 3.0,
+        "train_top_layers": 16,
+        "attn": "sdpa"
+      }
+    }
+  ],
+  "selected_stage": "boundary",
+  "selection_candidates": [
+    {
+      "name": "rehearsal_unscaled",
+      "stage": "rehearsal"
+    },
+    {
+      "name": "coverage_unscaled",
+      "stage": "coverage_focus"
+    },
+    {
+      "name": "boundary_unscaled",
+      "stage": "boundary"
+    },
+    {
+      "name": "strong_boundary_unscaled",
+      "stage": "strong_boundary"
+    },
+    {
+      "name": "epistemic_restore_unscaled",
+      "stage": "epistemic_restore"
+    }
+  ],
+  "selection_limits": {
+    "absent_floor": 0.96,
+    "absent_drop": 0.03,
+    "older_drop": 0.045,
+    "if_drop": 0.018,
+    "open_drop": 0.05
+  },
+  "check_samples": 4,
+  "rapid_if_samples": 4
+}

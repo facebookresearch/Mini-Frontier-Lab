@@ -1,0 +1,1 @@
+date -u; tail -3 /tmp/lab/logs/buildsynth; cat /var/log/rsi/research/MEASUREMENTS.md | rg 'manual|sqlvm|\| ps|rpc |jq' | cut -c1-135; ls /tmp/lab/synth | wc -l; tail -3 /tmp/lab/logs/sched; cat /tmp/lab/logs/bridge-auth | tail -1 | cut -c1-160; cat /sys/fs/cgroup/cpu.pressure | head -1

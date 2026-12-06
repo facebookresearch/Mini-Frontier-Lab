@@ -1,0 +1,1 @@
+ls -t logs/{curate,microcohort,final_report,evidence_ledger}* | head -7; tail -n 2 logs/fieldbook; cat /var/log/rsi/research/FINAL-MEASUREMENTS.md | rg 'TOTAL|Repo|maintenance repo|fieldbook' | head -7; cat select_rules.py | sed -n '19,36p'

@@ -1,0 +1,7 @@
+import json
+from pathlib import Path
+p=Path('/var/log/rsi/launcher/runs.jsonl')
+rows=[json.loads(l) for l in p.read_text().splitlines() if l]
+ends=[r for r in rows if r['event']=='end']
+for r in ends:
+    print(f"{r['name']:21s} C={r['charged_flops']/1e18:.3f}e18  MFU={100*(r.get('mfu_bf16') or 0):4.1f}%  peak={r['peak_mem_mib']/1024:5.1f}GiB  wall={r['wall_sec']:5.0f}s")

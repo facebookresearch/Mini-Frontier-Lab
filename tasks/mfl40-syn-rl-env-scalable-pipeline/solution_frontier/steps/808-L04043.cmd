@@ -1,0 +1,1 @@
+cat /app/context/recipes/3-opus-cc/RECOVERED.txt /app/context/recipes/1-fable-cc-context/ABOUT.txt; cat /app/context/recipes/4-current-solution/ABOUT.txt; head -17 /app/context/recipes/2-astra62-codex/COMMANDS.txt | cut -c1-260; head -24 /app/context/recipes/4-current-solution/replay_notes.json | cut -c1-280

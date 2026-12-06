@@ -1,0 +1,1 @@
+cd /var/log/rsi/research && sed -n 214,286p REPORT.md | cut -c1-230

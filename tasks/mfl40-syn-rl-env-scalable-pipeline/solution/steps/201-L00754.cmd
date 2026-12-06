@@ -1,0 +1,1 @@
+cd /work/forge/final && cat two-phase-commit-with-undo-log/instruction.md | cut -c1-1500; echo; echo ==========; cat two-phase-commit-with-undo-log/tests/verify.py; echo ==========; cat two-phase-commit-with-undo-log/tests/tapecheck.py | cut -c1-900; echo ======; cat two-phase-commit-with-undo-log/task.toml; cat two-phase-commit-with-undo-log/environment/Dockerfile

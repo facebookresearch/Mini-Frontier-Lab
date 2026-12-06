@@ -1,0 +1,1 @@
+tail -5 /tmp/lab/logs/demo-fix; ls /tmp/lab/raw | wc -l; rg -n 'class.*|def main\(' /tmp/lab/sched.py | head; cat /tmp/lab/logs/raft-fix; cat /tmp/lab/logs/manual-codefix | tail -2; ps -C python3 -o pid,cmd | rg -w 'microcohort.py|sched.py|curate.py' | head -6

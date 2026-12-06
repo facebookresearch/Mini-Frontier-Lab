@@ -1,0 +1,1 @@
+cd /work/forge && tail -c 2500 presswork.py; echo; echo ----; cat press_capture.py | cut -c1-1700

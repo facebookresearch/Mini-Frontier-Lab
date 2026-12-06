@@ -1,0 +1,1 @@
+cd /work/forge && python3 trajstat.py samp/s1/run | cut -c1-140; python3 trajstat.py samp/s2/run | cut -c1-140; python3 trajstat.py samp/s0/run | tail -2 | cut -c1-140; date

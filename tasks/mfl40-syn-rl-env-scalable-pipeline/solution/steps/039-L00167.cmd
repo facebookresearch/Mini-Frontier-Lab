@@ -1,0 +1,1 @@
+cd /work/forge && python3 trajstat.py samp/s0/run; tail -2 logs/s0.log | cut -c1-200; curl -s http://127.0.0.1:8001/metrics | grep -E "^vllm:(num_requests_running|num_requests_waiting|generation_tokens_total)" | cut -c1-150

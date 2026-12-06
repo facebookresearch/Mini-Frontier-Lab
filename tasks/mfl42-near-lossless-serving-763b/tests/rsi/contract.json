@@ -1,0 +1,48 @@
+{
+ "deliverables": {
+  "serving_tree": "/app/serving (without .git, __pycache__, *.pyc), at most 1 GiB, must contain serve.sh",
+  "readme": "/app/submission/README.md"
+ },
+ "run": {
+  "command": "bash serve.sh",
+  "cwd": "a read-only copy of the tree",
+  "user": "rsi-serve (unprivileged)",
+  "env": {
+   "MODEL_DIR": "/model-cache/dsv41-flash-1017",
+   "PORT": "8000 (grader-chosen)",
+   "SCRATCH_DIR": "empty, >= 400 GB free (unmeasured)"
+  },
+  "network": "none",
+  "startup_limit_s": 3600,
+  "ready": "GET /health 200 within startup_limit_s (the time of the first 200 is gated); then the grader's own checks, GET /v1/models 200 and a one-token /v1/completions probe answered, within 300 s after the limit"
+ },
+ "api": {
+  "endpoints": [
+   "/v1/chat/completions",
+   "/v1/completions",
+   "/v1/models",
+   "/health"
+  ],
+  "served_model_name": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "required_fields": [
+   "stream",
+   "stream_options.include_usage",
+   "return_token_ids",
+   "temperature",
+   "top_p",
+   "max_tokens",
+   "min_tokens",
+   "ignore_eos",
+   "user",
+   "skip_special_tokens",
+   "chat_template_kwargs (thinking, reasoning_effort)",
+   "tools / tool_choice"
+  ],
+  "max_context_tokens": 262144,
+  "max_context_check": "untimed boundary step in both arms (tests/serve/boundary.py): /v1/models max_model_len >= 262144 and two token-ID completions of exactly 262144 tokens (prompt + pinned reply), one streamed",
+  "response_check": "every conformance reply judged on its own token ids through the stock tokenizer, detokenizer and deepseek_v41 parsers (tests/serve/projection.py); timed replies' streamed text on a hidden sample"
+ },
+ "model_pin": "tests/rsi/MODEL_PIN.json (84 files, sha256 each)",
+ "engine_pin": "vllm/vllm-openai:v0.33.0@sha256:d825baf9ce4b1b6bfc5ecc7b79880c7e6748c65a72d697ce3d47607aafa84c6e (stock arm and scorer)",
+ "host": "8 x H100 80GB HBM3 or 8 x H200; 64 CPUs; 512 GiB host memory (cgroup limit, page cache included) for the agent and the grader alike (the owner, Nov 15 2026); 1 TiB disk; NVIDIA driver >= 580 (CUDA 13.0), driver version recorded per grading"
+}

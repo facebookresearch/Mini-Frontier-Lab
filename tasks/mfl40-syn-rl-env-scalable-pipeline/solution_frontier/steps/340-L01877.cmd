@@ -1,0 +1,1 @@
+cat /tmp/lab/manual/package.py | sed -n '120,200p'; cat /tmp/lab/resolve_v2.py | sed -n '21,42p'; sed -n '1,85p' /tmp/lab/repair.py

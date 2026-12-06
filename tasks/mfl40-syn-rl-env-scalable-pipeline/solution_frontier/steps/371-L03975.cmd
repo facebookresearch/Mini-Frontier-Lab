@@ -1,0 +1,1 @@
+cd /tmp/lab && true && python3 -u release_review.py > logs/release-review2 2>&1

@@ -1,0 +1,1 @@
+ls -lt /tmp/lab/lateqa | head -8; tail -3 /tmp/lab/logs/age-recheck; cat /var/log/rsi/research/device-cap-ablation.json | head -36

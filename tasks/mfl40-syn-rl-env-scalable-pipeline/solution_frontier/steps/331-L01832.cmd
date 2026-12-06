@@ -1,0 +1,1 @@
+cat /tmp/lab/ranked_relay.py; sed -n '80,140p' /tmp/lab/scan_lane.py; cat /tmp/lab/studies/$(ls /tmp/lab/studies | head -1)/key.json | cut -c1-220; rg -n 'ranked_relay' /proc/1/cmdline || true

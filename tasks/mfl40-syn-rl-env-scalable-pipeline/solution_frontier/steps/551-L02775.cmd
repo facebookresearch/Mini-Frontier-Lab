@@ -1,0 +1,1 @@
+cat /var/log/rsi/research/EVIDENCE.md | head -15; cat logs/microcohort-refresh-055003 | tail -4; cat /sys/fs/cgroup/memory.events

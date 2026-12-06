@@ -1,0 +1,1 @@
+for k in overlap-span-intersection integer-rle-decode-to-matrix ligature-glyph-advance-shape-match; do echo "$k"; rg -n '===|^#+ |^\*\*|^\x60\x60\x60' /tmp/lab/raw/$k.txt | head -11; done; ls /tmp/lab/err | rg 'raster|bounding|stroke' | head; tail -2 /tmp/lab/logs/buildps; cat /tmp/lab/err/glyph* 2>/dev/null | tail -6

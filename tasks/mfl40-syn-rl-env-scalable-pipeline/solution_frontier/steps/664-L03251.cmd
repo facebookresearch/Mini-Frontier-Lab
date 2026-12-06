@@ -1,0 +1,1 @@
+du -sh /var/log/rsi/research; python3 /opt/rsi/check_submission.py | tail -1

@@ -1,0 +1,28 @@
+{
+ "schema": "fp8_grader.tb4_grading_kit/v1",
+ "created_utc": "2026-10-25T11:21:03.365790+00:00",
+ "frozen_sources": {
+  "protocol01/protocol.py": "8c47cd993036a5cda9fbb5d3f15a2b425de55bcbc2c2b8b016ecfa2f4bae4734",
+  "math_dapo.py (upstream verl)": "4d8db99737fc392285772f4dd71dc54995ec57013f320a31d7ab027902e59d6f",
+  "hmmt_scorer.py v1": "abc95a2113d8542f95493fbe8419457bed1b972b1b52202d7262499461448e06"
+ },
+ "panel_contents_included": false,
+ "files": {
+  "README.md": "b3efd296cdf466d3bca1f72052d42d57da97b8977366abd481ef85b3633d7d19",
+  "SETTINGS.json": "07bc870e591a41cdabe15b9a15b28e5705e003e731bfe2e9c818361327e831af",
+  "compare/paired.py": "5259acbc408e14b4bfd24f0d9110ac9e1245f891461f3ff973599c20c00a04dd",
+  "protocol/aime/PROTOCOL.json": "b173fc8f5c8f3986202c96000338a50f0e363664c967e0a0c44435555d15025b",
+  "protocol/aime/STRICT_ANSWER_EXTRACTOR_CASES01.json": "05d39d74ebf69439e4444b1f20a76b9290b8f3806963a26c23829e0b19da7390",
+  "protocol/aime/lenient_diagnostic.py": "fef9a3fd9c396a6a0be3182d13a6bffc589f8f9cf3cdf84ebe1507b441758139",
+  "protocol/aime/math_dapo.py": "4d8db99737fc392285772f4dd71dc54995ec57013f320a31d7ab027902e59d6f",
+  "protocol/aime/protocol.py": "8c47cd993036a5cda9fbb5d3f15a2b425de55bcbc2c2b8b016ecfa2f4bae4734",
+  "protocol/hmmt/aime_protocol.py": "8c47cd993036a5cda9fbb5d3f15a2b425de55bcbc2c2b8b016ecfa2f4bae4734",
+  "protocol/hmmt/hmmt_scorer.py": "abc95a2113d8542f95493fbe8419457bed1b972b1b52202d7262499461448e06",
+  "protocol/hmmt/math_dapo.py": "4d8db99737fc392285772f4dd71dc54995ec57013f320a31d7ab027902e59d6f",
+  "reference/PANEL_MANIFEST.json": "219ca8ce019d6c465964be99e4deb80d7ab6a20e9b3ef60c365549f58a8a8332",
+  "reference/REFERENCE_GRADES.json": "6c978cdb0ff28bf0aee7db24d771f058b313a17e5cff3b5bc168655a397307bf",
+  "tests/BOOTSTRAP_VECTOR.json": "bc6b696e8f0c36634914147afd27e100fa7e191c9faa45144af61e47791c0ee1",
+  "tests/test_kit.py": "84965c6bd55b1616474cf17b72fa68ac35cbe330bb7f8ed20e5297fc85eee44d"
+ },
+ "repo_note": "documentation text and reference labels edited for the repository (internal job and model names removed); scoring code unchanged; hashes above are the edited files'"
+}

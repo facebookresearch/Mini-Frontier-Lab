@@ -1,0 +1,1 @@
+cd /app/context && grep -n -i -E "no verdict|capacity|18 hours|18 h|verdicts|did not finish|unfinished|ran out" ROUND1_REPORT_gpt-6-2-astra_run2.txt | cut -c1-330 | head -40; echo ----; grep -n -i -E "no verdict|capacity|18 hours|18 h|task-major|seed-major" CONTEXT.md | cut -c1-330 | head -30

@@ -1,0 +1,1 @@
+tail -n 5 logs/scope; tail -n 3 logs/repo-independent; tail -n 4 logs/crossqa-challenge; tail -n 5 logs/field-profiles; tail -n 5 logs/repo-pack; ls -lt logs | head -8

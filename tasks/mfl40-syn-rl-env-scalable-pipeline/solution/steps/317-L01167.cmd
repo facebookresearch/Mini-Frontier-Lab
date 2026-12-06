@@ -1,0 +1,1 @@
+cd /var/log/rsi/research && grep -n "^| s[0-9] " REPORT.md | cut -c1-200; grep -n "^- s3 " REPORT.md | cut -c1-200; grep -n "final-form tasks (s3) had" -A1 REPORT.md | cut -c1-200; date -u +%H:%M:%S

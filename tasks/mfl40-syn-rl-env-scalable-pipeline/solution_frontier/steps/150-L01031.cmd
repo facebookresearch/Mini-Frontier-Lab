@@ -1,0 +1,1 @@
+ls -l manual manual/prompts; ps -eo pid,comm,args | rg 'python3? -?u? ?[a-z_]+\.py( |$)' | head -70; cat scheduler.json

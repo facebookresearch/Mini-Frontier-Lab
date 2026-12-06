@@ -1,0 +1,19 @@
+{
+ "schema": "fp8_grader.tb4_kit_corrections/v1",
+ "created_utc": "2026-10-25T11:41:38.776551+00:00",
+ "kit": "grading_kit_tb4_v1",
+ "corrections": [
+  {
+   "id": "C1",
+   "where": "README.md \"What the grading script must do\" item 1 and SETTINGS.json serving.prompt.render",
+   "was": "render with the checkpoint's own tokenizer files",
+   "correct": "Render every prompt AND serve every condition with the run's PINNED REFERENCE tokenizer (vLLM LLM(..., tokenizer=<reference dir>)), exactly as the grading worker does (it passes the job base tokenizer for all conditions). Reference tokenizer per task: on-policy distillation = the teacher tokenizer files on the 9B base (Qwen3.5-27B fc05daec tokenizer, chat template sha in the start-state attestation); MoE FP8 RL = Qwen/Qwen3-30B-A3B-Base 1b75feb7; speculative HMMT gate = Qwen/Qwen3.5-9B-Base 68c46c4b.",
+   "why": "identical for every checkpoint graded so far (their tokenizer files are unchanged copies), but in a task the agent supplies the checkpoint: a modified chat template or tokenizer would change the prompts. Admission check: the candidate tokenizer/chat-template/config tokenizer fields must be byte-equal to the reference, else reject."
+  },
+  {
+   "id": "C2",
+   "where": "reference/REFERENCE_GRADES.json measured_prompt_token_ids_sha256",
+   "clarify": "sha256 of json_bytes(list of rendered token-id lists) over the run's panel rows in panel order, json_bytes = (json.dumps(v, ensure_ascii=False, sort_keys=True, allow_nan=False) + \"\\n\").encode(). Distillation e2cde8ff... = the 60 AIME25+26 rows (2025-01..2026-30); MoE f76f795a... = the 90 rows of the full-32 jobs (2024-01..2026-30). Hash the same row set to compare."
+  }
+ ]
+}

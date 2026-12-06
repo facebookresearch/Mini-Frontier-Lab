@@ -1,0 +1,1 @@
+python3 /opt/rsi/check_submission.py > /tmp/lab/logs/format-0452 && tail -3 /tmp/lab/logs/format-0452

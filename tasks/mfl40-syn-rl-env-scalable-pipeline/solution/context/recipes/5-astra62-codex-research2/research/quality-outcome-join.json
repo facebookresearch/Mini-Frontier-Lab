@@ -1,0 +1,23 @@
+{
+  "utc": "2026-11-27 06:43:14 UTC",
+  "finished_attempts": {
+    "S": {
+      "positive": 277,
+      "unknown": 70,
+      "adverse": 2
+    },
+    "F": {
+      "positive": 3
+    }
+  },
+  "versions_containing_outcome": {
+    "S": 195,
+    "F": 2
+  },
+  "separate_post_outcome_reads": {
+    "F:defect": 3,
+    "S:defect": 8,
+    "S:clean": 11
+  },
+  "qualification": "The same edition may have multiple attempts and both kinds of outcome. Current/recoverable independent receipts need that exact hash; missing historical receipts remain unknown. Reviews and launches were purposeful, and repair often retired a failing edition. Post-outcome reads are a distinct and selectively sampled panel; neither is the external quality judge."
+}

@@ -1,0 +1,1 @@
+cat cand/cpu-report-multi-step-tombstone-aggregation-sqlview/environment/work/profiles.py; cat cand/polygon-edge-strip-clipper-sqlview/environment/work/profiles.py; cat cand/bezier-flattening-step-table-sqlview/environment/work/profiles.py

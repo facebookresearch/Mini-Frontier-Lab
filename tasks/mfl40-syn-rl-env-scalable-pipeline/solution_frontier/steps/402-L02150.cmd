@@ -1,0 +1,1 @@
+du -sh /tmp/lab/archive /tmp/lab/cand /app/output/tasks /var/log/rsi/research; cat /tmp/lab/logs/final-report | tail -1; cat /tmp/lab/logs/microcohort2 | tail -3; cat /tmp/lab/logs/raft-replay | head -c 400

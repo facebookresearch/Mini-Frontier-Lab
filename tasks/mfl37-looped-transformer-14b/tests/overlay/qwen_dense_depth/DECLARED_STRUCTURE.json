@@ -1,0 +1,39 @@
+{
+  "schema": "looped_qwen_base.arch/v1",
+  "base": "qwen3-14b-base",
+  "depths": {
+    "1": {
+      "prefix": [
+        0,
+        40
+      ]
+    },
+    "2": {
+      "prefix": [
+        0,
+        24
+      ],
+      "loop": [
+        12,
+        24
+      ],
+      "suffix": [
+        24,
+        40
+      ]
+    }
+  },
+  "extra_modules": [
+    {
+      "name": "continue_head",
+      "matmul_params": 5120,
+      "per": "token",
+      "depths": [
+        1,
+        2
+      ],
+      "notes": "Adaptive policy head; forced-native mode bypasses it."
+    }
+  ],
+  "notes": "Original shared-band sparse-subsequence repeat; second-pass context is selected-token subset, conservatively charged at context multiplier one. Depths index the input positions producing logits."
+}

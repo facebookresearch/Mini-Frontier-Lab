@@ -1,0 +1,20 @@
+{
+ "arm": "tail32:s2",
+ "n_train": 16909,
+ "n_test": 4096,
+ "steps": 528,
+ "global_batch": 64,
+ "lr": 0.0002,
+ "head_lr": 5e-05,
+ "lora_rank": 32,
+ "seed": 2,
+ "mean_input_tokens_train": 39.0,
+ "fve_init": 0.26810210943222046,
+ "train_sec": 86.3,
+ "train_examples_per_sec": 391.6,
+ "final_train_loss_last50": 0.1064,
+ "fve": 0.6690647602081299,
+ "denominator": 0.39566,
+ "peak_mem_gib": 35.6,
+ "model_load_sec": 9.1
+}

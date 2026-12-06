@@ -1,0 +1,1 @@
+for f in field-fix long-plan repo-pack repo-author campaign-pack2 cparse2 near2 witness age-recheck release-review2 microcohort3 replica-sample3; do tail -n 3 "logs/$f"; done

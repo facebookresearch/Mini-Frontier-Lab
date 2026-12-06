@@ -1,0 +1,1 @@
+head -35 /tmp/lab/pack.py; ls -al /var/log/rsi/research/code | head -110

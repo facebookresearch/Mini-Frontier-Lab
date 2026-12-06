@@ -1,0 +1,1 @@
+cat /app/substrate/README.md | head -55; cat /tmp/lab/logs/buildsynth | head -22; sed -n '20,78p' /app/harness/harness_ext/substrate_backend.py; python3 -c 'import pycparser;print(pycparser.__version__)' 

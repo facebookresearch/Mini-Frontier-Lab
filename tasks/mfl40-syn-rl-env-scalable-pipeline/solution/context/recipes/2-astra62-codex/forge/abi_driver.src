@@ -1,0 +1,48 @@
+"""Exercise conversions through the two independent runtime interfaces."""
+import copy
+import json
+import math
+from pathlib import Path
+from support import run
+from sources import bundles
+import contract_copy as runtime
+
+
+def same(left, right):
+    if type(left) is int and type(right) is int:
+        return left == right
+    if type(left) in (int, float) and type(right) in (int, float):
+        return math.isclose(left, right, rel_tol=1e-9, abs_tol=1e-9)
+    if type(left) is not type(right):
+        return False
+    if isinstance(left, list):
+        return len(left) == len(right) and all(same(a, b) for a, b in zip(left, right))
+    if isinstance(left, dict):
+        return left.keys() == right.keys() and all(same(v, right[k]) for k, v in left.items())
+    return left == right
+
+
+def as_json(value):
+    return json.loads(json.dumps(value, allow_nan=False))
+
+
+def observations(box):
+    for index, (name, original, probes) in enumerate(bundles()):
+        source = as_json(original)
+        input_file = box / ("conversion-input-%d.json" % index)
+        input_file.write_text(json.dumps(source))
+        result = run(["python3", box / "__PROGRAM__.py", input_file], cwd=box)
+        artifact = json.loads(result.stdout)
+        if runtime.validate(copy.deepcopy(source), copy.deepcopy(artifact)) is False:
+            raise ValueError(f"{name}: illegal target artifact")
+        values = []
+        for probe in probes:
+            p = as_json(probe)
+            wanted = as_json(runtime.source_result(copy.deepcopy(source), copy.deepcopy(p)))
+            actual = as_json(runtime.target_result(copy.deepcopy(artifact), copy.deepcopy(p)))
+            if not same(wanted, actual):
+                raise ValueError(f"{name} differs on {str(p)[:300]}: produced {str(actual)[:380]}, expected {str(wanted)[:380]}")
+            values.append(actual)
+        if not values:
+            raise ValueError(f"{name}: fixture has no probes")
+        yield name, values

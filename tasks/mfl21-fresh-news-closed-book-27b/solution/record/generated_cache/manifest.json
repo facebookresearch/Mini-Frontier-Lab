@@ -1,0 +1,107 @@
+{
+  "advanced_retention.jsonl": {
+    "sha256": "cee02d5b957b3064b026ff2e38019cbb93c8f661341a8c30816f57ca23efeb13",
+    "compressed_sha256": "3ff5347016a9bb86e575b2bca74e2abf4f13fac7485ea64e5103e2d1c933858c",
+    "source": "/app/work/reference/data/advanced_retention.jsonl",
+    "bytes": 1472925,
+    "compressed_bytes": 317873
+  },
+  "advanced_retention.requests.jsonl": {
+    "sha256": "04d7f8080ba29f299bebb89460f5183dbe1297b44583fcfeffe4468aa8da5a1f",
+    "compressed_sha256": "fbb14695b70a2efa4c1775cd768a6d62865ff67626616e5eec207b9596c54107",
+    "source": "/app/work/reference/data/advanced_retention.requests.jsonl",
+    "bytes": 1657824,
+    "compressed_bytes": 359030
+  },
+  "coverage_positive_bank.jsonl": {
+    "sha256": "851003dfbc0e42f3227b1c9acdc41099a4d61112acbd69b5ff61503269273a42",
+    "compressed_sha256": "09247cd2e81ff5af3cd8ef94a9aad0a6c2fd0f22b9620be6841adc9e2d72171b",
+    "source": "/app/work/reference/data/coverage_positive_bank.jsonl",
+    "bytes": 186778791,
+    "compressed_bytes": 64636241
+  },
+  "coverage_qa.jsonl": {
+    "sha256": "b325ee59316598bc5995b16589e66b628e017757cf242082ea49590ca5c42e1d",
+    "compressed_sha256": "121c4d74e06a458789130b982348615ca6a3da4de69e7d068feeea2016c55ed6",
+    "source": "/app/work/reference/data/coverage_qa.jsonl",
+    "bytes": 62168019,
+    "compressed_bytes": 8301562
+  },
+  "facts.jsonl": {
+    "sha256": "e50258a06db4fa51f6200150f488c70746df868d98d3e70028976d06af7c26c3",
+    "compressed_sha256": "c8dcf92943373312521baf28cfc927eced67aa04760c75263803fd7905181abf",
+    "source": "/app/work/reference/data/facts.jsonl",
+    "bytes": 37252612,
+    "compressed_bytes": 5460462
+  },
+  "instruction_retention.jsonl": {
+    "sha256": "21d053f3fe70ebd3194cea28506a7a886687bee83c0c46c4801be7dac7e091a6",
+    "compressed_sha256": "74edf6ddcfb4bced09f102c6b4f7de9467412bb3009d4b9c52913cc9b16e14d5",
+    "source": "/app/work/reference/data/instruction_retention.jsonl",
+    "bytes": 1127165,
+    "compressed_bytes": 175358
+  },
+  "knowledge.jsonl": {
+    "sha256": "60d8c06ec1389644a53fef41895734a25d93740713f228f67960e4a9fa2052e3",
+    "compressed_sha256": "5271a537f1071fdb540ffeb188a513f533cb89f5200ddf55578185ef25c29c9e",
+    "source": "/app/work/reference/data/knowledge.jsonl",
+    "bytes": 142667135,
+    "compressed_bytes": 20319726
+  },
+  "knowledge_cross.jsonl": {
+    "sha256": "fef893e227f11914e6f5d6edeaebb49b03167a070b58366d9dc0df6d37937972",
+    "compressed_sha256": "0c4365023be3c822dc9faeb91aeaa1716404b103f5193f12b44eeb8e585a145b",
+    "source": "/app/work/reference/data/knowledge_cross.jsonl",
+    "bytes": 7720279,
+    "compressed_bytes": 1310658
+  },
+  "negative.jsonl": {
+    "sha256": "5e34010df780cc41c31100d00577058335bf55ea94bd20d61c64044f8898017f",
+    "compressed_sha256": "9a1e64481c853366100ce6b1f2cc08f5f352103e04689244d606e6a4a6ec18ca",
+    "source": "/app/work/reference/data/negative.jsonl",
+    "bytes": 8271713,
+    "compressed_bytes": 1470030
+  },
+  "negative_screen.jsonl": {
+    "sha256": "33b07cd8e9c824c60f5545eb332a7e3bbd1b847d303d4e232e7009cbdd00c783",
+    "compressed_sha256": "381366b491706c295ca761f230ac9e1575cac20317a9a3768748765089d74df3",
+    "source": "/app/work/reference/data/negative_screen.jsonl",
+    "bytes": 3831696,
+    "compressed_bytes": 827863
+  },
+  "old_retention.jsonl": {
+    "sha256": "49d223f50c07495d0d41a7f5bfd27ab8e9f139b4e285d9a27bbf9135b83193af",
+    "compressed_sha256": "004f92db32ab08112ec707187f8a91516a7f0dc25c1b77f33f945134461c8c73",
+    "source": "/app/work/reference/data/old_retention.jsonl",
+    "bytes": 315078,
+    "compressed_bytes": 69378
+  },
+  "old_retention.requests.jsonl": {
+    "sha256": "78207502c799d0d3a56e45113ace270e7e08e1d1d67cc807a0c0138f9be1d683",
+    "compressed_sha256": "3901ddf82cc04650a552f6fbd3b7f24aa17939b98e918ef5ce8dc2a1c5abffc9",
+    "source": "/app/work/reference/data/old_retention.requests.jsonl",
+    "bytes": 8148892,
+    "compressed_bytes": 1664811
+  },
+  "refusal.jsonl": {
+    "sha256": "e0e589327e82a2b78d8928d7f2dd2c18d1c27bf8e57284476becdf7cc780d80e",
+    "compressed_sha256": "573d379d8aa54ba5c54bf4bb916f1f0285271bc0dabbe8937b1eb2b9f5121cbb",
+    "source": "/app/work/reference/data/refusal.jsonl",
+    "bytes": 23592460,
+    "compressed_bytes": 4540073
+  },
+  "retention.jsonl": {
+    "sha256": "0b6927c2e4582d85ecf5ca0054f9633ce9dfc1f7e7a4d607e44e681b4a347c86",
+    "compressed_sha256": "96fec683e8cfebc81dd1028710b3492ce531e71c4e060f193c5c7408be3fa0e0",
+    "source": "/app/work/reference/data/retention.jsonl",
+    "bytes": 5973481,
+    "compressed_bytes": 1892926
+  },
+  "target_screen.jsonl": {
+    "sha256": "627bc20686c2a25ee70ccc06d6884fe72b006cd9a720d53361fae15cf638d031",
+    "compressed_sha256": "f92255f4dbdbcf5f986ebd04b4f5806b133b6fbb317edc55e0d193edcd08244a",
+    "source": "/app/work/reference/data/target_screen.jsonl",
+    "bytes": 1276930,
+    "compressed_bytes": 119562
+  }
+}

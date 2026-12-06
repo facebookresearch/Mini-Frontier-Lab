@@ -1,0 +1,34 @@
+{
+ "metric": "Tier score: the longest sequence (tokens, one sequence per data-parallel group per optimizer step) at which Qwen3.5-27B LoRA trains with the fixed configuration on one 8xH100 80 GB node, run by the grader, with gates 1-2 (and, above 655,360, strict gate 2 and the capability gate); at 1,048,576 tokens plus the grader-timed node throughput in tokens per second over gate 2's 20 training steps",
+ "unit": " (tokens; + tokens/s at 1M)",
+ "direction": "higher",
+ "bars": {
+  "Start": 65536,
+  "Pass": 655360,
+  "Strong": 1048576,
+  "Frontier": 1053531
+ },
+ "solved_tier": "Frontier",
+ "tier_statistic": "Frontier bar, finalized 2026-12-02: 1053531 = 1048576 + 4955 (Frontier level 5007 minus 1 SD 52). The rest of this text is older; where it says otherwise, this sentence holds. score: the largest claimed length that passed every check (the start value if none did), plus node tokens/s when that length is 1,048,576. Strong = 1M with strict gate 2 and the capability gate at any speed; Frontier = Strong at >= 4,189 tokens/s (<= 250.3 s per training step)",
+ "source": "Frontier bar, finalized 2026-12-02: 1053531 = 1048576 + 4955 (Frontier level 5007 minus 1 SD 52). The rest of this text is older; where it says otherwise, this sentence holds. golden (the owner, Nov 10 2026 about 9:40 PM PST): the Frontier at solution v2's replay, 4,189 tokens/s at 1M (calib-wave1/densev2-replay graded 4,189.2), which no strong-model trial reaches (best: Astra 4,066.5); Start, Pass and Strong are the round-5 ladder's (user decisions Nov 2 2026 ~17:05 PST)",
+ "version": {
+  "id": "dense-bars-v7-frontier-solution-v2-replay-20261110",
+  "decided": "Frontier bar, finalized 2026-12-02: 1053531 = 1048576 + 4955 (Frontier level 5007 minus 1 SD 52). The rest of this text is older; where it says otherwise, this sentence holds. the owner, Nov 10 2026 about 9:40 PM PST",
+  "previous": "dense-bars-v6-frontier-plus2sd-20261103"
+ },
+ "bar_notes": {
+  "Pass": "655,360 tokens with gate 2 option (B), unchanged",
+  "Strong": "1,048,576 tokens with strict gate 2 (a) in every bucket from 64K to 1M, per-bucket (b) and the capability gate (fine-tuned >= base - 0.07 / 0.07 / 0.05 at 128K / 512K / 1M), at any speed within the grading budget; next round also the per-step loss check in gate 2",
+  "Frontier": "Frontier bar, finalized 2026-12-02: 1053531 = 1048576 + 4955 (Frontier level 5007 minus 1 SD 52). The rest of this text is older; where it says otherwise, this sentence holds. 1,048,576 + 4,189 = 1,052,765: Strong at >= 4,189 node tokens/s (<= 250.3 s per step) = solution v2's replay (Astra's calibration-wave-1 recipe; 4,189.2, Nov 10 2026), to the whole token/s. The owner's golden rule: a replayed solution reaches the Frontier and no strong-model trial does (Astra 4,066.5, Opus 3,616.0). Previous (v6, Nov 3): 1,052,777.6, the best known recipe's mean (4,098.7) + 2 grading SDs (1.25%)"
+ },
+ "previous_round": {
+  "bars": {
+   "Start": 65536,
+   "Pass": 655360,
+   "Strong": 1048576,
+   "Frontier": 1052777.6
+  },
+  "solved_tier": "Frontier",
+  "version": "dense-bars-v6-frontier-plus2sd-20261103"
+ }
+}

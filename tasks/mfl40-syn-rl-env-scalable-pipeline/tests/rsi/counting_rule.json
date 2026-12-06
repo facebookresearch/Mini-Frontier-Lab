@@ -1,0 +1,11 @@
+{
+ "max_27b_solves": 2,
+ "assertion_check": false,
+ "decided": "the owner, Nov 14 2026 (agreed about 3:15 PM PST; both settings confirmed final the same afternoon)",
+ "meaning": {
+  "max_27b_solves": "A layer-2 task counts when Qwen3.8-27B solves it in at most this many of its 4 finished attempts, that is, when at least 4 - max_27b_solves of its first 4 finished attempts (in seed order) are finished failures. A task left with fewer than 4 finished attempts when grading ends counts only if the failures already seen meet that number. Allowed values 0-3: 2 is the owner's rule; 3 gives #36 synthetic-terminal-rl-envs-4h's rule (fails at least one of four). Grading decides a task early (#40 v2, the owner, Nov 15 2026; harness_ext/early_stop.py): at 4 - max_27b_solves finished failures (it counts) or max_27b_solves + 1 solves (it does not), the verdict all 4 finished attempts would give.",
+  "assertion_check": "true runs #36's assertion check: for each counted task the 27B never solved, the judge reads the deciding attempt's failing test output and drops the task if a failing check enforces something the instruction does not state, or contradicts it. false (the owner's choice) skips it: every task that reaches the 27B has already passed the judge and layer 1 (its own solution 2/2, the untouched start fails 2/2). With early stop, 'never solved' means never solved in the attempts that ran."
+ },
+ "read_by": "tests/grade.sh (assertion_check: whether step 6 runs), tests/grader/harness_ext/grade_v4.py (both; --rule on score, decide-watch, undecided-list and assert-list) and tests/grader/layer2.sh (max_27b_solves: the early-stop thresholds of the runners). The score, the running score and metrics.json record both values and this file's sha256.",
+ "change_together": "The instruction states the rule in plain words (instruction.md, the Qwen3.8-27B bullet) and the agent's sampler prints it (environment/workspace/harness/sample.sh, MAX_SOLVES); both follow these settings, so a change here goes with a change there."
+}

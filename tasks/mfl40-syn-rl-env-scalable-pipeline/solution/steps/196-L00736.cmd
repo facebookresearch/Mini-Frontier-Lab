@@ -1,0 +1,1 @@
+cd /work/forge && sed -n 28,80p stats.py | cut -c1-250

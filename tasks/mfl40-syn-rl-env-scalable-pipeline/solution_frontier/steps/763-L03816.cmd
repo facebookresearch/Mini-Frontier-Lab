@@ -1,0 +1,1 @@
+ps -eo pid,comm,args --sort=pid | rg '(python3? ([-u]+ )?(/tmp/lab/)?[[:alnum:]_-]+\.py|/tmp/lab/[^ ]+\.py)' | cut -c1-240 | head -180

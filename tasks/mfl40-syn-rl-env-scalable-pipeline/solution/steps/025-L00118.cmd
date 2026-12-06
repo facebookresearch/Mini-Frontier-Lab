@@ -1,0 +1,1 @@
+cd /app/materials/examples; cat seta_1187/task.toml; sed -n 40,88p /app/harness/harness_ext/task_format.py | cut -c1-200

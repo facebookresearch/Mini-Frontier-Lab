@@ -1,0 +1,1 @@
+cd /tmp/lab && true && python3 -u sched.py > logs/scheduling-3 2>&1

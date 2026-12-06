@@ -1,0 +1,1 @@
+head -11 /tmp/lab/raw/download-quota-audit.txt; tail -10 /tmp/lab/raw/download-quota-audit.txt; sed -n '95,115p' /tmp/lab/raw/literal-pool-repack.txt; tail -9 /tmp/lab/logs/pack; rg -n 'report\(|def make|return \{' /tmp/lab/raw/row-lineage.txt | tail -7; curl -s http://127.0.0.1:8002/metrics | rg 'preemptions_total\{|^vllm:num_requests_running' | head -3

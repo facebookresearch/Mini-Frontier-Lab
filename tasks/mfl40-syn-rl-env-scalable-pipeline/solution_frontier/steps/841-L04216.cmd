@@ -1,0 +1,1 @@
+ls -lt /tmp/lab/tmp/copies-*/check_results/*/task.json | head -10; rg -n '^FROM' /app/output/tasks/legacy-rational-screw-helix-interpolation-release-repair/environment/Dockerfile; ls -la /tmp/lab/tmp/copies-*/check_results/legacy-rational-screw-helix-interpolation-release-repair | head -10; sed -n '1,15p' /tmp/lab/sample.py

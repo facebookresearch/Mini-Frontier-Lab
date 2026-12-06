@@ -1,0 +1,33 @@
+mkdir -p /work/forge/{raw,err,stage,cand,meta,briefs,logs} /var/log/rsi/research/code && cd /work/forge && cat > api.py <<'EOF'
+import json, urllib.request, time, re
+def chat(messages, engine="d", max_tokens=12000, temperature=0.6, thinking=False, timeout=1800, top_p=0.95, effort="low", budget=4000):
+    port, model = (8002, "deepseek-v4-flash") if engine == "d" else (8001, "qwen38-27b")
+    ctk = {"enable_thinking": thinking}
+    if engine == "d":
+        ctk = {"enable_thinking": thinking, "thinking": thinking, "reasoning_effort": effort}
+    data = dict(model=model, messages=messages, max_tokens=max_tokens, temperature=temperature, top_p=top_p, chat_template_kwargs=ctk)
+    if thinking and engine == "d" and budget:
+        data["thinking_token_budget"] = budget
+    req = urllib.request.Request(f"http://127.0.0.1:{port}/v1/chat/completions", data=json.dumps(data).encode(), headers={'Content-Type': 'application/json'})
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                val = json.load(r)
+            c = val["choices"][0]
+            return c["message"].get("content") or "", c["finish_reason"], val.get("usage", {})
+        except Exception as e:
+            last = e; time.sleep(2 + 3 * attempt)
+    raise last
+def ask(system, user, **kw):
+    return chat([{"role": "system", "content": system}, {"role": "user", "content": user}], **kw)
+def strip_fences(t):
+    t = t.strip()
+    m = re.search(r"```(?:python|py|json)?\n(.*?)```", t, re.S)
+    if m and (t.startswith("```") or t.count("```") >= 2):
+        return m.group(1)
+    return t
+EOF
+cat > briefs.py <<'EOF'
+import sys, json, re, concurrent.futures as F, random
+from api import ask
+AREAS = """network device configuration dumps|DNS zone files|systemd unit files|crontab listings|Apache/nginx access logs|syslog streams|firewall rule listings|package manager transaction logs|build system output logs|compiler diagnostics streams|linker map listings|git log/patch style listings|mail spool headers|IRC/chat transcripts|subtitle cue files|G-code programs|assembly listings|CSV-like inventory exports|INI configuration files|Java properties files|dotenv files|YAML-like flat manifests|Makefile dependency listings|SQL dump statements|database migration ledgers|bank statement line exports|point-of-sale receipts|warehouse pick lists|shipping manifests|airline itinerary records|railway timetable lines|hospital lab result feeds|pharmacy dispensing logs|library circulation records|school grade rosters|payroll line exports|genomics sequence annotation lines (GFF/BED-like)|chemistry reaction step lists|weather station observation lines|seismograph event bulletins|astronomy observation logs|telescope scheduling queues|industrial PLC event traces|CNC tool change lists|printer job spool logs|telephony call detail records|SMS gateway queues|IoT sensor heartbeat lines|vehicle telematics traces|maritime AIS message lists|air traffic strip lists|parking garage gate events|elevator controller traces|vending machine audit lines|energy meter readings|water utility valve logs|agricultural irrigation schedules|recipe step lists|knitting/crochet pattern rows|chess/game move lists|sports play-by-play feeds|music playlist/cue sheets|MIDI-like event text dumps|screenplay/script formatting|bibliography entry lists|legal docket entries|parliament voting records|election tally sheets|customs declaration lines|insurance claim event lines|ticketing/helpdesk event exports|kanban card movement logs|CI pipeline stage logs|container orchestration event streams|backup catalog listings|filesystem audit trails|user account provisioning files|SSH authorized_keys/known_hosts style files|certificate inventory listings|license key ledgers|feature flag rollout files|translation catalog (PO-like) files|changelog files|markdown-like outline documents|wiki markup tables|man-page-like sectioned docs|LaTeX-like bibliography/aux lines|spreadsheet formula audit lines|state machine transition tables|protocol handshake transcripts|SMTP/POP3 session transcripts|HTTP header blocks|cookie jar files|proxy PAC-like rule lists|routing table dumps|ARP/neighbor tables|VLAN/port assignment tables|rack/cable patch lists|datacenter power feed logs|hardware inventory (dmidecode-like) blocks|kernel module dependency lists|udev-like rule files|mount table/fstab files|quota reports|process accounting records|printer/plotter pen-command files|embroidery machine stitch lists|laboratory pipetting robot scripts|museum catalog accession lines|archive finding-aid entries|auction lot ledgers|real estate listing feeds|hotel reservation folios|restaurant order tickets|taxi dispatch logs|courier scan events|toll road transaction lines|stock exchange order messages|commodity delivery notices|loyalty points statements|subscription billing events|survey response exports|clinical trial visit schedules|veterinary clinic records|blood bank inventory logs|fitness tracker session lines|race timing chip reads|tournament bracket listings|card game hand histories|interactive fiction transcripts|compiler symbol table dumps|debugger breakpoint scripts|test runner TAP-like output|coverage report lines|lint suppression lists|code review comment exports|dependency lock listings|container image layer manifests|kubernetes-like label selector lists|terraform-like plan output|ansible-like inventory files|DHCP lease files|RADIUS accounting lines|VPN session logs|wifi site survey lines|bluetooth pairing logs|CAN bus trace lines|avionics fault code logs|rail interlocking event logs|mining haul truck cycles|oil well drilling reports|pipeline pigging run logs|wind turbine SCADA alarms|solar inverter status lines|EV charging session logs|smart home scene scripts|HVAC schedule files|access badge reader logs|CCTV clip index files|broadcast playout schedules|newsroom wire slugs|typesetting galley markup|braille transcription lines|phonetic transcription tiers|linguistic interlinear glosses|dictionary headword entries|crossword clue lists|genealogy GEDCOM-like records|census enumeration sheets|land registry parcel lines|cadastral survey traverse notes|tide table lines|avalanche bulletin lines|river gauge stage logs|forestry stand inventories|fishery catch logbooks|beekeeping hive inspection notes|brewery batch logs|winery cellar movement records|bakery production sheets|textile loom pick records|foundry heat logs|semiconductor wafer lot travelers|PCB pick-and-place files

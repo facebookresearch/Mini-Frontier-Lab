@@ -1,0 +1,1 @@
+rg -n '^def create|def near|def sim_pairs' near.py; cat /tmp/lab/logs/repo-pack | tail -5; du -sh /tmp/lab/cand /app/output/tasks; rg 'TOTAL|folders;' /var/log/rsi/research/FINAL-MEASUREMENTS.md

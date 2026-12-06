@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+"""Author's isolated executor. This program is never packaged into a task."""
+import contextlib
+import hashlib
+import io
+import itertools
+import json
+import os
+from pathlib import Path
+import random
+import shutil
+import subprocess
+import sys
+
+kind=os.environ["AUTHOR_KIND"];slug=os.environ["AUTHOR_SLUG"]
+src=Path("/author");tests=Path("/tests");work=Path("/work");tools=Path("/tooling")
+for d in (tests,work):
+    if d.exists():shutil.rmtree(d)
+    d.mkdir()
+tests.chmod(0o700)
+sys.path.insert(0,"/tests")
+os.environ["PYTHONHASHSEED"]="0";os.environ["PYTHONDONTWRITEBYTECODE"]="1"
+os.environ["OPENBLAS_NUM_THREADS"]="1";os.environ["OMP_NUM_THREADS"]="1"
+random.seed(938471)
+cmd=sys.argv[1] if len(sys.argv)>1 else 'ref'
+idx=int(sys.argv[2]) if cmd in ('case','input') else 0
+
+def copy(f,d):shutil.copyfile(f,d)
+def rendered(obj):
+    val=json.dumps(obj,default=lambda q:"bytes "+q[:120].hex() if isinstance(q,bytes) else str(q),sort_keys=True,ensure_ascii=False)
+    return val if len(val)<2600 else val[:1800]+' ... '+val[-660:]
+def run_capture(name):
+    q=subprocess.run(['python3','-B',str(tools/name)],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+    if q.returncode:
+        print(q.stderr.decode(errors="replace")[-3900:]);sys.exit(1)
+    data=json.loads(q.stdout);print('Full reference corpus executed. Output digest',hashlib.sha256(q.stdout).hexdigest()[:20], 'data keys',list(data) if isinstance(data,dict) else len(data))
+
+if kind=='repospec':
+    shutil.copytree(src/'project',work,dirs_exist_ok=True)
+    if cmd!='start':shutil.copytree(src/'fixed',work,dirs_exist_ok=True)
+    shutil.copytree(src/'test',tests,dirs_exist_ok=True)
+    copy(tools/'repo_driver.py',tests/'verify.py');copy(tools/'repo_support.py',tests/'support.py')
+    from verify import measure
+    vals=measure()
+    print('Observed',len(vals),'cases,',len({json.dumps(v,sort_keys=True) for _,v in vals}),'distinct values. SHA256:',hashlib.sha256(json.dumps(vals,sort_keys=True).encode()).hexdigest()[:20])
+    if len(vals)<6 or len({json.dumps(v,sort_keys=True) for _,v in vals})<3:
+        print('Examples:',rendered(vals[:9]))
+        raise ValueError('Exercise the actual observable behavior on several independent inputs. Return domain outputs or independently check substantive invariants.')
+    sys.exit()
+if kind=='sql_prompt':
+    p=work/(slug+'.sql');copy(src/'program.sql',p)
+    copy(src/'cases.py',tests/'cases.py');copy(src/'schema.sql',tests/'schema.sql')
+    (tests/'verify.py').write_text((tools/'sql_driver.tpl').read_text().replace('__SLUG__',slug))
+    if cmd in ('input','case'):
+        from verify import exercise,cases
+        fixture=next(itertools.islice(cases(),idx,None));print(rendered(fixture))
+        if cmd=='case':print(rendered(exercise(fixture,(src/'schema.sql').read_text(),p.read_text())))
+    else:run_capture('sql_capture.py')
+    sys.exit()
+p=Path('/usr/local/bin')/slug
+body=(src/'program.py').read_text()
+p.write_text(body if body.startswith('#!') else '#!/usr/bin/env python3\n'+body);p.chmod(0o755)
+copy(src/'cases.py',tests/'cases.py')
+if kind=='plan_prompt':
+    for d in [work,tests]:copy(src/'contract.py',d/'contract.py')
+    (tests/'verify.py').write_text((tools/'plan_driver.tpl').read_text().replace('__COMMAND__',slug))
+    if cmd in ('input','case'):
+        from verify import instances,propose,objective
+        f=next(itertools.islice(instances(),idx,None));print(rendered(f))
+        if cmd=='case':
+            w=f.get('witness')
+            if w is not None:print('Witness score',objective(f['input'],w))
+            ans=propose(f['input']);print('Plan',rendered(ans));print('Computed objective',objective(f['input'],ans))
+    else:run_capture('plan_capture.py')
+    sys.exit()
+driver=(tools/'driver.tpl').read_text().replace('__TASK_COMMAND__',slug)
+if kind=='perf_prompt':
+    driver=driver.replace('COMMAND_TIMEOUT = 120','COMMAND_TIMEOUT = 25')
+    shutil.copy2(src/'baseline.py',work/'baseline.py');(work/'baseline.py').chmod(0o755)
+    if not (work/'baseline.py').read_text().startswith('#!'):(work/'baseline.py').write_text('#!/usr/bin/env python3\n'+(work/'baseline.py').read_text())
+if kind=='source_prompt':
+    shutil.copy2(src/'companion.py',work/'legacy_codec.py');shutil.copy2(src/'companion.py',tests/'fixture_writer.py')
+(tests/'verify.py').write_text(driver)
+if cmd in ('input','case'):
+    from verify import cases,exercise
+    f=next(itertools.islice(cases(),idx,None));print(rendered(f))
+    if cmd=='case':print('Reference output:',rendered(exercise(f)))
+else:
+    os.environ['TASK_FAMILY']='perf' if kind=='perf_prompt' else 'source'
+    run_capture('capture.py' if kind=='cli_prompt' else 'capture_extra.py')

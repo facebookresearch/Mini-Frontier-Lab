@@ -1,0 +1,17 @@
+{
+ "name": "docrep64k",
+ "pattern": "'(?i:[sdmt]|ll|ve|re)|[^\\r\\n\\p{L}\\p{N}]?+\\p{L}+|\\p{N}{1,2}| ?[^\\s\\p{L}\\p{N}]++[\\r\\n]*|\\s*[\\r\\n]|\\s+(?!\\S)|\\s+",
+ "special_tokens": {
+  "<|bos|>": 65535
+ },
+ "vocab_size": 65536,
+ "bos_id": 65535,
+ "train_chars_english": 1791712325,
+ "train_chars_basque": 200003994,
+ "basque_docs_used": 77009,
+ "english_files": 80,
+ "doc_cap_chars": 10000,
+ "train_sec": 103.2,
+ "trainer": "rustbpe 0.1.0",
+ "split_pattern_source": "nanochat 92d63d4 nanochat/tokenizer.py"
+}

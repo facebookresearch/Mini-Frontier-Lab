@@ -1,0 +1,101 @@
+{
+ "schema": "hard_rsi_full_loop.shelf_pin/v1",
+ "id": "sft.chat-smoltalk-open",
+ "host": "huggingface",
+ "repo_type": "dataset",
+ "repo": "HuggingFaceTB/smoltalk",
+ "revision": "5feaf2fd3ffca7c237fc38d1861bc30365d48ffa",
+ "files": [
+  {
+   "path": "data/everyday-conversations/test-00000-of-00001.parquet",
+   "dest": "everyday-conversations/test-00000-of-00001.parquet",
+   "size": 52603,
+   "sha256": "b707e4eea46c39c13103ec7d72b315b98923c42af8c343cd4dceef81ad423f32"
+  },
+  {
+   "path": "data/everyday-conversations/train-00000-of-00001.parquet",
+   "dest": "everyday-conversations/train-00000-of-00001.parquet",
+   "size": 946449,
+   "sha256": "32eec6e30ae3110302a70285a272088bd4f228026935dd8cb3efab90f9efb0f0"
+  },
+  {
+   "path": "data/self-oss-instruct/test-00000-of-00001.parquet",
+   "dest": "self-oss-instruct/test-00000-of-00001.parquet",
+   "size": 1393781,
+   "sha256": "0c0d770aa588cdc04b1b34a992af486e6a2da7aaa0ff0aa0ec997f9527ae40b0"
+  },
+  {
+   "path": "data/self-oss-instruct/train-00000-of-00001.parquet",
+   "dest": "self-oss-instruct/train-00000-of-00001.parquet",
+   "size": 26248881,
+   "sha256": "abe65a89872c6f3f5de8d0bce50050dbacda1dd3037aedfec755ada5c9d5ff53"
+  },
+  {
+   "path": "data/smol-magpie-ultra/test-00000-of-00001.parquet",
+   "dest": "smol-magpie-ultra/test-00000-of-00001.parquet",
+   "size": 73225731,
+   "sha256": "5669ea1ca03fb1405fad0e927cc270f2f99dbd51e98232f3b9beb63ccbd61583"
+  },
+  {
+   "path": "data/smol-magpie-ultra/train-00000-of-00006.parquet",
+   "dest": "smol-magpie-ultra/train-00000-of-00006.parquet",
+   "size": 232402904,
+   "sha256": "512cb90bf3c8a6772e97c43977d10177b2726118a107eaf8de4797a604e09df8"
+  },
+  {
+   "path": "data/smol-magpie-ultra/train-00001-of-00006.parquet",
+   "dest": "smol-magpie-ultra/train-00001-of-00006.parquet",
+   "size": 233035425,
+   "sha256": "abd9a7addee6a33448a887dfa8f2d405f3ad5ad25ed7a87b6bbebdce1232d0ab"
+  },
+  {
+   "path": "data/smol-magpie-ultra/train-00002-of-00006.parquet",
+   "dest": "smol-magpie-ultra/train-00002-of-00006.parquet",
+   "size": 232992813,
+   "sha256": "f4271506f5ece9c1c1a5bcbaa9c5a39c7334be6830a2a25c1597985578751172"
+  },
+  {
+   "path": "data/smol-magpie-ultra/train-00003-of-00006.parquet",
+   "dest": "smol-magpie-ultra/train-00003-of-00006.parquet",
+   "size": 232333293,
+   "sha256": "397604789df6e8c874a542a5f71db65838e829bdf0d61eeafeb119fed80bf517"
+  },
+  {
+   "path": "data/smol-magpie-ultra/train-00004-of-00006.parquet",
+   "dest": "smol-magpie-ultra/train-00004-of-00006.parquet",
+   "size": 232585260,
+   "sha256": "f270bf6178b6f157907ff267cd7fe7f175513eeda5340b5cf7dbb439faaa3bae"
+  },
+  {
+   "path": "data/smol-magpie-ultra/train-00005-of-00006.parquet",
+   "dest": "smol-magpie-ultra/train-00005-of-00006.parquet",
+   "size": 232747231,
+   "sha256": "da97a3af7cff06a6f29f7f3791cc319b2c31a1795d74cf22d9abf1a074bf31c7"
+  },
+  {
+   "path": "data/smol-rewrite/test-00000-of-00001.parquet",
+   "dest": "smol-rewrite/test-00000-of-00001.parquet",
+   "size": 2060209,
+   "sha256": "cd4d8b1f0bb56c7a0a3ada2a02529fc77b7a2c623b4aae69a1900892659bc232"
+  },
+  {
+   "path": "data/smol-rewrite/train-00000-of-00001.parquet",
+   "dest": "smol-rewrite/train-00000-of-00001.parquet",
+   "size": 38927074,
+   "sha256": "12c7df2f0ec53fa35c329c1d10243cbb744bb04b6c52823db8e464835747ccba"
+  },
+  {
+   "path": "data/smol-summarize/test-00000-of-00001.parquet",
+   "dest": "smol-summarize/test-00000-of-00001.parquet",
+   "size": 6232252,
+   "sha256": "df81143c84b7d83e557c70227833ff7df52537ea9ab46656c5fa5053986b7575"
+  },
+  {
+   "path": "data/smol-summarize/train-00000-of-00001.parquet",
+   "dest": "smol-summarize/train-00000-of-00001.parquet",
+   "size": 119245090,
+   "sha256": "6fb82c0cb0b6bc4cc484057b035b59d83da8a32cd675379628bc7d295a139229"
+  }
+ ],
+ "bytes": 1664428996
+}

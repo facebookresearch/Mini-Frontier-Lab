@@ -1,0 +1,1 @@
+cd /tmp/lab && true && python3 -u manual_review.py > logs/manual-review2 2>&1

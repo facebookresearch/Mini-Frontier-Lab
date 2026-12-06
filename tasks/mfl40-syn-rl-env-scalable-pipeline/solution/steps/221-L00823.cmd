@@ -1,0 +1,1 @@
+cd /work/forge && sleep 40; tail -4 logs/asm2.log | cut -c1-250; date -u +%H:%M:%S; ls /app/output/tasks | wc -l; cat logs/wj1t.log | cut -c1-160

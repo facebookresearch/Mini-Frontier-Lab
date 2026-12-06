@@ -1,0 +1,31 @@
+{
+  "name": "acquisition",
+  "source": "/app/work/experiment1/acquisition/adapter_02400",
+  "original_training_args": {
+    "model": "/models/Qwen3.8-27B",
+    "data": "/app/work/experiment1/packed",
+    "out": "/app/work/experiment1/acquisition",
+    "steps": 2400,
+    "lr": 0.0001,
+    "warmup": 60,
+    "min_lr": 0.15,
+    "rank": 64,
+    "seed": 20261110,
+    "resume_adapter": null,
+    "save_every": 1200,
+    "grad_accum": 1,
+    "loss_chunk": 128,
+    "attn": "sdpa",
+    "knowledge_weight": 0.7,
+    "negative_weight": 0.15,
+    "retention_weight": 0.15,
+    "onpolicy_weight": 0.0,
+    "onpolicy_kl": 1.0,
+    "retention_kl": 1.0,
+    "negative_kl": 0.3,
+    "retention_ce": 0.3,
+    "max_norm": 1.0
+  },
+  "synthetic_sha256": "90207ef476022f3b0fb8043c2a8909b8179c295dc2e82cb3d0f92253b658eb95",
+  "adapter_sha256": "7c1b9607d4c38aedfaa85b685223c6ed2dfa6aa11c5e780dc57862b911d8f74b"
+}

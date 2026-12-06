@@ -1,0 +1,1 @@
+cat /tmp/lab/structural-cores/*.json | head -c 2000; rg -n 'def parse|stop' /tmp/lab/diagnostic_contracts.py

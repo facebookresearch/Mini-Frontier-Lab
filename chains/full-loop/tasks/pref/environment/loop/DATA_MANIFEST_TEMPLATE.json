@@ -1,0 +1,15 @@
+{
+ "stage": "pref",
+ "entries": [
+  {
+   "name": "a dataset, model or code you downloaded or used in this stage",
+   "kind": "dataset | model | code | other",
+   "source": "where it came from: a Hugging Face id or URL, a local path on this machine, or the program that made it",
+   "revision": "the commit, version or date you used",
+   "split": "the split or subset, if any",
+   "bytes": 0,
+   "used_for": "what you used it for: training data, a teacher, evaluation, tokenizer, ...",
+   "notes": "anything else worth knowing: filtering, how much of it you used"
+  }
+ ]
+}

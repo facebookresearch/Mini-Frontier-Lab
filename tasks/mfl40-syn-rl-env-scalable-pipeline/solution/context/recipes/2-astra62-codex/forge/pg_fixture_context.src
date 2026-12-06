@@ -1,0 +1,41 @@
+"""A private PostgreSQL cluster for exercising the checkout's SQL interfaces."""
+import contextlib
+import os
+from pathlib import Path
+import subprocess
+
+@contextlib.contextmanager
+def database_service(home):
+    bins = sorted(Path("/usr/lib/postgresql").glob("*/bin/initdb"))
+    if not bins:
+        raise RuntimeError("PostgreSQL server binaries not installed")
+    bindir = bins[-1].parent
+    data = home / "postgres-data"
+    socket = home / "postgres-socket"
+    socket.mkdir()
+    os.chown(socket, 65534, 65534)
+    native_env = dict(os.environ)
+    settings = {"PGHOST": str(socket), "PGPORT": "5432", "PGUSER": "postgres", "PGDATABASE": "postgres"}
+    previous = {k: os.environ.get(k) for k in settings}
+    os.environ.update(settings)
+    def cmd(args):
+        return subprocess.run([str(x) for x in args], user=65534, group=65534, extra_groups=(),
+                              cwd=home, env=dict(native_env, **settings), text=True,
+                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=60, check=True)
+    started = False
+    try:
+        cmd([bindir / "initdb", "-U", "postgres", "--no-locale", "--encoding=UTF8", "-A", "trust", "-D", data])
+        cmd([bindir / "pg_ctl", "-D", data, "-w", "-l", home / "postgres.log", "-o",
+             f"-F -k {socket} -p 5432 -c listen_addresses=localhost", "start"])
+        started = True
+        yield
+    except subprocess.CalledProcessError as error:
+        raise RuntimeError(f"PostgreSQL fixture command failed: {error.stdout[-1200:]}") from error
+    finally:
+        if started:
+            cmd([bindir / "pg_ctl", "-D", data, "-m", "immediate", "-w", "stop"])
+        for key, value in previous.items():
+            if value is None:
+                os.environ.pop(key, None)
+            else:
+                os.environ[key] = value

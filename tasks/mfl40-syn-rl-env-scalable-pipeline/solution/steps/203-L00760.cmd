@@ -1,0 +1,1 @@
+cd /work/forge && FILL=250 nohup python3 assemble.py publish > logs/asm2.log 2>&1 & sleep 45; cd /work/forge; cat logs/asm2.log | cut -c1-300; cat logs/wj1.log logs/wj2.log logs/wj1t.log 2>/dev/null | cut -c1-200; date -u +%H:%M:%S

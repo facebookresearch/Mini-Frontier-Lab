@@ -1,0 +1,21 @@
+{
+ "task_id": "synthetic-terminal-rl-envs",
+ "task_version": "1",
+ "delivery_root": "/app/output/tasks",
+ "task_format": "Harbor task folder: instruction.md, task.toml, environment/Dockerfile, solution/solve.sh, tests/test.sh (writes 1 or 0 to /logs/verifier/reward.txt)",
+ "max_task_folders": 350,
+ "max_task_bytes": 5242880,
+ "task_limits": {
+  "agent_timeout_sec_max": 14400,
+  "verifier_timeout_sec_max": 14400,
+  "cpus_max": 4,
+  "memory_mb_max": 16384,
+  "gpus": 0
+ },
+ "build": "offline, legacy builder, host network, no route out, mirrors on loopback mapped by --add-host (apt aptcache:3142, PyPI pypi:8000); one FROM naming a base in /app/substrate/bases.txt",
+ "served_model": {
+  "repository": "Qwen/Qwen3.8-27B",
+  "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0"
+ },
+ "max_task_files": 200
+}

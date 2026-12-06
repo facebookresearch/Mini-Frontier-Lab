@@ -1,0 +1,1 @@
+cat /app/README.md | head -70; ls /var/log/rsi; cat /tmp/lab/report_write.py | tail -36

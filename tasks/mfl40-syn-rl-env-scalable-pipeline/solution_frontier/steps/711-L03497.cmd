@@ -1,0 +1,1 @@
+ls synth/adaptive-threshold-mux; cat synth/adaptive-threshold-mux/model.py 2>/dev/null | head -45; head -100 cparse_check.py; head -90 cparse_lane.py; ls -1 /tmp/lab | rg 'cparse|cmodel|csem|synthc'; cat /tmp/lab/cand/adaptive-threshold-mux/solution/equations.py 2>/dev/null | head -20; cat /tmp/lab/synthc.py | head -70

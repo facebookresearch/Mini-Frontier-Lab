@@ -1,0 +1,1 @@
+cd /var/log/rsi/research && sed -n 40,48p parts/3.md | cut -c1-260; cd /work/forge; ls spec | wc -l; ps aux | grep -E "finalize.py|reaudit.py" | grep -v grep | wc -l; tail -n 1 logs/ps_todo*.log 2>/dev/null | cut -c1-200; ls logs | tail -n 20 | tr '\n' ' '

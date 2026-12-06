@@ -1,0 +1,1 @@
+cd /tmp/lab && true && python3 -u audit_v2.py > logs/audit3 2>&1

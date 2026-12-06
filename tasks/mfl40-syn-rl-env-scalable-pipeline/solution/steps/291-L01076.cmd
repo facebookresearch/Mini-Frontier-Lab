@@ -1,0 +1,1 @@
+cd /work/forge; sleep 50; grep -c "^REAUD " logs/reaud3.log; grep -c REAUDERR logs/reaud3.log; awk '/^REAUD /{c[$3>0]++} END{print "clean", c[0], "flagged", c[1]}' logs/reaud3.log; date -u +%H:%M:%S

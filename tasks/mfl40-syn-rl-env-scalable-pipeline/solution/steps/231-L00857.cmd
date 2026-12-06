@@ -1,0 +1,1 @@
+cd /work/forge && pkill -f "writeonly.py 7[0]"; sleep 1; pgrep -af "writeonly" | head -2; ls ticketU | wc -l; curl -s -m 5 localhost:8002/metrics | grep -E "^vllm:num_requests_(running|waiting)\{" | cut -c1-120; ls spec | wc -l; for f in specP1 specP2 specS2 specS3; do echo $f $(grep -c "^SPEC " logs/$f.log) $(grep -c "^SPECERR" logs/$f.log); done; date -u +%H:%M:%S

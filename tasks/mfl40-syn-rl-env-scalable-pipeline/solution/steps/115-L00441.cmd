@@ -1,0 +1,1 @@
+cd /work/forge && cat ticket/deferred-ack-queue.md; echo; cat spec/deferred-ack-queue.json; echo; cat ticket/ps-piece-placement-grid.md; echo; grep -c "^SPEC " logs/spec2.log; cat logs/qtest.log | cut -c1-2500

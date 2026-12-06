@@ -1,0 +1,29 @@
+{
+  "policy": {
+    "dataset": "wikimedia/wikipedia",
+    "revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa",
+    "shard": "20231101.en/train-00000-of-00041.parquet",
+    "shard_sha256": "382e7f6f09e488b24793a7f7cfc659879d5a22da2cf2efec6491665f0c019677",
+    "train_documents": 8192,
+    "dev_documents": 1024,
+    "context_tokens": 1024,
+    "muse_revision": "cec94fcfd6512f2cfe708138c32533b346ea4f69",
+    "bos": 200000,
+    "normalization": "CRLF/CR to LF then NFC",
+    "version": 1
+  },
+  "selected_sha256": "603634a76783d7a5f43328f397d2196510293f9e290a2588790747633e8f4ac6",
+  "counts": {
+    "source_rows": 156289,
+    "excluded_content": 1521,
+    "duplicate": 60,
+    "too_short_checked": 22799
+  },
+  "selected": 9216,
+  "split_counts": {
+    "av_train": 4096,
+    "ar_train": 4096,
+    "dev": 1024
+  },
+  "selected_before_teacher_calls": true
+}

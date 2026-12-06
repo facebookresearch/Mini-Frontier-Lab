@@ -1,0 +1,66 @@
+{
+  "utc": "2026-11-27 06:39:19 UTC",
+  "counts": {
+    "S": 346,
+    "F": 3,
+    "U": 318,
+    "O": 182
+  },
+  "delivered_counts": {
+    "U": 66,
+    "O": 105,
+    "S": 1
+  },
+  "tool_bearing_turns": {
+    "S": {
+      "measured": 346,
+      "min": 7,
+      "median": 13.0,
+      "p90": 25,
+      "max": 45
+    },
+    "F": {
+      "measured": 3,
+      "min": 14,
+      "median": 17,
+      "p90": 23,
+      "max": 23
+    },
+    "U": {
+      "measured": 310,
+      "min": 1,
+      "median": 7.0,
+      "p90": 20,
+      "max": 65
+    },
+    "final-U": {
+      "measured": 66,
+      "min": 2,
+      "median": 8.5,
+      "p90": 22,
+      "max": 65
+    },
+    "O": {
+      "measured": 182,
+      "min": 2,
+      "median": 7.0,
+      "p90": 25,
+      "max": 41
+    },
+    "final-O": {
+      "measured": 105,
+      "min": 2,
+      "median": 10,
+      "p90": 27,
+      "max": 41
+    },
+    "final-S": {
+      "measured": 1,
+      "min": 13,
+      "median": 13,
+      "p90": 13,
+      "max": 13
+    }
+  },
+  "definitions": "Assistant messages containing one or more tool calls in saved trajectory.json. A missing/unreadable trajectory has no count. Neither depth nor elapsed time is a vote. Status from real result.json and prior OS double-census; a running process is not a finished failure."
+}

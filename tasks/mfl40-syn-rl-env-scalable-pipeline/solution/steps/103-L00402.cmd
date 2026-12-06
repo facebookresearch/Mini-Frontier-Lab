@@ -1,0 +1,1 @@
+cd /work/forge && grep -c "^SPEC " logs/spec2.log; grep "^SPEC" logs/spec2.log | head -5; tail -2 logs/adm_ps1.log | cut -c1-300; ls -d adm/b* 2>/dev/null | tail -2; B=$(ls -d adm/b* | tail -1); ls $B; ls $B/check_results 2>/dev/null | head; python3 trajstat.py samp/s1/run | grep -v "{}" | grep -v resolve-sub; python3 trajstat.py samp/s0/run | tail -2; date

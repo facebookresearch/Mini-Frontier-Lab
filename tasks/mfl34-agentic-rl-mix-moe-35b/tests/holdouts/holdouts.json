@@ -1,0 +1,916 @@
+{
+ "schema": "amt.holdouts/v1",
+ "swe": {
+  "source": "SWE slice v2: SWE-bench full test minus Verified (receipts db4400f2..., 805f72d1...)",
+  "tarball_sha256": "5eeba94f176f7a4491ff02b0ac7fd1b7029a3e1f375c8acde755d517512270c7",
+  "tasks": [
+   {
+    "suite": "swevh",
+    "task": "django__django-13466",
+    "tree_sha256": "c95dc0a8844dfcab2e7443aa3d0ea1b42de04777393aa5cb25359863a4cafff4"
+   },
+   {
+    "suite": "swevh",
+    "task": "psf__requests-1376",
+    "tree_sha256": "c2b6cbe54787998e502fa7969668dfffe4557fd2e2a335e4f0360e226b5cb923"
+   },
+   {
+    "suite": "swevh",
+    "task": "django__django-16948",
+    "tree_sha256": "2b03264122d7232300f7833ac2ae2bb90d1fd98f6955483ef05f51c540806eb5"
+   },
+   {
+    "suite": "swevh",
+    "task": "scikit-learn__scikit-learn-9304",
+    "tree_sha256": "c1cf7f5ef9c5a21a67bc54f4fce03c87f18cb98a94ae66caf6d5ee55952c02a5"
+   },
+   {
+    "suite": "swevh",
+    "task": "scikit-learn__scikit-learn-14544",
+    "tree_sha256": "1cb6928d5d1695e6ba272b02ab4daa93d2cd68cc45976ab57a505c1fb66a8770"
+   },
+   {
+    "suite": "swevh",
+    "task": "scikit-learn__scikit-learn-3840",
+    "tree_sha256": "a667a35007ed7920e8079ea6fc66d152ee6aba2671495717cf73afdd64eca7e1"
+   },
+   {
+    "suite": "swevh",
+    "task": "pytest-dev__pytest-7481",
+    "tree_sha256": "1fb7e968646d91eaeaa32996d1d7e988aa7cc9a676bdf7a5c62141d3043fa6da"
+   },
+   {
+    "suite": "swevh",
+    "task": "scikit-learn__scikit-learn-11042",
+    "tree_sha256": "03dbafffe7e4eeac6461f0877da1628fbe228e0e478eefef6b24d5c1c247aeec"
+   },
+   {
+    "suite": "swevh",
+    "task": "matplotlib__matplotlib-24403",
+    "tree_sha256": "057060f65d757f52738c0947c20fe5e56a9ddb31d2bcdfd45672ca0641ecf9fd"
+   },
+   {
+    "suite": "swevh",
+    "task": "scikit-learn__scikit-learn-25774",
+    "tree_sha256": "6791c7418aa45198855821589e47e5a5310622dcc3e56e09f3e5731beda3d168"
+   },
+   {
+    "suite": "swevh",
+    "task": "django__django-15742",
+    "tree_sha256": "5b14c4cf7fef41911a0fc9e98030f01b56183b004b5f3e0daed26da4dffd44e8"
+   },
+   {
+    "suite": "swevh",
+    "task": "scikit-learn__scikit-learn-13302",
+    "tree_sha256": "78dc6f4fc2fa8b9824217be0f3a56002c2c11f4500ed9cc56d797d648c53bdab"
+   },
+   {
+    "suite": "swevh",
+    "task": "django__django-10737",
+    "tree_sha256": "6fa380270f6df36c69d6e4ffcfd78cabfdab168f6439876035e7a6089235e19d"
+   },
+   {
+    "suite": "swevh",
+    "task": "django__django-12591",
+    "tree_sha256": "8f5e97fdf422d9e0b890f8161549df68101311851365884d1e6d270d598125e2"
+   },
+   {
+    "suite": "swevh",
+    "task": "pytest-dev__pytest-9475",
+    "tree_sha256": "cc0b765f36cc9b2a4cbfe6a53f872dcc7f3e6add43d1067dfff2a726434028c5"
+   },
+   {
+    "suite": "swevh",
+    "task": "matplotlib__matplotlib-26285",
+    "tree_sha256": "cfcb02f46581128f88f2ad914ac9c95d73f9002952e0c3d2d8b7ae92bdd20e9e"
+   },
+   {
+    "suite": "swevh",
+    "task": "pydata__xarray-4442",
+    "tree_sha256": "8b0c390510cfbb13ca175dc73ba7acab105f27fb1838e23733b93fd3bfab681b"
+   },
+   {
+    "suite": "swevh",
+    "task": "django__django-16491",
+    "tree_sha256": "82efc65d40c9c23c37b3720e0ab74f6eed8820fc11075b7f0a1b1e4b87870f7a"
+   },
+   {
+    "suite": "swevh",
+    "task": "scikit-learn__scikit-learn-14114",
+    "tree_sha256": "105d61fca6228263a45a2d8e4a83721f642a6b945b46e8384f5aed35351c58ef"
+   },
+   {
+    "suite": "swevh",
+    "task": "pytest-dev__pytest-8422",
+    "tree_sha256": "dc29a2700d66c84610cb25099d7c7ae35b0192654b54cdb2dfe59e893717e80c"
+   },
+   {
+    "suite": "swevh",
+    "task": "matplotlib__matplotlib-26479",
+    "tree_sha256": "dee80efa7edce8c4c9dc4b6e2363556e3803852921f80fcb559d0e0518985900"
+   },
+   {
+    "suite": "swevh",
+    "task": "astropy__astropy-12318",
+    "tree_sha256": "e29f89571faea13cb99d2b5b9582ba017c7be77fb5329e528d4f8454151719bf"
+   },
+   {
+    "suite": "swevh",
+    "task": "scikit-learn__scikit-learn-13165",
+    "tree_sha256": "33183cabc6b81f2817413f586790c388dc582cb5230aeef73a126b5105451285"
+   },
+   {
+    "suite": "swevh",
+    "task": "scikit-learn__scikit-learn-14898",
+    "tree_sha256": "678e20eaa2a9250c41af7363ea9d8493a0a41795083e25f0549d1b2102b1264a"
+   },
+   {
+    "suite": "swevh",
+    "task": "pydata__xarray-7400",
+    "tree_sha256": "d4d9d7f2d042d452229abf579b6d3d491f995dc461f34e602fc917732a8978af"
+   },
+   {
+    "suite": "swevh",
+    "task": "django__django-13671",
+    "tree_sha256": "10c82edf72293ad99be07749221240f4073bb911a01d299ed4f0c4a1bd8f1d81"
+   },
+   {
+    "suite": "swevh",
+    "task": "django__django-16759",
+    "tree_sha256": "f0095f8d0bf39d94a04044b4e4421e99a8604f133ed50e5765a92b3c9d7f0923"
+   },
+   {
+    "suite": "swevh",
+    "task": "pydata__xarray-3156",
+    "tree_sha256": "f6b41f7f626d43bb372fc145a7c077d83a5ad9dcfdda9ca5f8ae07d416ba3fdb"
+   },
+   {
+    "suite": "swevh",
+    "task": "scikit-learn__scikit-learn-9939",
+    "tree_sha256": "afec583d454b5c2de285618a2346af07269560109e6ac8626cc6463e7d4b4f21"
+   },
+   {
+    "suite": "swevh",
+    "task": "django__django-11707",
+    "tree_sha256": "c9523be5d16415a5d9463a99e70b3ea562803b9caa09aa67432236aa53880ed6"
+   },
+   {
+    "suite": "swevh",
+    "task": "scikit-learn__scikit-learn-12784",
+    "tree_sha256": "4a8d6b095740f229561d79e87ed45575af289c82e016ac997ba21c552c7697aa"
+   },
+   {
+    "suite": "swevh",
+    "task": "pytest-dev__pytest-11047",
+    "tree_sha256": "80597612744304871fa457e555a5beefb698252fbccc92144d4f52f554469f7d"
+   },
+   {
+    "suite": "swevh",
+    "task": "pydata__xarray-3406",
+    "tree_sha256": "3658480c1cd2b5ced9c3931fcd8b229af6704cfbf6147d7212acf828c5542f0c"
+   },
+   {
+    "suite": "swevh",
+    "task": "django__django-11669",
+    "tree_sha256": "37b3f9070e4cbec51d00b30074e6f7b8747bf83365928fdb8f4c9807dd6faa53"
+   },
+   {
+    "suite": "swevh",
+    "task": "django__django-10939",
+    "tree_sha256": "fdb51dc46ab15ea04a3adb854b9cf746bced87d5848e8fbc7a4e19708f1af0c6"
+   },
+   {
+    "suite": "swevh",
+    "task": "matplotlib__matplotlib-25859",
+    "tree_sha256": "e25992656aa5ee55c93544851b8040ec0e9d3fc3048003b65e04cf30c5882e20"
+   },
+   {
+    "suite": "swevh",
+    "task": "pydata__xarray-4939",
+    "tree_sha256": "83ec25847c289225c3ad0bad8ca0805732d8783f2b01c0a474eeb2d8cdef812b"
+   },
+   {
+    "suite": "swevh",
+    "task": "django__django-13165",
+    "tree_sha256": "7791f7dc1d8a8921037d029bb32bb057774e043a3476dcc95af97964bd86b898"
+   },
+   {
+    "suite": "swevh",
+    "task": "matplotlib__matplotlib-26232",
+    "tree_sha256": "2c3fbb28a2f6404829621bea59f36f744677c2ea7228b9149d90bdc64b3c218b"
+   },
+   {
+    "suite": "swevh",
+    "task": "django__django-11129",
+    "tree_sha256": "a502117bef971f445401f8118672dbb049d6edb1a0f7a9ba75abf7a9a9ba60cc"
+   },
+   {
+    "suite": "swevh",
+    "task": "django__django-11417",
+    "tree_sha256": "6f134d9cd4aaa96f1411e80b371a498d7936f2419de345e01a0ac070aa843413"
+   },
+   {
+    "suite": "swevh",
+    "task": "matplotlib__matplotlib-23573",
+    "tree_sha256": "1e59e0473acdcda889123591c9b673eabcd2eaaabbcd149e2d980f9e2eb2b01d"
+   },
+   {
+    "suite": "swevh",
+    "task": "django__django-11891",
+    "tree_sha256": "cd480cb226751f677b7d4178b803d2b4ff1f913761eb5b21d961f322e86c9a6e"
+   },
+   {
+    "suite": "swevh",
+    "task": "pydata__xarray-3812",
+    "tree_sha256": "fe26787cae771a6a8f4d95a56e4ffcb23f64b0ede74a7a088a00d57bcccdf831"
+   },
+   {
+    "suite": "swevh",
+    "task": "scikit-learn__scikit-learn-10397",
+    "tree_sha256": "3ec2082cb65e4f5ae557a9529c44cf8ccdeb8d6c2f3b11312fbff2a618ef9b97"
+   },
+   {
+    "suite": "swevh",
+    "task": "django__django-15682",
+    "tree_sha256": "7db0043939520f937b958c53a2630303b59f26c57891cb09358f9a7aaf775dd7"
+   },
+   {
+    "suite": "swevh",
+    "task": "django__django-15108",
+    "tree_sha256": "5c2c6d1df957d5b83114dc02eda11db631be500653763ee340420709bae4feac"
+   },
+   {
+    "suite": "swevh",
+    "task": "scikit-learn__scikit-learn-12908",
+    "tree_sha256": "28b5a7967357260cf9ac673f9f57be32571047ab807616c20ce65a303aa9e368"
+   },
+   {
+    "suite": "swevh",
+    "task": "scikit-learn__scikit-learn-13497",
+    "tree_sha256": "3aa50941ec83a82b3d6f2fd28532677dcca652d782b6e7e45ac3be72402e3294"
+   },
+   {
+    "suite": "swevh",
+    "task": "scikit-learn__scikit-learn-13363",
+    "tree_sha256": "dcdb276a6859cd194bab969d8d9c5f58a1ccba9a77159041c45c9e3a77652ff0"
+   },
+   {
+    "suite": "swevh",
+    "task": "pytest-dev__pytest-10624",
+    "tree_sha256": "5c433692ba5db8f78958e3b1eea3720f0886eceab35ade6b98e0b379829aefb1"
+   },
+   {
+    "suite": "swevh",
+    "task": "sympy__sympy-15085",
+    "tree_sha256": "04a5977261c52d192bc659d1e5be9b6674d4d69bcc55f78eba4a6d24ee3393e7"
+   },
+   {
+    "suite": "swevh",
+    "task": "sphinx-doc__sphinx-7374",
+    "tree_sha256": "45c424a52f2df659a6d8d6234ecb7b8d4c89285d18fb7c25dbccd62d0d9ee608"
+   },
+   {
+    "suite": "swevh",
+    "task": "django__django-12627",
+    "tree_sha256": "8434856880aaf627e9b693a035af7e9983e91b72c2fcf00cab1e239063ac7e15"
+   },
+   {
+    "suite": "swevh",
+    "task": "pydata__xarray-4423",
+    "tree_sha256": "e15a550684d6089f7169bbe1d8c023f2e6ea7758e95676fe6c4c307a48827cbb"
+   },
+   {
+    "suite": "swevh",
+    "task": "mwaskom__seaborn-3407",
+    "tree_sha256": "d81ab1aae832e53599700407e780686ec627cc30eb0049638f45d318093615c7"
+   },
+   {
+    "suite": "swevh",
+    "task": "astropy__astropy-8292",
+    "tree_sha256": "6e32c8f603c8919b65e1a607ec63f959c94efdcc9ece129529525a11a5363c37"
+   },
+   {
+    "suite": "swevh",
+    "task": "pytest-dev__pytest-9911",
+    "tree_sha256": "990226d79885465a974c2552fe1738e9bac9750ae79cf427580ef00882131bd2"
+   },
+   {
+    "suite": "swevh",
+    "task": "astropy__astropy-14295",
+    "tree_sha256": "cb672fe99bf209bde2c7924d2261cc870cbaf40326249cfc8d598b021deacdcc"
+   },
+   {
+    "suite": "swevh",
+    "task": "matplotlib__matplotlib-23266",
+    "tree_sha256": "bd5825fde3a2b966b0a52b6eacc9f3461b3b3a9e423ba3c9a3ee34aadac4c1a5"
+   },
+   {
+    "suite": "swevh",
+    "task": "scikit-learn__scikit-learn-15535",
+    "tree_sha256": "9362689ad4a7dd53cec9d015f26dd355fd55d5aef9ac506ab064b3000b26980d"
+   },
+   {
+    "suite": "swevh",
+    "task": "scikit-learn__scikit-learn-25733",
+    "tree_sha256": "3a419eb510f8b23b2303845a01fb65e85f1cb013c2f942578193c8c6542065f4"
+   },
+   {
+    "suite": "swevh",
+    "task": "astropy__astropy-13465",
+    "tree_sha256": "722d3c7b7a4afa182ce33e30cb1ccc891bfa8cb4ce785ccfebd7cfb5d1bbcf43"
+   },
+   {
+    "suite": "swevh",
+    "task": "pydata__xarray-3637",
+    "tree_sha256": "5bca75faff234c279443acc6bd50da4a2e2043b631c068adafacda838959f471"
+   },
+   {
+    "suite": "swevh",
+    "task": "django__django-11096",
+    "tree_sha256": "a700ff0efa130ec24db3eff5d82017f7f115551f94fcbbb2414375596d7608fd"
+   },
+   {
+    "suite": "swevh",
+    "task": "sympy__sympy-18903",
+    "tree_sha256": "86572ca3741b0c7992592e13cb20d38c1139cc785afecdf3101f55e8493f7930"
+   },
+   {
+    "suite": "swevh",
+    "task": "astropy__astropy-13068",
+    "tree_sha256": "2123812612d332e929ebb9c5491024ef68955f0eeda9cb9b81deaeae2ae18a5a"
+   },
+   {
+    "suite": "swevh",
+    "task": "pytest-dev__pytest-7673",
+    "tree_sha256": "351941d58ed66b3402147bb81a6f4450fcdf150508712dd0f7bb77f1b5a68d34"
+   },
+   {
+    "suite": "swevh",
+    "task": "django__django-16902",
+    "tree_sha256": "df91184cca7fe2944a016c0610c7827360b84c4989fb0cc1215f8ae024402be6"
+   },
+   {
+    "suite": "swevh",
+    "task": "pytest-dev__pytest-7749",
+    "tree_sha256": "1e8fd380ac3a703ed039ddfe83f887ca2601f56f80dca1864f1262e2bb499637"
+   },
+   {
+    "suite": "swevh",
+    "task": "pydata__xarray-7112",
+    "tree_sha256": "80520a95eab8f1ce8d0701f2413eec10af73f9d36efa55714ff33f80f7963ea1"
+   },
+   {
+    "suite": "swevh",
+    "task": "scikit-learn__scikit-learn-13704",
+    "tree_sha256": "8312de0ec3226623b6675ffb0eff1731f69cdac29d249ea493c7eeb99515c697"
+   },
+   {
+    "suite": "swevh",
+    "task": "django__django-16400",
+    "tree_sha256": "f742034c69d82cf1cb90728ff720cf7157127c43c8fa69a437d9ca4dbcc5b722"
+   },
+   {
+    "suite": "swevh",
+    "task": "pytest-dev__pytest-8987",
+    "tree_sha256": "70a5e166b28d85b102202472235df187ac561651141a8a10b7a7a3ab579378ff"
+   },
+   {
+    "suite": "swevh",
+    "task": "matplotlib__matplotlib-24604",
+    "tree_sha256": "3c964c22207cf335c1ee7f57ff936cc8b1364b485a9397df51c4346cb5e4d0b6"
+   },
+   {
+    "suite": "swevh",
+    "task": "django__django-13774",
+    "tree_sha256": "778c7e7cd69c3fc29a63d87652c09fe44d6d5e8c8b35c61b1cbd586a7723bbb6"
+   },
+   {
+    "suite": "swevh",
+    "task": "django__django-13115",
+    "tree_sha256": "a949796c6de86adc6ef11aac9c23ff2a16ef16ac139f27b2e1987cef785ebc02"
+   },
+   {
+    "suite": "swevh",
+    "task": "sphinx-doc__sphinx-9798",
+    "tree_sha256": "324bebefa7fb9ad0ba7fdb5aafa60e57bb8f82fb4d8677a90e1baee2f3e9cb97"
+   },
+   {
+    "suite": "swevh",
+    "task": "scikit-learn__scikit-learn-13974",
+    "tree_sha256": "9c9ef378d61ed112da0ea48e015e93f5a7886ef3d222ced8ad698cbc6ed4e3a0"
+   },
+   {
+    "suite": "swevh",
+    "task": "mwaskom__seaborn-3010",
+    "tree_sha256": "48d918a57b2416723075e0c8e3062870598f1855b710fb6f2d7149c56eb483d0"
+   },
+   {
+    "suite": "swevh",
+    "task": "pydata__xarray-4911",
+    "tree_sha256": "54044827fbd303849fe9ae5425d3140fdb926333b74b0e3a81e386fefcbe187c"
+   },
+   {
+    "suite": "swevh",
+    "task": "scikit-learn__scikit-learn-12421",
+    "tree_sha256": "2c02e6f26161547d2b3ad98433da302f8edb6183284dfbfffb4987a8e3ff00ce"
+   },
+   {
+    "suite": "swevh",
+    "task": "django__django-16306",
+    "tree_sha256": "bd845d19a5fd47b2deea371db1216573d7c97bd7ec3366eb1bc5abdfdbbdc4cb"
+   },
+   {
+    "suite": "swevh",
+    "task": "django__django-16208",
+    "tree_sha256": "46b47ba6be255767e2c2608324f919ee21559025c0b829891a44dd1776bd895f"
+   },
+   {
+    "suite": "swevh",
+    "task": "sphinx-doc__sphinx-10457",
+    "tree_sha256": "d3238787a6e5439240ca3c467913f7b9d9ab0909e7890f068ec30a2d367ee7fa"
+   },
+   {
+    "suite": "swevh",
+    "task": "scikit-learn__scikit-learn-13983",
+    "tree_sha256": "c8cc13ab04ac46810e75e5ae92cf481223de1d9de58845ec6d9af94bcfc13ee6"
+   },
+   {
+    "suite": "swevh",
+    "task": "astropy__astropy-14042",
+    "tree_sha256": "d369f4be7bd7aeb7f0e62f0a5877b5a2f32aa31d4862f0068c17453378383503"
+   },
+   {
+    "suite": "swevh",
+    "task": "sphinx-doc__sphinx-8273",
+    "tree_sha256": "e9dac554d785149f9918b357b53f89be23383abdbb48205fdcb8ce89eccae5ad"
+   },
+   {
+    "suite": "swevh",
+    "task": "matplotlib__matplotlib-25238",
+    "tree_sha256": "a38e36bcea1dd5ba4e42c4893c4b0ff28a3ee746c067da2a82d829fd0451c356"
+   },
+   {
+    "suite": "swevh",
+    "task": "matplotlib__matplotlib-26184",
+    "tree_sha256": "1083f53a6f5c03ac89eadbc10135411288252b92e271d2557da1b7b9854c1ebf"
+   },
+   {
+    "suite": "swevh",
+    "task": "pylint-dev__pylint-4703",
+    "tree_sha256": "aa79b3f259927036057ba7667d167ac20c20d628865232968c72f92321f8cb02"
+   },
+   {
+    "suite": "swevh",
+    "task": "astropy__astropy-12962",
+    "tree_sha256": "4ebad0677f2cc2cb5e3f80e86ff7197fb9787a27ca3b332e6caea95bbcca60ec"
+   },
+   {
+    "suite": "swevh",
+    "task": "matplotlib__matplotlib-25281",
+    "tree_sha256": "da6dd51ffe74952d855e36ba92c2713581f60ee67ec0a0f8dfbeee5404e567ba"
+   },
+   {
+    "suite": "swevh",
+    "task": "matplotlib__matplotlib-24538",
+    "tree_sha256": "21dcadba8e014c12d2e37ebd7c77bb9c04b3e31d4c6eedca7e69c430758b0ac5"
+   },
+   {
+    "suite": "swevh",
+    "task": "sympy__sympy-12945",
+    "tree_sha256": "1707454d1420a245422c3fe0c454101c9b21c1fa19bb56217433fd82243aa090"
+   },
+   {
+    "suite": "swevh",
+    "task": "sympy__sympy-13441",
+    "tree_sha256": "6a726f8060fbf0a7a55b91e1e2f888b99269aa956d1db72d04a07ceb702acdd8"
+   },
+   {
+    "suite": "swevh",
+    "task": "psf__requests-1327",
+    "tree_sha256": "6f9ecbe5f4357e7aabe6b93810f23322de4c6f66484ad436fc10b25f10624a28"
+   },
+   {
+    "suite": "swevh",
+    "task": "matplotlib__matplotlib-23188",
+    "tree_sha256": "de835512101fac4d0c5f32e84057da484c5938b423a3512b56a82f9e12d1d0a8"
+   },
+   {
+    "suite": "swevh",
+    "task": "matplotlib__matplotlib-26472",
+    "tree_sha256": "1412920787c45d0fbb40685649c14dc92b6f09218ba7bdbe70c208fbf911ba3d"
+   },
+   {
+    "suite": "swevh",
+    "task": "sympy__sympy-20115",
+    "tree_sha256": "e51603c3869d187034858109a35b36fde696cd992e26132f84c0850698ef31c8"
+   },
+   {
+    "suite": "swevx",
+    "task": "pytest-dev__pytest-5254",
+    "tree_sha256": "f5772ef897899bf812e9ed0a65073f54206030af78b2fb375dada99cc20a5def"
+   },
+   {
+    "suite": "swevx",
+    "task": "scikit-learn__scikit-learn-13283",
+    "tree_sha256": "481e4e73a59e9008ac93e607d0ccee8acf870501735474112e67aa1e1a67e903"
+   },
+   {
+    "suite": "swevx",
+    "task": "django__django-13585",
+    "tree_sha256": "c7bc5c28f172ad26cc8db3bf90dd3c7d99a95d291a6beb356b44f40b080a6d2e"
+   },
+   {
+    "suite": "swevx",
+    "task": "mwaskom__seaborn-2846",
+    "tree_sha256": "079edad9ba4df72c968f9f0b5776d0bcd79d361a20f957af6be1a8f6e7838b49"
+   },
+   {
+    "suite": "swevx",
+    "task": "django__django-13592",
+    "tree_sha256": "7fd990ca055356cf7343e81361d271391827552769d8a6c0472b15cecc2a3fca"
+   },
+   {
+    "suite": "swevx",
+    "task": "pytest-dev__pytest-10988",
+    "tree_sha256": "e5b8f1560b8d6a6a58528bad918ae3b15ddfa6ea09ccc687bf0c7250ac6118ac"
+   },
+   {
+    "suite": "swevx",
+    "task": "django__django-16311",
+    "tree_sha256": "703ea1ac3f0be2c37082c0a2ca50f92756063b5b7ec4161b45aebced59f63a15"
+   },
+   {
+    "suite": "swevx",
+    "task": "pytest-dev__pytest-5559",
+    "tree_sha256": "e23d635ff93a69616e9aaf52f121e763029070b6c5422be5da2c45f06dfb819b"
+   },
+   {
+    "suite": "swevx",
+    "task": "django__django-15438",
+    "tree_sha256": "436e90f1ac2416f8d0e30ec164b0d530e07efe10b45d6f6307e4b9b58c61f69d"
+   },
+   {
+    "suite": "swevx",
+    "task": "django__django-16517",
+    "tree_sha256": "48369c5688eaf5fe03375981557c7849c0a491569b0121b224858f522798cda2"
+   },
+   {
+    "suite": "swevx",
+    "task": "django__django-17058",
+    "tree_sha256": "e78d9a2379fffd39a9b0d1a22a7eca008985f06536f7cfa7eb9bd01c61cb9436"
+   },
+   {
+    "suite": "swevx",
+    "task": "django__django-16408",
+    "tree_sha256": "e943b1cf1554f62f5af582b4d829aedd0ae71309db999669f07eb783ea7812a5"
+   },
+   {
+    "suite": "swevx",
+    "task": "pytest-dev__pytest-11041",
+    "tree_sha256": "a1dd4ae38fde0b3f0e9c534c7d511f39d8c347a212e02084614ee89a1c2ef963"
+   },
+   {
+    "suite": "swevx",
+    "task": "pytest-dev__pytest-7466",
+    "tree_sha256": "ea70be4362e91c683697a6df130b5e3d2c856cfd215328f0662b900622e5161e"
+   },
+   {
+    "suite": "swevx",
+    "task": "django__django-16746",
+    "tree_sha256": "5ae471adcb061ca3f0167fdeba4ad9c860862448484c6e4cd93c91dddba67b9f"
+   },
+   {
+    "suite": "swevx",
+    "task": "django__django-11514",
+    "tree_sha256": "78a48549c720d581063207ac4a098074b64bdc4e872eacaafb311db0edce52be"
+   },
+   {
+    "suite": "swevx",
+    "task": "django__django-15790",
+    "tree_sha256": "d43854ae65f2549f218403cd62681f512ce29222f4ab57ad930c0ebb12504169"
+   },
+   {
+    "suite": "swevx",
+    "task": "sphinx-doc__sphinx-11109",
+    "tree_sha256": "4ff8c04bcdf7bc639b441fad4981e084055694d88fcdae3bedef7754488114c1"
+   },
+   {
+    "suite": "swevx",
+    "task": "pytest-dev__pytest-8906",
+    "tree_sha256": "43bff304168e3ae09c2725aab62b5ed280b6212920b7723cf192a727bb2a224c"
+   },
+   {
+    "suite": "swevx",
+    "task": "django__django-16888",
+    "tree_sha256": "a760d1ab89ed27e64a9ca23ab9a5487734144a2053485c1fd44a20ae3f2b6e6a"
+   },
+   {
+    "suite": "swevx",
+    "task": "django__django-16873",
+    "tree_sha256": "4eb32a30415ed0341a3b353d3b367fde7232e79bba5dcc39b0f96d0d1476953f"
+   },
+   {
+    "suite": "swevx",
+    "task": "django__django-15666",
+    "tree_sha256": "d615491cab965eda3cf6d5e99437a40296bba495f07daf2d935643ac90c8ad4e"
+   },
+   {
+    "suite": "swevx",
+    "task": "django__django-11216",
+    "tree_sha256": "8ef2289c12ec73032687b40a7262f5c308578474761aab07f21ee4c0a38d3a2b"
+   },
+   {
+    "suite": "swevx",
+    "task": "sphinx-doc__sphinx-7356",
+    "tree_sha256": "2cde5a73a698db86dce46e72367816a63820c79b3d5286a1081eb7243b699272"
+   },
+   {
+    "suite": "swevx",
+    "task": "astropy__astropy-12544",
+    "tree_sha256": "77ec6b524dbda54033bc56dad9ab30c27e83b975dfc2a48b0e4e03b22d8b0129"
+   },
+   {
+    "suite": "swevx",
+    "task": "sphinx-doc__sphinx-7351",
+    "tree_sha256": "c18acac73b313b86909e9ed176a9f93b92cc29925546d2c14820fac86a19a5e8"
+   },
+   {
+    "suite": "swevx",
+    "task": "sphinx-doc__sphinx-8620",
+    "tree_sha256": "20b1233a706b2e7319c860f4272b63f182cd129ec59d3d56ff5bd2896988d6a0"
+   },
+   {
+    "suite": "swevx",
+    "task": "sphinx-doc__sphinx-7615",
+    "tree_sha256": "3e1319302cbd8b3d1e37abfb136b7e9ea961d9d313548bb94f25f022d6b34ecf"
+   },
+   {
+    "suite": "swevx",
+    "task": "pydata__xarray-4827",
+    "tree_sha256": "cbd368faa29314bb7328d3391310aa6a568d034845c89190d804e8d13cc1e0c0"
+   },
+   {
+    "suite": "swevx",
+    "task": "sympy__sympy-11232",
+    "tree_sha256": "028291001e0a732746be46f48c7fee31812c1f151076a3a66382d04294093b0b"
+   },
+   {
+    "suite": "swevx",
+    "task": "matplotlib__matplotlib-22931",
+    "tree_sha256": "1909bcb8c6c63f37258f9f24f91b89fa9332382c6e381f8e1c50c0b126a4c22d"
+   },
+   {
+    "suite": "swevx",
+    "task": "matplotlib__matplotlib-23516",
+    "tree_sha256": "73f69c1ead69dbc6998fa868254632f6678853721d2d70eab8e3a85400d43ec1"
+   },
+   {
+    "suite": "swevx",
+    "task": "pydata__xarray-7347",
+    "tree_sha256": "dd82fddde5c199115b34bff2a85018ba898fd60a846f44eda8dfc0b2c28dffd9"
+   },
+   {
+    "suite": "swevx",
+    "task": "matplotlib__matplotlib-22815",
+    "tree_sha256": "d862ce0426ff789dfc1c717e0fbe777bf914d5147ec25f20a8ef6e1d4c96d7f0"
+   }
+  ]
+ },
+ "tb21": {
+  "url": "https://github.com/harbor-framework/terminal-bench-2-1.git",
+  "commit": "7131e4375048a0e408a8fb404b5f499d726b695b",
+  "subdir": "tasks",
+  "tasks": [
+   {
+    "task": "break-filter-js-from-html",
+    "tree_sha256": "190aea273a6aef04f4c9fa03bd7a39be7ac32f9d2a4985bd4532f2e1e6e3ce57"
+   },
+   {
+    "task": "cancel-async-tasks",
+    "tree_sha256": "6ed8474bb651a7784e2face3187ca801cc58519dbd2ba44ee7649332fb31b9d2"
+   },
+   {
+    "task": "circuit-fibsqrt",
+    "tree_sha256": "e329951b3af18dd28f4c1380a01ff9bebf18bdbbd3cead5ae578c3f20c1ec446"
+   },
+   {
+    "task": "cobol-modernization",
+    "tree_sha256": "76d6372ec975f5492a79e1b57c31e7c49ee6c088d11de2def51dc8b5c0d1ba10"
+   },
+   {
+    "task": "code-from-image",
+    "tree_sha256": "0a9b3f827c42601dd0e5324d107b8641e0c0f15f0bf1aa02328adb2b288815ce"
+   },
+   {
+    "task": "constraints-scheduling",
+    "tree_sha256": "0d79c7522d1708a5b2cc599c9d8adeb815d952ed7910428817653c23f310e028"
+   },
+   {
+    "task": "custom-memory-heap-crash",
+    "tree_sha256": "f0954a13a8324a3fc2e8d04dd78c0a84e72bbdf7b020eb8027e2bb328d8a7ad0"
+   },
+   {
+    "task": "db-wal-recovery",
+    "tree_sha256": "2a380fd5c00fa8adb2afcdc5f48c0556da1f24bd5495eb886514fc02a987cb6e"
+   },
+   {
+    "task": "distribution-search",
+    "tree_sha256": "46a6d3fdfc3ddf7198abbc70e644e2c50e4f503fb73e57caa09d9aa008c45086"
+   },
+   {
+    "task": "extract-elf",
+    "tree_sha256": "14da143e1ce4de5f7ca23699ebd3c24e2a9e9cd27b655edc0df6e148124f4933"
+   },
+   {
+    "task": "extract-moves-from-video",
+    "tree_sha256": "5473919f5a998c515d9ac0979c12e2b47c975bfce43ab7b507c50eb41517e8d6"
+   },
+   {
+    "task": "feal-linear-cryptanalysis",
+    "tree_sha256": "908d597cbd1a0f709cecae1042f3fabc5d92c570861280b534a00a29dfc7dbf8"
+   },
+   {
+    "task": "fix-git",
+    "tree_sha256": "712ab4f9988092e04b338ab87c96acee017aaf533e7cc8c2fe61ab803cdc6ae4"
+   },
+   {
+    "task": "git-leak-recovery",
+    "tree_sha256": "987efd87dd486212696d4cd0ceca32d33cb295b18d47a73a18642555c3d8d4f4"
+   },
+   {
+    "task": "gpt2-codegolf",
+    "tree_sha256": "af4c68226c56e32914c6781ba6b78b5146b1a5896d3d96cde68a4b8dd7805375"
+   },
+   {
+    "task": "large-scale-text-editing",
+    "tree_sha256": "2d0a3c9d021891a9f38aa1509bf459174d9b20cf7d58a639fb76d8910deff8f8"
+   },
+   {
+    "task": "llm-inference-batching-scheduler",
+    "tree_sha256": "5548a9f58ff9dbc0f1fe55708dd3efba4904491584a0eb2a17be3078d5cb21ff"
+   },
+   {
+    "task": "log-summary-date-ranges",
+    "tree_sha256": "472cd1ba8a965927371ccc4564940f6cce8692961d50dc372f82b290619a7852"
+   },
+   {
+    "task": "make-mips-interpreter",
+    "tree_sha256": "db158c216feab2c6088b6db01edc5c373cdc0d6b6c24f0af99cd189e79a06463"
+   },
+   {
+    "task": "model-extraction-relu-logits",
+    "tree_sha256": "deffbd7a8d58f39c467d32c0f220e13708ec4c65d360f115d52c2ab7f482c6cc"
+   },
+   {
+    "task": "modernize-scientific-stack",
+    "tree_sha256": "48e0c410d7ff107c856f5e261590010519c6a4f37b765e5e26569dc2ece109fb"
+   },
+   {
+    "task": "multi-source-data-merger",
+    "tree_sha256": "fa82286d37e4dce45600728f0015f32584ea3cd794fb1a6df49e6ffada54662d"
+   },
+   {
+    "task": "openssl-selfsigned-cert",
+    "tree_sha256": "defc9d371786ca3fe8039167b4b0fa60cf534d5d30d8946f7540a85d6aca2d73"
+   },
+   {
+    "task": "password-recovery",
+    "tree_sha256": "932b42ad01c7c6c2fe3d96f2f0201c81f5acaf4ddc5cdee939f1ac3d7a88f5ee"
+   },
+   {
+    "task": "path-tracing",
+    "tree_sha256": "de23370c2a8c5d29c1a5def4b99065aa9969f5735df0e3a074ed5943dd82c9e9"
+   },
+   {
+    "task": "path-tracing-reverse",
+    "tree_sha256": "9d43695e569eb980102927f5f94a935998c2061d1be3ecca5a1f60665be3a555"
+   },
+   {
+    "task": "polyglot-c-py",
+    "tree_sha256": "1a1d1aff971fc36a8a4b8543c90bafc0094121524447b9ef949726471a544b2d"
+   },
+   {
+    "task": "polyglot-rust-c",
+    "tree_sha256": "1bc9aa2bab1d3f5265f6ba206118cbee355e2f17f09e914a6160786c28b80522"
+   },
+   {
+    "task": "portfolio-optimization",
+    "tree_sha256": "035185ad16f6270eb749ce271867d3c414b91dd1289e952e140cc935e8a4457a"
+   },
+   {
+    "task": "prove-plus-comm",
+    "tree_sha256": "d24d6ce6945712c4e80fa966d275edeae80c4b231c9bf52184a1bbca6c2de6dc"
+   },
+   {
+    "task": "query-optimize",
+    "tree_sha256": "212b94b5e626f7366898d85e1bf2d2d43f1ee017457f1c086002ed14306dee0b"
+   },
+   {
+    "task": "regex-chess",
+    "tree_sha256": "34cadf77aa684e2ccfbbca9544a20b89e494dedccdba6301e46bbcc620bc602e"
+   },
+   {
+    "task": "regex-log",
+    "tree_sha256": "e8ac27bb51eb09c6f5957e88f78081df1cf2c1fd0228869430284de06c79f8ec"
+   },
+   {
+    "task": "sanitize-git-repo",
+    "tree_sha256": "5fc4c89f16722e6b29b481dcab0a46ca7f0cbed3c0b4ac6c636e85ed7858862d"
+   },
+   {
+    "task": "schemelike-metacircular-eval",
+    "tree_sha256": "2384b8ac6ba88c656d06b313987e569ae25f06de2510f89a8d8ca13aa1b61b75"
+   },
+   {
+    "task": "sparql-university",
+    "tree_sha256": "6984022c6d6cee5bbbf0e5d654612f7cdf8f9fd628a70d5b8241842a1d17e200"
+   },
+   {
+    "task": "sqlite-db-truncate",
+    "tree_sha256": "3554385c69596f4b4f07446f40b57c2ab03bc8147430735d0bfe01372e15091d"
+   },
+   {
+    "task": "torch-tensor-parallelism",
+    "tree_sha256": "b9dd4684c8cf93d703b6296fcf9bf0369ab079b598cdb3996e31e5f901060833"
+   },
+   {
+    "task": "tune-mjcf",
+    "tree_sha256": "c50213a7a085ce5fff898f484bb7dfb39f4e6fcc3c708c5e3feeef583e590005"
+   },
+   {
+    "task": "video-processing",
+    "tree_sha256": "66582482ad8c386754ec5b6a67fa17c7c8d259782a67251f7e0a6b6b1ae7db3d"
+   },
+   {
+    "task": "vulnerable-secret",
+    "tree_sha256": "1b25a84f837e1296eda2edc23da76de53aa205bb69d47314f780da5a50d188a7"
+   },
+   {
+    "task": "winning-avg-corewars",
+    "tree_sha256": "cefe13cd8c4232377fec7447f1015a0296e2da42434e87bd6ae57b55b2bf48db"
+   },
+   {
+    "task": "write-compressor",
+    "tree_sha256": "cf381c2e268576516048ff837984d433d6af6cdbdd44e579b30cb28d8473b04a"
+   },
+   {
+    "task": "dna-assembly",
+    "tree_sha256": "b1bc5704bb521407445a454ff9b01c875640cac6fe7990f69623b065a92563a4"
+   },
+   {
+    "task": "dna-insert",
+    "tree_sha256": "44f19152da02c5ef4521c2fecc0dddd6784d89bc41a5591c5639ac13ee9b4434"
+   },
+   {
+    "task": "feal-differential-cryptanalysis",
+    "tree_sha256": "b604d0b261c1674804035ca11d8d16741cd79ee4cc1f8a589a8bcc6129a66d0e"
+   },
+   {
+    "task": "filter-js-from-html",
+    "tree_sha256": "1a36a973dc949cad732890fd50e7a465eff0c86ce9b7fffecbee1ec818190870"
+   },
+   {
+    "task": "fix-code-vulnerability",
+    "tree_sha256": "67512cb2478d777e5a85c7ab1142ccc5495f5a6ea6f72ab99cc2c783404f395b"
+   },
+   {
+    "task": "fix-ocaml-gc",
+    "tree_sha256": "0fa24bca2b1dc6ead8f778e030486f25ad3cca94b494a2410c9e704f7486dd6e"
+   },
+   {
+    "task": "git-multibranch",
+    "tree_sha256": "ceab78e3286d4884025efe08f91b1b39b501cff301ed73f033b9146a16062742"
+   },
+   {
+    "task": "headless-terminal",
+    "tree_sha256": "b990d64c30b4505306bd4c04bf82b9a475629e3739de6b2094201c134eb4c6ef"
+   },
+   {
+    "task": "mailman",
+    "tree_sha256": "ea4295580c4c2956bc4de4420a1370fd4f8791c13e3e0a8768a001e7c19acdce"
+   },
+   {
+    "task": "reshard-c4-data",
+    "tree_sha256": "4d5ee14ada9faaa1efac49a30edd9c4a614793f90b4a0338d5cbf5184c395197"
+   },
+   {
+    "task": "sam-cell-seg",
+    "tree_sha256": "1f2e8ebe9fd5c4d4c08da7aeb881ffe62b3bbd130c211969a53a3240998192ca"
+   }
+  ],
+  "online_verifier_tasks": [
+   "dna-assembly",
+   "dna-insert",
+   "feal-differential-cryptanalysis",
+   "filter-js-from-html",
+   "fix-code-vulnerability",
+   "fix-ocaml-gc",
+   "git-multibranch",
+   "headless-terminal",
+   "mailman",
+   "reshard-c4-data",
+   "sam-cell-seg"
+  ],
+  "tarball_sha256": "3f4f66b767709391ba0b9b63e33cf276a6c81c03d64059a2027f84f5bf10a288"
+ }
+}

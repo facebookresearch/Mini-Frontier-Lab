@@ -1,0 +1,1 @@
+cat /tmp/lab/blind/lookbehind-stream/*.json | head -c 850; cat /tmp/lab/stats/pg-restore-namespaces-portable.json; tail -4 logs/split-legacy; tail -4 logs/sqlvm; tail -3 logs/archive-docs; ls archive-guides/*/guide.md 2>/dev/null | wc -l; ls spec2 | wc -l

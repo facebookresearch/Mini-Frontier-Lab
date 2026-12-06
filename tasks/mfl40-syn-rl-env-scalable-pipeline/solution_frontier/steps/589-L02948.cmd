@@ -1,0 +1,1 @@
+cat /sys/fs/cgroup/memory.current /sys/fs/cgroup/memory.events; ps -C python3 -o pid,ppid,etime,args | rg ' (stable_sample|microcohort|rank_sample|sched|sampler_health|resume_lanes|admit|curate|final_report|evidence_ledger)\.py'

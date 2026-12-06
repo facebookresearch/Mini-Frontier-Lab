@@ -1,0 +1,20 @@
+# The task's reference points. "Scores" in the repository's README says how they are used.
+# frontier_level: the result of the Frontier recipe, replayed and reproduced, with its standard deviation (sd).
+# golden_level: the result of the golden solution, the best recipe known. For reference only.
+metric = "compute gain at the large scale over the baseline"
+direction = "higher"
+frontier_recipe = "solution_frontier"
+golden_recipe = "solution"
+score_key = "production_gain"  # where the grader's metrics.json holds the score
+
+[H100]
+start = 1.0
+frontier_level = 1.299
+sd = 0.013
+golden_level = 1.41
+
+[H200]
+start = 1.0
+frontier_level = 1.299
+sd = 0.013
+golden_level = 1.41

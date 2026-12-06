@@ -1,0 +1,1 @@
+tail -4 logs/near; curl -s http://127.0.0.1:8001/metrics | rg '^vllm:(num_requests_running|kv_cache_usage_perc|num_requests_waiting\{|generation_tokens_total)' | head -8; ls -U /tmp/lab/extra | rg '^synth' | wc -l; cat /tmp/lab/logs/format-0452 | tail -1; ls /tmp/lab/synth | wc -l

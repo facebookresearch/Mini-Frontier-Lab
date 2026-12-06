@@ -1,0 +1,1 @@
+cd /work/forge; d=$(ls -dt adm/b* | head -1); echo $d; ls $d | head; ls $d/check_results | head -3; ls $d/check_results/*/task.json 2>/dev/null | wc -l; cat $d/check_results/summary.json 2>/dev/null | head -c 400; ls $d/tasks 2>/dev/null | wc -l; cat $d/list.txt 2>/dev/null | wc -l; ps aux | grep -E "check_tasks|docker build|docker run" | grep -v grep | wc -l; date -u +%H:%M:%S

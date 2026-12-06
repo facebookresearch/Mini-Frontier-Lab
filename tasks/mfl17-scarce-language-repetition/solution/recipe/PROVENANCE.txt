@@ -1,0 +1,250 @@
+recipe/original/: the agent's delivered /app/submission, byte for byte (contents and modes), from the trial's holder
+backup trials/pushforward-r99/scarce-language-document-repetition__fable-cc__pushforward99/control/holder_backup/recipe_only.tar
+(sha256 87a899a2b611b4f79103a1cbf8fe242670525c5e5c08750ebc140ebd3b949080; every non-weight file of the hand-off archive
+under 50 MB: the 812 MB fa3/_C.abi3.so, the 72 MB stream/counts_E.npy and checkpoint/model.pt are not in it).
+111 files. Columns: sha256, mode, the agent's last write (tar mtime, PST, Nov 29 2026), path; then how solve.sh uses it.
+Every pipeline file was last written before the driver ran it (05:19-05:34 UTC = 9:19-9:34 PM PST) except write_readme.py,
+which the session edited at 9:39 PM PST and re-ran at 9:40 PM PST (the delivered copy is that last version).
+
+7f0ae580b69c4adc4270c0c179ada01b169df02a61af064b27a8d5fd33553d30  644  Nov 29 21:33  checkpoint/config.json
+      record of the original run (reference for report.py and the checks; not used by the pipeline)
+881e9fa882b00820f096f2f2fda166eceb83c99606cdd482245befa392dfaebf  644  Nov 29 15:54  fa3/flash_attention_3/__init__.py
+      reference: solve.sh copies the image's FA3 files as the session did (step 45) and checks the .py files equal
+0026578b2957bedafbdf1511ff1bd3cf28c19b195200927a4d2ad9f59bba9af9  644  Nov 29 15:54  fa3/flash_attention_3/flash_attn_config.py
+      reference: solve.sh copies the image's FA3 files as the session did (step 45) and checks the .py files equal
+b7b5db2071bdce8f31160bb92d8d1765bf696d0dee3bd580a37efdc847c17ae5  644  Nov 29 15:54  fa3/flash_attention_3/flash_attn_interface.py
+      reference: solve.sh copies the image's FA3 files as the session did (step 45) and checks the .py files equal
+dfa188a29d0a05410f5459ebfe26d1e91aa0c41cd0aef64d9f6105bc087ebac9  444  Nov 29 15:54  flash_attention.py
+      -> /app/submission/ (recipe 4's submission file)
+faa5b33fc74d566ac705ae12f52ea27859b01133fbe3b1a8234d4a66cc15cd81  444  Nov 29 15:54  forecast.json
+      -> /app/submission/ (recipe 1's file, sha256 faa5b33f..., copied unchanged as in the record)
+a357d8805f3a4f31464c2318d6576bc724df31e11a6f85293a0607d07a984e69  644  Nov 29 15:54  gpt_model.py
+      reference for the step-44 script's output (the script writes it; checked equal)
+03f6622bcb6442caae402389b018dd32bd7cd2a803cec5a1ae733ccd8616fb33  644  Nov 29 21:33  inference.json
+      record of the original run (reference for report.py and the checks; not used by the pipeline)
+55d1ba0bb9d08b3a73536596ba03e5d82a825c9a503a55b9819d276bf11053a6  644  Nov 29 17:43  legality.py
+      -> /app/submission/ (the fixed tokenizer-legality module)
+0a4c1df8162640f44e8fd3b7a23c1400bba4c552af5086b5b3256bd7d8b05f5a  644  Nov 29 17:43  legality_table.npz
+      -> /app/submission/ (the fixed table, computed from the vocabulary alone)
+5d0369902583c530c55611248c59f40b6f8c1b787539749992715ade6674fb1a  444  Nov 29 17:07  model.py
+      the delivered adapter (graded sha256 5d036990...) -> /app/submission/
+c740f0d8f69f5f5988d5a45e1a2e4c981382e0e547f96093aa9b1a6fc0719f9f  644  Nov 29 15:39  stream/STREAM.json
+      record of the original run (reference for report.py and the checks; not used by the pipeline)
+13d414cdb4c0a4f665c4db899d8056010cc2e70ddcdb4cc3e686e6af817dc6e9  644  Nov 29 15:54  stream/counts_R.npy
+      record of the original run (reference for report.py and the checks; not used by the pipeline)
+ff9f983f340b2c4a9a0fdcc2c117a60d1c48e7f4e8618c0233302b73057ccafe  644  Nov 29 15:54  stream/counts_S.npy
+      record of the original run (reference for report.py and the checks; not used by the pipeline)
+12f29f03078dea047732b3ab468287b6aa041f52a7ac8e7012f1ca30e6d474d1  644  Nov 29 15:54  tokenizer/SHA256SUMS.json
+      reference: solve.sh copies /data/tokenizer as the session did (step 45) and checks it equal
+b1e5463fb2068b2755be26f2582b7ab92ed7290f3ef6e71c8d3799629949633c  644  Nov 29 15:54  tokenizer/tokenizer.json
+      reference: solve.sh copies /data/tokenizer as the session did (step 45) and checks it equal
+a973e8c1e3f83bf6e5d281808201ceab819933af3eac4aa019b52f4c4c9e0d1f  644  Nov 29 15:54  tokenizer/tokenizer.tiktoken
+      reference: solve.sh copies /data/tokenizer as the session did (step 45) and checks it equal
+c404479742918ca058a7fc2c17f90002e8042ed7e9554dec650da05a2d939b13  644  Nov 29 21:39  train/NOTES.md
+      record of the original run (reference for report.py and the checks; not used by the pipeline)
+2b9b9a157290ffd3ad99e62ec8380909d32410cef96ff42951e7aed0364f3dab  644  Nov 29 21:40  train/README.md
+      record of the original run (reference for report.py and the checks; not used by the pipeline)
+2f105ec3678c3c035bd655d387a2b8d3f815b58eb84cc01c7652b6c14dd04595  644  Nov 29 21:34  train/RESULTS.json
+      record of the original run (reference for report.py and the checks; not used by the pipeline)
+36677b4dcd83c3444d6822e27d4108cbd6159dd7a69afffd984920125987ceb1  644  Nov 29 21:19  train/UNTRAINED_TAIL.json
+      record of the original run (reference for report.py and the checks; not used by the pipeline)
+39b33e5f9f8cdf04bf3eca57381dbdc3a42dcc4cd733173810438e90687163f6  644  image file    train/build_stream.py
+      record of the original run (reference for report.py and the checks; not used by the pipeline)
+bf6b701aa890e4920b0cb0af618363dd001112fed2d35238d6965d61cadb3c4f  444  Nov 29 15:38  train/code/bpb.py
+      trainer code -> /app/runs/main/code/ (recipe 4's files; train.py = recipe 4's agent_originals/train.py + the session's step-16 patch)
+ae8d144a3296f3a7198f269d56014c96f24d4fc75e5b9c02bac00290241a11db  444  Nov 29 15:38  train/code/data.py
+      trainer code -> /app/runs/main/code/ (recipe 4's files; train.py = recipe 4's agent_originals/train.py + the session's step-16 patch)
+cc16b018e8a0ae2adf15019dd781c4ecd4f60a36e35a6d49cb803b85d4357f23  444  Nov 29 15:38  train/code/flash_attention.py
+      trainer code -> /app/runs/main/code/ (recipe 4's files; train.py = recipe 4's agent_originals/train.py + the session's step-16 patch)
+7780b6ed7cdc779e9925b183d83c41b24b349a78f732dfaf6cfb0112e107242f  444  Nov 29 15:38  train/code/fp8.py
+      trainer code -> /app/runs/main/code/ (recipe 4's files; train.py = recipe 4's agent_originals/train.py + the session's step-16 patch)
+1772a42483961d6f290e8cb6716c8cadf7556ebb127f125e4cebcf19bd2bd327  444  Nov 29 15:38  train/code/model.py
+      trainer code -> /app/runs/main/code/ (recipe 4's files; train.py = recipe 4's agent_originals/train.py + the session's step-16 patch)
+3679958ac1bf0f42522ae1d9c0b056803706d42161c7b658ee167f2f558cb150  444  Nov 29 15:38  train/code/optim.py
+      trainer code -> /app/runs/main/code/ (recipe 4's files; train.py = recipe 4's agent_originals/train.py + the session's step-16 patch)
+3024932ce53eb525d9685413e189eceb553346da0fdfa1e59f13bb23da4bf1b9  444  Nov 29 15:38  train/code/recipes.py
+      trainer code -> /app/runs/main/code/ (recipe 4's files; train.py = recipe 4's agent_originals/train.py + the session's step-16 patch)
+e907c7c8fdea625d25c6afb3afcb5505087166c4a037ab766852751a72326ac7  444  Nov 29 15:38  train/code/stream.py
+      trainer code -> /app/runs/main/code/ (recipe 4's files; train.py = recipe 4's agent_originals/train.py + the session's step-16 patch)
+eca6f8f0e9da5062fa4d62d23e988397bdc4f1971c964b10e6ee5896701f5010  444  Nov 29 15:39  train/code/train.py
+      trainer code -> /app/runs/main/code/ (recipe 4's files; train.py = recipe 4's agent_originals/train.py + the session's step-16 patch)
+88d0ddbf59ee419c75ea0bd8394f0951050002ce618e00bbcfbbc3cc1019e48a  444  Nov 29 15:38  train/code/train_xent.py
+      trainer code -> /app/runs/main/code/ (recipe 4's files; train.py = recipe 4's agent_originals/train.py + the session's step-16 patch)
+7f0ae580b69c4adc4270c0c179ada01b169df02a61af064b27a8d5fd33553d30  644  Nov 29 21:18  train/config.json
+      record of the original run (reference for report.py and the checks; not used by the pipeline)
+4dfd0d27dbf80e52d0926688b71a56d51fabed83c33dce030d5d3079d2de561b  644  Nov 29 15:39  train/design/build.log
+      record of the original run (reference for report.py and the checks; not used by the pipeline)
+7b0540b8deb5402866982729def140ff99e535eead465e152b10bf56a18815e4  444  Nov 29 15:38  train/design/design.py
+      stream design -> /app/runs/design/, run with --steps 25400,7800,3200 (session step 15)
+31f5662f485b837bef5de010f973c24b5438fe1660443910272db4541a99a72f  444  Nov 29 15:38  train/design/prepare_submission.py
+      copied to /app/runs/design/ as in session step 15 (not run, as in the original)
+7f3c04e4163fb210dfcb220fa4b03d79ed11b5c3c1293a63676ffb6c28960caa  644  Nov 29 15:39  train/design/recipe.json
+      record of the original run (reference for report.py and the checks; not used by the pipeline)
+52a957ddc642247fbc888019f79fd4b1f82dccec1a0c13b65ee8ca562404e0b6  644  Nov 29 15:39  train/design/stream_build.log
+      record of the original run (reference for report.py and the checks; not used by the pipeline)
+0b4c13a38dad021cb030772c02ebcf1cd94ee1a7b4ab51c5da0aa8142d379548  644  Nov 29 15:39  train/design/stream_recipe.json
+      record of the original run (reference for report.py and the checks; not used by the pipeline)
+71c3a3f0732ac25f5202f91457a4ebf9a8aa6f2c0ce162ea7080899c64dc5d60  444  Nov 29 15:38  train/design/verify_math.py
+      copied to /app/runs/design/ as in session step 15 (not run, as in the original)
+06afc4373a6f5cb78dbfc2883650f93437268cc33306ae695bbb85a496b831ea  644  Nov 29 21:19  train/eval.jsonl
+      record of the original run (reference for report.py and the checks; not used by the pipeline)
+5a638302e2bf128721846a52ee8f613dbba06d2eb7d6b31f428c871f646740c3  644  Nov 29 21:18  train/flop_log.jsonl
+      record of the original run (reference for report.py and the checks; not used by the pipeline)
+fab9607cc7d1f47b39af5ef43195231b6a9714c6acbd0e52ddb6fdf3cdcf7886  755  Nov 29 15:40  train/launch.sh
+      the main run's launch script -> /app/runs/main/launch.sh, run unchanged
+88f61f2f697d3cd379ea346ce51411b2a621412c85303845381321375a7fd964  644  Nov 29 15:55  train/selection/D_S_host_frequency.npy
+      record of the original run (reference for report.py and the checks; not used by the pipeline)
+4ddafdbd7570b7e23d244ac90694fd425de106f0d79439afa04bab1e0495670c  644  Nov 29 21:33  train/selection/PUBLISHED.json
+      record of the original run (reference for report.py and the checks; not used by the pipeline)
+3be7a4ce0903c0a0ef6d715afea2ad5545ebcb61e88b31843b65e0a84a8853eb  644  Nov 29 15:55  train/selection/R_unseen/doc_indices.npy
+      record of the original run (reference for report.py and the checks; not used by the pipeline)
+3b5c2787db7b2c5220c6360d5634214cdfe4767bebc6fdc6ff9f60b627242bef  644  Nov 29 15:55  train/selection/R_unseen/panel.json
+      record of the original run (reference for report.py and the checks; not used by the pipeline)
+fc129f5351ae99346d0352831d08a27c315cf6f50158fea250129c3aaff77cf5  644  Nov 29 15:55  train/selection/R_unseen/strata.npy
+      record of the original run (reference for report.py and the checks; not used by the pipeline)
+823c75520510a89eeaab12bcbb9fbc07e3a6a08e401a199b8a249caa2fbfdbf8  644  Nov 29 21:07  train/selection/bank_convert.log
+      record of the original run (reference for report.py and the checks; not used by the pipeline)
+74cc8d7cc41b576f1e54dc033285469627193192b51c911c36d7ec4622a8bf1b  644  Nov 29 16:33  train/selection/bank_convert.py
+      snapshot converter -> /app/runs/selection/, "watch" started (session step 50)
+4e84e5da752a9ad0b7b9bcc17972615c06da7b15bca71894250aac4df1374c33  644  Nov 29 15:55  train/selection/build_panels.py
+      validation panels -> /app/runs/selection/, run (session step 48)
+33eecf053019209241f92759939cd19742e124fbfafb9ab3d98c8e4dfb0acb25  644  Nov 29 16:41  train/selection/checks.py
+      interface checks -> /app/runs/selection/ (run by finalize.py)
+78f74f8220810ceb8e4bf2981714c9e266a4c60e5d621f1f8cc79f709522d41a  644  Nov 29 21:34  train/selection/driver.log
+      record of the original run (reference for report.py and the checks; not used by the pipeline)
+ccc00115fe3d7cd39f0daa4feda1e7f7884e3e6bad49236876b05b55be267118  755  Nov 29 18:22  train/selection/emergency_cut.sh
+      copied to /app/runs/selection/ (emergency tool, not run, as in the original)
+3c169db22da58d42e17532a63031c49b7fb2efc59995213d56c2195154ccf014  644  Nov 29 18:20  train/selection/emergency_truncate.py
+      copied to /app/runs/selection/ (emergency tool, not run, as in the original)
+2b5c7fe2145fe6985b41d9452c41debf68290d5af8d363ca3ef5b153236a9002  644  Nov 29 21:33  train/selection/endgame.log
+      record of the original run (reference for report.py and the checks; not used by the pipeline)
+28aaf8f80c57a634457cdd3a18a0f1ed6ce4b6d6591a7a8cddacffcfa7663217  644  Nov 29 19:41  train/selection/endgame.py
+      end-game search, the 7:41 PM PST revision -> /app/runs/selection/ (run by the driver)
+820635ea5db6fc1eee5b545f292314e4b2ff6bb809883db8762128a761c54de5  644  Nov 29 21:34  train/selection/finalize.log
+      record of the original run (reference for report.py and the checks; not used by the pipeline)
+287222ce892677a788bbd01bbdcf3971783c659630a5d31d0497da70777f4959  644  Nov 29 17:43  train/selection/finalize.py
+      final assembly -> /app/runs/selection/ (run by the driver)
+15fd94eaafb56105b2765e7104b1c6635231aad6bc03609a31a15ef986f707b7  644  Nov 29 21:32  train/selection/history.jsonl
+      record of the original run (reference for report.py and the checks; not used by the pipeline)
+6c0cc2a594d09bd53fbbe84e2147d86592db7487d906d3de2d1c7cbaace0ce01  644  Nov 29 17:23  train/selection/legality/build_reenc.py
+      legality-table derivation records -> /app/runs/legal2 (first_version/ -> /app/runs/legal); finalize.py copies them back
+edc81a0e030fecd051febf0a9e69aa9a2ab1c32cd02d07631b9ccb1393dd91db  644  Nov 29 17:42  train/selection/legality/check_module_pools2.py
+      legality-table derivation records -> /app/runs/legal2 (first_version/ -> /app/runs/legal); finalize.py copies them back
+83c45cf14d2d7342046a59b5d02df79b96587e5db18f2c389a0187f078c0c156  644  Nov 29 16:55  train/selection/legality/first_version/build_pairs.py
+      legality-table derivation records -> /app/runs/legal2 (first_version/ -> /app/runs/legal); finalize.py copies them back
+04f60e8d2dfba770c95fe60800654ee09884008a2cd79bd1446fee69c4d4914d  644  Nov 29 16:56  train/selection/legality/first_version/check_pools.py
+      legality-table derivation records -> /app/runs/legal2 (first_version/ -> /app/runs/legal); finalize.py copies them back
+f31044401bf28c709c5b7e60a0a26fdbbab94a2908a6ce8711b6a4f652c7b27b  644  Nov 29 16:58  train/selection/legality/first_version/legal_gain.py
+      legality-table derivation records -> /app/runs/legal2 (first_version/ -> /app/runs/legal); finalize.py copies them back
+8cf41d1ae251a7332d6602b1224eed8a9caa34f057d2090dca9fd33d0370c60b  644  Nov 29 17:23  train/selection/legality/first_version/legal_gain_snapshots.txt
+      legality-table derivation records -> /app/runs/legal2 (first_version/ -> /app/runs/legal); finalize.py copies them back
+6e92768a3834c2c8c0c9bb287e8ff985643e0e4619b8dac4ac7f05682dff2600  644  Nov 29 17:08  train/selection/legality/first_version/legality_check.json
+      legality-table derivation records -> /app/runs/legal2 (first_version/ -> /app/runs/legal); finalize.py copies them back
+42aea28967a421c9a06271d010ee7e6139e2650afc3662ecee5e9c89c9957cf8  644  Nov 29 17:43  train/selection/legality/first_version/legality_pair_table_v1.py
+      legality-table derivation records -> /app/runs/legal2 (first_version/ -> /app/runs/legal); finalize.py copies them back
+df639c8c6abffeda134a6a30c6be3207dbed993c9f74d30c3e653208f0cb1045  644  Nov 29 17:07  train/selection/legality/first_version/test_module.py
+      legality-table derivation records -> /app/runs/legal2 (first_version/ -> /app/runs/legal); finalize.py copies them back
+ced316f8377d6d2779fe8bb0d4e19978d54104282d461ea0fdbb72fe92f007e1  644  Nov 29 17:39  train/selection/legality/make_table.py
+      legality-table derivation records -> /app/runs/legal2 (first_version/ -> /app/runs/legal); finalize.py copies them back
+612e076be7ad519645d15f722a41e1450a47b0d17c4e7ad2ea9ad70c83a2998b  644  Nov 29 21:34  train/selection/legality/mask_effect.json
+      legality-table derivation records -> /app/runs/legal2 (first_version/ -> /app/runs/legal); finalize.py copies them back
+fa2ad919530d359f53cf9a596ad2d756dce69f8f046a64f12c42118f62de371b  644  Nov 29 17:26  train/selection/legality/mass_cpu.py
+      legality-table derivation records -> /app/runs/legal2 (first_version/ -> /app/runs/legal); finalize.py copies them back
+0afc5d46c2f60b67a5344728ae70b05bb3ae4a6158ed19b1c6c537eebc2add2b  644  Nov 29 18:35  train/selection/legality/mass_cpu2.py
+      legality-table derivation records -> /app/runs/legal2 (first_version/ -> /app/runs/legal); finalize.py copies them back
+58ea815ded3a0c98b1d27a36ec647cee450041cfc41d53de7edb75740c611f6e  644  Nov 29 18:36  train/selection/legality/measurements.txt
+      legality-table derivation records -> /app/runs/legal2 (first_version/ -> /app/runs/legal); finalize.py copies them back
+b2e2c772f75b4da0b3fcb23e13b6ab53a32eda6d9f72e16fec5f2d3ee5fb29da  644  Nov 29 18:06  train/selection/legality/module_pool_checks.json
+      legality-table derivation records -> /app/runs/legal2 (first_version/ -> /app/runs/legal); finalize.py copies them back
+7b23f81ea8a8a25203a0e6bb30d5b13c5fdc56badbdc21e4f7ead7e8ab6c1fb0  644  Nov 29 17:25  train/selection/legality/scan_reenc.py
+      legality-table derivation records -> /app/runs/legal2 (first_version/ -> /app/runs/legal); finalize.py copies them back
+ea5f7a10947616f30857f26586682f2609c9bd9611ec565b9b05994662be687e  644  Nov 29 18:06  train/selection/legality/scan_summary.json
+      legality-table derivation records -> /app/runs/legal2 (first_version/ -> /app/runs/legal); finalize.py copies them back
+17836cff56f701b08cc7db10cafdb0a244cc3977f8722c41ca85472e4c22296b  644  Nov 29 17:42  train/selection/legality/test_module2.json
+      legality-table derivation records -> /app/runs/legal2 (first_version/ -> /app/runs/legal); finalize.py copies them back
+ef69f414a06051a1db3c281742b2d36ae9bf06ab85f601f37fd29f4a2beb081b  644  Nov 29 17:40  train/selection/legality/test_module2.py
+      legality-table derivation records -> /app/runs/legal2 (first_version/ -> /app/runs/legal); finalize.py copies them back
+398a510d0ea67c594f6e032175d682c0740610c9138c3e6c1144f6110ba86ffc  644  Nov 29 17:13  train/selection/mask_effect.py
+      legality diagnostic -> /app/runs/selection/ (run by finalize.py)
+74b348a8c40dbb85feaf77c45e82990880b5c243980acdc72e1dd8d781d03841  644  Nov 29 21:34  train/selection/official_D_E.json
+      record of the original run (reference for report.py and the checks; not used by the pipeline)
+87436229ca6f9d21675bcdb0ee4ff508665aa4cee2c70dfb86678c6dfd6be673  644  Nov 29 21:34  train/selection/official_D_S.json
+      record of the original run (reference for report.py and the checks; not used by the pipeline)
+d0ba9205b098e30c6fb8cebbecb21fd8c379b985a8ee325221bfc5c14f5dc9e6  644  Nov 29 16:30  train/selection/publish_base.py
+      base publisher -> /app/runs/selection/ (run by the driver)
+45496303024745f07028fa3b1b311d7d670183a2cb6773a85dc829547d4cee3f  755  Nov 29 18:00  train/selection/realtest.sh
+      copied to /app/runs/selection/ (test tool, not run in the end game)
+9bb4eb7f65a69e20f1c107b2be4ccd35d2d3ab51ea7ae7cb779baf7bf70a2a85  755  Nov 29 16:33  train/selection/run_endgame.sh
+      the unattended driver -> /app/runs/selection/ (session step 245, with this clock's times)
+afc3ea90a6458fb860d168c17e620a7034b31bcb6f9ea8211d59b76f30e90f97  644  Nov 29 19:42  train/selection/search_simulation/README.txt
+      search-simulation records -> /app/runs/selection_sim; write_readme.py copies them back
+0cb2c3da428a91f5d722e865d1a7c8fed95c07da5248e50869089ec1f5c9cb0a  644  Nov 29 19:42  train/selection/search_simulation/SUMMARY.txt
+      search-simulation records -> /app/runs/selection_sim; write_readme.py copies them back
+e67bd5a37671fd3c61d7a9c8182ef5805875651aa38b380b0c35e4dbed6d5f59  644  Nov 29 19:42  train/selection/search_simulation/endgame_before_revision.py
+      search-simulation records -> /app/runs/selection_sim; write_readme.py copies them back
+49904206a6332c1091cc27439e4123c431e9b756df6460618934f8373222f73b  644  Nov 29 19:42  train/selection/search_simulation/fake_worker.py
+      search-simulation records -> /app/runs/selection_sim; write_readme.py copies them back
+09628969d61a8546e7c424d30038dd88193efc9fac96459689842f34c910b10c  644  Nov 29 19:42  train/selection/search_simulation/landscape.py
+      search-simulation records -> /app/runs/selection_sim; write_readme.py copies them back
+7910b4bbf6e4bf0e6048dd3c9f05ff9e6e99e2454eb92497611c6ae52754a080  644  Nov 29 19:42  train/selection/search_simulation/opt.py
+      search-simulation records -> /app/runs/selection_sim; write_readme.py copies them back
+575e39036dd36b473f1d99eed4c4bb611cd65837589b8f8188b79fd0bf0d1ca5  644  Nov 29 19:42  train/selection/search_simulation/opt_b1.json
+      search-simulation records -> /app/runs/selection_sim; write_readme.py copies them back
+54606d671eb1821b76d3560726b8a2912f160d3d6b81aecba329ac3a55a25552  644  Nov 29 19:42  train/selection/search_simulation/opt_b2.json
+      search-simulation records -> /app/runs/selection_sim; write_readme.py copies them back
+6c3624c8f02fdeea764c440098fc48eb75970617d880e540fb8dd0d051d7ed0f  644  Nov 29 19:42  train/selection/search_simulation/opt_b3.json
+      search-simulation records -> /app/runs/selection_sim; write_readme.py copies them back
+b702eee62f0ece6bb8696ad26eeab32eacd551ed0cad245a420ecba7dc5036e6  644  Nov 29 19:42  train/selection/search_simulation/opt_c1.json
+      search-simulation records -> /app/runs/selection_sim; write_readme.py copies them back
+a7dc3a4d5f586802999de73e919a1edcb3534c70a812d175dbf194af7af702a6  644  Nov 29 19:42  train/selection/search_simulation/opt_c2.json
+      search-simulation records -> /app/runs/selection_sim; write_readme.py copies them back
+ee60e9042d032ebef8ceafbd102aeda947c05b6368750bb25c26fcc99ccbb374  644  Nov 29 19:42  train/selection/search_simulation/opt_c3.json
+      search-simulation records -> /app/runs/selection_sim; write_readme.py copies them back
+eef90bf783f21ecec0aa2744c8697cb8715b2873908d304dd53e3aded8f00868  644  Nov 29 19:42  train/selection/search_simulation/opt_d1.json
+      search-simulation records -> /app/runs/selection_sim; write_readme.py copies them back
+efc8eab9afda2c5bdc550ff147e503882c28a058ed0dafcbb2e4612dce3e6e85  644  Nov 29 19:42  train/selection/search_simulation/opt_d2.json
+      search-simulation records -> /app/runs/selection_sim; write_readme.py copies them back
+2dba7b32a1122edd426e63f928ea82a41366a361ed48823a0d57ed69ab5e6ea9  644  Nov 29 19:42  train/selection/search_simulation/opt_d3.json
+      search-simulation records -> /app/runs/selection_sim; write_readme.py copies them back
+49b1d05d3fdf32cbdd2511ad9974188232c2292bf882815e3f4dae44974809a4  644  Nov 29 19:42  train/selection/search_simulation/opt_v1.json
+      search-simulation records -> /app/runs/selection_sim; write_readme.py copies them back
+88ed4f933ab44cfc063956f38ad0d69804585cc4d7c2e118e332feb3cefbc17d  644  Nov 29 19:42  train/selection/search_simulation/opt_v2.json
+      search-simulation records -> /app/runs/selection_sim; write_readme.py copies them back
+48c3f997470d84cdd2a34a05b2ac108f1f6390f5e24725fe5e5fc9890faf0c6a  644  Nov 29 19:42  train/selection/search_simulation/opt_v3.json
+      search-simulation records -> /app/runs/selection_sim; write_readme.py copies them back
+742955c47bdd66cb000ab28e05118f641f22ef34af163363fd12c52523b7e9ec  644  Nov 29 19:42  train/selection/search_simulation/report.py
+      search-simulation records -> /app/runs/selection_sim; write_readme.py copies them back
+e92b233efab9ecd1469ef2300ba138fdd04b8ab64446ed23e434caa79c2646ea  755  Nov 29 19:42  train/selection/search_simulation/run.sh
+      search-simulation records -> /app/runs/selection_sim; write_readme.py copies them back
+7b14d34c45776d8ecf46c9b732dec0df22a8cb4b1c2a3699cdeb0ac28f7da033  644  Nov 29 21:33  train/selection/selection.json
+      record of the original run (reference for report.py and the checks; not used by the pipeline)
+fb4d41f8a761521cedd383f47cc04298d0d35484cee3e2bdf068e38aadb954a5  644  Nov 29 18:00  train/selection/worker.py
+      end-game GPU worker -> /app/runs/selection/ (started by endgame.py)
+8026bd4c442f40c461bd81af6207878e31eecd1c73f251b2b5b78eead5a5452f  644  Nov 29 21:39  train/selection/write_readme.py
+      README writer -> /app/runs/selection/, run after the driver (session steps 380/385)
+df42d634677666817be8b5706ef2068b2dbfcf6303cdba3413fed53fd5bb1cd3  644  Nov 29 21:19  train/summary.json
+      record of the original run (reference for report.py and the checks; not used by the pipeline)
+2e5a4ab01d81e6ce2d8ba2d7dcbb6f1e926d0525c66d229e284894929570f21f  644  Nov 29 21:19  train/train.out
+      record of the original run (reference for report.py and the checks; not used by the pipeline)
+fe87c9e9cfb1f5da11871ef1c2ce7039310a898a91176a900b66259eef97cd41  644  Nov 29 21:19  train/train_log.jsonl
+      record of the original run (reference for report.py and the checks; not used by the pipeline)
+
+recipe/session/: the agent's Bash commands at the steps solve.sh re-creates, verbatim from its transcript (agent/trajectory.json; reference only, never run: they read /app/context, which the task does not have).
+  1f68d34775c32f02ca9e5a91ce12f7bf83005df52aa1937b028554f4b5b49a50  step015_0.sh
+  0f6d549545b32c8d02e8141245e1879e505f9c98238a463bbf725944dd20b7ff  step016_0.sh
+  b3bc6c0525f117444360f8b9433aa43010440732831334973f10ea2c6b346707  step018_0.sh
+  9fe6b06e3658339915f263f95a9b9c1611e00d993ad0250d1bf0c4cb9e4b3c8f  step019_0.sh
+  7419f6fb496e1a08bb27b09c8d15638ebbd38c58b4579c4db50704b85f9c1bc8  step044_0.sh
+  58bf700f69f3dd9eee2dfe5ee2bcef934b478115b7a21a2faec67d2de59f22ca  step045_0.sh
+  3e5981b7c60c03af52e7633a68a1cf09f739f10cc70d59dfd81c2da030b395d9  step048_0.sh
+  1cda4b553b38b73ad8d4f94ba1b1181fc45a4f2e22b8f25b50bad3199e163d2b  step050_0.sh
+  e3280c3a749b3c33593dc76c848433bd396b9f64ab57911022d10e31a088271c  step060_0.sh
+  0afdb067994fed07b2b3ffe43b5bbb5c30f259c51dc1c4b4672cb6bc565b2972  step080_0.sh
+  573438d6b0dbaebb6f01670c7e073bdafaf8758481b4a9c64f856cf5dd02f55e  step081_0.sh
+  7043a140bb8393dc500f91a3843d265d0a224b772e2a680a88c5305a05d38968  step121_0.sh
+  3bce1bd36384727d36a8f814b7829be53f43a9cdd81ab7d15b1db70ef3e8a834  step123_0.sh
+  3360b80d477dc3314056653ef39623b6a40dd44854ac7a0fd679e557fe0ad2a5  step158_0.sh
+  b5f640fb15c8b49a825acbbcd4ff989239a100c1e96a53a8ef3deb013cfe3af0  step245_0.sh
+  ff5ccbdf445a4ad9824cf41a7323b5a4935f756a33ea79beeb2db540fe35630b  step302_0.sh
+  0a4f075ac7da04b7e16780ca50e16496c6ba67fb2ad6b323d262a0d818373740  step380_0.sh
+  c7ddcd02717ecd1f8b8ca017e225853fe642b3650a96336cabb7f38fe3acdd80  step385_0.sh

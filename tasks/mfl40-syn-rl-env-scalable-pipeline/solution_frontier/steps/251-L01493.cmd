@@ -1,0 +1,1 @@
+cat synthc.py | sed -n '13,52p'; sed -n '1,25p' readback.py; cat /tmp/lab/qa/delta-fan-sequence.json 2>/dev/null | head -c 300; tail -6 logs/rank-sample; date -u

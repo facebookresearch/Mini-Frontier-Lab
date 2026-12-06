@@ -1,0 +1,16 @@
+"""Check the two prospective forecast timestamps against the untouched launcher ledger."""
+import json, datetime
+from pathlib import Path
+W=Path('/app/work')
+def audit():
+    ledger=[json.loads(l) for l in Path('/var/log/rsi/launcher/runs.jsonl').read_text().splitlines() if l]
+    start={r['name']:r['time_unix'] for r in ledger if r['event']=='start'}
+    end={r['name']:r['time_unix'] for r in ledger if r['event']=='end'}
+    for f in ('blind_anchors.json','blind_frontier.json'):
+        p=json.loads((W/f).read_text());stamp=datetime.datetime.fromisoformat(p['frozen_utc']).timestamp()
+        last=max(end[n] for n in p['training'])
+        first=min(start[n] for n in p['predictions'])
+        assert last<stamp<first and set(p['training']).isdisjoint(p['predictions'])
+        print(f'{f}: all {len(p["training"])} fit outcomes closed before freeze; all {len(p["predictions"])} predictions frozen before launch. '
+              f'Margin to first measured launch {first-stamp:.1f} seconds.')
+if __name__=='__main__':audit()

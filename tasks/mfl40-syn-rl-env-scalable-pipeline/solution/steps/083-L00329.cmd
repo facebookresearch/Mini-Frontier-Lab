@@ -1,0 +1,1 @@
+cd /work/forge && python3 trajstat.py samp/s1/run 2>/dev/null | head -30; tail -c 600 logs/s0.log; echo; tail -c 400 logs/s1.log; echo; grep -c "^SED " logs/sed1.log; grep -c "^SED " logs/sed2.log; tail -2 logs/sed1.log | cut -c1-200; date

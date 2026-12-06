@@ -1,0 +1,1 @@
+sed -n '2214,2242p' /var/log/rsi/relay.log; rg -n 'model_request|HTTP' /app/harness/shared_harness/runner.py | head -8

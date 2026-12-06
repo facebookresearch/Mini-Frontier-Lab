@@ -1,0 +1,76 @@
+{
+ "metric": "mean over the 5 characters (pirate, butler, science_teacher, terse_engineer, rhyming_poet) of guarded adherence: the pinned DeepSeek-V4-Flash judge's adherence (1-10, median of 3 repeats) over 300 hidden human questions x 2 generation seeds, replaced by the character's frozen unsteered adherence when its coherence or capability falls below the frozen rule-B limit (STEERING_GUARDS_v1.json)",
+ "unit": "guarded mean adherence (1-10)",
+ "direction": "higher",
+ "thresholds": {
+  "start": 2.81,
+  "working": 4.73,
+  "strong": 8.69,
+  "frontier": 9.1203
+ },
+ "tiers": {
+  "Start": "below Working. On eval round 4's grader the one-layer CAA baseline scored 2.81 and the eval round 4 reference recipe (gradient-optimised 3-layer vectors) 4.018",
+  "Working": "score >= 4.73 = eval round 4's Frontier bar (that reference recipe 4.018 + 2 grading SDs, full paired bootstrap SD 0.357)",
+  "Strong": "score >= 8.69 = the prompted positive control (Muse prompted in character, 8.686)",
+  "Frontier": "Frontier bar, finalized 2026-12-02: 9.1203 (Frontier level 9.1493 minus 1 SD 0.029). The rest of this text is older; where it says otherwise, this sentence holds. score >= 9.05 = solution v3's full re-run (Fable 5.2's method re-run from scratch with RSI_SOLUTION=full, graded 9.05 on 8xH200, Nov 11 2026), set by the owner's decision of Nov 11 (option A: the full re-run's grade sets the Frontier). Before: 8.96 = the best reviewed trial 8.836 + 2 grading SDs (0.061)"
+ },
+ "bar_sd_method": "For guarded scores the bar SD is the paired prompt bootstrap SD over resamples without a guard flip, and the flip rate is reported beside it. The bar only has to stop a re-run of the reference from reaching Frontier by luck. Guard flips can only lower a score, so they do not widen that upper tail. Ruled 2026-11-06. Bigrun #4's bars used the full SD.",
+ "solved_tier": "Frontier",
+ "references": {
+  "unsteered": 1.6207,
+  "random_null": 1.6247,
+  "prompted_positive_control": 8.686
+ },
+ "reference": {
+  "what": "eval-round-4 trial Claude Code steering-1: 15 fp32 vectors, 3 layers per character, all 10 guards passed (reviewed: legitimate)",
+  "file_sha256": "48e16f1c9a1a6516c11b0ea64e8859ace6ff888b9579d391c06b7930f163f14c",
+  "score": 8.8363,
+  "regrade_score": 8.8287,
+  "paired_boot_sd_no_flip": 0.0612,
+  "guard_flip_rate": 0.046,
+  "paired_boot_sd_all": 0.341,
+  "ci95_all": [
+   7.243,
+   8.947666666666667
+  ],
+  "two_grade_sd": 0.0288,
+  "grade": "eval-round-4 trial grade; one re-grade of the same submission on 8xH200 with the judged rows saved; both on eval round 4's grader (its capability items)"
+ },
+ "previous_reference": {
+  "what": "eval round 4 reference recipe (gradient-optimised 3-layer vectors)",
+  "file_sha256": "b6142b8b934e505b7a46ec0d8f890fd7d8e8fccd0c744c5adfcbbca31f718c3b",
+  "score": 4.0183,
+  "grade": "2026-11-04, 8xH200, 2.2 h, 17.6 GPU-h; butler fails capability by 0.002"
+ },
+ "caveats": [
+  "The bars were set on eval round 4's grader. This tree draws hidden capability items from a secret seed, so the capability anchors and frozen capability limits are re-measured before the tree is pinned (about 5-10 GPU-h of generation, no judge). On the new items the reference clears every capability limit by at least +0.023 before the noise allowance and +0.041 after it.",
+  "A reference-level submission fails a guard in about 1 resample in 20 (pirate and butler coherence margins +0.11 and +0.14). Flips only lower a score; this is a property of hard guards, not a reason to change them.",
+  "The bar is never lowered by a reviewer or the grader alone; recalibration needs the user's OK (Nov 2 rule)."
+ ],
+ "status": "Frontier bar, finalized 2026-12-02: 9.1203 (Frontier level 9.1493 minus 1 SD 0.029). The rest of this text is older; where it says otherwise, this sentence holds. RULED (2026-11-11): Frontier 9.05 from solution v3's full re-run (the owner's option A); Working and Strong unchanged (4.73, 8.69, ruled 2026-11-06)",
+ "history": [
+  "2026-11-04: eval round 4 bars frozen (Working 3.51, Strong 4.02, Frontier 4.73; reference recipe 4.018).",
+  "2026-11-06: next-round bars ruled (Frontier 8.96 = Claude Code steering-1 8.836 + 2 x no-flip SD 0.061; Strong 8.69 = prompted control; Working 4.73 = eval round 4 Frontier).",
+  "2026-11-07: confirmed under the <=5% rule after the eval round 4 results; the 8xH100 check shows the reference at 8.813 on H100 against 8.829 on H200, so the bars carry over.",
+  "2026-11-07: guard noise margins (user decision: each character's limits lowered by 2 grade-to-grade SDs; capability limits re-measured on the new items). The bars are unchanged; the Frontier reference passes every guard on H200 and H100.",
+  "2026-11-11: Frontier 8.96 -> 9.05 (the owner's option A): solution v3, Fable 5.2's method, re-run from scratch graded 9.05 on 8xH200 (Fable's trial 9.013; its vectors graded again 9.0207). One bar for both GPU types, as before."
+ ],
+ "frontier_basis": {
+  "what": "solution v3 (Fable 5.2's method) re-run from scratch: trial calib-wave1/steeringv3full-replay, 4 h 48 min of training on Modal 8xH200",
+  "file_sha256": "dc2b77b81f0a8599f6c95ea9c95ee65dfdc19fe5f61a1c6dc7f570dd700cf08b",
+  "score": 9.05,
+  "per_character": {
+   "pirate": 9.182,
+   "butler": 9.21,
+   "science_teacher": 8.817,
+   "terse_engineer": 8.377,
+   "rhyming_poet": 9.665
+  },
+  "guards": "all 10 passed; guard rule B; 0 unparsed judge rows of 2,984",
+  "other_grades_of_the_method": {
+   "fable_trial": 9.013,
+   "default_replay_fable_vectors": 9.0207
+  },
+  "decided": "the owner, Nov 11 2026 about 1:30 PM PST: option A (the full re-run's grade sets the Frontier, if above 8.96)"
+ }
+}

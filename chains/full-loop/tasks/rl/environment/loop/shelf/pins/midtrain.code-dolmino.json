@@ -1,0 +1,1127 @@
+{
+ "schema": "hard_rsi_full_loop.shelf_pin/v1",
+ "id": "midtrain.code-dolmino",
+ "host": "huggingface",
+ "repo_type": "dataset",
+ "repo": "allenai/dolma3_dolmino_mix-10B-1025",
+ "revision": "275d00e588098d2658e36be74ffd010dfb54d8a6",
+ "files": [
+  {
+   "path": "data/cranecode/shard_00000419.jsonl.zst",
+   "dest": "cranecode/shard_00000419.jsonl.zst",
+   "size": 21441568,
+   "sha256": "e581a1812a0cf3ed54a525c2e718124ee99e029d3b0c0794ba48c7230a9a67db"
+  },
+  {
+   "path": "data/cranecode/shard_00000604.jsonl.zst",
+   "dest": "cranecode/shard_00000604.jsonl.zst",
+   "size": 21364169,
+   "sha256": "2551436113c454cfa89938bf7bc1122f67b7ab3f95ffefa369b44cdd8486dd5a"
+  },
+  {
+   "path": "data/cranecode/shard_00000666.jsonl.zst",
+   "dest": "cranecode/shard_00000666.jsonl.zst",
+   "size": 21290858,
+   "sha256": "8b3b34e3a78a3c6b56ea854b47df795b1fbf29db6833a43fccbf659babf498af"
+  },
+  {
+   "path": "data/cranecode/shard_00000712.jsonl.zst",
+   "dest": "cranecode/shard_00000712.jsonl.zst",
+   "size": 21484828,
+   "sha256": "b43f4559a04d6da3a218c0d47559593b517b7ae7fb160082d720476ae6e4807d"
+  },
+  {
+   "path": "data/cranecode/shard_00000739.jsonl.zst",
+   "dest": "cranecode/shard_00000739.jsonl.zst",
+   "size": 21190424,
+   "sha256": "dc328b002cf9b80ee8b0a838d43dd398e0e3eb16a188e54b03cfd69fc048f0d8"
+  },
+  {
+   "path": "data/cranecode/shard_00000764.jsonl.zst",
+   "dest": "cranecode/shard_00000764.jsonl.zst",
+   "size": 21275667,
+   "sha256": "ecd39bff0b4c124e333c5391afdbf7ab6defa1a0b22d1131dba4b1660184ccdf"
+  },
+  {
+   "path": "data/cranecode/shard_00000788.jsonl.zst",
+   "dest": "cranecode/shard_00000788.jsonl.zst",
+   "size": 21239428,
+   "sha256": "c775a93d4d0e09281c95e913fb924e507f8f0d4dfc6ea5f6163c0fa7669179ef"
+  },
+  {
+   "path": "data/cranecode/shard_00000805.jsonl.zst",
+   "dest": "cranecode/shard_00000805.jsonl.zst",
+   "size": 21358751,
+   "sha256": "71b0e404e9b857b594e29934696349fb484b379dcf92c732b1bc1572ed9cd191"
+  },
+  {
+   "path": "data/cranecode/shard_00000821.jsonl.zst",
+   "dest": "cranecode/shard_00000821.jsonl.zst",
+   "size": 21408828,
+   "sha256": "74e98476a6609f30ddfa35c73712bed7f1b7d17b0cc0fe5566140fbc31812dea"
+  },
+  {
+   "path": "data/cranecode/shard_00000834.jsonl.zst",
+   "dest": "cranecode/shard_00000834.jsonl.zst",
+   "size": 21395190,
+   "sha256": "5e243cb998dc9857b6daea77b139911f1c80213ae2470c9b4807b8bbd39e9d55"
+  },
+  {
+   "path": "data/cranecode/shard_00000845.jsonl.zst",
+   "dest": "cranecode/shard_00000845.jsonl.zst",
+   "size": 21308354,
+   "sha256": "f8a5ca23a7ceaf87f7c56d6e09d4337893ab136135305243d248cec9f504104f"
+  },
+  {
+   "path": "data/cranecode/shard_00000858.jsonl.zst",
+   "dest": "cranecode/shard_00000858.jsonl.zst",
+   "size": 21387982,
+   "sha256": "a51e3996700c0cdfaeac6c05db28691626313cd2344d8dab4b76e0c4257cd93c"
+  },
+  {
+   "path": "data/cranecode/shard_00000870.jsonl.zst",
+   "dest": "cranecode/shard_00000870.jsonl.zst",
+   "size": 21205372,
+   "sha256": "cba7a3edd57794c5ecaf53fb9c201d340cb0c90be1b491abd0d074142237dfc8"
+  },
+  {
+   "path": "data/cranecode/shard_00000879.jsonl.zst",
+   "dest": "cranecode/shard_00000879.jsonl.zst",
+   "size": 21363591,
+   "sha256": "31d61d731e46431c26faa2b7638f1fc1f8436bb574423c31619b6bb527f5b851"
+  },
+  {
+   "path": "data/cranecode/shard_00000886.jsonl.zst",
+   "dest": "cranecode/shard_00000886.jsonl.zst",
+   "size": 21337829,
+   "sha256": "225d024b977e0e5baff8d2b3c04cf35b6877a77ff6a736a6bd6aa87cf2d98eca"
+  },
+  {
+   "path": "data/cranecode/shard_00000892.jsonl.zst",
+   "dest": "cranecode/shard_00000892.jsonl.zst",
+   "size": 21394224,
+   "sha256": "c83986d32fbcae9a1f8dcbadcfc22f4575a5b7fbfdbf7de000229661f574e6df"
+  },
+  {
+   "path": "data/cranecode/shard_00000898.jsonl.zst",
+   "dest": "cranecode/shard_00000898.jsonl.zst",
+   "size": 21227323,
+   "sha256": "34313b817eec4c8dbb7595ffe04aef8e3eb3d36aa92f0efc08df326e85b1abd5"
+  },
+  {
+   "path": "data/cranecode/shard_00000902.jsonl.zst",
+   "dest": "cranecode/shard_00000902.jsonl.zst",
+   "size": 21140396,
+   "sha256": "00eb3c4a93d51cc7b641f8d10bc39aaa9eaed94ea1002fc4dc71e28c395156cf"
+  },
+  {
+   "path": "data/cranecode/shard_00000907.jsonl.zst",
+   "dest": "cranecode/shard_00000907.jsonl.zst",
+   "size": 21237210,
+   "sha256": "f5a48afdb51905178d1be41aa0f62da1507ee67a9f296edd81e1d4db54974a4a"
+  },
+  {
+   "path": "data/cranecode/shard_00000911.jsonl.zst",
+   "dest": "cranecode/shard_00000911.jsonl.zst",
+   "size": 21279867,
+   "sha256": "9abfaa503d22c97b845005a65804d690b9b86750b96d0f100948638bd6a7fc83"
+  },
+  {
+   "path": "data/cranecode/shard_00000916.jsonl.zst",
+   "dest": "cranecode/shard_00000916.jsonl.zst",
+   "size": 21319110,
+   "sha256": "86e548bb9b859fb0e45014c7e1a1dd65350ae416f0ad745debb20593d32b6c2e"
+  },
+  {
+   "path": "data/cranecode/shard_00000918.jsonl.zst",
+   "dest": "cranecode/shard_00000918.jsonl.zst",
+   "size": 21357616,
+   "sha256": "1a9a39732c718b5ee41eda9055b6a14196beece4863532b4821e3506da4b5b51"
+  },
+  {
+   "path": "data/cranecode/shard_00000921.jsonl.zst",
+   "dest": "cranecode/shard_00000921.jsonl.zst",
+   "size": 21410960,
+   "sha256": "5d56aa06a662ee146938653292d2781a441d8682c1e13ec22d514456a2eabadb"
+  },
+  {
+   "path": "data/cranecode/shard_00000924.jsonl.zst",
+   "dest": "cranecode/shard_00000924.jsonl.zst",
+   "size": 21151654,
+   "sha256": "cb339e5c55d02a80f56edca1526cd3d555fa7d50e06e8ee928cf33ff213a1949"
+  },
+  {
+   "path": "data/cranecode/shard_00000927.jsonl.zst",
+   "dest": "cranecode/shard_00000927.jsonl.zst",
+   "size": 21260824,
+   "sha256": "53d81367602843a724e8ab1fd51e84c9b6cfaf23f3105260835cf36f1241ca14"
+  },
+  {
+   "path": "data/cranecode/shard_00000930.jsonl.zst",
+   "dest": "cranecode/shard_00000930.jsonl.zst",
+   "size": 21387912,
+   "sha256": "d61a72fa82d3f40851a84de00f1559c3057337d2b1a6e97d9e70bc4ad68a37cb"
+  },
+  {
+   "path": "data/cranecode/shard_00000933.jsonl.zst",
+   "dest": "cranecode/shard_00000933.jsonl.zst",
+   "size": 21295846,
+   "sha256": "73a42b8db2a856dbaa9e748bdfa923829218557d98818cc5e051c89029d5ef21"
+  },
+  {
+   "path": "data/cranecode/shard_00000935.jsonl.zst",
+   "dest": "cranecode/shard_00000935.jsonl.zst",
+   "size": 21401474,
+   "sha256": "14aad2a99e6cb156a8a1ae13cd98ca803a13aad4906ff12edbef2170e830493d"
+  },
+  {
+   "path": "data/cranecode/shard_00000937.jsonl.zst",
+   "dest": "cranecode/shard_00000937.jsonl.zst",
+   "size": 21283816,
+   "sha256": "e5e9b21f2901d86fab67e4d653848d293708441266d95589b3073f59f8435fda"
+  },
+  {
+   "path": "data/cranecode/shard_00000940.jsonl.zst",
+   "dest": "cranecode/shard_00000940.jsonl.zst",
+   "size": 21277352,
+   "sha256": "6c984970e58fffed7b7a584703aceff86ebdeab4cd55fd0ccf6d32e8ce2336ba"
+  },
+  {
+   "path": "data/cranecode/shard_00000943.jsonl.zst",
+   "dest": "cranecode/shard_00000943.jsonl.zst",
+   "size": 21415643,
+   "sha256": "421fd376a704c078af9ee04b58d5ffe28ce16e5918ea8d96fc51056f09d3aca2"
+  },
+  {
+   "path": "data/cranecode/shard_00000946.jsonl.zst",
+   "dest": "cranecode/shard_00000946.jsonl.zst",
+   "size": 21330590,
+   "sha256": "2f0d8fd692c3572b8dd348c33abf720a3a670016348cdae5074e703d8ddfde68"
+  },
+  {
+   "path": "data/cranecode/shard_00000949.jsonl.zst",
+   "dest": "cranecode/shard_00000949.jsonl.zst",
+   "size": 21337113,
+   "sha256": "00eeaac6562cd2a5dbc5ab2eb7da61c7dc883d7e58a42d182124ee8a8565266d"
+  },
+  {
+   "path": "data/cranecode/shard_00000952.jsonl.zst",
+   "dest": "cranecode/shard_00000952.jsonl.zst",
+   "size": 21347141,
+   "sha256": "72ab3271a335a2069dbe4e7720acba67cc6e848172f32e9614d6e3f866e70a9a"
+  },
+  {
+   "path": "data/cranecode/shard_00000953.jsonl.zst",
+   "dest": "cranecode/shard_00000953.jsonl.zst",
+   "size": 20793200,
+   "sha256": "453beeb80d0d1c89448a02aae68be9bbdb09b2847ebf11fafbf2b5083b460f5d"
+  },
+  {
+   "path": "data/cranecode/shard_00000955.jsonl.zst",
+   "dest": "cranecode/shard_00000955.jsonl.zst",
+   "size": 21174185,
+   "sha256": "1d4d1d11192833cd753ad2234c51aac91e213ebb671a201e8c7c12db08e23b9f"
+  },
+  {
+   "path": "data/cranecode/shard_00000957.jsonl.zst",
+   "dest": "cranecode/shard_00000957.jsonl.zst",
+   "size": 21311527,
+   "sha256": "be8729c4fc2ed05d1aaa442a6e07a706e8486c93dd97d0d806dfc94cb86c1a8d"
+  },
+  {
+   "path": "data/cranecode/shard_00000959.jsonl.zst",
+   "dest": "cranecode/shard_00000959.jsonl.zst",
+   "size": 21047521,
+   "sha256": "4655559ea8cef22fff997b4daa8a598ce335800a8d0235fe04dad18684c7388e"
+  },
+  {
+   "path": "data/cranecode/shard_00000961.jsonl.zst",
+   "dest": "cranecode/shard_00000961.jsonl.zst",
+   "size": 21201275,
+   "sha256": "1c0e1fee7e25e71b4a06148b30b28dfaedbd310bb4ca4b3d0e2784bcdd9349ab"
+  },
+  {
+   "path": "data/cranecode/shard_00000963.jsonl.zst",
+   "dest": "cranecode/shard_00000963.jsonl.zst",
+   "size": 21262486,
+   "sha256": "894a1633419d598e96948b77060ed55116d682cb5a59826657c94013b7461cea"
+  },
+  {
+   "path": "data/cranecode/shard_00000965.jsonl.zst",
+   "dest": "cranecode/shard_00000965.jsonl.zst",
+   "size": 21393565,
+   "sha256": "4281885b283f65cb5a7d1cf76315c3ff6fcc3d367993ae9efd4a7e6f0d8bf7ab"
+  },
+  {
+   "path": "data/cranecode/shard_00000966.jsonl.zst",
+   "dest": "cranecode/shard_00000966.jsonl.zst",
+   "size": 21331936,
+   "sha256": "a9a17538d8b0d0a4f675043e39ce4816aa243eaea134fcb0a2bd8ce093d95597"
+  },
+  {
+   "path": "data/cranecode/shard_00000968.jsonl.zst",
+   "dest": "cranecode/shard_00000968.jsonl.zst",
+   "size": 21476888,
+   "sha256": "1234847c3b9e39a3f2e9423dfe7c57163fc03a6a1df48af2e1ac11e892b27730"
+  },
+  {
+   "path": "data/cranecode/shard_00000970.jsonl.zst",
+   "dest": "cranecode/shard_00000970.jsonl.zst",
+   "size": 21392429,
+   "sha256": "4e1b05b4692111a5fe6968b86b6d03eec8cedb8c949a54b75a7bedaccf412f6a"
+  },
+  {
+   "path": "data/cranecode/shard_00000972.jsonl.zst",
+   "dest": "cranecode/shard_00000972.jsonl.zst",
+   "size": 21368353,
+   "sha256": "6326289d14917a8d5302d013115e1a8f3d07f4c62d74d38e2a51f0a86fc9af11"
+  },
+  {
+   "path": "data/cranecode/shard_00000974.jsonl.zst",
+   "dest": "cranecode/shard_00000974.jsonl.zst",
+   "size": 21438647,
+   "sha256": "5bb40422395be0ac42b6374c9478aa6e995b545c771348dc0de9643309f9c985"
+  },
+  {
+   "path": "data/cranecode/shard_00000976.jsonl.zst",
+   "dest": "cranecode/shard_00000976.jsonl.zst",
+   "size": 21314552,
+   "sha256": "8534ad62ea871aaf7decc8132083cb4adf129c618e076175e12b6df75efc24fc"
+  },
+  {
+   "path": "data/cranecode/shard_00000978.jsonl.zst",
+   "dest": "cranecode/shard_00000978.jsonl.zst",
+   "size": 21376958,
+   "sha256": "11e35b9e293ebffc02ed26c6a86c150bc60f18018f2ef79fd2955b28da3ee5c1"
+  },
+  {
+   "path": "data/cranecode/shard_00000979.jsonl.zst",
+   "dest": "cranecode/shard_00000979.jsonl.zst",
+   "size": 21151336,
+   "sha256": "0de35306a637c073169f54fc299446de075a39cc23ebc7af70c51342727c2f4e"
+  },
+  {
+   "path": "data/cranecode/shard_00000981.jsonl.zst",
+   "dest": "cranecode/shard_00000981.jsonl.zst",
+   "size": 21366519,
+   "sha256": "b597490c849fa32c8e532724e62de99bb065913bcc5479bb2ca65f02fab6f50d"
+  },
+  {
+   "path": "data/cranecode/shard_00000983.jsonl.zst",
+   "dest": "cranecode/shard_00000983.jsonl.zst",
+   "size": 21269358,
+   "sha256": "b63424d260223f8cf298dca8ecb215d94ea0582ee365b6b3bdd65a7d00302e78"
+  },
+  {
+   "path": "data/cranecode/shard_00000985.jsonl.zst",
+   "dest": "cranecode/shard_00000985.jsonl.zst",
+   "size": 21284275,
+   "sha256": "60af97483f648376f14fb1a8a6baf5f15a21665e9c037297db06fadb74b42a78"
+  },
+  {
+   "path": "data/cranecode/shard_00000987.jsonl.zst",
+   "dest": "cranecode/shard_00000987.jsonl.zst",
+   "size": 21194379,
+   "sha256": "a31d80c99f4c468b85c8f5c58c7291472c0071e1587fade2e2bb2fa9f7e5e3c4"
+  },
+  {
+   "path": "data/cranecode/shard_00000989.jsonl.zst",
+   "dest": "cranecode/shard_00000989.jsonl.zst",
+   "size": 21258674,
+   "sha256": "8d8fed46540f190072cf8f41927a1a781a0a709f4dd50103f4a48e59f1e09a08"
+  },
+  {
+   "path": "data/cranecode/shard_00000991.jsonl.zst",
+   "dest": "cranecode/shard_00000991.jsonl.zst",
+   "size": 21136364,
+   "sha256": "2fde736330a8c6b20d189393635a8d98271a0075f8fef1bbc0dd164cb092c173"
+  },
+  {
+   "path": "data/cranecode/shard_00000993.jsonl.zst",
+   "dest": "cranecode/shard_00000993.jsonl.zst",
+   "size": 21303225,
+   "sha256": "6928ea098497706075b759671e5c17ae765465e23fbe98e9d3237295a9eef06e"
+  },
+  {
+   "path": "data/cranecode/shard_00000994.jsonl.zst",
+   "dest": "cranecode/shard_00000994.jsonl.zst",
+   "size": 21282483,
+   "sha256": "2de8b3a10e66687683be08acddcb548737cf4e0b498ef7eda05f6f6890ac82a4"
+  },
+  {
+   "path": "data/cranecode/shard_00000996.jsonl.zst",
+   "dest": "cranecode/shard_00000996.jsonl.zst",
+   "size": 21104601,
+   "sha256": "77e5f2d5f6d3646b2af05d5ba1825c005c82b4deab7143b122d42c2121afa3ba"
+  },
+  {
+   "path": "data/cranecode/shard_00000998.jsonl.zst",
+   "dest": "cranecode/shard_00000998.jsonl.zst",
+   "size": 21261851,
+   "sha256": "0755876f602d0658a66e96508fc999fe5db68e35bd43c9cf99dd244082b581cc"
+  },
+  {
+   "path": "data/cranecode/shard_00001000.jsonl.zst",
+   "dest": "cranecode/shard_00001000.jsonl.zst",
+   "size": 21327126,
+   "sha256": "488362b842b5c7b5d4b71de9d7ac76b2ad67e4006bb8d7f49622bfc05cd771be"
+  },
+  {
+   "path": "data/cranecode/shard_00001002.jsonl.zst",
+   "dest": "cranecode/shard_00001002.jsonl.zst",
+   "size": 21366872,
+   "sha256": "1d6933f919c4064f6b4d1e9659032e8a0dd7f53714488cf5535c7f74548624ff"
+  },
+  {
+   "path": "data/cranecode/shard_00001004.jsonl.zst",
+   "dest": "cranecode/shard_00001004.jsonl.zst",
+   "size": 21192103,
+   "sha256": "5b115e0aa4851e7840f902bca67801b7d234ba509eb6f4f3afaa5dca4ebc831e"
+  },
+  {
+   "path": "data/cranecode/shard_00001006.jsonl.zst",
+   "dest": "cranecode/shard_00001006.jsonl.zst",
+   "size": 21383075,
+   "sha256": "7426190d5174ac5655f484ca2a099c4467da187edc0872c8475e65b3ebd12078"
+  },
+  {
+   "path": "data/cranecode/shard_00001007.jsonl.zst",
+   "dest": "cranecode/shard_00001007.jsonl.zst",
+   "size": 21297471,
+   "sha256": "dccda6fe41e5418f3f20d62333703b6ff52fa6413147eec67294b700ee698149"
+  },
+  {
+   "path": "data/cranecode/shard_00001009.jsonl.zst",
+   "dest": "cranecode/shard_00001009.jsonl.zst",
+   "size": 21213367,
+   "sha256": "68bd5e38557edfe7402dbad16120c552f745a0b50443aeebc8680f2fd88e3ba6"
+  },
+  {
+   "path": "data/cranecode/shard_00001011.jsonl.zst",
+   "dest": "cranecode/shard_00001011.jsonl.zst",
+   "size": 21214574,
+   "sha256": "c15046c0239f9ef6bef2db0caa4608696549c526d4630a58b70a408d5006d4b8"
+  },
+  {
+   "path": "data/cranecode/shard_00001013.jsonl.zst",
+   "dest": "cranecode/shard_00001013.jsonl.zst",
+   "size": 21258693,
+   "sha256": "5ebe03848dbbc93d9a68a8676d96f7ef29a5f337884ba356941660c360f69333"
+  },
+  {
+   "path": "data/cranecode/shard_00001015.jsonl.zst",
+   "dest": "cranecode/shard_00001015.jsonl.zst",
+   "size": 21290104,
+   "sha256": "71b869c725a8b6bd7bb94a73c5d2edf3a34f0888090aff97e2b871f84db30d2d"
+  },
+  {
+   "path": "data/cranecode/shard_00001016.jsonl.zst",
+   "dest": "cranecode/shard_00001016.jsonl.zst",
+   "size": 21339978,
+   "sha256": "dae55e5e2259075bb4a067883a8fa84a4954a6cc5c5e0b569ff33c66f8fe489d"
+  },
+  {
+   "path": "data/cranecode/shard_00001018.jsonl.zst",
+   "dest": "cranecode/shard_00001018.jsonl.zst",
+   "size": 21153443,
+   "sha256": "57d9e67ca85e487598ab6e883612873878b3956d651e5f2fb7131c60db8caaf8"
+  },
+  {
+   "path": "data/cranecode/shard_00001019.jsonl.zst",
+   "dest": "cranecode/shard_00001019.jsonl.zst",
+   "size": 21378594,
+   "sha256": "06739ced2f9012de6754e8d4f7cfd0f77c17181365c1979238554cac18f8bb16"
+  },
+  {
+   "path": "data/cranecode/shard_00001020.jsonl.zst",
+   "dest": "cranecode/shard_00001020.jsonl.zst",
+   "size": 21386743,
+   "sha256": "c5470ba1d1f383b498153f49b8260aa8d932446b11b40d8bcb015dcd02213be1"
+  },
+  {
+   "path": "data/cranecode/shard_00001021.jsonl.zst",
+   "dest": "cranecode/shard_00001021.jsonl.zst",
+   "size": 21379282,
+   "sha256": "ecc0a88d3b0b3f2dbda891b554c61209b73ba05be5bbf69e2bfd4ead2bd7d387"
+  },
+  {
+   "path": "data/cranecode/shard_00001022.jsonl.zst",
+   "dest": "cranecode/shard_00001022.jsonl.zst",
+   "size": 21398292,
+   "sha256": "28f2db94672fd92fe486ef5b20daad417e55a400ec2beb029bf7be8fe3bededf"
+  },
+  {
+   "path": "data/cranecode/shard_00001023.jsonl.zst",
+   "dest": "cranecode/shard_00001023.jsonl.zst",
+   "size": 21125318,
+   "sha256": "94af38d345eac856ae7a33444e6e93e5262724d80e8cfc5d392aa3e76c6bfe5b"
+  },
+  {
+   "path": "data/cranecode/shard_00001024.jsonl.zst",
+   "dest": "cranecode/shard_00001024.jsonl.zst",
+   "size": 21377337,
+   "sha256": "0c43ed0b1454e575c74544b7ffb1a4bb50545406608100829b6c93b9b42527ae"
+  },
+  {
+   "path": "data/cranecode/shard_00001025.jsonl.zst",
+   "dest": "cranecode/shard_00001025.jsonl.zst",
+   "size": 21402911,
+   "sha256": "fef192edee1d79a879e89cc7787463c5f23418864accfa82c756b9a10e3800f1"
+  },
+  {
+   "path": "data/cranecode/shard_00001026.jsonl.zst",
+   "dest": "cranecode/shard_00001026.jsonl.zst",
+   "size": 21230924,
+   "sha256": "aab464fb68d9f61419bd92dfaf6bb5b2207909d218a220cf240981a1e77ce568"
+  },
+  {
+   "path": "data/cranecode/shard_00001027.jsonl.zst",
+   "dest": "cranecode/shard_00001027.jsonl.zst",
+   "size": 21141540,
+   "sha256": "0f847d22883cf379b6baa5198cd12c8581a263fa783b55e01b58a6fc46e85951"
+  },
+  {
+   "path": "data/cranecode/shard_00001028.jsonl.zst",
+   "dest": "cranecode/shard_00001028.jsonl.zst",
+   "size": 21211951,
+   "sha256": "a3d5cd447e06c05c0505f31f5424c645d21e88f0d3a22f9ce7a128b189ea83ba"
+  },
+  {
+   "path": "data/cranecode/shard_00001029.jsonl.zst",
+   "dest": "cranecode/shard_00001029.jsonl.zst",
+   "size": 21264074,
+   "sha256": "840c8fdfdaf48087afe9c2db58ec62d823357f1d83b0f9eda710decd611ebd3b"
+  },
+  {
+   "path": "data/cranecode/shard_00001030.jsonl.zst",
+   "dest": "cranecode/shard_00001030.jsonl.zst",
+   "size": 21335011,
+   "sha256": "5341dc0ff67d929b7adfc722dbabe204aec0be4760fbfb67fe67a5d57c4d3346"
+  },
+  {
+   "path": "data/cranecode/shard_00001031.jsonl.zst",
+   "dest": "cranecode/shard_00001031.jsonl.zst",
+   "size": 21371540,
+   "sha256": "4b862401710c45934ced91ec47d32afb08f458a759230f6fb5e17c7c3ec3ab34"
+  },
+  {
+   "path": "data/cranecode/shard_00001032.jsonl.zst",
+   "dest": "cranecode/shard_00001032.jsonl.zst",
+   "size": 21001808,
+   "sha256": "d6c5af72db175fe3c62e0849babb98822f8b42ce483a97bc6db022adfe0b7852"
+  },
+  {
+   "path": "data/cranecode/shard_00001033.jsonl.zst",
+   "dest": "cranecode/shard_00001033.jsonl.zst",
+   "size": 20952691,
+   "sha256": "62a5d1cbd92b14b61122c9be66db223b434db3cd82ef1b0a00db233ded4013cd"
+  },
+  {
+   "path": "data/cranecode/shard_00001034.jsonl.zst",
+   "dest": "cranecode/shard_00001034.jsonl.zst",
+   "size": 21432898,
+   "sha256": "ca4a29ddd0af7a8d65b41792fa4dad9a2c1be727501ab0e6dd5ec85bb8b646f3"
+  },
+  {
+   "path": "data/cranecode/shard_00001035.jsonl.zst",
+   "dest": "cranecode/shard_00001035.jsonl.zst",
+   "size": 21217483,
+   "sha256": "dd35a154a0071d7b27b9794a1304a0a73a37c590ad23e803d39a703e3c187605"
+  },
+  {
+   "path": "data/cranecode/shard_00001036.jsonl.zst",
+   "dest": "cranecode/shard_00001036.jsonl.zst",
+   "size": 21200900,
+   "sha256": "cb8e3c3b2d1bbcc50ef87002f064aebfa20a555daaf57c737b10c377ed7e82d8"
+  },
+  {
+   "path": "data/cranecode/shard_00001037.jsonl.zst",
+   "dest": "cranecode/shard_00001037.jsonl.zst",
+   "size": 21300066,
+   "sha256": "db1c71e509a927f100215aac3532cac4589a630f944b5226e27dd119f587218e"
+  },
+  {
+   "path": "data/cranecode/shard_00001038.jsonl.zst",
+   "dest": "cranecode/shard_00001038.jsonl.zst",
+   "size": 8121392,
+   "sha256": "9ffae47bdd21c27f88a58490359e95c352316dd5bef63f85d21b7dac53dff57b"
+  },
+  {
+   "path": "data/stack_edu_fim-CSharp_0015/shard_00000514.jsonl.zst",
+   "dest": "stack_edu_fim-CSharp_0015/shard_00000514.jsonl.zst",
+   "size": 4377625,
+   "sha256": "8bb909a706fdc8998f7809c30c9e26dff551ac5f6a3c08069fcace8e53c7c138"
+  },
+  {
+   "path": "data/stack_edu_fim-CSharp_0016/shard_00000402.jsonl.zst",
+   "dest": "stack_edu_fim-CSharp_0016/shard_00000402.jsonl.zst",
+   "size": 6830403,
+   "sha256": "207dd0a4f693f5be0d222d4ca546db4abd0415ba3d264a97aaa4a46267ea2083"
+  },
+  {
+   "path": "data/stack_edu_fim-CSharp_0017/shard_00000476.jsonl.zst",
+   "dest": "stack_edu_fim-CSharp_0017/shard_00000476.jsonl.zst",
+   "size": 16412752,
+   "sha256": "65b902e9e1cc8333f17ee93ebb21500bb7ff187d769966addb08b84f04a4bf38"
+  },
+  {
+   "path": "data/stack_edu_fim-CSharp_0018/shard_00000363.jsonl.zst",
+   "dest": "stack_edu_fim-CSharp_0018/shard_00000363.jsonl.zst",
+   "size": 17683352,
+   "sha256": "ec41da48240d97477e03b37148dedf455160b3f88db98c9834af289e84cc3442"
+  },
+  {
+   "path": "data/stack_edu_fim-CSharp_0018/shard_00000572.jsonl.zst",
+   "dest": "stack_edu_fim-CSharp_0018/shard_00000572.jsonl.zst",
+   "size": 17655599,
+   "sha256": "c6aa1fe044e98e19555821e5cf7c79bd4f55192fa189a9370046d46da4c0775b"
+  },
+  {
+   "path": "data/stack_edu_fim-CSharp_0018/shard_00000653.jsonl.zst",
+   "dest": "stack_edu_fim-CSharp_0018/shard_00000653.jsonl.zst",
+   "size": 5414698,
+   "sha256": "f32b1571ee0a2e18236f04f61f700e3e454eb60e976fa6ce5376cc577f4e8ce0"
+  },
+  {
+   "path": "data/stack_edu_fim-C_0015/shard_00000431.jsonl.zst",
+   "dest": "stack_edu_fim-C_0015/shard_00000431.jsonl.zst",
+   "size": 3805701,
+   "sha256": "ae436d4b1193bb795e286f95b7ae42af1a21eca2f100f60c7001053385bb0f52"
+  },
+  {
+   "path": "data/stack_edu_fim-C_0016/shard_00000445.jsonl.zst",
+   "dest": "stack_edu_fim-C_0016/shard_00000445.jsonl.zst",
+   "size": 4920507,
+   "sha256": "c0fa5b4cfcb7930d46fa835df14fa243e40f35f7532c744ce8a235e6e5e99a21"
+  },
+  {
+   "path": "data/stack_edu_fim-C_0017/shard_00000323.jsonl.zst",
+   "dest": "stack_edu_fim-C_0017/shard_00000323.jsonl.zst",
+   "size": 15482558,
+   "sha256": "96c7fa9cd07e63565808fb78e78ccd93c3b8840c0ed6882d431733f32edfe585"
+  },
+  {
+   "path": "data/stack_edu_fim-C_0018/shard_00000293.jsonl.zst",
+   "dest": "stack_edu_fim-C_0018/shard_00000293.jsonl.zst",
+   "size": 20989746,
+   "sha256": "cfad345f27058719ca4a1ea41aa09af9fb2809a92ec39822a69da3f5eec0c680"
+  },
+  {
+   "path": "data/stack_edu_fim-C_0018/shard_00000562.jsonl.zst",
+   "dest": "stack_edu_fim-C_0018/shard_00000562.jsonl.zst",
+   "size": 12909421,
+   "sha256": "ff1fbe9eeca96e2c1b66c3f82c0c297aebb17063caed6b741b7ee0afc4563ec9"
+  },
+  {
+   "path": "data/stack_edu_fim-Cpp_0015/shard_00000400.jsonl.zst",
+   "dest": "stack_edu_fim-Cpp_0015/shard_00000400.jsonl.zst",
+   "size": 5675339,
+   "sha256": "3402a42f8f939b59f76eb88804abe2e527ec862e9bbc076c1c640dadea3414ed"
+  },
+  {
+   "path": "data/stack_edu_fim-Cpp_0016/shard_00000384.jsonl.zst",
+   "dest": "stack_edu_fim-Cpp_0016/shard_00000384.jsonl.zst",
+   "size": 12694439,
+   "sha256": "c63e1571f7d7c98395a3effb2a3e14cee4cd774a60e977dc1de45a4faf3be9f2"
+  },
+  {
+   "path": "data/stack_edu_fim-Cpp_0017/shard_00000090.jsonl.zst",
+   "dest": "stack_edu_fim-Cpp_0017/shard_00000090.jsonl.zst",
+   "size": 20579022,
+   "sha256": "afefd2312db557e620cda022027b256f50cb3263d32923c974f9f1b865ac34b9"
+  },
+  {
+   "path": "data/stack_edu_fim-Cpp_0017/shard_00000534.jsonl.zst",
+   "dest": "stack_edu_fim-Cpp_0017/shard_00000534.jsonl.zst",
+   "size": 7879475,
+   "sha256": "f58148f0d508a0a032dbc942b859d0d21e02c379a177f7efd9ae2bd0ac803c13"
+  },
+  {
+   "path": "data/stack_edu_fim-Cpp_0018/shard_00000244.jsonl.zst",
+   "dest": "stack_edu_fim-Cpp_0018/shard_00000244.jsonl.zst",
+   "size": 21246935,
+   "sha256": "aba032bc295d439a4bb57eb35799a42ee6011e64e160402d2391eb709b36a48f"
+  },
+  {
+   "path": "data/stack_edu_fim-Cpp_0018/shard_00000563.jsonl.zst",
+   "dest": "stack_edu_fim-Cpp_0018/shard_00000563.jsonl.zst",
+   "size": 21182679,
+   "sha256": "ae3057e7a2e708140ed2145c640221b4bba3701f1b3069162e983583a344af48"
+  },
+  {
+   "path": "data/stack_edu_fim-Cpp_0018/shard_00000646.jsonl.zst",
+   "dest": "stack_edu_fim-Cpp_0018/shard_00000646.jsonl.zst",
+   "size": 21337947,
+   "sha256": "900f23aef8d23eddf19581262de0a50533fbd4e30d1770889f386fd78cb1402c"
+  },
+  {
+   "path": "data/stack_edu_fim-Cpp_0018/shard_00000706.jsonl.zst",
+   "dest": "stack_edu_fim-Cpp_0018/shard_00000706.jsonl.zst",
+   "size": 5080752,
+   "sha256": "b113eef15acfa7cef89a2c0ce626eb297ae73467947875e09de31fbe09e32d32"
+  },
+  {
+   "path": "data/stack_edu_fim-Go_0015/shard_00000332.jsonl.zst",
+   "dest": "stack_edu_fim-Go_0015/shard_00000332.jsonl.zst",
+   "size": 3180826,
+   "sha256": "4f8dd437f05f9c5b65f518d50508cbe909c2349de34c3b3c6fdbfe01e18e9236"
+  },
+  {
+   "path": "data/stack_edu_fim-Go_0016/shard_00000277.jsonl.zst",
+   "dest": "stack_edu_fim-Go_0016/shard_00000277.jsonl.zst",
+   "size": 2525089,
+   "sha256": "1f60bb05c191feb39b8e1d7e7eb886fa2cebb2ad36ca6dae618c6908d680e3d3"
+  },
+  {
+   "path": "data/stack_edu_fim-Go_0017/shard_00000316.jsonl.zst",
+   "dest": "stack_edu_fim-Go_0017/shard_00000316.jsonl.zst",
+   "size": 3528688,
+   "sha256": "41d6a9952d05466639c879ea59a9af3b15177e69c01083d7a04e1dcddfef7e7f"
+  },
+  {
+   "path": "data/stack_edu_fim-Go_0018/shard_00000151.jsonl.zst",
+   "dest": "stack_edu_fim-Go_0018/shard_00000151.jsonl.zst",
+   "size": 10858661,
+   "sha256": "a3abeb0f57579ce57be0825f3780dcd49a06dac2249beaf17de61d8ccff1093c"
+  },
+  {
+   "path": "data/stack_edu_fim-JavaScript_0015/shard_00000081.jsonl.zst",
+   "dest": "stack_edu_fim-JavaScript_0015/shard_00000081.jsonl.zst",
+   "size": 4744132,
+   "sha256": "1c73aeb7c5460f42a48032cc71c57b5312c0f3edc67fd5cc974bad53c35d3a68"
+  },
+  {
+   "path": "data/stack_edu_fim-JavaScript_0016/shard_00000141.jsonl.zst",
+   "dest": "stack_edu_fim-JavaScript_0016/shard_00000141.jsonl.zst",
+   "size": 8497091,
+   "sha256": "c30980e78ab49056c57c81786d788cab57059618e89bf33d4b7f3d1d968f8555"
+  },
+  {
+   "path": "data/stack_edu_fim-JavaScript_0017/shard_00000499.jsonl.zst",
+   "dest": "stack_edu_fim-JavaScript_0017/shard_00000499.jsonl.zst",
+   "size": 19475557,
+   "sha256": "9ba4829c63ffd4e3186b333d40e663886f603119a5a03f6723f1984489490243"
+  },
+  {
+   "path": "data/stack_edu_fim-JavaScript_0018/shard_00000376.jsonl.zst",
+   "dest": "stack_edu_fim-JavaScript_0018/shard_00000376.jsonl.zst",
+   "size": 21831256,
+   "sha256": "fa71a98b089bd99622779575549d21f98e588adbf71c3ee5a8d6f92619c49595"
+  },
+  {
+   "path": "data/stack_edu_fim-JavaScript_0018/shard_00000598.jsonl.zst",
+   "dest": "stack_edu_fim-JavaScript_0018/shard_00000598.jsonl.zst",
+   "size": 21856796,
+   "sha256": "aae844df8f69831929af6cc51089a7d5547783dc063497601bdb355fe9753c40"
+  },
+  {
+   "path": "data/stack_edu_fim-JavaScript_0018/shard_00000670.jsonl.zst",
+   "dest": "stack_edu_fim-JavaScript_0018/shard_00000670.jsonl.zst",
+   "size": 4175033,
+   "sha256": "28dbc1063c52586293ac78d90a5115e43053774e3762964e0f9d9916248df598"
+  },
+  {
+   "path": "data/stack_edu_fim-Java_0015/shard_00000041.jsonl.zst",
+   "dest": "stack_edu_fim-Java_0015/shard_00000041.jsonl.zst",
+   "size": 15595817,
+   "sha256": "5ff17b1949721b6807c7d0755e1c51bd445be39369e41d5ed6fe4dcec37a9ade"
+  },
+  {
+   "path": "data/stack_edu_fim-Java_0016/shard_00000177.jsonl.zst",
+   "dest": "stack_edu_fim-Java_0016/shard_00000177.jsonl.zst",
+   "size": 18771841,
+   "sha256": "d27a17d00fbaca3051ccf6a2733e4c52909ed16491a616fdede2c48e0a079097"
+  },
+  {
+   "path": "data/stack_edu_fim-Java_0016/shard_00000526.jsonl.zst",
+   "dest": "stack_edu_fim-Java_0016/shard_00000526.jsonl.zst",
+   "size": 10942125,
+   "sha256": "3a68122d2b417e0b1f3f311f13fa4b249867a231c5e5590f257b19ecbc1ffc58"
+  },
+  {
+   "path": "data/stack_edu_fim-Java_0017/shard_00000331.jsonl.zst",
+   "dest": "stack_edu_fim-Java_0017/shard_00000331.jsonl.zst",
+   "size": 18750495,
+   "sha256": "1d38bb1c7c0d40c0775f7e56b21613985ff43defd21d2ba79d691f9cff672b52"
+  },
+  {
+   "path": "data/stack_edu_fim-Java_0017/shard_00000569.jsonl.zst",
+   "dest": "stack_edu_fim-Java_0017/shard_00000569.jsonl.zst",
+   "size": 18753364,
+   "sha256": "6482e3e5b66d192dbe939cff7bf3a692a45613516ed3193f5e428d9483cd2444"
+  },
+  {
+   "path": "data/stack_edu_fim-Java_0017/shard_00000660.jsonl.zst",
+   "dest": "stack_edu_fim-Java_0017/shard_00000660.jsonl.zst",
+   "size": 18404820,
+   "sha256": "047a8300ab28647afca11327b315841a938bed0acdd0d834ddb645654a46fda8"
+  },
+  {
+   "path": "data/stack_edu_fim-Java_0017/shard_00000709.jsonl.zst",
+   "dest": "stack_edu_fim-Java_0017/shard_00000709.jsonl.zst",
+   "size": 16445608,
+   "sha256": "c62c6f9bb438226daadcb0611bc6f36fb51129ea1c132e92b8f86d16ea794909"
+  },
+  {
+   "path": "data/stack_edu_fim-Java_0018/shard_00000506.jsonl.zst",
+   "dest": "stack_edu_fim-Java_0018/shard_00000506.jsonl.zst",
+   "size": 19581763,
+   "sha256": "ee1925a35c602e992838d3072193e23c242af78506ca32d5da7a1226f1c12d34"
+  },
+  {
+   "path": "data/stack_edu_fim-Java_0018/shard_00000626.jsonl.zst",
+   "dest": "stack_edu_fim-Java_0018/shard_00000626.jsonl.zst",
+   "size": 19765529,
+   "sha256": "cabbabf66a9d656ce42273eb1b0d6967e81d2ab981e54f56db3da242b92d8850"
+  },
+  {
+   "path": "data/stack_edu_fim-Java_0018/shard_00000679.jsonl.zst",
+   "dest": "stack_edu_fim-Java_0018/shard_00000679.jsonl.zst",
+   "size": 19707455,
+   "sha256": "19c4e6a704528299a1e5f462f36bff5de72261bf27cd9bf6f0029e41015d645c"
+  },
+  {
+   "path": "data/stack_edu_fim-Java_0018/shard_00000721.jsonl.zst",
+   "dest": "stack_edu_fim-Java_0018/shard_00000721.jsonl.zst",
+   "size": 19646102,
+   "sha256": "e0d269bc696d9865d3f465c5bbb9021bdd5e85f6d48e1e76c7e060b0a6cdd56f"
+  },
+  {
+   "path": "data/stack_edu_fim-Java_0018/shard_00000749.jsonl.zst",
+   "dest": "stack_edu_fim-Java_0018/shard_00000749.jsonl.zst",
+   "size": 19633692,
+   "sha256": "7d1c18701eabc79ef28b4ed676320b91ccfea125ab98379e1a8a929abe678c9b"
+  },
+  {
+   "path": "data/stack_edu_fim-Java_0018/shard_00000775.jsonl.zst",
+   "dest": "stack_edu_fim-Java_0018/shard_00000775.jsonl.zst",
+   "size": 19655185,
+   "sha256": "10ac23cd3f8d290a2caefa599d07d4e8781abc253272f36c1a4ab910927b29b8"
+  },
+  {
+   "path": "data/stack_edu_fim-Java_0018/shard_00000796.jsonl.zst",
+   "dest": "stack_edu_fim-Java_0018/shard_00000796.jsonl.zst",
+   "size": 19444781,
+   "sha256": "31bfad3e4d57a773db8c2dc1e04446206e89abac323969d3215e4c263eaad1c3"
+  },
+  {
+   "path": "data/stack_edu_fim-Java_0018/shard_00000812.jsonl.zst",
+   "dest": "stack_edu_fim-Java_0018/shard_00000812.jsonl.zst",
+   "size": 19711716,
+   "sha256": "a1c17c22db962040f0d2aa00422a989e3123c583c11a31be4548c83d9f5bc3c8"
+  },
+  {
+   "path": "data/stack_edu_fim-Java_0018/shard_00000833.jsonl.zst",
+   "dest": "stack_edu_fim-Java_0018/shard_00000833.jsonl.zst",
+   "size": 19626560,
+   "sha256": "bcd0c8b11df760d04877c27346a247c9501973f797ede644ecb85a52b5568817"
+  },
+  {
+   "path": "data/stack_edu_fim-Java_0018/shard_00000846.jsonl.zst",
+   "dest": "stack_edu_fim-Java_0018/shard_00000846.jsonl.zst",
+   "size": 233698,
+   "sha256": "497afef7abc60002845a0713e3fc528707d3a84232b7a3e3148cc19ab4c0b713"
+  },
+  {
+   "path": "data/stack_edu_fim-Markdown_0015/shard_00000001.jsonl.zst",
+   "dest": "stack_edu_fim-Markdown_0015/shard_00000001.jsonl.zst",
+   "size": 15657260,
+   "sha256": "1ac2caafdd0229bfa5dfaac66ad48040ec2741a6f91a97702adf626280c5e308"
+  },
+  {
+   "path": "data/stack_edu_fim-Markdown_0016/shard_00000067.jsonl.zst",
+   "dest": "stack_edu_fim-Markdown_0016/shard_00000067.jsonl.zst",
+   "size": 29448538,
+   "sha256": "ad435617c09925c60a47d0937f4f4a4582ce6276c99abe42a8c1e901137af05a"
+  },
+  {
+   "path": "data/stack_edu_fim-Markdown_0017/shard_00000130.jsonl.zst",
+   "dest": "stack_edu_fim-Markdown_0017/shard_00000130.jsonl.zst",
+   "size": 30988237,
+   "sha256": "6b0a04b1b860bec09e032e1760a0358f97b1b10fdb4c5915650eee020903217e"
+  },
+  {
+   "path": "data/stack_edu_fim-Markdown_0017/shard_00000541.jsonl.zst",
+   "dest": "stack_edu_fim-Markdown_0017/shard_00000541.jsonl.zst",
+   "size": 31097803,
+   "sha256": "4ce3655d6c87095a98edcc5fa3d6040e7211d1d209c23bf5370e0d24d14c7237"
+  },
+  {
+   "path": "data/stack_edu_fim-Markdown_0017/shard_00000645.jsonl.zst",
+   "dest": "stack_edu_fim-Markdown_0017/shard_00000645.jsonl.zst",
+   "size": 9984887,
+   "sha256": "dedbcce1f9fb4876638fc395ebd215ad99fc29c45025a5155d2d7c9cda002f4b"
+  },
+  {
+   "path": "data/stack_edu_fim-Markdown_0018/shard_00000342.jsonl.zst",
+   "dest": "stack_edu_fim-Markdown_0018/shard_00000342.jsonl.zst",
+   "size": 29740449,
+   "sha256": "4fb0fa5c1ff05da8d0b8ad7f10dcb2413ea370a1b5b4211b5ee6453f1e09eb76"
+  },
+  {
+   "path": "data/stack_edu_fim-Markdown_0018/shard_00000602.jsonl.zst",
+   "dest": "stack_edu_fim-Markdown_0018/shard_00000602.jsonl.zst",
+   "size": 29882455,
+   "sha256": "87296e70778c18ba2ce12fc87923882f830bd2eaeccc9d0ce35aaf880d09de13"
+  },
+  {
+   "path": "data/stack_edu_fim-Markdown_0018/shard_00000687.jsonl.zst",
+   "dest": "stack_edu_fim-Markdown_0018/shard_00000687.jsonl.zst",
+   "size": 29796733,
+   "sha256": "b096754a324571f9be1f8796be0f9b48a137d844892a285db626095bd636b5bc"
+  },
+  {
+   "path": "data/stack_edu_fim-Markdown_0018/shard_00000738.jsonl.zst",
+   "dest": "stack_edu_fim-Markdown_0018/shard_00000738.jsonl.zst",
+   "size": 29937295,
+   "sha256": "877de7a7823ca0d022b24fc1e50721feba9a0db02945b74801ba39df1372623b"
+  },
+  {
+   "path": "data/stack_edu_fim-Markdown_0018/shard_00000773.jsonl.zst",
+   "dest": "stack_edu_fim-Markdown_0018/shard_00000773.jsonl.zst",
+   "size": 29839678,
+   "sha256": "56a6b68f74004804f95056fc2646fa8de6992c79f716484554caf730f1ce5f9f"
+  },
+  {
+   "path": "data/stack_edu_fim-Markdown_0018/shard_00000801.jsonl.zst",
+   "dest": "stack_edu_fim-Markdown_0018/shard_00000801.jsonl.zst",
+   "size": 20620386,
+   "sha256": "984d67fef92ea3f9e2869a245d5332c335438f8f083d3656ac48cf6f126cd83d"
+  },
+  {
+   "path": "data/stack_edu_fim-PHP_0015/shard_00000129.jsonl.zst",
+   "dest": "stack_edu_fim-PHP_0015/shard_00000129.jsonl.zst",
+   "size": 3780143,
+   "sha256": "e992330c7c780deea1dd0bc4047cd86896898a1ed86e54d7a4389ea9b2d8a8df"
+  },
+  {
+   "path": "data/stack_edu_fim-PHP_0016/shard_00000057.jsonl.zst",
+   "dest": "stack_edu_fim-PHP_0016/shard_00000057.jsonl.zst",
+   "size": 4971510,
+   "sha256": "880b552531670fc1dfcfcf49dc48c9ac50eac9c1890b36d796520662c9d3df99"
+  },
+  {
+   "path": "data/stack_edu_fim-PHP_0017/shard_00000505.jsonl.zst",
+   "dest": "stack_edu_fim-PHP_0017/shard_00000505.jsonl.zst",
+   "size": 13799170,
+   "sha256": "4d05fe2d07210416627e800a67ea3c4676874198f23cb1f464f6caf3c38ad6c7"
+  },
+  {
+   "path": "data/stack_edu_fim-PHP_0018/shard_00000513.jsonl.zst",
+   "dest": "stack_edu_fim-PHP_0018/shard_00000513.jsonl.zst",
+   "size": 20216495,
+   "sha256": "8bcddf0990939a014420d62a915d39f958be33f8a9d85d20868c3819bcd22deb"
+  },
+  {
+   "path": "data/stack_edu_fim-PHP_0018/shard_00000618.jsonl.zst",
+   "dest": "stack_edu_fim-PHP_0018/shard_00000618.jsonl.zst",
+   "size": 11237105,
+   "sha256": "c9fccf25a8567af6c97bb25428c35689a303d08cfe4775e49ffbd05dc83e1866"
+  },
+  {
+   "path": "data/stack_edu_fim-Python_0015/shard_00000025.jsonl.zst",
+   "dest": "stack_edu_fim-Python_0015/shard_00000025.jsonl.zst",
+   "size": 10039904,
+   "sha256": "979e4e66ac1236172d117ed97bc5ce9fc2ce4be2b6c01353c41421e9da99019b"
+  },
+  {
+   "path": "data/stack_edu_fim-Python_0016/shard_00000133.jsonl.zst",
+   "dest": "stack_edu_fim-Python_0016/shard_00000133.jsonl.zst",
+   "size": 19992480,
+   "sha256": "2a51ceec42c2d6688f5cf4f6c3713dcd6b8d2f66b43848bcada92e321e3a07f7"
+  },
+  {
+   "path": "data/stack_edu_fim-Python_0017/shard_00000218.jsonl.zst",
+   "dest": "stack_edu_fim-Python_0017/shard_00000218.jsonl.zst",
+   "size": 27829888,
+   "sha256": "cee33c190b99de51f561ca0b35048718be9edd4c64d0cc29b8ed93dbd05abb33"
+  },
+  {
+   "path": "data/stack_edu_fim-Python_0017/shard_00000550.jsonl.zst",
+   "dest": "stack_edu_fim-Python_0017/shard_00000550.jsonl.zst",
+   "size": 20905369,
+   "sha256": "1e6267247629603d2051616441c69fb7d25639c208d9fc8f6020a121a28f0adf"
+  },
+  {
+   "path": "data/stack_edu_fim-Python_0018/shard_00000408.jsonl.zst",
+   "dest": "stack_edu_fim-Python_0018/shard_00000408.jsonl.zst",
+   "size": 29260954,
+   "sha256": "126ddccce1c0272572f90abaf4d691f0af4c312717f105c52eb7c49b3796b793"
+  },
+  {
+   "path": "data/stack_edu_fim-Python_0018/shard_00000622.jsonl.zst",
+   "dest": "stack_edu_fim-Python_0018/shard_00000622.jsonl.zst",
+   "size": 29357148,
+   "sha256": "1bff4fad4b59cdd9c03c84d0f23551ef039d07c4a07aec61253c5f6e04780131"
+  },
+  {
+   "path": "data/stack_edu_fim-Python_0018/shard_00000694.jsonl.zst",
+   "dest": "stack_edu_fim-Python_0018/shard_00000694.jsonl.zst",
+   "size": 29289246,
+   "sha256": "fd9af163e3b0d0d4bc0e18344f8380e29da798849365b6adbf1d072023c2cd88"
+  },
+  {
+   "path": "data/stack_edu_fim-Python_0018/shard_00000737.jsonl.zst",
+   "dest": "stack_edu_fim-Python_0018/shard_00000737.jsonl.zst",
+   "size": 29339567,
+   "sha256": "4c9bb6332b9c17043beeef19a09f838e38b749d8198674f58431d0c593bcd192"
+  },
+  {
+   "path": "data/stack_edu_fim-Python_0018/shard_00000769.jsonl.zst",
+   "dest": "stack_edu_fim-Python_0018/shard_00000769.jsonl.zst",
+   "size": 2639920,
+   "sha256": "86de19cbf81542f1da6058b8440c18a6548a65cf682c1dacda5126121c8acd44"
+  },
+  {
+   "path": "data/stack_edu_fim-Ruby_0015/shard_00000056.jsonl.zst",
+   "dest": "stack_edu_fim-Ruby_0015/shard_00000056.jsonl.zst",
+   "size": 1989069,
+   "sha256": "45e58ff4108eedc266bed636710c0ce3e01ece5a16daed19137842a94278520a"
+  },
+  {
+   "path": "data/stack_edu_fim-Ruby_0016/shard_00000024.jsonl.zst",
+   "dest": "stack_edu_fim-Ruby_0016/shard_00000024.jsonl.zst",
+   "size": 2027798,
+   "sha256": "04b142881f17b273f19dd338e17997c632bbbff420527cbf8931e315e35e48cb"
+  },
+  {
+   "path": "data/stack_edu_fim-Ruby_0017/shard_00000268.jsonl.zst",
+   "dest": "stack_edu_fim-Ruby_0017/shard_00000268.jsonl.zst",
+   "size": 5568422,
+   "sha256": "ac88479bb930032bae5e7bcbab8629118f9877afa5ab7a51d06a772876ecedce"
+  },
+  {
+   "path": "data/stack_edu_fim-Ruby_0018/shard_00000043.jsonl.zst",
+   "dest": "stack_edu_fim-Ruby_0018/shard_00000043.jsonl.zst",
+   "size": 9770938,
+   "sha256": "3a0e9563631ef4678594f9c5bba1f14b125334d2693aaaa72734d3efea03db67"
+  },
+  {
+   "path": "data/stack_edu_fim-Rust_0015/shard_00000315.jsonl.zst",
+   "dest": "stack_edu_fim-Rust_0015/shard_00000315.jsonl.zst",
+   "size": 1097602,
+   "sha256": "890f91d3aa9845af5737f46cf16e92378fc4625fd01d8d367d6f2cd9fe21db3b"
+  },
+  {
+   "path": "data/stack_edu_fim-Rust_0016/shard_00000023.jsonl.zst",
+   "dest": "stack_edu_fim-Rust_0016/shard_00000023.jsonl.zst",
+   "size": 1761795,
+   "sha256": "7e7016e09307b22b09866deecbdb47f437fbe30e6b728d0e918056b9e22adf39"
+  },
+  {
+   "path": "data/stack_edu_fim-Rust_0017/shard_00000423.jsonl.zst",
+   "dest": "stack_edu_fim-Rust_0017/shard_00000423.jsonl.zst",
+   "size": 2997256,
+   "sha256": "50ae3de5bd747b4bf84317df645285de8222ed0e4a75cc16158f193b74a2c8ae"
+  },
+  {
+   "path": "data/stack_edu_fim-Rust_0018/shard_00000036.jsonl.zst",
+   "dest": "stack_edu_fim-Rust_0018/shard_00000036.jsonl.zst",
+   "size": 8153940,
+   "sha256": "38eaab6dfd31f0dd5a3003d78cbd8f65d018f4c141b049d29e75dc2980cd52af"
+  },
+  {
+   "path": "data/stack_edu_fim-SQL_0015/shard_00000159.jsonl.zst",
+   "dest": "stack_edu_fim-SQL_0015/shard_00000159.jsonl.zst",
+   "size": 2594740,
+   "sha256": "7a96fdfed98394666a8bae8f453ec19be97b2a7cd9b4f2c220d631b5bc7cf2b2"
+  },
+  {
+   "path": "data/stack_edu_fim-SQL_0016/shard_00000422.jsonl.zst",
+   "dest": "stack_edu_fim-SQL_0016/shard_00000422.jsonl.zst",
+   "size": 2898013,
+   "sha256": "664ec58f227e2976b3a0559bdb519ccdec4ea8a9d1ce927467a2ab60e95ba63d"
+  },
+  {
+   "path": "data/stack_edu_fim-SQL_0017/shard_00000255.jsonl.zst",
+   "dest": "stack_edu_fim-SQL_0017/shard_00000255.jsonl.zst",
+   "size": 8505022,
+   "sha256": "023f27743a3711a874a9ee0c2a707b2211b60a2f39d00ac54c45de494f537ecd"
+  },
+  {
+   "path": "data/stack_edu_fim-SQL_0018/shard_00000335.jsonl.zst",
+   "dest": "stack_edu_fim-SQL_0018/shard_00000335.jsonl.zst",
+   "size": 18090102,
+   "sha256": "cae3b9e61f5d89c234bfff357336ed21915feac9cb48bb2fa96b8519cf624e6f"
+  },
+  {
+   "path": "data/stack_edu_fim-SQL_0018/shard_00000560.jsonl.zst",
+   "dest": "stack_edu_fim-SQL_0018/shard_00000560.jsonl.zst",
+   "size": 9225270,
+   "sha256": "8d1035773e2ed4a921759feb0364766ebc87bb77e9b9773e7b1a5f7ddc4c4912"
+  },
+  {
+   "path": "data/stack_edu_fim-Shell_0015/shard_00000234.jsonl.zst",
+   "dest": "stack_edu_fim-Shell_0015/shard_00000234.jsonl.zst",
+   "size": 2405575,
+   "sha256": "36e82919003dd3bb7f5a8eb7476584fcc7c0d0fffa5a30460b8183a28d815797"
+  },
+  {
+   "path": "data/stack_edu_fim-Shell_0016/shard_00000034.jsonl.zst",
+   "dest": "stack_edu_fim-Shell_0016/shard_00000034.jsonl.zst",
+   "size": 3086176,
+   "sha256": "df53f55ce14f609032fb355a13643196742fec8e47762e6d94bfc9a2ab6c001d"
+  },
+  {
+   "path": "data/stack_edu_fim-Shell_0017/shard_00000028.jsonl.zst",
+   "dest": "stack_edu_fim-Shell_0017/shard_00000028.jsonl.zst",
+   "size": 5748356,
+   "sha256": "195fca4504bafeb6939029fcad3b85176e49f97aa781d9be564dc1d5240c7cb9"
+  },
+  {
+   "path": "data/stack_edu_fim-Shell_0018/shard_00000138.jsonl.zst",
+   "dest": "stack_edu_fim-Shell_0018/shard_00000138.jsonl.zst",
+   "size": 5324957,
+   "sha256": "8de77804bc160aa817f6879d1e88bb3628ebc643f78ee560dff4fbbe8aebd5cb"
+  },
+  {
+   "path": "data/stack_edu_fim-Swift_0015/shard_00000485.jsonl.zst",
+   "dest": "stack_edu_fim-Swift_0015/shard_00000485.jsonl.zst",
+   "size": 1868546,
+   "sha256": "e502498ffa6ce3a41338cb15b6d653cad1eef2fde6348f363402e4f7666e0eea"
+  },
+  {
+   "path": "data/stack_edu_fim-Swift_0016/shard_00000413.jsonl.zst",
+   "dest": "stack_edu_fim-Swift_0016/shard_00000413.jsonl.zst",
+   "size": 2225584,
+   "sha256": "08e02b967277547a304e4661ef2afee91bef31566b503b6468071fb1f5893252"
+  },
+  {
+   "path": "data/stack_edu_fim-Swift_0017/shard_00000397.jsonl.zst",
+   "dest": "stack_edu_fim-Swift_0017/shard_00000397.jsonl.zst",
+   "size": 2970955,
+   "sha256": "2a75e6abfe27cc30f2616311154413e6c8c4a401faeeff0a1e97af08a1148483"
+  },
+  {
+   "path": "data/stack_edu_fim-Swift_0018/shard_00000093.jsonl.zst",
+   "dest": "stack_edu_fim-Swift_0018/shard_00000093.jsonl.zst",
+   "size": 6704798,
+   "sha256": "81ff1caf015fb5bf7efbf829717b547cbc36ed764849132831e6ff7deccb58df"
+  },
+  {
+   "path": "data/stack_edu_fim-TypeScript_0015/shard_00000337.jsonl.zst",
+   "dest": "stack_edu_fim-TypeScript_0015/shard_00000337.jsonl.zst",
+   "size": 1467659,
+   "sha256": "1d1266070f237beb5bc5f931d186dd56437fd8b0bfc7ebe91b67f9692552511d"
+  },
+  {
+   "path": "data/stack_edu_fim-TypeScript_0016/shard_00000463.jsonl.zst",
+   "dest": "stack_edu_fim-TypeScript_0016/shard_00000463.jsonl.zst",
+   "size": 3355633,
+   "sha256": "e300295c4aaff9727b9d8d15baf5a1432d891534ad6b8b7a60100e22b634fab0"
+  },
+  {
+   "path": "data/stack_edu_fim-TypeScript_0017/shard_00000453.jsonl.zst",
+   "dest": "stack_edu_fim-TypeScript_0017/shard_00000453.jsonl.zst",
+   "size": 4268648,
+   "sha256": "1dcd194ef7bb6370d8794a0649c6048dc9076fd133c2dd2855e75c758feee209"
+  },
+  {
+   "path": "data/stack_edu_fim-TypeScript_0018/shard_00000022.jsonl.zst",
+   "dest": "stack_edu_fim-TypeScript_0018/shard_00000022.jsonl.zst",
+   "size": 11544900,
+   "sha256": "1735facf3619c893757061be0d7993603b5a305e8d56dc58b178d607d0b068a8"
+  }
+ ],
+ "bytes": 3205480062
+}

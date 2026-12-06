@@ -1,0 +1,1 @@
+cd /tmp/lab && cat cand/gcode-fixture-origin/instruction.md; sed -n '1,200p' cand/gcode-fixture-origin/environment/work/semantics.py

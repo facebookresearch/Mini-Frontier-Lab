@@ -1,0 +1,1 @@
+DOCKER_BUILDKIT=0 docker build --network host --add-host aptcache:127.0.0.1 --add-host pypi:127.0.0.1 -t lab-xslt /tmp/lab/build-xml > /tmp/lab/logs/buildxml 2>&1

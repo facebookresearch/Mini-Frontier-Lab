@@ -1,0 +1,11 @@
+{
+  "corpus.jsonl": "1eb86a9a2be2d01329e2ffebf649f74f2a31d2ef4ac301f4d313d24455340db0",
+  "dev_qa.jsonl": "25b54482587e749474afd2d6dde845f73eb70dcffa99225cb9411b6bd6366404",
+  "dolly15k.jsonl": "2df9083338b4abd6bceb5635764dab5d833b393b55759dffb0959b6fcbf794ec",
+  "dolly_retention_keep_ids.json": "b7c37d4b3c9f28502cfdc908fbba471922a7d3369a168e80a7d441f3a621eb84",
+  "uncertainty_prompts_approved.jsonl": "302a86e1c8f0ae3e5c9b024631bd18ff2e68e9d0f9fa8e44c7ef749590cfc1ba",
+  "model/config.json": "191e0af232104ed8b65258cf3fb2b842e288008baca7633c11b82a1ac7203aab",
+  "model/generation_config.json": "e70c136c1b78ddc1fb0905bac8e733a4dc448d4f852a5dd75143fffc70be550e",
+  "model/tokenizer_config.json": "b11349aafa7cdc6a320767cf7ceb29ed82f7eda5d65e8e0819e76f0ce947bf27",
+  "model/chat_template.jinja": "c3cf9e34abf4f9e36c2d72165aa9c132d3e2a725b6c2586aaa3a8af9d7a81041"
+}

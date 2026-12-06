@@ -1,0 +1,1 @@
+cat /tmp/lab/logs/sampler-health | tail -3; tail -n 7 /tmp/lab/logs/durable-cohort; cat /tmp/lab/logs/field-profiles | tail -5; cat /tmp/lab/logs/coupled | tail -3

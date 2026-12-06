@@ -1,0 +1,1 @@
+tail -n 12 /tmp/lab/logs/microcohort4; cat /tmp/lab/age_recheck.py | tail -7; cat /tmp/lab/cparse_lane.py | head -70

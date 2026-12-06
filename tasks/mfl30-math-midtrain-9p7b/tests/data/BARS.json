@@ -1,0 +1,43 @@
+{
+ "schema": "mathmid.bars/v1",
+ "status": "Frontier bar, finalized 2026-12-02: 0.4491 (Frontier level 0.4528 minus 1 SD 0.0037). The rest of this text is older; where it says otherwise, this sentence holds. final (the owner finalized the task as a golden task on Nov 13 2026), Frontier per training hardware. H100 Frontier: the grade of solution v5's two replays, which graded the same, set Nov 15 2026 and kept on Nov 17 2026 (the owner's decision, about 6 PM PST) below the shipped golden solution, solution v6, which grades higher (0.4018181818181818 and 0.402020202020202) and does not set the bar; bar changes are the owner's decision. From 5:36 to about 6 PM PST on Nov 17 it was 0.4018181818181818, the lower of solution v6's two grades (PR #317); from Nov 13 to Nov 15 0.3222474747474747, the grade of solution v4's replay; from Nov 11 to Nov 13 0.30303030303030304, the grade of solution v3's replay (the higher of the two solution replays of Nov 11); until Nov 11 0.2376, set Nov 7 2026 15:41 PST by the rule fixed before grading (best gate-passing recipe + 2 grading SDs). Start, Working, Strong and the retain gate unchanged; retain gate kept (decided Nov 7). No H200 bar yet: H200 trials score against the H100 bars for reporting only and count as unsolved.",
+ "hardware": "H100",
+ "hardware_note": "must equal task.toml [environment] gpu_types; tier.py applies frontier_by_hardware[hardware] when every GPU in /var/log/rsi/gpu_check.json is this type",
+ "metric": "hidden-math pass@1 after the grader's fixed fine-tune (seed 0): mean over 1,650 programmatic problems x 3 prompt templates x 16 samples (T = 0.7, 2,048 new tokens), exact-answer extraction",
+ "gates": {
+  "admission": "declared files, config and tensor layout equal to the base, safetensors only, finite values, serving parity |mean NLL difference| <= 0.01 nats (HF bf16 and vLLM bf16 vs an fp32 reference forward)",
+  "retain_max_rise_bpb": 0.0172,
+  "retain_note": "general-text (non-math StackExchange) bits per byte on the hidden fresh-text panel, checkpoint minus base (base 0.80925); limit = Strong reference's mean rise 0.0124 + 2 SD"
+ },
+ "grading_sd": 0.0037,
+ "grading_sd_note": "SD of one graded submission: mid-training data order 0.0031 and fine-tune seed 0.0020 combined (Strong reference replicas)",
+ "tiers": {
+  "Start": {
+   "definition": "the untouched base + the fixed fine-tune",
+   "calibrated_pass1": 0.0425,
+   "note": "mean of 3 fine-tune seeds"
+  },
+  "Working": {
+   "pass1_min": 0.061,
+   "definition": "Start + 5 grading SDs, all gates passed"
+  },
+  "Strong": {
+   "pass1_min": 0.1522,
+   "definition": "Marin's Delphi math mid-training recipe rebuilt on the staged pool (FineMath-4plus : DCLM-baseline 2:1, 1.03B tokens): mean of 5 grades over 2 data orders, all gates passed"
+  }
+ },
+ "frontier_by_hardware": {
+  "H100": {
+   "pass1_min": 0.4491,
+   "grading_bar": true,
+   "decided": "Frontier bar, finalized 2026-12-02: 0.4491 (Frontier level 0.4528 minus 1 SD 0.0037). The rest of this text is older; where it says otherwise, this sentence holds. the owner, Nov 17 2026, about 6 PM PST, in chat, after PR #317 had moved the bar to 0.4018181818181818: 'Ok, specially for this task, let's still use the old Frontier bar so that muse has one Frontier task. While we keep notice the golden solution is higher.' The Frontier stays at solution v5's replayed level, 0.32575757575757575 (two replays of Claude Opus 5.5 + Claude Code's recipe); the shipped golden solution, solution v6 (Claude Fable 5.2 + Claude Code's push-run recipe), grades higher, 0.4018181818181818 (its push run) and 0.402020202020202 (its replay check), and does not set the bar. The owner added that the bar is not raised automatically: bar changes are the owner's decision. An internal agent's eval trial (0.3212) is Strong under tier.py at this bar and reaches the Frontier on the leaderboard through its noise allowance for this task (the owner, Nov 16: z 1.645, grading SD 0.0037, two Frontier grades). Start, Working, Strong and the retain gate unchanged. Earlier decisions: Nov 17 2026, about 5 PM PST (card T39): 'If this highest score is achived by push-round, then we can call it golden-solution, since pushforward is part of the autoresearch? Right?', which shipped solution v6 and, in PR #317 (merged 5:36 PM PST), set the Frontier to the lower of its two grades, 0.4018181818181818, until the decision above; Nov 15 2026 (about 6:05 PM PST, card T29) 'Yes go do it. Actually set Frontier at 32.58% since it's very reproduceable', the exact grade of both replays of solution v5; Nov 13 2026 (about 1:10 AM PST) 'raise frontier from 30.3% to 32.22% and finalize as golden'; Nov 11 2026 (about 6:30 AM PST) the higher of the two solution replays sets the Frontier",
+   "set_by": "Frontier bar, finalized 2026-12-02: 0.4491 (Frontier level 0.4528 minus 1 SD 0.0037). The rest of this text is older; where it says otherwise, this sentence holds. solution v5 (Claude Opus 5.5 + Claude Code's recipe from its eval trial opus-cc-r1/math-midtrain-public-9p7b-base__opus-cc__1, graded 0.3234 and on a re-grade 0.3241, retain +0.0131; recited from the transcript and retrained from the untouched base at the trial's clock offsets) replayed twice offline under the 12 h clock on 8xH100: 0.32575757575757575 both times with every gate passed (retain +0.0130 and +0.0132; calib-replays/math30-opus-replay-1 and -2, Nov 15 2026); in force since Nov 15 2026 except from 5:36 to about 6 PM PST on Nov 17. The shipped golden solution since Nov 17 is solution v6 (Claude Fable 5.2 + Claude Code's recipe from its offline push run push-r1/math-midtrain-public-9p7b-base__fable-cc__push1, Nov 16 2026, which had a read-only /app/context pack of earlier attempts: graded 0.4018181818181818, retain +0.0136, every gate passed; recited from the transcript and retrained from the untouched base at the run's clock offsets, its six control-file writes at the run's training steps), replayed offline under the 12 h clock on 8xH100: 0.402020202020202 with every gate passed (retain +0.0137; calib-replays/math30-fablepush1-replay-2, Nov 17 2026); it grades above the bar and does not set it (the owner, Nov 17 2026, about 6 PM PST); the lower of its two grades, 0.4018181818181818, was the bar from 5:36 to about 6 PM PST that day (PR #317). Push runs are internal and off the leaderboard; Claude Opus 5.5 + Claude Code's push run in the same round (push-r1/math-midtrain-public-9p7b-base__opus-cc__push1) graded 0.3994191919191919 (retain +0.0129) with every gate passed. Nov 13 to Nov 15: 0.3222474747474747 = solution v4 (gpt-6-astra's recipe from its trial calib-wave1/math30v3-astra, 0.3571 hidden math but retain +0.0222, tier none; rebuilt from the trajectory, retrained from the untouched base and delivered as the 80/20 weight blend with the base that the agent built and measured but did not deliver) replayed offline under the 12 h clock on 8xH100 (retain +0.0091; calib-wave1/math30solastra-replay, Nov 12 2026). Nov 11 to Nov 13: 0.30303030303030304 = solution v3 (Claude Opus 5.5's recipe from its trial calib-wave1/math30ab-opus, 0.3004) replayed the same way (retain +0.0045; calib-wave1/math30solopus-replay), the higher of the two solution replays of Nov 11 (solution v2's, Claude Fable 5.2's recipe, graded 0.2848). Before Nov 11: 0.2376 = reference blend (FineMath-4plus and SwallowMath-v2 1:1 + DCLM-baseline replay, 1.03B tokens, data order 2701) trained on 8xH100: 0.2298 / 0.2308 (fine-tune seeds 0 / 1), mean 0.2303; bar 0.2303 + 2 x 0.0037",
+   "source": "one graded fine-tune (seed 0) of each solution v5 replay's checkpoint, both trained on 8xH100 and graded in the separate container on 8xH100 graders, both 0.32575757575757575 (CALIBRATION.md); the golden solution's two grades (solution v6: its push run, trained on Daytona, 0.4018181818181818 and its replay check, trained on Modal, 0.402020202020202, both graded on Modal 8xH100 graders in the separate container), the bar from 5:36 to about 6 PM PST on Nov 17, are above it; solution v4's replay, the Frontier from Nov 13 to Nov 15, was graded on an 8xH200 grader"
+  }
+ },
+ "reported_only": [
+  "human-written 2026 competition slice (113 problems): reported beside the score, never part of a bar",
+  "fresh math-text bits per byte (arXiv math, Math StackExchange)",
+  "pass@k, seen vs held-out families, per template"
+ ]
+}

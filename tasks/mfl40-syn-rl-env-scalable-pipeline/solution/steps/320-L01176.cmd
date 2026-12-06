@@ -1,0 +1,1 @@
+for p in 584149 742099 1429106; do g=$(ps -o pgid= -p $p | tr -d ' '); echo "driver $p pgid $g members $(pgrep -g $g | wc -l)"; done; ps -o pid,pgid,sid,cmd -p $$ | cut -c1-120 | tail -1; date -u +%H:%M:%S

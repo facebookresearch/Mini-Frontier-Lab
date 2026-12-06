@@ -1,0 +1,1 @@
+cd /work/forge && ls cand > /tmp/eall.txt && wc -l < /tmp/eall.txt && (nohup python3 effrun.py /tmp/eall.txt 64 > logs/eff1.log 2>&1 &) ; sleep 45; wc -l logs/eff1.log; python3 trajstat.py samp/s0/run; tail -c 300 logs/s0.log; grep -c "^SPEC" logs/spec1.log; date

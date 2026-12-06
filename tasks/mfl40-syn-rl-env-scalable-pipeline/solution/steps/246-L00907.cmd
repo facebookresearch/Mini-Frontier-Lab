@@ -1,0 +1,1 @@
+cd /work/forge && pkill -f "wholejudge.py /tmp/wj3b.tx[t]"; grep -n "def ask" -A 12 api.py | cut -c1-200 | head -30

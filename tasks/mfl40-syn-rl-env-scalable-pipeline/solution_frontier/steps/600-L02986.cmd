@@ -1,0 +1,1 @@
+cat sqlvm_lane.py | sed -n '13,76p'; cat /tmp/lab/logs/admission-supervisor; ls -t /tmp/lab/transfer | head -4; tail -n 4 logs/repo-pack

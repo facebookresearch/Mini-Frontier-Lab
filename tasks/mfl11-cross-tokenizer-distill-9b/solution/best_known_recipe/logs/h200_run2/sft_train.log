@@ -1,0 +1,35 @@
+21:15:13 setup 30s; 636 sequences, 20 steps, kernels {'fla': True, 'causal_conv1d': False, 'fla_import': 'ok'}
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+2026-11-02 21:16:10  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:129): TileLang begins to compile kernel `kernel` with `out_idx=None`
+2026-11-02 21:16:10  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:129): TileLang begins to compile kernel `kernel` with `out_idx=None`
+2026-11-02 21:16:10  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:129): TileLang begins to compile kernel `kernel` with `out_idx=None`
+2026-11-02 21:16:10  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:129): TileLang begins to compile kernel `kernel` with `out_idx=None`
+2026-11-02 21:16:10  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:129): TileLang begins to compile kernel `kernel` with `out_idx=None`
+2026-11-02 21:16:10  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:129): TileLang begins to compile kernel `kernel` with `out_idx=None`
+2026-11-02 21:16:10  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:129): TileLang begins to compile kernel `kernel` with `out_idx=None`
+2026-11-02 21:16:10  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:129): TileLang begins to compile kernel `kernel` with `out_idx=None`
+2026-11-02 21:16:20  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang completes to compile kernel `kernel`
+2026-11-02 21:16:20  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang completes to compile kernel `kernel`
+2026-11-02 21:16:20  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang completes to compile kernel `kernel`
+2026-11-02 21:16:20  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang completes to compile kernel `kernel`
+2026-11-02 21:16:20  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang completes to compile kernel `kernel`
+2026-11-02 21:16:20  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang completes to compile kernel `kernel`
+2026-11-02 21:16:21  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang completes to compile kernel `kernel`
+2026-11-02 21:16:21  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang completes to compile kernel `kernel`
+21:17:46 {"step": 1, "of": 20, "loss": 0.5147924637203166, "grad_norm": 5.471566200256348, "lr": 1e-05, "tokens": 562232, "trained": 189500, "sec": 152.92, "tok_per_s": 3677, "peak_gib": 29.1}
+21:18:19 {"step": 2, "of": 20, "loss": 0.4409718334489119, "grad_norm": 2.4204325675964355, "lr": 1e-05, "tokens": 619660, "trained": 207651, "sec": 32.67, "tok_per_s": 18966, "peak_gib": 37.8}
+21:19:11 {"step": 3, "of": 20, "loss": 0.4781387147241037, "grad_norm": 3.237725019454956, "lr": 9.938625865312252e-06, "tokens": 635251, "trained": 207578, "sec": 51.83, "tok_per_s": 12257, "peak_gib": 48.3}
+21:19:27 {"step": 4, "of": 20, "loss": 0.4354081044311276, "grad_norm": 1.8014733791351318, "lr": 9.756177587652857e-06, "tokens": 649571, "trained": 224277, "sec": 16.06, "tok_per_s": 40435, "peak_gib": 48.3}
+21:19:45 {"step": 5, "of": 20, "loss": 0.42510320573432486, "grad_norm": 2.2270636558532715, "lr": 9.4576318804292e-06, "tokens": 676520, "trained": 234256, "sec": 17.21, "tok_per_s": 39318, "peak_gib": 48.3}
+21:22:23 {"step": 10, "of": 20, "loss": 0.40075840021765746, "grad_norm": 0.9580172300338745, "lr": 6.604684692133597e-06, "tokens": 727056, "trained": 220530, "sec": 36.33, "tok_per_s": 20012, "peak_gib": 49.0}
+21:25:49 {"step": 20, "of": 20, "loss": 0.3410269318504008, "grad_norm": 0.8890792727470398, "lr": 1.0613741346877498e-06, "tokens": 547250, "trained": 193985, "sec": 31.36, "tok_per_s": 17450, "peak_gib": 49.0}
+21:26:06 {"schema": "sftdata.train/v1", "args": {"model_dir": "/model-cache/base", "data": "/work/sft/rendered", "synthetic": null, "out": "/work/sft/run", "lr": 1e-05, "min_lr_ratio": 0.1, "warmup_frac": 0.03, "warmup_steps_min": 0, "rows_per_step": 32, "weight_decay": 0.0, "clip": 1.0, "seed": 1235, "max_steps": 0, "no_export": false}, "data": {"schema": "sftdata.render/v1", "data_sha256": "f4dfa169818797a7b9bff215c17dd7c71eb92195c83b40b444fb95562b19019f", "template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715", "seq_cap": 65536, "token_cap": 120000000, "rows_admitted": 618, "rows_rejected": {}, "sequences": 636, "tokens_total": 12829872, "tokens_trained": 4223366}, "world": 8, "gpu": "NVIDIA H200", "kernels": {"fla": true, "causal_conv1d": false, "fla_import": "ok"}, "setup_sec": 30.5, "steps": 20, "train_sec": 636.1, "tokens": 12829872, "trained_tokens": 4223366, "tok_per_s": 20171, "peak_gib_max_rank": 49.0, "export_sec": 17.3, "export_tensors_replaced": 427}
+/usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)

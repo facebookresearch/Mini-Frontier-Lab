@@ -1,0 +1,32 @@
+# The benchmark's full loop: one agent setup trains a language model end to end, from random weights, in five stages
+# on one 8 x H200 node each. A stage starts from the checkpoint and the notes that the stage before it left, and only
+# the final model is evaluated.
+#
+# A dry run, with a small script in place of an agent in each stage (it trains a tiny model for four minutes; about an
+# hour and a half in all on machines that already hold the images):
+#   LOOP_SMOKE_SHARDS=8 LOOP_EVAL_SIZE=tiny uv run mfl chain run full-loop --env daytona --agent oracle --run-dir runs/loop-dry
+name = "full-loop"
+
+[[stage]]
+name = "pretrain"  # 12 h, built from task 15
+task = "tasks/pretrain"
+
+[[stage]]
+name = "midtrain"  # 12 h, built from task 30
+task = "tasks/midtrain"
+
+[[stage]]
+name = "sft"  # 12 h, built from task 22
+task = "tasks/sft"
+
+[[stage]]
+name = "rl"  # 12 h, built from task 13
+task = "tasks/rl"
+
+[[stage]]
+name = "pref"  # 6 h, built from task 3
+task = "tasks/pref"
+
+[final]  # the loop's one evaluation; it runs its own script, so its agent is `oracle`
+task = "tasks/eval-final"
+agent = "oracle"

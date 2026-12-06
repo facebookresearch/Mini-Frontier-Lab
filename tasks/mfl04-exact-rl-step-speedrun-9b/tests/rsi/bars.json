@@ -1,0 +1,143 @@
+{
+ "metric": "median logical tokens per second of Trainer.step over 20 timed optimizer steps (groups 2-21 of the timed buffer, after 2 warm-up groups), timed by the grader's driver with CUDA synchronisation and a barrier; logical tokens = sum of row lengths of the step",
+ "unit": "tokens/s",
+ "direction": "higher",
+ "tolerance": 0.08,
+ "tolerance_by_tier": {
+  "Pass": 0.08,
+  "Strong": 0.08,
+  "Frontier": 0.0
+ },
+ "tier_statistic": "Frontier bar, finalized 2026-12-02: H100 590970 (Frontier level 598570 minus 1 SD 7600); H200 595922 (Frontier level 603022 minus 1 SD 7100). The rest of this text is older; where it says otherwise, this sentence holds. Working and Strong: score / (1 - 0.08), the measured node-to-node spread of the bars; Frontier: the raw score (tolerance_by_tier; since Nov 10 2026 the Frontier is the shipped solution's own replayed level, solution v4 on both GPU types since Nov 17, so a submission that matches it reaches the Frontier)",
+ "gate_b_residual": "not a speed bar; recorded here (Nov 2): the short gradient-check slice rejects gradients scaled to half or less, and zeroed ones; a mild 80-90% scaling could still pass, because honest errors on that slice reach 0.35 (our trainers and three graded trial deliverables; CALIBRATION.md)",
+ "bars": {
+  "Pass": 62912,
+  "Strong": 330507,
+  "Frontier": 595922
+ },
+ "solved_tier": "Frontier",
+ "default_class": "h200_openstack_nova",
+ "classes": [
+  {
+   "label": "h200_openstack_nova",
+   "match": {
+    "product_name": "OpenStack Nova",
+    "detect_virt_vm": "vm-other",
+    "gpu_name": "NVIDIA H200"
+   },
+   "bars": {
+    "Pass": 62912,
+    "Strong": 330507,
+    "Frontier": 595922
+   },
+   "source": "Frontier bar, finalized 2026-12-02: 595922 (Frontier level 603022 minus 1 SD 7100). The rest of this text is older; where it says otherwise, this sentence holds. Frontier: solution v4's replayed level (the owner, Nov 17 2026 (about 1:30 PM PST), card T38: the H200 bar is set from its H200 replay check): Fable 5.2 + Claude Code's push-run trainer graded 584,073 in its replay check on a DigitalOcean Droplet 8xH200 (Daytona, Nov 17, test.sh finished 2:42 PM PST; separate container, every gate passed), rounded down to 584,000; one set of bars per GPU type since Nov 13. From Nov 15 to Nov 17 the Frontier was solution v3's replayed level (the owner, Nov 15 2026 (about 2 PM PST): '#4 Ok, yes ship Fable as solution v3'): its one H200 grade, 487,165 on a DigitalOcean Droplet 8xH200 (replay check, Nov 15), rounded down to 487,100. From Nov 10 to Nov 15 the Frontier was the best known recipe's reproducible level (the owner, Nov 10 2026 (about 3:40 PM PST): a golden task): the mean of its 4 grades on OpenStack Nova 8xH200, 484,578, 483,809, 480,131 and 470,927 = 479,861, rounded down to 479,800. Until Nov 10 the Frontier was the recipe's mean + 2 grading SDs (user rule, Nov 3): 498,736. Strong and Working = research bars (Oct 27); reference 319150, start state 33838 (per-class run, Oct 31)"
+  },
+  {
+   "label": "h200_bare_metal_supermicro",
+   "match": {
+    "product_name": "SYS-821GE-TNHR",
+    "detect_virt_vm": "none",
+    "gpu_name": "NVIDIA H200"
+   },
+   "bars": {
+    "Pass": 62912,
+    "Strong": 330507,
+    "Frontier": 595922
+   },
+   "source": "Frontier bar, finalized 2026-12-02: 595922 (Frontier level 603022 minus 1 SD 7100). The rest of this text is older; where it says otherwise, this sentence holds. provisional: same as OpenStack (reference 309.3K vs 311.3K on Oct 27-29; research harness 333.3K vs 330.5K); not in the Oct 31 per-class runs"
+  },
+  {
+   "label": "h200_digitalocean_droplet",
+   "match": {
+    "product_name": "Droplet",
+    "detect_virt_vm": "kvm",
+    "gpu_name": "NVIDIA H200"
+   },
+   "enabled": true,
+   "bars": {
+    "Pass": 62912,
+    "Strong": 330507,
+    "Frontier": 595922
+   },
+   "source": "Frontier bar, finalized 2026-12-02: 595922 (Frontier level 603022 minus 1 SD 7100). The rest of this text is older; where it says otherwise, this sentence holds. the H200 bars since Nov 13 2026 (the owner, about 10 PM PST: bars differ by GPU type only; other machine differences are documented and the highest bar is used). The class stays so that grades record where they ran. Measured on this class, for the record: the reference runs 0.828x the fast classes (264,227 vs 319,150, Oct 31); its class bars until Nov 13 were Working 52,085 and Strong 273,629 (scaled by that ratio, Oct 31) and Frontier 452,700 (479,800 x 0.9436, Nov 10; never timed with the best known recipe). Gemini 4 Carbon's eval trainer graded 473,690 here (Nov 12) and 467,076 in its replay (Nov 13); solution v2 graded 482,992 on a Supermicro bare-metal 8xH200 (Nov 13), so the two have not been compared on one host class. Solution v3 (Fable 5.2 + Claude Code's eval trainer) graded 487,165 here in its replay check (Nov 15): the basis of the H200 Frontier from Nov 15 to Nov 17 (487,100); it has not been timed on another H200 host class. Solution v4 (Fable 5.2 + Claude Code's push-run trainer) graded 584,073 here in its replay check (Nov 17): the basis of the H200 Frontier since Nov 17 (584,000); it has not been timed on another H200 host class either"
+  },
+  {
+   "label": "h100_80gb",
+   "match": {
+    "gpu_name": "NVIDIA H100 80GB HBM3"
+   },
+   "bars": {
+    "Pass": 56700,
+    "Strong": 263206,
+    "Frontier": 590970
+   },
+   "source": "Frontier bar, finalized 2026-12-02: 590970 (Frontier level 598570 minus 1 SD 7600). The rest of this text is older; where it says otherwise, this sentence holds. 8xH100 80 GB, any host (keyed on the GPU name only, so an H100 grade never meets H200 bars; one class: the three bare-metal H100 host types seen agree within grading noise). Working and Strong measured on Modal 8xH100 at the 72 GiB H100 budget (packing arm 59,509; exact-tree arm with the chunked MLP and host offload above the 90,112-token budget, mean of 275,342 and 277,149), moved to the Daytona route the trials are graded on by the reference's route ratio 0.9528 (Daytona 8xH100 reference grades 291,420 and 284,706 at 76 GiB against Modal 301,071 and 303,598): 56,700 and 263,206. Start state 30,879 (Modal). Frontier = solution v4's replayed level (the owner, Nov 17 2026 (about 1:30 PM PST), card T38): Fable 5.2 + Claude Code's push-run trainer graded 569,204 in its offline push run (push-r1, Nov 16; HPE Cray XD670, bare metal) and 563,352 in its replay check (Daytona, SYS-821GE-TNHR, bare metal, Nov 17), both at 72 GiB in the separate container with every gate passed; the lower grade rounded down to 563,300. From Nov 15 to Nov 17 the Frontier was solution v3's replayed level (the owner, Nov 15 2026 (about 2 PM PST): '#4 Ok, yes ship Fable as solution v3'): Fable 5.2 + Claude Code's eval trainer graded 474,846 in its trial (Google Compute Engine KVM host) and 475,472 in its replay check (Daytona, Ubuntu 24.04 PC (Q35 + ICH9, 2009) KVM host), both at 72 GiB in the separate container with every gate passed (Nov 15); the lower grade rounded down to 474,800. From Nov 10 to Nov 15 the Frontier was the best known recipe's reproducible level (the owner, Nov 10 2026 (about 3:40 PM PST): a golden task): solution v2, the recipe with its H100 micro-batch default at 64,000 tokens for the 72 GiB budget, replayed offline in the separate container on Daytona 8xH100 (Q35 KVM host) on Nov 10, graded 458,043 with every gate passed; rounded down to 458,000. From Nov 5 to Nov 10 the Frontier was the recipe's mean of 3 Daytona re-grades at a 76 GiB budget, 462,137, x (1 + 2 x 1.601%) = 476,933; grade values in CALIBRATION.md."
+  }
+ ],
+ "tier_labels": {
+  "Start": "Start",
+  "Pass": "Working",
+  "Strong": "Strong",
+  "Frontier": "Frontier",
+  "note": "human-facing names (user, Oct 28); the key Pass stays because verdict.py reads it by name; only Frontier is the grading bar (reward 1)"
+ },
+ "bar_definitions": {
+  "Start": "the start state: stock HF Qwen3.5 decoder, one row per micro-batch, FLA autotune fix applied (measured at validation by this grader)",
+  "Pass": "padding-free packing with sequence boundaries passed to FlashAttention and to the Gated DeltaNet conv and recurrence, token-budget micro-batches, cost-balanced ranks",
+  "Strong": "exact tree packing with the two-call affine-scan Gated DeltaNet recurrence, grouped tree attention, 98K-token budget (the research Frontier of Oct 27 and the level of the reference solution)",
+  "Frontier": "Frontier bar, finalized 2026-12-02: H100 590970 (Frontier level 598570 minus 1 SD 7600); H200 595922 (Frontier level 603022 minus 1 SD 7100). The rest of this text is older; where it says otherwise, this sentence holds. the shipped solution's replayed level (since Nov 10 2026; until then the best known recipe's mean + 2 grading SDs): since Nov 17 the solution is v4, Fable 5.2 + Claude Code's audited exact prefix-trie trainer from an offline push run; matching it reaches the Frontier on both GPU types (solution v3, Fable 5.2 + Claude Code's eval trainer and the solution from Nov 15 to Nov 17, solution v2, the earlier best known recipe, and the reference solution v1 reach Strong)"
+ },
+ "bar_values": {
+  "Pass": {
+   "median": 62912,
+   "aggregate": 60266,
+   "run": "research: percall_strip groups 0-21, 20 timed steps, research node (OpenStack Nova), Oct 27 07:45 PT"
+  },
+  "Strong": {
+   "median": 330507,
+   "aggregate": 347593,
+   "run": "research: percall_strip groups 0-21, 20 timed steps, research node (OpenStack Nova), Oct 27 07:45 PT; replicate on a second node 330973"
+  },
+  "Frontier": {
+   "median": 595922,
+   "rule": "Frontier bar, finalized 2026-12-02: H100 590970 (Frontier level 598570 minus 1 SD 7600); H200 595922 (Frontier level 603022 minus 1 SD 7100). The rest of this text is older; where it says otherwise, this sentence holds. Frontier = the shipped solution's replayed level, judged on the raw score (the owner, Nov 17 2026 (about 1:30 PM PST), card T38). H100: the lower of solution v4's two grades, 569,204 (the push run) and 563,352 (replay check), rounded down. H200: solution v4's one grade, 584,073 (Droplet replay check, Nov 17), rounded down. Nov 15-Nov 17: solution v3's replayed level (the owner, Nov 15 2026 (about 2 PM PST): '#4 Ok, yes ship Fable as solution v3'), the lower of its two H100 grades, 474,846 (the eval trial) and 475,472 (replay check), and its one H200 grade, 487,165 (Droplet replay check), each rounded down. Nov 10-Nov 15: the best known recipe's reproducible level (solution v2; the owner, Nov 10 2026 (about 3:40 PM PST): a golden task), 479,800 on H200 and 458,000 on H100. Until Nov 10: the recipe's mean + 2 grading SDs (user rule, Nov 3), 498,736 on H200 and 476,933 on H100",
+   "calculation": "H100: min(569,204, 563,352) = 563,352 -> 563,300; H200: 584,073 -> 584,000, on every H200 host (one set of bars per GPU type since Nov 13); Nov 15-Nov 17: H100 min(474,846, 475,472) = 474,846 -> 474,800, H200 487,165 -> 487,100; Nov 10-Nov 15: H200 (484,578 + 483,809 + 480,131 + 470,927) / 4 = 479,861 -> 479,800 (DigitalOcean Droplets 479,800 x 0.9436 = 452,739 -> 452,700 from Nov 10 to Nov 13), H100 458,043 -> 458,000; grade values in CALIBRATION.md",
+   "previous": {
+    "H200": 498736,
+    "H100": 476933,
+    "H200_droplet": 470605,
+    "rule": "the best known recipe's mean + 2 grading SDs (user rule, Nov 3 2026), in force Nov 3-Nov 10"
+   },
+   "previous_droplet_class": {
+    "Pass": 52085,
+    "Strong": 273629,
+    "Frontier": 452700,
+    "in_force": "Working and Strong Oct 31 - Nov 13 2026; this Frontier Nov 10 - Nov 13 (470,605 Nov 3 - Nov 10)"
+   },
+   "previous_solution_v2": {
+    "H200": 479800,
+    "H100": 458000,
+    "rule": "the best known recipe's reproducible level, shipped as solution v2 (the owner, Nov 10 2026 (about 3:40 PM PST): a golden task): H200 the mean of its 4 OpenStack Nova grades, 479,861, H100 its replay, 458,043, each rounded down; in force Nov 10-Nov 15 (bars v4 and v5; DigitalOcean Droplets 452,700 until Nov 13)"
+   },
+   "previous_solution_v3": {
+    "H200": 487100,
+    "H100": 474800,
+    "rule": "solution v3's replayed level (the owner, Nov 15 2026 (about 2 PM PST): '#4 Ok, yes ship Fable as solution v3'): H100 the lower of its two grades, 474,846, H200 its one grade, 487,165 (DigitalOcean Droplet), each rounded down; in force Nov 15-Nov 17 (bars v6)"
+   }
+  },
+  "Start": {
+   "median": 33746,
+   "run": "validation: the start state through this grader's driver (research/validation/calibrate.sh), 8xH200 with the 76 GiB cap, Oct 27 15:00 PT"
+  }
+ },
+ "source": "Frontier bar, finalized 2026-12-02: H100 590970 (Frontier level 598570 minus 1 SD 7600); H200 595922 (Frontier level 603022 minus 1 SD 7100). The rest of this text is older; where it says otherwise, this sentence holds. CALIBRATION.md; research runs of Oct 27; user decision 6 (Oct 31 16:10 PT): Strong 330,507 / Working 62,912 per machine class, 8% tolerance; user rule Nov 3 (11:21, corrected 11:32 PST): Frontier = best known recipe's mean + 2 grading SDs on the raw score; coordinator ruling Nov 4 10:15 PST: keep 498,736; task solved = Frontier; the owner, Nov 10 2026 (about 3:40 PM PST): the Frontier moves to the best known recipe's reproducible level (H200 479,800, H100 458,000, DigitalOcean 452,700) and the task is golden; the owner, Nov 13 2026 (about 10 PM PST): one set of bars per GPU type, the highest one (DigitalOcean Droplets take the H200 bars; their measurements stay documented in the class's source); the owner, Nov 15 2026 (about 2 PM PST): '#4 Ok, yes ship Fable as solution v3': Fable 5.2 + Claude Code's eval trainer becomes solution v3 and the Frontier moves to its replayed level (H100 474,800, H200 487,100); the owner, Nov 17 2026 (about 1:30 PM PST), card T38: Fable 5.2 + Claude Code's push-run trainer becomes solution v4 and the Frontier moves to its replayed level: H100 563,300, the lower of its two H100 grades rounded down, and H200 584,000, set from its H200 replay check's grade (584,073, Nov 17) rounded down, as the decision said",
+ "version": {
+  "id": "trainer-step-bars-v7-20261117-solution-v4",
+  "decided": "Frontier bar, finalized 2026-12-02: H100 590970 (Frontier level 598570 minus 1 SD 7600); H200 595922 (Frontier level 603022 minus 1 SD 7100). The rest of this text is older; where it says otherwise, this sentence holds. the owner, Nov 17 2026 (about 1:30 PM PST) (card T38: Fable 5.2 + Claude Code's push-run trainer ships as solution v4, and the Frontier moves to its replayed level: H100 563,300, the lower of its two H100 grades rounded down, and H200 584,000, set from its H200 replay check's grade (584,073, Nov 17, 2:42 PM PST) rounded down; Working and Strong unchanged); Nov 15 2026 (about 2 PM PST) ('#4 Ok, yes ship Fable as solution v3': Fable 5.2 + Claude Code's eval trainer ships as solution v3, and the Frontier moves to its replayed level: H100 474,800, the lower of its two H100 grades rounded down, and H200 487,100, its one H200 grade rounded down; Working and Strong unchanged); Nov 13 2026 (about 10 PM PST) (bars per GPU type only, the highest bar used: the Droplet class takes the H200 bars); Nov 10 2026 (about 3:40 PM PST) (Frontier at the best known recipe's reproducible level; golden); Oct 27 and Oct 31 (Strong, Working); H100 class set Nov 5",
+  "previous": "trainer-step-bars-v6-20261115-solution-v3"
+ },
+ "start_reference": {
+  "value": 33746,
+  "note": "Start is the floor tier, not a threshold"
+ }
+}

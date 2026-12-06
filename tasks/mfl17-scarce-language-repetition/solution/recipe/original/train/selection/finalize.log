@@ -1,0 +1,9 @@
+05:33:58 logs copied; trained tokens 19084083200 (stream 19084083201)
+05:34:38 interface checks passed: {'parameters': 1460339550, 'max_seq_len': 3072, 'logit_scale': 0.96, 'dtype': 'bfloat16', 'tokenizer_round_trip_and_pinned_ids_docs': 80, 'full_context_forward': 3072, 'max_unchanged_prefix_logit_difference': 0.0, 'max_repeat_logit_difference_after_other_input': 0.0, 'empty_and_single_token_shapes': True, 'fa3': True}
+05:34:38 score_text D_S: bpb 0.905207  docs 5996  lossless failures 0
+05:34:38 score_text D_E: bpb 0.767026  docs 5038  lossless failures 0
+05:34:38 legality table: D_S 0.905710 without it (effect -0.000503)
+05:34:38   D_S: scorer 0.905207 vs selection 0.905207 (difference -0.000000)
+05:34:38   D_E: scorer 0.767026 vs selection 0.767026 (difference -0.000000)
+05:34:40 format check: {"admissible": true, "problems": [], "checkpoint_bytes": 2920731956, "other_bytes": 890121113, "described_tokens": 19084083201, "trained_tokens": 19084083200, "stream_tokens_checked": true}
+05:34:40 finalize done in 42s

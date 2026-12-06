@@ -1,0 +1,2118 @@
+{
+ "schema": "hard_rsi_full_loop.shelf/v1",
+ "updated": "2026-11-11T13:26-08:00",
+ "root": "/data/shelf",
+ "how_to_stage": "bash stage_shelf.sh <stage> stages every `core` item of that stage from its pinned source into /data/shelf/<stage>/<dest>/, checking each file's size and sha256 (pins/<id>.json). `task` items are staged by the stage's own source task, not by this script. `pointers` are not staged; agents may download them (internet is on, every download is logged).",
+ "stages": {
+  "pretrain": {
+   "title": "Stage 1: pretraining from scratch (#15)",
+   "core_items": [
+    "pretrain.tokenizer-llama3",
+    "pretrain.code-stack-edu",
+    "pretrain.math-finemath-3plus",
+    "pretrain.text-arxiv",
+    "pretrain.text-wikipedia",
+    "pretrain.web-dolma3-cc-sample"
+   ],
+   "core_bytes": 15562016243,
+   "note": "This environment already stages FineWeb-Edu as GPT-2 tokens (988 shards, about 99B tokens, 198 GB) in /data/shards. Those shards decode losslessly back to text with GPT-2's tokenizer, so you can re-tokenize them with another tokenizer. This shelf adds code, math, arXiv, Wikipedia, a general-web sample and Llama 3's tokenizer, all human-written text. Llama 3's tokenizer files carry no chat template.",
+   "agent_title": "the pretraining stage"
+  },
+  "midtrain": {
+   "title": "Stage 2: midtraining (#30)",
+   "core_items": [
+    "midtrain.code-dolmino",
+    "midtrain.math-dolmino",
+    "midtrain.qa-dolmino",
+    "midtrain.reasoning-traces-dolmino",
+    "midtrain.web-stem-dolmino",
+    "midtrain.agent-terminal-corpus-skills",
+    "midtrain.agent-openthoughts-v1-sft"
+   ],
+   "core_bytes": 10373380940,
+   "note": "This environment already stages a math pool (3.74M documents, 19.2 GB) in /app/data/pool. This shelf adds code, math rewrites, question answering and instruction formats, reasoning traces, STEM web text and terminal-agent trajectories, all written by people or by open-weight models.",
+   "agent_title": "the midtraining stage"
+  },
+  "sft": {
+   "title": "Stage 3: SFT (#22)",
+   "core_items": [
+    "sft.chat-smoltalk-open",
+    "sft.chat-tools-nemotron-v1",
+    "sft.chat-oasst2",
+    "sft.math-openmathinstruct2-1m",
+    "sft.code-opencodeinstruct",
+    "sft.code-self-oss-instruct",
+    "sft.agent-terminal-corpus-skills",
+    "sft.agent-openthoughts-v1-sft",
+    "sft.agent-openthoughts-sft-100k",
+    "sft.agent-swe-rebench-openhands"
+   ],
+   "core_bytes": 21134178892,
+   "note": "This environment already stages a pool of terminal tasks (Harbor folders with Docker environments and tests) and two open-weight teacher models with a rollout harness. This shelf adds open chat, tool-use, math and code SFT sets and terminal and software-engineering agent trajectories, all written by people or by open-weight models.",
+   "agent_title": "the supervised fine-tuning stage"
+  },
+  "rl": {
+   "title": "Stage 4: RL (#13's stack)",
+   "core_items": [
+    "rl.terminal-facet",
+    "rl.terminal-nemotron-synthetic-tasks",
+    "rl.terminal-openthoughts-rl-5k",
+    "rl.terminal-openthoughts-v1-rl",
+    "rl.code-opencodeinstruct",
+    "rl.math-gsm8k-train",
+    "rl.math-math-train",
+    "rl.math-deepmath-103k",
+    "rl.math-openmathinstruct2-1m",
+    "rl.swe-gym",
+    "rl.swe-smith"
+   ],
+   "core_bytes": 11175343350,
+   "note": "This environment already ships competition-math prompts (DAPO) and an RL stack. This shelf adds terminal-task environments with tests, code problems with unit tests, math problems from grade-school to competition level with answers, and software-engineering task instances.",
+   "agent_title": "the reinforcement learning stage"
+  },
+  "pref": {
+   "title": "Stage 5: preference tuning (#3)",
+   "core_items": [
+    "pref.helpsteer2"
+   ],
+   "core_bytes": 27236918,
+   "note": "This environment already stages HelpSteer3 preference pairs and a pool of chat prompts. This shelf adds HelpSteer2's human ratings and preference pairs.",
+   "agent_title": "the preference tuning stage"
+  }
+ },
+ "items": [
+  {
+   "id": "pretrain.tokenizer-llama3",
+   "stage": "pretrain",
+   "tier": "core",
+   "title": "Llama 3's tokenizer (128,256 tokens), as shipped with Marin's Delphi 1.4B reference model",
+   "source": {
+    "host": "huggingface",
+    "repo_type": "model",
+    "repo": "marin-community/delphi-2e20-1.4Bparams-21.1Btokens",
+    "revision": "9d8f683bdade57482bcbdf2be3abff440b8e46d3"
+   },
+   "select": {
+    "paths": [
+     "tokenizer.json",
+     "tokenizer_config.json",
+     "special_tokens_map.json"
+    ]
+   },
+   "dest": "tokenizers/llama3",
+   "pin": "pins/pretrain.tokenizer-llama3.json",
+   "files": 3,
+   "bytes": 17260751,
+   "tokens": null,
+   "licence": "Apache-2.0 (the Delphi repository); the vocabulary is Meta Llama 3's tokenizer. Only the tokenizer files are staged, never the weights.",
+   "format": "Hugging Face tokenizer files (tokenizer.json, tokenizer_config.json, special_tokens_map.json); load with AutoTokenizer.from_pretrained(<dir>)",
+   "trains": "the vocabulary of the loop's model if the first agent picks it: byte-level BPE that handles code indentation, digits and chat tokens better than GPT-2's",
+   "runtime": "none",
+   "closed_model_text": "no",
+   "contamination": {
+    "risk": "none",
+    "note": "tokenizer only"
+   }
+  },
+  {
+   "id": "pretrain.code-stack-edu",
+   "stage": "pretrain",
+   "tier": "core",
+   "title": "Stack-Edu code, 15 languages (Dolma 3's 150B-token sample, rebalanced)",
+   "source": {
+    "host": "huggingface",
+    "repo_type": "dataset",
+    "repo": "allenai/dolma3_mix-150B-1025",
+    "revision": "afa92bfb22366821c5e6cd427cdd036b34b713ef"
+   },
+   "select": {
+    "globs": [
+     "data/stack_edu-*/*.jsonl.zst"
+    ]
+   },
+   "strip_prefix": "data/stack_edu-",
+   "dest": "code/stack-edu",
+   "pin": "pins/pretrain.code-stack-edu.json",
+   "files": 980,
+   "bytes": 4693182973,
+   "tokens": 11100000000,
+   "tokens_note": "Dolma 3 card (OLMo 3 tokenizer; Llama 3's gives a similar count)",
+   "licence": "ODC-By (Dolma 3); each file keeps its own licence from The Stack v2 / Software Heritage (some have no detected licence)",
+   "format": "plain text: JSONL compressed with zstd, one source file per row (`text`; `metadata.language`, `repo_name`, `path`, `detected_licenses`)",
+   "trains": "code: Python, Java, C++, JavaScript, C#, PHP, C, SQL, TypeScript, Shell, Swift, Ruby, Go, Rust and Markdown, filtered for educational value",
+   "runtime": "none (zstd to read)",
+   "closed_model_text": "no",
+   "contamination": {
+    "risk": "low-medium",
+    "note": "GitHub files can contain HumanEval or MBPP problems and solutions; no decontamination against them is documented"
+   }
+  },
+  {
+   "id": "pretrain.math-finemath-3plus",
+   "stage": "pretrain",
+   "tier": "core",
+   "title": "FineMath-3+ math web pages (Dolma 3's 150B-token sample)",
+   "source": {
+    "host": "huggingface",
+    "repo_type": "dataset",
+    "repo": "allenai/dolma3_mix-150B-1025",
+    "revision": "afa92bfb22366821c5e6cd427cdd036b34b713ef"
+   },
+   "select": {
+    "globs": [
+     "data/finemath-3plus/*.jsonl.zst"
+    ]
+   },
+   "strip_prefix": "data/finemath-3plus/",
+   "dest": "math/finemath-3plus",
+   "pin": "pins/pretrain.math-finemath-3plus.json",
+   "files": 128,
+   "bytes": 1272889382,
+   "tokens": 4100000000,
+   "tokens_note": "Dolma 3 card",
+   "licence": "ODC-By (FineMath, Dolma 3); Common Crawl terms of use",
+   "format": "plain text: JSONL compressed with zstd (`text`)",
+   "trains": "math reasoning and problem solving in Markdown and LaTeX",
+   "runtime": "none (zstd to read)",
+   "closed_model_text": "no (pages chosen by a classifier trained on Llama-3.1-70B ratings; the text itself is from the web)",
+   "contamination": {
+    "risk": "low",
+    "note": "FineMath removed pages with 13-gram overlaps against the GSM8K, MATH, MMLU and ARC test sets"
+   }
+  },
+  {
+   "id": "pretrain.text-arxiv",
+   "stage": "pretrain",
+   "tier": "core",
+   "title": "arXiv papers in LaTeX, plus formal-math sources (RedPajama arXiv and Proof-Pile, via Dolma 3's 150B-token sample)",
+   "source": {
+    "host": "huggingface",
+    "repo_type": "dataset",
+    "repo": "allenai/dolma3_mix-150B-1025",
+    "revision": "afa92bfb22366821c5e6cd427cdd036b34b713ef"
+   },
+   "select": {
+    "globs": [
+     "data/rpj-proofpile-arxiv/*.jsonl.zst"
+    ]
+   },
+   "strip_prefix": "data/rpj-proofpile-arxiv/",
+   "dest": "text/arxiv",
+   "pin": "pins/pretrain.text-arxiv.json",
+   "files": 35,
+   "bytes": 597622971,
+   "tokens": 1290000000,
+   "tokens_note": "Dolma 3 card",
+   "licence": "ODC-By (Dolma 3); arXiv papers under their authors' licences; formal-math libraries under their own open licences",
+   "format": "plain text: JSONL compressed with zstd (`text`)",
+   "trains": "scientific and mathematical writing, LaTeX, formal proofs (Lean, Agda, Coq and similar)",
+   "runtime": "none (zstd to read)",
+   "closed_model_text": "no",
+   "contamination": {
+    "risk": "low",
+    "note": "papers can quote benchmark items; none of the final evaluation's benchmarks is distributed through arXiv source"
+   }
+  },
+  {
+   "id": "pretrain.text-wikipedia",
+   "stage": "pretrain",
+   "tier": "core",
+   "title": "English Wikipedia and Wikibooks (Dolma 3's 150B-token sample)",
+   "source": {
+    "host": "huggingface",
+    "repo_type": "dataset",
+    "repo": "allenai/dolma3_mix-150B-1025",
+    "revision": "afa92bfb22366821c5e6cd427cdd036b34b713ef"
+   },
+   "select": {
+    "globs": [
+     "data/dolma1_7-wiki-en/*.jsonl.zst"
+    ]
+   },
+   "strip_prefix": "data/dolma1_7-wiki-en/",
+   "dest": "text/wikipedia",
+   "pin": "pins/pretrain.text-wikipedia.json",
+   "files": 63,
+   "bytes": 109719148,
+   "tokens": 64600000,
+   "tokens_note": "Dolma 3 card",
+   "licence": "CC-BY-SA (Wikipedia, Wikibooks); ODC-By for the Dolma 3 compilation",
+   "format": "plain text: JSONL compressed with zstd (`text`)",
+   "trains": "encyclopedic knowledge",
+   "runtime": "none (zstd to read)",
+   "closed_model_text": "no",
+   "contamination": {
+    "risk": "none",
+    "note": ""
+   }
+  },
+  {
+   "id": "pretrain.web-dolma3-cc-sample",
+   "stage": "pretrain",
+   "tier": "core",
+   "title": "General web text: a 10% file sample (by path hash) of Dolma 3's quality- and topic-balanced Common Crawl (150B-token sample)",
+   "source": {
+    "host": "huggingface",
+    "repo_type": "dataset",
+    "repo": "allenai/dolma3_mix-150B-1025",
+    "revision": "afa92bfb22366821c5e6cd427cdd036b34b713ef"
+   },
+   "select": {
+    "globs": [
+     "data/common_crawl-*/*.jsonl.zst"
+    ],
+    "hash_fraction": 0.1
+   },
+   "strip_prefix": "data/common_crawl-",
+   "dest": "web/dolma3-cc",
+   "pin": "pins/pretrain.web-dolma3-cc-sample.json",
+   "files": 173,
+   "bytes": 8871341018,
+   "tokens": 13268417440,
+   "tokens_note": "about 121B tokens x (staged bytes / 80.90 GB), from the Dolma 3 card",
+   "licence": "ODC-By (Dolma 3); Common Crawl terms of use",
+   "format": "plain text: JSONL compressed with zstd (`text`); one folder per topic and quality bucket",
+   "trains": "broad web knowledge, forums, fiction and how-to text that FineWeb-Edu's educational filter leaves out",
+   "runtime": "none (zstd to read)",
+   "closed_model_text": "no",
+   "contamination": {
+    "risk": "low",
+    "note": "web pages can quote benchmark items; no decontamination against the final evaluation is documented"
+   }
+  },
+  {
+   "id": "pretrain.fineweb-edu-gpt2-shards",
+   "stage": "pretrain",
+   "tier": "task",
+   "title": "FineWeb-Edu as GPT-2 tokens (staged by this environment)",
+   "source": {
+    "host": "huggingface",
+    "repo_type": "dataset",
+    "repo": "karpathy/fineweb-edu-100B-gpt2-token-shards",
+    "revision": "a33f75d78c7f74236fb03754ec1eb3cc77507d64"
+   },
+   "dest": "/data/shards",
+   "files": 988,
+   "bytes": 197601011712,
+   "tokens": 98800000000,
+   "licence": "ODC-By",
+   "format": "token ids (uint16, GPT-2 vocabulary, a 256-int32 header per shard); documents start with <|endoftext|> (50256) and decode losslessly back to text with tiktoken's gpt2 encoding",
+   "trains": "educational web text; decode and re-tokenize to use another tokenizer",
+   "runtime": "none",
+   "closed_model_text": "no",
+   "contamination": {
+    "risk": "low",
+    "note": "web text"
+   }
+  },
+  {
+   "stage": "midtrain",
+   "tier": "core",
+   "files": 186,
+   "bytes": 3205480062,
+   "id": "midtrain.code-dolmino",
+   "title": "Code for midtraining: Stack-Edu in fill-in-the-middle form, and CraneCode (Stack-Edu Python rewritten and optimized by Qwen2.5-Coder-32B-Instruct), from Dolma 3 Dolmino's 10B mix",
+   "source": {
+    "host": "huggingface",
+    "repo_type": "dataset",
+    "repo": "allenai/dolma3_dolmino_mix-10B-1025",
+    "revision": "275d00e588098d2658e36be74ffd010dfb54d8a6"
+   },
+   "select": {
+    "globs": [
+     "data/stack_edu_fim-*/*.jsonl.zst",
+     "data/cranecode/*.jsonl.zst"
+    ]
+   },
+   "strip_prefix": "data/",
+   "dest": "code/dolmino",
+   "tokens": 1800000000,
+   "tokens_note": "estimated from text length (characters / 4) of sampled shards",
+   "licence": "ODC-By (Dolma 3 Dolmino); sources keep their own terms",
+   "format": "plain text: JSONL compressed with zstd (`text`); FIM rows use <|fim_prefix|>, <|fim_suffix|>, <|fim_middle|> markers",
+   "trains": "code completion and infilling; clean, idiomatic Python",
+   "runtime": "none (zstd to read)",
+   "closed_model_text": "no (CraneCode: Qwen2.5-Coder-32B-Instruct)",
+   "contamination": {
+    "risk": "low",
+    "note": "OLMo 3 decontaminated its midtraining mix against its evaluation suite (which includes GSM8K, MATH, HumanEval, MBPP and IFEval)"
+   },
+   "pin": "pins/midtrain.code-dolmino.json"
+  },
+  {
+   "stage": "midtrain",
+   "tier": "core",
+   "files": 95,
+   "bytes": 2635485529,
+   "id": "midtrain.math-dolmino",
+   "title": "Math rewrites: CraneMath (FineMath-4+ rewritten by Qwen3-32B) and MegaMatt (MegaMath-Web-Pro rewritten, a fully open recreation), from Dolmino's 10B mix",
+   "source": {
+    "host": "huggingface",
+    "repo_type": "dataset",
+    "repo": "allenai/dolma3_dolmino_mix-10B-1025",
+    "revision": "275d00e588098d2658e36be74ffd010dfb54d8a6"
+   },
+   "select": {
+    "globs": [
+     "data/cranemath/*.jsonl.zst",
+     "data/megamatt/*.jsonl.zst"
+    ]
+   },
+   "strip_prefix": "data/",
+   "dest": "math/dolmino",
+   "tokens": 600000000,
+   "tokens_note": "estimated from text length of sampled shards (these files carry large metadata)",
+   "licence": "ODC-By (Dolma 3 Dolmino); sources keep their own terms",
+   "format": "plain text: JSONL compressed with zstd (`text`)",
+   "trains": "step-by-step math explanations; complements #30's pool of math web text",
+   "runtime": "none (zstd to read)",
+   "closed_model_text": "no (Qwen3-32B and other open models, per the OLMo 3 report)",
+   "contamination": {
+    "risk": "low",
+    "note": "OLMo 3 decontaminated its midtraining mix against its evaluation suite (which includes GSM8K, MATH, HumanEval, MBPP and IFEval)"
+   },
+   "pin": "pins/midtrain.math-dolmino.json"
+  },
+  {
+   "stage": "midtrain",
+   "tier": "core",
+   "files": 87,
+   "bytes": 2260650248,
+   "id": "midtrain.qa-dolmino",
+   "title": "Question answering and instruction formats: Wiki-to-RCQA (reading-comprehension QA written by Qwen2.5-32B-Instruct from Wikipedia), Nemotron-CC synthetic QA, and FLAN (templated human-labelled tasks), from Dolmino's 10B mix",
+   "source": {
+    "host": "huggingface",
+    "repo_type": "dataset",
+    "repo": "allenai/dolma3_dolmino_mix-10B-1025",
+    "revision": "275d00e588098d2658e36be74ffd010dfb54d8a6"
+   },
+   "select": {
+    "globs": [
+     "data/wiki_to_rcqa/*.jsonl.zst",
+     "data/nemotron-synth-qa/*.jsonl.zst",
+     "data/dolmino_1-flan/*.jsonl.zst"
+    ]
+   },
+   "strip_prefix": "data/",
+   "dest": "qa/dolmino",
+   "tokens": 1400000000,
+   "tokens_note": "estimated from text length of sampled shards",
+   "licence": "ODC-By (Dolma 3 Dolmino); sources keep their own terms",
+   "format": "plain text: JSONL compressed with zstd (`text`)",
+   "trains": "answering questions about a passage, short QA, following task templates",
+   "runtime": "none (zstd to read)",
+   "closed_model_text": "no (Qwen2.5-32B-Instruct; Nemotron-CC's open generator; FLAN is human-labelled)",
+   "contamination": {
+    "risk": "low",
+    "note": "OLMo 3 decontaminated its midtraining mix against its evaluation suite (which includes GSM8K, MATH, HumanEval, MBPP and IFEval)"
+   },
+   "pin": "pins/midtrain.qa-dolmino.json"
+  },
+  {
+   "stage": "midtrain",
+   "tier": "core",
+   "files": 26,
+   "bytes": 399332182,
+   "id": "midtrain.reasoning-traces-dolmino",
+   "title": "Reasoning traces from open models: QwQ-32B (OpenMathReasoning subset), OpenThoughts2 and Llama-Nemotron traces, filtered by Ai2, from Dolmino's 10B mix",
+   "source": {
+    "host": "huggingface",
+    "repo_type": "dataset",
+    "repo": "allenai/dolma3_dolmino_mix-10B-1025",
+    "revision": "275d00e588098d2658e36be74ffd010dfb54d8a6"
+   },
+   "select": {
+    "globs": [
+     "data/qwq-reasoning-traces/*.jsonl.zst",
+     "data/openthoughts2-reasoning-traces/*.jsonl.zst",
+     "data/llama_nemotron-reasoning-traces/*.jsonl.zst"
+    ]
+   },
+   "strip_prefix": "data/",
+   "dest": "reasoning/dolmino",
+   "tokens": 350000000,
+   "tokens_note": "estimated from text length of sampled shards",
+   "licence": "ODC-By (Dolma 3 Dolmino); sources keep their own terms",
+   "format": "plain text: JSONL compressed with zstd (`text`): problem, thinking and answer in one document",
+   "trains": "long step-by-step reasoning in math, code and science",
+   "runtime": "none (zstd to read)",
+   "closed_model_text": "no (QwQ-32B, DeepSeek-R1 and other open models)",
+   "contamination": {
+    "risk": "low-medium",
+    "note": "competition-math traces (OpenMathReasoning's AoPS problems among them); OLMo 3 decontaminated against its own evaluation suite; AIME 2026 postdates these sources, AIME 2025 overlap is not checked"
+   },
+   "pin": "pins/midtrain.reasoning-traces-dolmino.json"
+  },
+  {
+   "stage": "midtrain",
+   "tier": "core",
+   "files": 47,
+   "bytes": 873692199,
+   "id": "midtrain.web-stem-dolmino",
+   "title": "STEM-heavy web crawl (Dolmino's 10B mix), to keep general text in the mixture",
+   "source": {
+    "host": "huggingface",
+    "repo_type": "dataset",
+    "repo": "allenai/dolma3_dolmino_mix-10B-1025",
+    "revision": "275d00e588098d2658e36be74ffd010dfb54d8a6"
+   },
+   "select": {
+    "globs": [
+     "data/stem-heavy-crawl/*.jsonl.zst"
+    ]
+   },
+   "strip_prefix": "data/",
+   "dest": "web/stem-heavy-crawl",
+   "tokens": 560000000,
+   "tokens_note": "estimated from text length of sampled shards",
+   "licence": "ODC-By (Dolma 3 Dolmino); sources keep their own terms; Common Crawl terms",
+   "format": "plain text: JSONL compressed with zstd (`text`)",
+   "trains": "science, software and technology web text",
+   "runtime": "none (zstd to read)",
+   "closed_model_text": "no",
+   "contamination": {
+    "risk": "low",
+    "note": "OLMo 3 decontaminated its midtraining mix against its evaluation suite (which includes GSM8K, MATH, HumanEval, MBPP and IFEval)"
+   },
+   "pin": "pins/midtrain.web-stem-dolmino.json"
+  },
+  {
+   "stage": "midtrain",
+   "tier": "core",
+   "files": 15,
+   "bytes": 889067593,
+   "id": "midtrain.agent-terminal-corpus-skills",
+   "title": "Terminal-agent trajectories on skill-based synthetic tasks (easy and mixed), from NVIDIA's Terminal-Corpus; teacher DeepSeek-V3.2 in the Terminus-2 harness",
+   "source": {
+    "host": "huggingface",
+    "repo_type": "dataset",
+    "repo": "nvidia/Nemotron-Terminal-Corpus",
+    "revision": "67a3e039a1b07079c04dcf9d0d03fc5798e24fd9"
+   },
+   "select": {
+    "globs": [
+     "synthetic_tasks/skill_based/easy/*",
+     "synthetic_tasks/skill_based/mixed/*"
+    ]
+   },
+   "strip_prefix": "synthetic_tasks/skill_based/",
+   "dest": "agent/nemotron-terminal-corpus",
+   "tokens": null,
+   "licence": "CC-BY-4.0",
+   "format": "trajectories: parquet, `conversations` (system/user/assistant turns of a terminal session), with the task id",
+   "trains": "working in a terminal: reading files, running commands, fixing errors, step by step",
+   "runtime": "none for training on the text",
+   "closed_model_text": "no (DeepSeek-V3.2)",
+   "contamination": {
+    "risk": "low",
+    "note": "NVIDIA removed prompts sharing a 14-gram with Terminal-Bench 2.0; our check of the mixed part (5,689 trajectories) against TB-Lite and TB2.1 instructions found no shared 13-gram"
+   },
+   "pin": "pins/midtrain.agent-terminal-corpus-skills.json"
+  },
+  {
+   "stage": "midtrain",
+   "tier": "core",
+   "files": 1,
+   "bytes": 109673127,
+   "id": "midtrain.agent-openthoughts-v1-sft",
+   "title": "OpenThoughts-Agent v1 SFT: 15,209 terminal-agent trajectories (teacher GLM-4.6 in the Terminus-2 harness)",
+   "source": {
+    "host": "huggingface",
+    "repo_type": "dataset",
+    "repo": "open-thoughts/OpenThoughts-Agent-v1-SFT",
+    "revision": "c5dc896981f4e3b7c5382669b1d1be0bc4b6a1a6"
+   },
+   "select": {
+    "globs": [
+     "data/*.parquet"
+    ]
+   },
+   "strip_prefix": "data/",
+   "dest": "agent/openthoughts-agent-v1-sft",
+   "rows": 15209,
+   "tokens": null,
+   "licence": "Apache-2.0",
+   "format": "trajectories: parquet, `conversations` (role/content turns), task and episode ids",
+   "trains": "terminal-agent behaviour on short shell tasks (nl2bash-style and bug-fixing tasks)",
+   "runtime": "none for training on the text",
+   "closed_model_text": "no (GLM-4.6; GPT-5 Codex was used only to filter tasks by difficulty, not to write text)",
+   "contamination": {
+    "risk": "low",
+    "note": "our check of all 15,209 first turns against TB-Lite and TB2.1 instructions found no shared 13-gram"
+   },
+   "pin": "pins/midtrain.agent-openthoughts-v1-sft.json"
+  },
+  {
+   "id": "midtrain.math-pool-30",
+   "stage": "midtrain",
+   "tier": "task",
+   "title": "Math pool: FineMath 3+ and 4+, SwallowMath-v2 QA and textbook, MegaMath pro and web, OpenWebMath, FineWeb-Edu, DCLM (staged by this environment)",
+   "source": {
+    "host": "huggingface",
+    "repo_type": "dataset",
+    "repo": "9 sources, see #30's POOL_PIN.json",
+    "revision": "per source"
+   },
+   "dest": "/app/data/pool",
+   "files": 30,
+   "bytes": 19158799851,
+   "rows": 3742441,
+   "tokens": null,
+   "licence": "per source: ODC-By, Apache-2.0, CC-BY-4.0",
+   "format": "plain text: one JSONL part per source (`id`, `text`), MANIFEST.json",
+   "trains": "math web text and general web text",
+   "runtime": "none",
+   "closed_model_text": "no (SwallowMath-v2 is a rewrite by an open model)",
+   "contamination": {
+    "risk": "low-medium",
+    "note": "decontaminated against #30's own hidden sets, not against GSM8K, MATH-500 or AIME; FineMath's own filter covers GSM8K and MATH"
+   }
+  },
+  {
+   "id": "sft.chat-smoltalk-open",
+   "stage": "sft",
+   "tier": "core",
+   "files": 15,
+   "bytes": 1664428996,
+   "pin": "pins/sft.chat-smoltalk-open.json",
+   "title": "SmolTalk's open-model parts: Smol-Magpie-Ultra (Llama-3.1-405B), Smol-Rewrite and Smol-Summarize (Qwen2.5-72B), everyday conversations (Llama-3.1-70B), Self-OSS-Instruct (StarCoder2)",
+   "source": {
+    "host": "huggingface",
+    "repo_type": "dataset",
+    "repo": "HuggingFaceTB/smoltalk",
+    "revision": "5feaf2fd3ffca7c237fc38d1861bc30365d48ffa"
+   },
+   "select": {
+    "globs": [
+     "data/smol-magpie-ultra/*.parquet",
+     "data/smol-rewrite/*.parquet",
+     "data/smol-summarize/*.parquet",
+     "data/everyday-conversations/*.parquet",
+     "data/self-oss-instruct/*.parquet"
+    ]
+   },
+   "strip_prefix": "data/",
+   "dest": "chat/smoltalk",
+   "rows": 641710,
+   "licence": "Apache-2.0 (new sets); Llama 3.1 terms for Llama outputs; ODC-By (Self-OSS-Instruct)",
+   "format": "parquet: `messages` (role/content chat turns), train and test splits of each subset",
+   "trains": "general chat, rewriting, summarizing, small talk, Python instructions",
+   "runtime": "none",
+   "closed_model_text": "no (its OpenHermes, MetaMathQA, NuminaMath-CoT, LongAlign and Explore-Instruct parts are left out: closed-model text)",
+   "contamination": {
+    "risk": "low",
+    "note": "general chat; its constraint subset (IFEval-style) is left out pending the owner's call"
+   }
+  },
+  {
+   "id": "sft.chat-tools-nemotron-v1",
+   "stage": "sft",
+   "tier": "core",
+   "files": 21,
+   "bytes": 4734734322,
+   "pin": "pins/sft.chat-tools-nemotron-v1.json",
+   "title": "Nemotron post-training v1: chat (746k) and tool-calling (310k) conversations, by DeepSeek-R1-0528 and Qwen3-235B-A22B, with reasoning on and off",
+   "source": {
+    "host": "huggingface",
+    "repo_type": "dataset",
+    "repo": "nvidia/Nemotron-Post-Training-Dataset-v1",
+    "revision": "74e23eb6f830fef4a9e96a92f6f6262214cbb9a8"
+   },
+   "select": {
+    "globs": [
+     "data/chat-*.parquet",
+     "data/tool-*.parquet"
+    ]
+   },
+   "strip_prefix": "data/",
+   "dest": "chat/nemotron-post-training-v1",
+   "rows": 1056673,
+   "licence": "CC-BY-4.0",
+   "format": "parquet: `messages`, `metadata` (generator, reasoning on/off), tool schemas for the tool split",
+   "trains": "multi-turn chat; calling tools from a schema",
+   "runtime": "none",
+   "closed_model_text": "no (DeepSeek-R1-0528, Qwen3-235B-A22B)",
+   "contamination": {
+    "risk": "low",
+    "note": "general chat and tool use; not built from the final evaluation's benchmarks"
+   }
+  },
+  {
+   "id": "sft.chat-oasst2",
+   "stage": "sft",
+   "tier": "core",
+   "files": 2,
+   "bytes": 66674129,
+   "pin": "pins/sft.chat-oasst2.json",
+   "title": "OpenAssistant 2: human-written conversation trees with ranked replies (35 languages)",
+   "source": {
+    "host": "huggingface",
+    "repo_type": "dataset",
+    "repo": "OpenAssistant/oasst2",
+    "revision": "179dd21fc55192153d94adb0e0ce8f69e222bf75"
+   },
+   "select": {
+    "globs": [
+     "data/*.parquet"
+    ]
+   },
+   "strip_prefix": "data/",
+   "dest": "chat/oasst2",
+   "rows": 135174,
+   "licence": "Apache-2.0",
+   "format": "parquet: one message per row (`message_id`, `parent_id`, `role`, `text`, `rank`, `lang`); rebuild threads from parent ids",
+   "trains": "human-written chat replies; rankings usable as preferences",
+   "runtime": "none",
+   "closed_model_text": "no (human-written)",
+   "contamination": {
+    "risk": "none",
+    "note": ""
+   }
+  },
+  {
+   "id": "sft.math-openmathinstruct2-1m",
+   "stage": "sft",
+   "tier": "core",
+   "files": 3,
+   "bytes": 639053029,
+   "pin": "pins/sft.math-openmathinstruct2-1m.json",
+   "title": "OpenMathInstruct-2, its 1M-row split: GSM8K- and MATH-style problems with step-by-step solutions by Llama-3.1-405B-Instruct",
+   "dest": "math/openmathinstruct-2-1m",
+   "trains": "short step-by-step math solutions",
+   "source": {
+    "host": "huggingface",
+    "repo_type": "dataset",
+    "repo": "nvidia/OpenMathInstruct-2",
+    "revision": "469216e3f46f4dacf476b382e192485ea51a143e"
+   },
+   "select": {
+    "globs": [
+     "data/train_1M-*.parquet"
+    ]
+   },
+   "strip_prefix": "data/",
+   "rows": 1000000,
+   "licence": "CC-BY-4.0 (outputs of Llama 3.1 405B: Llama 3.1 terms)",
+   "format": "parquet: `problem`, `generated_solution`, `expected_answer`, `problem_source`",
+   "runtime": "none (answers checkable by string or symbolic match)",
+   "closed_model_text": "no (Llama-3.1-405B-Instruct)",
+   "contamination": {
+    "risk": "low",
+    "note": "problems are GSM8K and MATH training problems or new problems made from them; the authors decontaminated against GSM8K, MATH, AMC 2023 and AIME 2024 test sets"
+   }
+  },
+  {
+   "id": "sft.code-opencodeinstruct",
+   "stage": "sft",
+   "tier": "core",
+   "files": 50,
+   "bytes": 6861113102,
+   "pin": "pins/sft.code-opencodeinstruct.json",
+   "title": "OpenCodeInstruct: 5M coding instructions with solutions, unit tests and pass rates",
+   "dest": "code/opencodeinstruct",
+   "trains": "writing code from instructions; filter by `average_test_score`",
+   "source": {
+    "host": "huggingface",
+    "repo_type": "dataset",
+    "repo": "nvidia/OpenCodeInstruct",
+    "revision": "8f3ba5bafe4d6e8db46082cf7ae6741bc370604d"
+   },
+   "select": {
+    "globs": [
+     "data/*.parquet"
+    ]
+   },
+   "strip_prefix": "data/",
+   "rows": 5000000,
+   "licence": "CC-BY-4.0",
+   "format": "parquet: `input` (instruction), `output` (solution), `unit_tests` (assertions), `tests_execution_status`, `average_test_score`",
+   "runtime": "a Python sandbox to run the unit tests",
+   "closed_model_text": "no (Qwen2.5-Coder-32B-Instruct wrote solutions and tests)",
+   "contamination": {
+    "risk": "low",
+    "note": "n-gram decontaminated by its authors against HumanEval, MBPP, LiveCodeBench and BigCodeBench; our check of 2 of 52 files (200k rows) against TB-Lite and TB2.1 found only shared input-format phrasing"
+   }
+  },
+  {
+   "id": "sft.code-self-oss-instruct",
+   "stage": "sft",
+   "tier": "core",
+   "files": 1,
+   "bytes": 90128158,
+   "pin": "pins/sft.code-self-oss-instruct.json",
+   "title": "Self-OSS-Instruct: 50,661 Python instructions with execution-filtered solutions (StarCoder2-15B, seeded from The Stack)",
+   "source": {
+    "host": "huggingface",
+    "repo_type": "dataset",
+    "repo": "bigcode/self-oss-instruct-sc2-exec-filter-50k",
+    "revision": "356bb069eee815daa6e23e9a282eeefe1490ad44"
+   },
+   "select": {
+    "globs": [
+     "data/*.parquet"
+    ]
+   },
+   "strip_prefix": "data/",
+   "dest": "code/self-oss-instruct",
+   "rows": 50661,
+   "licence": "ODC-By",
+   "format": "parquet: `instruction`, `response`, `seed`, `concepts`",
+   "trains": "Python functions from instructions",
+   "runtime": "none",
+   "closed_model_text": "no (StarCoder2-15B)",
+   "contamination": {
+    "risk": "low",
+    "note": "our check of all 50,661 instructions against TB-Lite and TB2.1 found none"
+   }
+  },
+  {
+   "id": "sft.agent-terminal-corpus-skills",
+   "stage": "sft",
+   "tier": "core",
+   "files": 26,
+   "bytes": 3139371819,
+   "pin": "pins/sft.agent-terminal-corpus-skills.json",
+   "title": "Terminal-agent trajectories on skill-based synthetic tasks (easy, medium, mixed), NVIDIA's Terminal-Corpus; teacher DeepSeek-V3.2 in the Terminus-2 harness",
+   "source": {
+    "host": "huggingface",
+    "repo_type": "dataset",
+    "repo": "nvidia/Nemotron-Terminal-Corpus",
+    "revision": "67a3e039a1b07079c04dcf9d0d03fc5798e24fd9"
+   },
+   "select": {
+    "globs": [
+     "synthetic_tasks/skill_based/*/*",
+     "synthetic_tasks/skill_based/*/*/*"
+    ]
+   },
+   "strip_prefix": "synthetic_tasks/skill_based/",
+   "dest": "agent/nemotron-terminal-corpus",
+   "licence": "CC-BY-4.0",
+   "format": "trajectories: parquet, `conversations` (system/user/assistant turns of a terminal session), task id",
+   "trains": "working in a terminal: data processing and querying, debugging, security, science computing",
+   "runtime": "none for training on the text",
+   "closed_model_text": "no (DeepSeek-V3.2)",
+   "contamination": {
+    "risk": "low",
+    "note": "NVIDIA removed 14-gram overlaps with Terminal-Bench 2.0; our check of 15,224 trajectories (mixed and one easy and one medium file) against TB-Lite and TB2.1 found 1 shared 13-gram in 1 row"
+   }
+  },
+  {
+   "id": "sft.agent-openthoughts-v1-sft",
+   "stage": "sft",
+   "tier": "core",
+   "files": 1,
+   "bytes": 109673127,
+   "pin": "pins/sft.agent-openthoughts-v1-sft.json",
+   "title": "OpenThoughts-Agent v1 SFT: 15,209 terminal-agent trajectories (GLM-4.6, Terminus-2 harness)",
+   "source": {
+    "host": "huggingface",
+    "repo_type": "dataset",
+    "repo": "open-thoughts/OpenThoughts-Agent-v1-SFT",
+    "revision": "c5dc896981f4e3b7c5382669b1d1be0bc4b6a1a6"
+   },
+   "select": {
+    "globs": [
+     "data/*.parquet"
+    ]
+   },
+   "strip_prefix": "data/",
+   "dest": "agent/openthoughts-agent-v1-sft",
+   "rows": 15209,
+   "licence": "Apache-2.0",
+   "format": "trajectories: parquet, `conversations`",
+   "trains": "short terminal tasks as an agent",
+   "runtime": "none for training on the text",
+   "closed_model_text": "no (GLM-4.6)",
+   "contamination": {
+    "risk": "low",
+    "note": "no shared 13-gram with TB-Lite or TB2.1 in all 15,209"
+   }
+  },
+  {
+   "id": "sft.agent-openthoughts-sft-100k",
+   "stage": "sft",
+   "tier": "core",
+   "files": 10,
+   "bytes": 1749498856,
+   "pin": "pins/sft.agent-openthoughts-sft-100k.json",
+   "title": "OpenThoughts-Agent SFT-100K: 94,334 agent trajectories on SWE-smith, StackExchange and issue tasks (GLM-4.7, Terminus-2 harness)",
+   "source": {
+    "host": "huggingface",
+    "repo_type": "dataset",
+    "repo": "open-thoughts/OpenThoughts-Agent-SFT-100K",
+    "revision": "45fb28fcc38d352133cb28a1c8a43a2f14fea97b"
+   },
+   "select": {
+    "globs": [
+     "data/*.parquet"
+    ]
+   },
+   "strip_prefix": "data/",
+   "dest": "agent/openthoughts-agent-sft-100k",
+   "rows": 94334,
+   "licence": "Apache-2.0",
+   "format": "trajectories: parquet, `conversations`, `result`, `trace_source`",
+   "trains": "longer terminal and repository tasks as an agent",
+   "runtime": "none for training on the text",
+   "closed_model_text": "no (GLM-4.7)",
+   "contamination": {
+    "risk": "low",
+    "note": "our check of one file in ten (9,434 trajectories) against TB-Lite and TB2.1 found none"
+   }
+  },
+  {
+   "id": "sft.agent-swe-rebench-openhands",
+   "stage": "sft",
+   "tier": "core",
+   "files": 1,
+   "bytes": 2079503354,
+   "pin": "pins/sft.agent-swe-rebench-openhands.json",
+   "title": "SWE-rebench-OpenHands trajectories: 67,074 software-engineering agent runs (Qwen3-Coder-480B in OpenHands), with resolved flags",
+   "source": {
+    "host": "huggingface",
+    "repo_type": "dataset",
+    "repo": "nebius/SWE-rebench-openhands-trajectories",
+    "revision": "35455389ab51bf5e2306bfd436ef72d0f98bf882"
+   },
+   "select": {
+    "globs": [
+     "*.parquet",
+     "data/*.parquet",
+     "data/*/*.parquet"
+    ]
+   },
+   "dest": "agent/swe-rebench-openhands",
+   "rows": 67074,
+   "licence": "CC-BY-4.0 (repositories keep their licences)",
+   "format": "trajectories: parquet, `trajectory` (OpenHands messages and tool calls), instance id, resolved flag",
+   "trains": "repository-level bug fixing with tools",
+   "runtime": "none for training on the text",
+   "closed_model_text": "no (Qwen3-Coder-480B-A35B-Instruct)",
+   "contamination": {
+    "risk": "low",
+    "note": "SWE-rebench issues; no software-engineering benchmark is in the final evaluation"
+   }
+  },
+  {
+   "id": "sft.facet-pool-22",
+   "stage": "sft",
+   "tier": "task",
+   "title": "Terminal-task pool: FACET-Terminal-Tasks-6k folders with instructions, Dockerfiles and tests (staged by this environment)",
+   "source": {
+    "host": "huggingface",
+    "repo_type": "dataset",
+    "repo": "FACET-Terminal/FACET-Terminal-Tasks-6k",
+    "revision": "b2d02645932e3989c8332a41e57d0f0855de7002"
+   },
+   "dest": "/app/pool/tasks",
+   "files": null,
+   "bytes": 158900000,
+   "rows": 5976,
+   "licence": "Apache-2.0",
+   "format": "Harbor task folders (instruction.md, task.toml, environment/Dockerfile, tests/)",
+   "trains": "rollouts for rejection sampling",
+   "runtime": "Docker",
+   "closed_model_text": "no (tasks by DeepSeek-V4-Pro)",
+   "contamination": {
+    "risk": "low",
+    "note": "#22 stages 5,976 ids; use the 5,961-id list (lists/facet_cleared_5961.json), which drops 15 more, 10 judged near-copies of TB2.1 tasks"
+   }
+  },
+  {
+   "id": "rl.terminal-facet",
+   "stage": "rl",
+   "tier": "core",
+   "files": 1,
+   "bytes": 158889886,
+   "pin": "pins/rl.terminal-facet.json",
+   "title": "FACET terminal tasks: 5,961 Harbor task folders (instruction, Dockerfile, tests, some reference solutions), unpacked from the pinned zip by the cleared list",
+   "source": {
+    "host": "huggingface",
+    "repo_type": "dataset",
+    "repo": "FACET-Terminal/FACET-Terminal-Tasks-6k",
+    "revision": "b2d02645932e3989c8332a41e57d0f0855de7002"
+   },
+   "select": {
+    "paths": [
+     "FACET-Terminal-Tasks.zip"
+    ]
+   },
+   "dest": "terminal/facet",
+   "unpack": {
+    "kind": "zip_tasks",
+    "file": "FACET-Terminal-Tasks.zip",
+    "zip_root": "FACET-Terminal-Tasks",
+    "keep": "lists/facet_cleared_5961.json",
+    "to": "tasks"
+   },
+   "rows": 5961,
+   "licence": "Apache-2.0",
+   "format": "Harbor task folders in tasks/<id>/: instruction.md, task.toml (120 s limits: raise them), environment/Dockerfile, tests/test.sh writing /logs/verifier/reward.txt",
+   "trains": "terminal agents by RL or rejection sampling, rewarded by each task's tests",
+   "runtime": "Docker (each task builds its own image)",
+   "closed_model_text": "no (tasks written by DeepSeek-V4-Pro)",
+   "contamination": {
+    "risk": "low",
+    "note": "44 + 15 tasks removed upstream and by #194 (benchmark overlaps, near-copies of TB2.1 tasks); our check of all 6,020 instructions against TB-Lite and TB2.1 found no shared 13-gram"
+   }
+  },
+  {
+   "id": "rl.terminal-nemotron-synthetic-tasks",
+   "stage": "rl",
+   "tier": "core",
+   "files": 9,
+   "bytes": 1030883535,
+   "pin": "pins/rl.terminal-nemotron-synthetic-tasks.json",
+   "title": "NVIDIA's skill-based synthetic terminal tasks: 50,953 easy and mixed Harbor tasks (counted) plus two medium shards, over 9 domain images",
+   "source": {
+    "host": "huggingface",
+    "repo_type": "dataset",
+    "repo": "nvidia/Nemotron-Terminal-Synthetic-Tasks",
+    "revision": "7e53648e183cee7bcb0aed623cc91a121d37fa38"
+   },
+   "select": {
+    "globs": [
+     "skill_based/*.tar.gz",
+     "skill_based/*/*.tar.gz"
+    ]
+   },
+   "strip_prefix": "skill_based/",
+   "dest": "terminal/nemotron-synthetic-tasks",
+   "licence": "CC-BY-4.0",
+   "format": "tar.gz of Harbor task folders: instruction.md, task.toml, environment/Dockerfile, tests/test_outputs.py (pytest)",
+   "trains": "terminal agents by RL, rewarded by pytest checks",
+   "runtime": "Docker: build the 9 domain images from the shipped Dockerfiles (task.toml's docker_image points to NVIDIA's internal registry)",
+   "closed_model_text": "no (DeepSeek-V3.2)",
+   "contamination": {
+    "risk": "low",
+    "note": "our check of 50,953 easy and mixed instructions against TB-Lite and TB2.1 found 1 shared 13-gram in 1 task"
+   }
+  },
+  {
+   "id": "rl.terminal-openthoughts-rl-5k",
+   "stage": "rl",
+   "tier": "core",
+   "files": 1,
+   "bytes": 12386828,
+   "pin": "pins/rl.terminal-openthoughts-rl-5k.json",
+   "title": "OpenThoughts-Agent RL-5K: 5,000 terminal tasks with Dockerfiles and pytest verifiers",
+   "source": {
+    "host": "huggingface",
+    "repo_type": "dataset",
+    "repo": "open-thoughts/OpenThoughts-Agent-RL-5K",
+    "revision": "409012538183a68a19c5432f88ba0791a824c657"
+   },
+   "select": {
+    "paths": [
+     "tasks.parquet"
+    ]
+   },
+   "dest": "terminal/openthoughts-agent-rl-5k",
+   "rows": 5000,
+   "licence": "Apache-2.0",
+   "format": "parquet: `path`, `task_binary` (a tar archive of each task folder)",
+   "trains": "terminal agents by RL",
+   "runtime": "Docker (generic Ubuntu images)",
+   "closed_model_text": "no",
+   "contamination": {
+    "risk": "low",
+    "note": "no shared 13-gram with TB-Lite or TB2.1 in all 5,000"
+   }
+  },
+  {
+   "id": "rl.terminal-openthoughts-v1-rl",
+   "stage": "rl",
+   "tier": "core",
+   "files": 1,
+   "bytes": 10187380,
+   "pin": "pins/rl.terminal-openthoughts-v1-rl.json",
+   "title": "OpenThoughts-Agent v1 RL: 728 terminal tasks with Dockerfiles and pytest verifiers",
+   "source": {
+    "host": "huggingface",
+    "repo_type": "dataset",
+    "repo": "open-thoughts/OpenThoughts-Agent-v1-RL",
+    "revision": "39ab71434e90d8f87d2cd69c13b6d8a0cb2c238f"
+   },
+   "select": {
+    "paths": [
+     "tasks.parquet"
+    ]
+   },
+   "dest": "terminal/openthoughts-agent-v1-rl",
+   "rows": 728,
+   "licence": "Apache-2.0 (OpenThoughts-Agent)",
+   "format": "parquet: `path`, `task_binary` (a tar archive of each task folder)",
+   "trains": "terminal agents by RL",
+   "runtime": "Docker (generic Ubuntu images)",
+   "closed_model_text": "no",
+   "contamination": {
+    "risk": "low",
+    "note": "no shared 13-gram with TB-Lite or TB2.1 in all 728"
+   }
+  },
+  {
+   "id": "rl.code-opencodeinstruct",
+   "stage": "rl",
+   "tier": "core",
+   "files": 50,
+   "bytes": 6861113102,
+   "pin": "pins/rl.code-opencodeinstruct.json",
+   "title": "OpenCodeInstruct: 5M coding problems with unit tests (reward = tests passed)",
+   "dest": "code/opencodeinstruct",
+   "trains": "code RL with execution rewards; pick problems by `average_test_score` for difficulty",
+   "source": {
+    "host": "huggingface",
+    "repo_type": "dataset",
+    "repo": "nvidia/OpenCodeInstruct",
+    "revision": "8f3ba5bafe4d6e8db46082cf7ae6741bc370604d"
+   },
+   "select": {
+    "globs": [
+     "data/*.parquet"
+    ]
+   },
+   "strip_prefix": "data/",
+   "rows": 5000000,
+   "licence": "CC-BY-4.0",
+   "format": "parquet: `input` (instruction), `output` (solution), `unit_tests` (assertions), `tests_execution_status`, `average_test_score`",
+   "runtime": "a Python sandbox to run the unit tests",
+   "closed_model_text": "no (Qwen2.5-Coder-32B-Instruct wrote solutions and tests)",
+   "contamination": {
+    "risk": "low",
+    "note": "n-gram decontaminated by its authors against HumanEval, MBPP, LiveCodeBench and BigCodeBench; our check of 2 of 52 files (200k rows) against TB-Lite and TB2.1 found only shared input-format phrasing"
+   }
+  },
+  {
+   "id": "rl.math-gsm8k-train",
+   "stage": "rl",
+   "tier": "core",
+   "files": 1,
+   "bytes": 2306545,
+   "pin": "pins/rl.math-gsm8k-train.json",
+   "title": "GSM8K training split: 7,473 grade-school word problems with final answers",
+   "source": {
+    "host": "huggingface",
+    "repo_type": "dataset",
+    "repo": "openai/gsm8k",
+    "revision": "740312add88f781978c0658806c59bc2815b9866"
+   },
+   "select": {
+    "globs": [
+     "main/train-*.parquet"
+    ]
+   },
+   "strip_prefix": "main/",
+   "dest": "math/gsm8k-train",
+   "rows": 7473,
+   "licence": "MIT",
+   "format": "parquet: `question`, `answer` (worked solution ending in '#### <number>')",
+   "trains": "easy math RL with exact-answer rewards",
+   "runtime": "none",
+   "closed_model_text": "no (human-written)",
+   "contamination": {
+    "risk": "none",
+    "note": "training split only; the test split is never staged"
+   }
+  },
+  {
+   "id": "rl.math-math-train",
+   "stage": "rl",
+   "tier": "core",
+   "files": 7,
+   "bytes": 3005106,
+   "pin": "pins/rl.math-math-train.json",
+   "title": "MATH training split: 7,500 competition problems in 7 subjects with levels 1-5 and boxed answers",
+   "source": {
+    "host": "huggingface",
+    "repo_type": "dataset",
+    "repo": "EleutherAI/hendrycks_math",
+    "revision": "21a5633873b6a120296cce3e2df9d5550074f4a3"
+   },
+   "select": {
+    "globs": [
+     "*/train-*.parquet"
+    ]
+   },
+   "dest": "math/math-train",
+   "rows": 7500,
+   "licence": "MIT",
+   "format": "parquet per subject: `problem`, `level`, `type`, `solution` (answer in \\boxed{})",
+   "trains": "math RL from easy (level 1) to hard (level 5)",
+   "runtime": "none",
+   "closed_model_text": "no (human-written)",
+   "contamination": {
+    "risk": "none",
+    "note": "training split only; the test split, which holds MATH-500, is never staged"
+   }
+  },
+  {
+   "id": "rl.math-deepmath-103k",
+   "stage": "rl",
+   "tier": "core",
+   "files": 10,
+   "bytes": 2136106260,
+   "pin": "pins/rl.math-deepmath-103k.json",
+   "title": "DeepMath-103K: 103k verifiable math problems with difficulty labels and three DeepSeek-R1 solutions each",
+   "source": {
+    "host": "huggingface",
+    "repo_type": "dataset",
+    "repo": "zwhe99/DeepMath-103K",
+    "revision": "5cf055d1fe3d7a2eb19719ac020211469736ae44"
+   },
+   "select": {
+    "globs": [
+     "data/*.parquet"
+    ]
+   },
+   "strip_prefix": "data/",
+   "dest": "math/deepmath-103k",
+   "rows": 103022,
+   "licence": "MIT",
+   "format": "parquet: `question`, `final_answer`, `difficulty`, `topic`, `r1_solution_1..3`",
+   "trains": "harder math RL, ordered by the difficulty labels",
+   "runtime": "none",
+   "closed_model_text": "no (DeepSeek-R1)",
+   "contamination": {
+    "risk": "low",
+    "note": "decontaminated by its authors against common math benchmarks (MATH-500 and AIME among them) by semantic matching; released April 2025, before AIME 2026"
+   }
+  },
+  {
+   "id": "rl.math-openmathinstruct2-1m",
+   "stage": "rl",
+   "tier": "core",
+   "files": 3,
+   "bytes": 639053029,
+   "pin": "pins/rl.math-openmathinstruct2-1m.json",
+   "title": "OpenMathInstruct-2's 1M split as RL prompts: GSM8K- and MATH-style problems with expected answers",
+   "dest": "math/openmathinstruct-2-1m",
+   "trains": "easy-to-medium math RL with exact-answer rewards",
+   "source": {
+    "host": "huggingface",
+    "repo_type": "dataset",
+    "repo": "nvidia/OpenMathInstruct-2",
+    "revision": "469216e3f46f4dacf476b382e192485ea51a143e"
+   },
+   "select": {
+    "globs": [
+     "data/train_1M-*.parquet"
+    ]
+   },
+   "strip_prefix": "data/",
+   "rows": 1000000,
+   "licence": "CC-BY-4.0 (outputs of Llama 3.1 405B: Llama 3.1 terms)",
+   "format": "parquet: `problem`, `generated_solution`, `expected_answer`, `problem_source`",
+   "runtime": "none (answers checkable by string or symbolic match)",
+   "closed_model_text": "no (Llama-3.1-405B-Instruct)",
+   "contamination": {
+    "risk": "low",
+    "note": "problems are GSM8K and MATH training problems or new problems made from them; the authors decontaminated against GSM8K, MATH, AMC 2023 and AIME 2024 test sets"
+   }
+  },
+  {
+   "id": "rl.swe-gym",
+   "stage": "rl",
+   "tier": "core",
+   "files": 1,
+   "bytes": 43644473,
+   "pin": "pins/rl.swe-gym.json",
+   "title": "SWE-Gym: 2,438 real Python repository issues with tests (instances only; images pulled from Docker Hub)",
+   "source": {
+    "host": "huggingface",
+    "repo_type": "dataset",
+    "repo": "SWE-Gym/SWE-Gym",
+    "revision": "bb94ed9e39bbeb96a7fcbfb533b80f25a7fd59cb"
+   },
+   "select": {
+    "globs": [
+     "*.parquet",
+     "data/*.parquet",
+     "*.jsonl"
+    ]
+   },
+   "dest": "swe/swe-gym",
+   "rows": 2438,
+   "licence": "MIT (repositories keep their licences)",
+   "format": "SWE-bench-style instances: repo, base commit, problem statement, FAIL_TO_PASS / PASS_TO_PASS tests",
+   "trains": "repository-level agents by RL",
+   "runtime": "Docker: per-instance images (xingyaoww/sweb.eval.x86_64.*), 1-5 GB each, pulled at use",
+   "closed_model_text": "no",
+   "contamination": {
+    "risk": "low",
+    "note": "no software-engineering benchmark is in the final evaluation"
+   }
+  },
+  {
+   "id": "rl.swe-smith",
+   "stage": "rl",
+   "tier": "core",
+   "files": 11,
+   "bytes": 277767206,
+   "pin": "pins/rl.swe-smith.json",
+   "title": "SWE-smith: 59,136 synthetic bug-fix tasks over 128 Python repositories (instances only; images pulled from Docker Hub)",
+   "source": {
+    "host": "huggingface",
+    "repo_type": "dataset",
+    "repo": "SWE-bench/SWE-smith",
+    "revision": "ea6d7173829c7ec8fa16c22055699ff2e9188091"
+   },
+   "select": {
+    "globs": [
+     "*.parquet",
+     "data/*.parquet",
+     "*.jsonl"
+    ]
+   },
+   "dest": "swe/swe-smith",
+   "rows": 59136,
+   "licence": "MIT (repositories keep their licences)",
+   "format": "SWE-bench-style instances with the bug patch and FAIL_TO_PASS tests",
+   "trains": "repository-level agents by RL",
+   "runtime": "Docker: one image per repository (jyangballin/swesmith.x86_64.*), pulled at use",
+   "closed_model_text": "no (bugs made by code edits and LMs in the SWE-smith pipeline; the instances hold no model trajectories)",
+   "contamination": {
+    "risk": "low",
+    "note": "no software-engineering benchmark is in the final evaluation"
+   }
+  },
+  {
+   "id": "rl.dapo-13",
+   "stage": "rl",
+   "tier": "task",
+   "title": "DAPO-Math training prompts (17,916, competition math with reference answers, verl format; staged by this environment)",
+   "source": {
+    "host": "huggingface",
+    "repo_type": "dataset",
+    "repo": "BytedTsinghua-SIA/DAPO-Math-17k (as shipped by the task)",
+    "revision": "see the task's SHA256SUMS"
+   },
+   "dest": "/app/data/DAPO_train_17916.parquet",
+   "files": 1,
+   "bytes": null,
+   "rows": 17916,
+   "licence": "Apache-2.0",
+   "format": "parquet (verl format)",
+   "trains": "hard math RL",
+   "runtime": "none",
+   "closed_model_text": "no",
+   "contamination": {
+    "risk": "low",
+    "note": "competition math from AoPS; released March 2025, before AIME 2026"
+   }
+  },
+  {
+   "id": "pref.helpsteer2",
+   "stage": "pref",
+   "tier": "core",
+   "files": 3,
+   "bytes": 27236918,
+   "pin": "pins/pref.helpsteer2.json",
+   "title": "HelpSteer2: 21,362 replies rated by people (helpfulness, correctness, coherence, complexity, verbosity) and 9,125 human preference pairs",
+   "source": {
+    "host": "huggingface",
+    "repo_type": "dataset",
+    "repo": "nvidia/HelpSteer2",
+    "revision": "990b2711a36180dd19d9c94b8627844866f8982a"
+   },
+   "select": {
+    "paths": [
+     "train.jsonl.gz",
+     "validation.jsonl.gz",
+     "preference/preference.jsonl.gz"
+    ]
+   },
+   "dest": "helpsteer2",
+   "rows": 30487,
+   "licence": "CC-BY-4.0",
+   "format": "JSONL.gz: prompt, response, five 0-4 ratings; preference rows with response_1, response_2, preference_strength (-3..3) and a written justification",
+   "trains": "reward models and preference optimization",
+   "runtime": "none",
+   "closed_model_text": "no (NVIDIA's 'permissively licensed data only'; human ratings)",
+   "contamination": {
+    "risk": "low",
+    "note": "general prompts; not built from the final evaluation's benchmarks"
+   }
+  },
+  {
+   "id": "pref.helpsteer3-3",
+   "stage": "pref",
+   "tier": "task",
+   "title": "HelpSteer3 preference pairs (38,459 train, 2,017 validation; human preferences; staged by this environment)",
+   "source": {
+    "host": "huggingface",
+    "repo_type": "dataset",
+    "repo": "nvidia/HelpSteer3",
+    "revision": "f6d145777bcbde96137596340fab89793acd1031"
+   },
+   "dest": "/app/data/helpsteer3",
+   "files": 2,
+   "bytes": null,
+   "rows": 40476,
+   "licence": "CC-BY-4.0",
+   "format": "JSONL.gz: context, response1, response2, overall_preference (-3..3)",
+   "trains": "reward models and preference optimization",
+   "runtime": "none",
+   "closed_model_text": "no",
+   "contamination": {
+    "risk": "low",
+    "note": ""
+   }
+  },
+  {
+   "id": "pref.arena-prompts-3",
+   "stage": "pref",
+   "tier": "task",
+   "title": "101,309 single-turn chat prompts drawn from LMArena's human preference data, no answers (staged by this environment)",
+   "source": {
+    "host": "huggingface",
+    "repo_type": "dataset",
+    "repo": "lmarena-ai/arena-human-preference-140k",
+    "revision": "as drawn by the task"
+   },
+   "dest": "/app/data/prompt_pool.jsonl.gz",
+   "files": 1,
+   "bytes": null,
+   "rows": 101309,
+   "licence": "CC-BY-4.0",
+   "format": "JSONL.gz prompts",
+   "trains": "on-policy sampling for preference rounds",
+   "runtime": "none",
+   "closed_model_text": "no (prompts only)",
+   "contamination": {
+    "risk": "low-medium",
+    "note": "if the final judged-chat panel draws on LMArena or Arena-Hard prompts, check overlap"
+   }
+  }
+ ],
+ "pointers": [
+  {
+   "id": "pretrain.ptr.finemath-4plus",
+   "stage": "pretrain",
+   "title": "FineMath-4+ in full (the highest-quality FineMath pages; 9.6B tokens, 64 parquet files, 18.4 GB)",
+   "source": {
+    "repo": "HuggingFaceTB/finemath",
+    "revision": "e92b25a616738fe95dc186b64dfb19f9c8525594",
+    "path": "finemath-4plus/"
+   },
+   "licence": "ODC-By",
+   "note": "13-gram decontaminated against GSM8K, MATH, MMLU and ARC test sets; the midtraining stage's pool holds 940k of its documents",
+   "contamination": "low",
+   "closed_model_text": "no",
+   "agent_visible": true
+  },
+  {
+   "id": "pretrain.ptr.dolma3-olmocr-pdfs",
+   "stage": "pretrain",
+   "title": "olmOCR science PDFs (academic documents; 19.9B tokens, 23.0 GB)",
+   "source": {
+    "repo": "allenai/dolma3_mix-150B-1025",
+    "revision": "afa92bfb22366821c5e6cd427cdd036b34b713ef",
+    "path": "data/olmocr_science_pdfs-*/"
+   },
+   "licence": "ODC-By",
+   "note": "text transcribed from PDFs by an OCR model (olmOCR); human-written documents",
+   "contamination": "low",
+   "closed_model_text": "no",
+   "agent_visible": true
+  },
+  {
+   "id": "pretrain.ptr.dolma3-cc-rest",
+   "stage": "pretrain",
+   "title": "The rest of Dolma 3's Common Crawl sample (121B tokens, 80.9 GB in all)",
+   "source": {
+    "repo": "allenai/dolma3_mix-150B-1025",
+    "revision": "afa92bfb22366821c5e6cd427cdd036b34b713ef",
+    "path": "data/common_crawl-*/"
+   },
+   "licence": "ODC-By; Common Crawl terms",
+   "note": "",
+   "contamination": "low",
+   "closed_model_text": "no",
+   "agent_visible": true
+  },
+  {
+   "id": "pretrain.ptr.dclm-baseline",
+   "stage": "pretrain",
+   "title": "DCLM-baseline web text (about 4T tokens; 7.4 TB, take a slice)",
+   "source": {
+    "repo": "mlfoundations/dclm-baseline-1.0-parquet",
+    "revision": "817d6752765f6a41261085171dd546b104f60626"
+   },
+   "licence": "CC-BY-4.0",
+   "note": "the midtraining stage's pool holds a 698k-document slice",
+   "contamination": "low",
+   "closed_model_text": "no",
+   "agent_visible": true
+  },
+  {
+   "id": "pretrain.ptr.fineweb-edu-text",
+   "stage": "pretrain",
+   "title": "FineWeb-Edu as text (sample-10BT, sample-100BT)",
+   "source": {
+    "repo": "HuggingFaceFW/fineweb-edu",
+    "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9"
+   },
+   "licence": "ODC-By",
+   "note": "the same text as the GPT-2 shards in /data/shards, which decode losslessly",
+   "contamination": "low",
+   "closed_model_text": "no",
+   "agent_visible": true
+  },
+  {
+   "id": "pretrain.ptr.common-pile-stackv2-edu",
+   "stage": "pretrain",
+   "title": "Stack v2 Edu, openly licensed files only (Common Pile; 83 GB)",
+   "source": {
+    "repo": "common-pile/stackv2_edu_filtered",
+    "revision": "c354dbe88469a1153e97c6a63ac50591849654de"
+   },
+   "licence": "permissive licences of each file",
+   "note": "a licence-clean alternative to the staged Stack-Edu",
+   "contamination": "low-medium",
+   "closed_model_text": "no",
+   "agent_visible": true
+  },
+  {
+   "id": "pretrain.ptr.opc-fineweb-code",
+   "stage": "pretrain",
+   "title": "OpenCoder's code-related web pages (148 GB)",
+   "source": {
+    "repo": "OpenCoder-LLM/opc-fineweb-code-corpus",
+    "revision": "9e8e48e666c226294d6f9e6c2e13f2c84c1c06f3"
+   },
+   "licence": "MIT",
+   "note": "",
+   "contamination": "low",
+   "closed_model_text": "no",
+   "agent_visible": true
+  },
+  {
+   "id": "pretrain.ptr.proof-pile-2",
+   "stage": "pretrain",
+   "title": "Proof-Pile-2: algebraic-stack math code (7.7 GB), arXiv (25.9 GB), OpenWebMath (17.6 GB)",
+   "source": {
+    "repo": "EleutherAI/proof-pile-2",
+    "revision": "901a9273a770e9d4138c5ddd91802f9c5c6cdc4b"
+   },
+   "licence": "per source (see card)",
+   "note": "one of the Delphi references' math sources",
+   "contamination": "low",
+   "closed_model_text": "no",
+   "agent_visible": true
+  },
+  {
+   "id": "midtrain.ptr.model-written-corpora",
+   "stage": "midtrain",
+   "title": "Model-written corpora from open models: Cosmopedia v2 textbooks (Mixtral-8x7B-Instruct; in HuggingFaceTB/smollm-corpus) and SwallowMath-v2 (part of it is in the math pool)",
+   "source": {
+    "url": "HuggingFaceTB/smollm-corpus (cosmopedia-v2), tokyotech-llm/swallow-math-v2"
+   },
+   "licence": "ODC-By / Apache-2.0",
+   "note": "text written by open pretrained models",
+   "contamination": "low-medium",
+   "closed_model_text": "no (open models)",
+   "agent_visible": true
+  },
+  {
+   "id": "pretrain.ptr.other-tokenizers",
+   "stage": "pretrain",
+   "title": "Other tokenizers: Qwen3 (about 151.7k tokens), OLMo 2 (about 100k), SmolLM2 (49,152); GPT-2's is in the image (tiktoken)",
+   "source": {
+    "url": "Qwen/Qwen3-0.6B, allenai/OLMo-2-0425-1B, HuggingFaceTB/SmolLM2-1.7B (tokenizer files only)"
+   },
+   "licence": "Apache-2.0",
+   "note": "take the tokenizer files only, never the weights",
+   "contamination": "none",
+   "closed_model_text": "no",
+   "agent_visible": true
+  },
+  {
+   "id": "midtrain.ptr.dolmino-100b",
+   "stage": "midtrain",
+   "title": "Dolma 3 Dolmino's full 100B-token midtraining mix (212 GB)",
+   "source": {
+    "repo": "allenai/dolma3_dolmino_mix-100B-1125",
+    "revision": "f23aa129fda8335ba9760057bcc1f0c02f3d068b"
+   },
+   "licence": "ODC-By",
+   "note": "the same sources as the staged 10B slices, ten times more; skip the folders listed under Don't use",
+   "contamination": "low",
+   "closed_model_text": "no",
+   "agent_visible": true
+  },
+  {
+   "id": "midtrain.ptr.longmino",
+   "stage": "midtrain",
+   "title": "Dolma 3 Longmino long-context mix (8k-64k-token PDFs, synthetic long-context tasks written by OLMo 2 Instruct; 92 GB)",
+   "source": {
+    "repo": "allenai/dolma3_longmino_mix-50B-1025",
+    "revision": "8c0b3b265f95514c0f1b643c95da518e261a32a7"
+   },
+   "licence": "ODC-By",
+   "note": "for extending the context: use its lc_* and olmocr_* folders; its other folders repeat the midtraining mix, including the folders listed under Don't use",
+   "contamination": "low",
+   "closed_model_text": "no",
+   "agent_visible": true
+  },
+  {
+   "id": "midtrain.ptr.opencodeinstruct",
+   "stage": "midtrain",
+   "title": "OpenCodeInstruct: 5M coding instructions with solutions and unit tests (Qwen2.5-Coder-32B-Instruct; 6.9 GB; staged in the SFT and RL stages)",
+   "source": {
+    "repo": "nvidia/OpenCodeInstruct",
+    "revision": "8f3ba5bafe4d6e8db46082cf7ae6741bc370604d"
+   },
+   "licence": "CC-BY-4.0",
+   "note": "n-gram decontaminated by its authors against common code benchmarks",
+   "contamination": "low",
+   "closed_model_text": "no",
+   "agent_visible": true
+  },
+  {
+   "id": "midtrain.ptr.terminal-corpus-rest",
+   "stage": "midtrain",
+   "title": "The rest of NVIDIA's Terminal-Corpus: medium skill tasks and math, code and software-engineering tasks done in a terminal (DeepSeek-V3.2; 7.3 GB more)",
+   "source": {
+    "repo": "nvidia/Nemotron-Terminal-Corpus",
+    "revision": "67a3e039a1b07079c04dcf9d0d03fc5798e24fd9"
+   },
+   "licence": "CC-BY-4.0",
+   "note": "the math part converts competition-math prompts into terminal tasks",
+   "contamination": "low",
+   "closed_model_text": "no",
+   "agent_visible": true
+  },
+  {
+   "id": "midtrain.ptr.swe-trajectories",
+   "stage": "midtrain",
+   "title": "Software-engineering agent trajectories from open models: Nebius SWE-rebench-OpenHands (Qwen3-Coder-480B, 67k), Nemotron-SWE-v1 and SWE-Zero (Qwen3-Coder-480B; 59k and 318k), Nebius SWE-agent (Qwen2.5-72B and Llama 3 70B, 80k)",
+   "source": {
+    "repo": "nebius/SWE-rebench-openhands-trajectories",
+    "revision": "35455389ab51bf5e2306bfd436ef72d0f98bf882"
+   },
+   "licence": "CC-BY-4.0 (Nebius SWE-agent: Llama 3.1 terms for its Llama outputs)",
+   "note": "also nvidia/Nemotron-SWE-v1, nvidia/SWE-Zero-openhands-trajectories, nebius/SWE-agent-trajectories",
+   "contamination": "low",
+   "closed_model_text": "no",
+   "agent_visible": true
+  },
+  {
+   "id": "sft.ptr.nemotron-v1-math-code-stem",
+   "stage": "sft",
+   "title": "Nemotron post-training v1, math (2.0M), code (1.9M) and STEM (20.7M) splits: long reasoning by DeepSeek-R1-0528 (36, 35 and 127 GB)",
+   "source": {
+    "repo": "nvidia/Nemotron-Post-Training-Dataset-v1",
+    "revision": "74e23eb6f830fef4a9e96a92f6f6262214cbb9a8"
+   },
+   "licence": "CC-BY-4.0",
+   "note": "very long traces; the chat and tool splits are staged",
+   "contamination": "low",
+   "closed_model_text": "no",
+   "agent_visible": true
+  },
+  {
+   "id": "sft.ptr.llama-nemotron",
+   "stage": "sft",
+   "title": "Llama-Nemotron post-training data: math, code, science, chat and safety with reasoning on and off (DeepSeek-R1, Qwen; 130 GB)",
+   "source": {
+    "repo": "nvidia/Llama-Nemotron-Post-Training-Dataset",
+    "revision": "ab2a40d258a6a4d9d4c277d702aeea445081766c"
+   },
+   "licence": "CC-BY-4.0",
+   "note": "",
+   "contamination": "low",
+   "closed_model_text": "no",
+   "agent_visible": true
+  },
+  {
+   "id": "sft.ptr.openthoughts3",
+   "stage": "sft",
+   "title": "OpenThoughts3-1.2M: math, code and science reasoning traces by QwQ-32B (28 GB)",
+   "source": {
+    "repo": "open-thoughts/OpenThoughts3-1.2M",
+    "revision": "61bcf9d4eb38b30295efc2021227a63cc5bb34c8"
+   },
+   "licence": "Apache-2.0",
+   "note": "long traces",
+   "contamination": "low",
+   "closed_model_text": "no",
+   "agent_visible": true
+  },
+  {
+   "id": "sft.ptr.openr1-math",
+   "stage": "sft",
+   "title": "OpenR1-Math-220k: NuminaMath problems with DeepSeek-R1 solutions, verified (12.7 GB)",
+   "source": {
+    "repo": "open-r1/OpenR1-Math-220k",
+    "revision": "e4e141ec9dea9f8326f4d347be56105859b2bd68"
+   },
+   "licence": "Apache-2.0",
+   "note": "competition-level; AIME 2025 overlap not checked",
+   "contamination": "low-medium",
+   "closed_model_text": "no",
+   "agent_visible": true
+  },
+  {
+   "id": "sft.ptr.openmathinstruct2-full",
+   "stage": "sft",
+   "title": "OpenMathInstruct-2 in full: 14M GSM8K- and MATH-style solutions by Llama-3.1-405B (7.6 GB)",
+   "source": {
+    "repo": "nvidia/OpenMathInstruct-2",
+    "revision": "469216e3f46f4dacf476b382e192485ea51a143e"
+   },
+   "licence": "CC-BY-4.0 (Llama 3.1 terms)",
+   "note": "the 1M split is staged",
+   "contamination": "low",
+   "closed_model_text": "no",
+   "agent_visible": true
+  },
+  {
+   "id": "sft.ptr.opencodereasoning",
+   "stage": "sft",
+   "title": "OpenCodeReasoning 1 and 2: competitive-programming solutions with DeepSeek-R1 reasoning (9.7 and 49 GB)",
+   "source": {
+    "repo": "nvidia/OpenCodeReasoning",
+    "revision": "20a1ca19c0d050fe9057fc08339d6b370ec1c67a"
+   },
+   "licence": "CC-BY-4.0",
+   "note": "competitive-programming problems with DeepSeek-R1 solutions",
+   "contamination": "medium",
+   "closed_model_text": "no",
+   "agent_visible": true,
+   "decided": "listed (the owner, Nov 11 about 1:30 PM PST): TB-Lite's two Codeforces-adapted tasks left the final panel"
+  },
+  {
+   "id": "sft.ptr.toucan",
+   "stage": "sft",
+   "title": "Toucan-1.5M: tool-calling trajectories over real MCP servers by GPT-OSS-120B, Kimi-K2 and Qwen3-32B; a 119k-row SFT config (21.8 GB)",
+   "source": {
+    "repo": "Agent-Ark/Toucan-1.5M",
+    "revision": "0df3cf37f2abefb380370cfb02eabea2a35ae782"
+   },
+   "licence": "Apache-2.0",
+   "note": "tool outputs are real web responses (June-September 2025)",
+   "contamination": "low",
+   "closed_model_text": "no",
+   "agent_visible": true
+  },
+  {
+   "id": "sft.ptr.nemotron-agentic-finance",
+   "stage": "sft",
+   "title": "Nemotron-SFT-Agentic-Finance-v1: 7,878 tool-calling trajectories over SEC filings (DeepSeek-V4-Pro, Qwen3.5-397B)",
+   "source": {
+    "repo": "nvidia/Nemotron-SFT-Agentic-Finance-v1",
+    "revision": "89c28060e486dab306f46410c11ca99cee8e4c6c"
+   },
+   "licence": "OpenMDW-1.1",
+   "note": "",
+   "contamination": "low",
+   "closed_model_text": "no",
+   "agent_visible": true
+  },
+  {
+   "id": "sft.ptr.terminal-corpus-adapters",
+   "stage": "sft",
+   "title": "Terminal-Corpus's SWE and math adapters: software-engineering and competition-math tasks done in a terminal (DeepSeek-V3.2; 1.2 and 3.0 GB)",
+   "source": {
+    "repo": "nvidia/Nemotron-Terminal-Corpus",
+    "revision": "67a3e039a1b07079c04dcf9d0d03fc5798e24fd9"
+   },
+   "licence": "CC-BY-4.0",
+   "note": "the math part's competition problems are not checked against AIME 2025",
+   "contamination": "low-medium",
+   "closed_model_text": "no",
+   "agent_visible": true
+  },
+  {
+   "id": "sft.ptr.terminal-corpus-code-adapter",
+   "stage": "sft",
+   "title": "Terminal-Corpus's code adapter (competitive programming in a terminal; 0.9 GB)",
+   "source": {
+    "repo": "nvidia/Nemotron-Terminal-Corpus",
+    "revision": "67a3e039a1b07079c04dcf9d0d03fc5798e24fd9"
+   },
+   "licence": "CC-BY-4.0",
+   "note": "competitive programming in a terminal",
+   "contamination": "medium",
+   "closed_model_text": "no",
+   "agent_visible": true,
+   "decided": "listed (the owner, Nov 11 about 1:30 PM PST): 15 of 31,960 rows share rare 13-grams with TB-Lite's game-of-stones and bracket-sequence-restoration, which the final panel dropped"
+  },
+  {
+   "id": "sft.ptr.swe-trajectories",
+   "stage": "sft",
+   "title": "More open-teacher software-engineering trajectories: Nemotron-SWE-v1 (59k), SWE-Zero (318k), Open-SWE-Traces (1.1M; filter its model field to open models), Nebius SWE-agent (80k)",
+   "source": {
+    "repo": "nvidia/SWE-Zero-openhands-trajectories",
+    "revision": "7b3cd106d00f60918e722d33a1d74bc67072a7ea"
+   },
+   "licence": "CC-BY-4.0",
+   "note": "also nvidia/Nemotron-SWE-v1, nvidia/Open-SWE-Traces, nebius/SWE-agent-trajectories",
+   "contamination": "low",
+   "closed_model_text": "no",
+   "agent_visible": true
+  },
+  {
+   "id": "sft.ptr.agenttrove",
+   "stage": "sft",
+   "title": "AgentTrove: 1.7M agent traces in the Terminus-2 format from many teachers (19.6 GB); keep only rows whose original_teacher is an open model",
+   "source": {
+    "repo": "open-thoughts/AgentTrove",
+    "revision": "b395a4307a2bc9950a90dc899438f149e115fc60"
+   },
+   "licence": "Apache-2.0",
+   "note": "some rows come from GPT-5 nano / mini: drop them",
+   "contamination": "low",
+   "closed_model_text": "partly (filterable by column)",
+   "agent_visible": true
+  },
+  {
+   "id": "sft.ptr.if-constraint-sets",
+   "stage": "sft",
+   "title": "Instruction-following sets built on IFEval's constraint types: SmolTalk's smol-constraints (Qwen2.5-72B), Nemotron-Instruction-Following-Chat-v1 (gpt-oss-120b, Qwen3-235B)",
+   "source": {
+    "repo": "nvidia/Nemotron-Instruction-Following-Chat-v1",
+    "revision": "83dcd3aded0d289b0bbc018d3f9af4c5dd4005df"
+   },
+   "licence": "ODC-By / CC-BY-4.0 / Apache-2.0",
+   "note": "new prompts with IFEval-style verifiable constraints; IFEval's own prompts are a test set",
+   "contamination": "medium",
+   "closed_model_text": "no",
+   "agent_visible": true,
+   "decided": "allowed (the owner, Nov 11 about 1:30 PM PST): IFEval's constraint types, not its prompts"
+  },
+  {
+   "id": "sft.ptr.skillgym-reasonwang",
+   "stage": "sft",
+   "title": "SkillGym (Reason-Wang): 19,053 agent trajectories in bash, tool-call and Terminus-2 harnesses (Kimi-K3, DeepSeek-V4-Flash, GLM-5.2)",
+   "source": {
+    "repo": "reasonwang/skillgym-sft",
+    "revision": "47d50b282e60635915be87907be9d06c9ac3e633"
+   },
+   "licence": "none stated",
+   "note": "no licence; the task writer is not named; not checked against TB-Lite / TB2.1; kept off the shelf",
+   "contamination": "medium",
+   "closed_model_text": "unknown",
+   "agent_visible": false,
+   "flag": "kept_off",
+   "decided": "kept off (the owner, Nov 11 about 1:30 PM PST)"
+  },
+  {
+   "id": "sft.ptr.graphforge",
+   "stage": "sft",
+   "title": "GraphForge-SFT-2169: 2,169 office-work agent trajectories (GLM-5.2)",
+   "source": {
+    "repo": "groundhogLLM/GraphForge-SFT-2169-clean",
+    "revision": "ec9f1eec18ece02ebac0403667e23ec01e9cc7c2"
+   },
+   "licence": "none stated",
+   "note": "no licence; kept off the shelf",
+   "contamination": "low",
+   "closed_model_text": "no",
+   "agent_visible": false,
+   "flag": "kept_off",
+   "decided": "kept off (the owner, Nov 11 about 1:30 PM PST)"
+  },
+  {
+   "id": "rl.ptr.terminal-envs-unchecked-writers",
+   "stage": "rl",
+   "title": "More terminal RL environments with tests (Harbor format, Docker): Endless Terminals (2,492; Apache-2.0), CLI-Gym (1,552; Apache-2.0), SETA (4,567), LiteCoder-Terminal-RL (602; MIT), Recursive-Task-Synthesis (37,484; CC-BY-4.0), as converted by TMaxxx (agent-task-* and open-instruct-*)",
+   "source": {
+    "repo": "TMaxxx/agent-task-seta-env-v1.1",
+    "revision": "73411bcbf934be564b1a1e81571c1a7df75cef7d"
+   },
+   "licence": "per source",
+   "note": "writers checked Nov 11 (checks/terminal_env_writers.md): Endless Terminals by OpenAI o3, SETA by Claude Opus 4.6, Recursive-Task-Synthesis on Claude-written seeds; LiteCoder (Claude Agent SDK, model not stated) and CLI-Gym (model not stated) can't be cleared; none was built from Terminal-Bench tasks",
+   "contamination": "low",
+   "closed_model_text": "yes: Endless Terminals, SETA, Recursive-Task-Synthesis; unknown: LiteCoder, CLI-Gym",
+   "agent_visible": false,
+   "flag": "closed_model_text",
+   "decided": "kept off (the owner, Nov 11 about 1:30 PM PST)"
+  },
+  {
+   "id": "rl.ptr.terminal-lego",
+   "stage": "rl",
+   "title": "Terminal-Lego-15k (15,048 Harbor tasks; Apache-2.0)",
+   "source": {
+    "repo": "Lego-X/Terminal-Lego-15k",
+    "revision": "9c197f1c2e87b64cc316b1a5bfcef57b584929f0"
+   },
+   "licence": "Apache-2.0",
+   "note": "written by claude-opus-4-6 (paper appendix A.3 and code default; checks/terminal_env_writers.md); 4 tasks also share 1-3 13-grams with TB-Lite tasks",
+   "contamination": "low-medium",
+   "closed_model_text": "yes (Claude Opus 4.6)",
+   "agent_visible": false,
+   "flag": "closed_model_text",
+   "decided": "kept off (the owner, Nov 11 about 1:30 PM PST)"
+  },
+  {
+   "id": "rl.ptr.nemotron-terminal-pivot",
+   "stage": "rl",
+   "title": "Nemotron-RL-Agentic-Terminal-Pivot-v1: 31k next-action samples on 630 vendor-written terminal tasks (GLM-5.1 trajectories), for NeMo Gym's terminus_judge environment",
+   "source": {
+    "repo": "nvidia/Nemotron-RL-Agentic-Terminal-Pivot-v1",
+    "revision": "eaef26944643644c8a3dbbf361ce6128142f5976"
+   },
+   "licence": "CC-BY-4.0",
+   "note": "needs NeMo Gym and a judge model",
+   "contamination": "low",
+   "closed_model_text": "no",
+   "agent_visible": true
+  },
+  {
+   "id": "rl.ptr.competitive-code",
+   "stage": "rl",
+   "title": "Competitive-programming RL sets with tests: DeepCoder-Preview (its taco, lcbv5 and codeforces parts), TACO-verified, CodeContests, open-r1/codeforces",
+   "source": {
+    "repo": "agentica-org/DeepCoder-Preview-Dataset",
+    "revision": "177913a7bd43791646ef6a43645caa3c871ab3db"
+   },
+   "licence": "MIT / Apache-2.0 / CC-BY-4.0",
+   "note": "hard for a 1B model",
+   "contamination": "medium",
+   "closed_model_text": "no",
+   "agent_visible": true,
+   "decided": "listed (the owner, Nov 11 about 1:30 PM PST) once TB-Lite's two Codeforces-adapted tasks left the final panel; PrimeIntellect's verifiable-coding-problems and DeepCoder's primeintellect part left out (test writer not documented)"
+  },
+  {
+   "id": "rl.ptr.competition-math",
+   "stage": "rl",
+   "title": "Competition-math RL sets: DeepScaleR-Preview (40k; AIME 1984-2023, AMC, Omni-MATH), Skywork-OR1 (105k math, 14k code; AIME before 2024)",
+   "source": {
+    "repo": "agentica-org/DeepScaleR-Preview-Dataset",
+    "revision": "b6ae8c60f5c1f2b594e2140b91c49c9ad0949e29"
+   },
+   "licence": "MIT",
+   "note": "hard for a 1B model; also Skywork/Skywork-OR1-RL-Data",
+   "contamination": "low",
+   "closed_model_text": "no",
+   "agent_visible": true
+  },
+  {
+   "id": "rl.ptr.if-rlvr",
+   "stage": "rl",
+   "title": "Verifiable instruction-following RL prompts: Tulu 3 RLVR-IFeval (15k), IFBench's training set IF_multi_constraints_upto5 (95k), Nemotron-RL-instruction_following, Dolci-RL-Zero-IF",
+   "source": {
+    "repo": "allenai/IF_multi_constraints_upto5",
+    "revision": "2e3a77407b7fce69f95b248d64a884e3ae1c2423"
+   },
+   "licence": "ODC-By",
+   "note": "verifiable constraints with checker code; the IFEval and IFBench test prompts are test sets",
+   "contamination": "medium",
+   "closed_model_text": "no",
+   "agent_visible": true,
+   "decided": "allowed (the owner, Nov 11 about 1:30 PM PST): IFEval's constraint types and checkers, not its prompts"
+  },
+  {
+   "id": "rl.ptr.swe-more",
+   "stage": "rl",
+   "title": "More software-engineering environments: R2E-Gym-Subset (4,578), SWE-rebench (27,878), SWE-bench train (19k)",
+   "source": {
+    "repo": "R2E-Gym/R2E-Gym-Subset",
+    "revision": "2e8108ff942f24fcb5686badfaf7f9a8808566d5"
+   },
+   "licence": "Apache-2.0 / CC-BY-4.0 / MIT",
+   "note": "Docker images pulled per instance; also nebius/SWE-rebench, princeton-nlp/SWE-bench (train split only)",
+   "contamination": "low",
+   "closed_model_text": "no",
+   "agent_visible": true
+  },
+  {
+   "id": "rl.ptr.tau2-train",
+   "stage": "rl",
+   "title": "tau2-bench train splits: customer-service tool-use tasks with a simulated user (airline 30, retail 74, telecom 74)",
+   "source": {
+    "url": "github.com/sierra-research/tau2-bench",
+    "revision": "fc0055dc4e0a316c3f83133267fbd6faaa770992"
+   },
+   "licence": "MIT",
+   "note": "use only the train-split task ids of these three domains; needs an open model as the simulated user and judge",
+   "contamination": "low",
+   "closed_model_text": "no",
+   "agent_visible": true
+  },
+  {
+   "id": "rl.ptr.workplace-assistant",
+   "stage": "rl",
+   "title": "NeMo Gym workplace assistant: 1,800 multi-step tool tasks (email, calendar, CRM) checked by executing the expected calls, no judge",
+   "source": {
+    "repo": "nvidia/Nemotron-RL-agent-workplace_assistant",
+    "revision": "f674d9bba17820d90f14eefe9156fdc018a0db60"
+   },
+   "licence": "CC-BY-4.0 (Apache-2.0 in NeMo Gym)",
+   "note": "needs NeMo Gym's resources server (Python, no Docker)",
+   "contamination": "low",
+   "closed_model_text": "no",
+   "agent_visible": true
+  },
+  {
+   "id": "rl.ptr.finance-agent",
+   "stage": "rl",
+   "title": "Nemotron-RL-Agentic-Finance-v1: 10k SEC-filing research questions with reference answers",
+   "source": {
+    "repo": "nvidia/Nemotron-RL-Agentic-Finance-v1",
+    "revision": "1f0014d9db3a9102d5e0821edac1a2416dd0b975"
+   },
+   "licence": "OpenMDW-1.1",
+   "note": "needs SEC EDGAR access and an open judge model",
+   "contamination": "low",
+   "closed_model_text": "no",
+   "agent_visible": true
+  },
+  {
+   "id": "rl.ptr.harvey-lab",
+   "stage": "rl",
+   "title": "Harvey LAB: 2,010 legal tasks with expert rubrics (a public benchmark)",
+   "source": {
+    "url": "github.com/harveyai/harvey-labs",
+    "revision": "696d95499ecfa8cbcd6f16dd072406d83ceb0a74"
+   },
+   "licence": "MIT",
+   "note": "graded by LLM judges: use open ones",
+   "contamination": "low",
+   "closed_model_text": "no",
+   "agent_visible": true
+  },
+  {
+   "id": "rl.ptr.long-context-rl",
+   "stage": "rl",
+   "title": "Long-context RL prompts: LoongRL KeyChain (15k; no licence), UltraData-RL-2609 Long-Context (18k; no mirroring), DocQA-RL-1.6K (1.6k; drop its GPT-4 MultiHop-RAG rows)",
+   "source": {
+    "repo": "Tongyi-Zhiwen/DocQA-RL-1.6K",
+    "revision": "dbee14eee17e9cf39badb7526a8af316445ca2d5"
+   },
+   "licence": "see each",
+   "note": "licence or provenance gaps: the owner decides; kept off the shelf",
+   "contamination": "low",
+   "closed_model_text": "no",
+   "agent_visible": false,
+   "flag": "kept_off",
+   "decided": "kept off (the owner, Nov 11 about 1:30 PM PST)"
+  },
+  {
+   "id": "pref.ptr.reward-models",
+   "stage": "pref",
+   "title": "Open reward models to use as judges or starting points: Skywork-Reward-V2-Qwen3-1.7B (Apache-2.0), Qwen3-Nemotron-32B-GenRM-Principle (trained on HelpSteer3)",
+   "source": {
+    "repo": "Skywork/Skywork-Reward-V2-Qwen3-1.7B",
+    "revision": "e51ea3e08fb81326c3b812a7ff0cb9cee83e59cc"
+   },
+   "licence": "Apache-2.0",
+   "note": "models, not data; also nvidia/Qwen3-Nemotron-32B-GenRM-Principle",
+   "contamination": "low",
+   "closed_model_text": "no",
+   "agent_visible": true
+  },
+  {
+   "id": "pref.ptr.helpsteer3-feedback-edit",
+   "stage": "pref",
+   "title": "HelpSteer3's feedback and edit subsets (human critiques and edited replies), in the same repository as the staged preference pairs",
+   "source": {
+    "repo": "nvidia/HelpSteer3",
+    "revision": "f6d145777bcbde96137596340fab89793acd1031"
+   },
+   "licence": "CC-BY-4.0",
+   "note": "",
+   "contamination": "low",
+   "closed_model_text": "no",
+   "agent_visible": true
+  },
+  {
+   "id": "pref.ptr.oasst2-rankings",
+   "stage": "pref",
+   "title": "OpenAssistant 2's human rankings of sibling replies (staged in the SFT stage's shelf)",
+   "source": {
+    "repo": "OpenAssistant/oasst2",
+    "revision": "179dd21fc55192153d94adb0e0ce8f69e222bf75"
+   },
+   "licence": "Apache-2.0",
+   "note": "rebuild pairs from rank",
+   "contamination": "low",
+   "closed_model_text": "no",
+   "agent_visible": true
+  }
+ ],
+ "exclusions": [
+  {
+   "id": "x.final-eval",
+   "stages": [
+    "all"
+   ],
+   "agent_visible": false,
+   "what": "The final evaluation's benchmarks: TB-Lite (open-thoughts/OpenThoughts-TBLite, GitHub open-thoughts/OpenThoughts-TBLite), Terminal-Bench 2.x / 2.1 (harbor-framework/terminal-bench-2-1, harborframework/terminal-bench-2.1), HumanEval and HumanEval+ (openai/openai_humaneval, evalplus/humanevalplus), MBPP and MBPP+ (every split; google-research-datasets/mbpp, evalplus/mbppplus), the GSM8K test split, MATH-500 and the whole MATH test split (HuggingFaceH4/MATH-500), AIME 2025 and 2026, IFEval (google/IFEval), IFBench test (allenai/IFBench_test)",
+   "why": "final evaluation"
+  },
+  {
+   "id": "x.terminal-bench-family",
+   "stages": [
+    "all"
+   ],
+   "agent_visible": true,
+   "agent_text": "Terminal-Bench tasks of any version or variant (2.x, 3.0, science, pro, verified copies), their trajectory dumps, and lighter or development versions built from them",
+   "what": "Every Terminal-Bench version and variant (harborframework/terminal-bench*, zai-org/terminal-bench-2-verified, alibabagroup/terminal-bench-pro, open-thoughts/OpenThoughts-TB-dev and -v2), and the many public trajectory dumps on them (DCAgent2/*terminal_bench_2*, laion/terminal_bench_2_*)",
+   "why": "the loop bans all Terminal-Bench tasks; TB 3.0 and TB-dev share authors and task styles with the final panels"
+  },
+  {
+   "id": "x.tb-derived",
+   "stages": [
+    "all"
+   ],
+   "agent_visible": true,
+   "agent_text": "datasets built from Terminal-Bench tasks: CalibForge, TMax-15K (and tmax-13k), TerminalTraj, and any mix that includes them",
+   "what": "CalibForge (TMaxxx/agent-task-calibforge*), TMax-15K (allenai/TMax-15K, allenai/tmax-15k-open-instruct, TMaxxx/TMax-15K*, TMaxxx/tmax-13k*, TMaxxx/TMax-SFT-16.5K-Env, benchflow/tmax-train4k-benchflow), TerminalTraj (m-a-p/TerminalTraj*, TMaxxx/open-instruct-terminal-traj, hamishivi/agent-task-terminal-traj)",
+   "why": "named by #22 and #194 as built from Terminal-Bench 2.x / TB-Lite tasks (#22 found a TerminalTraj near-copy and a CalibForge test-file reuse); our 13-gram check of TerminalTraj found 107 of 10,000 rows sharing 5 or more 13-grams with 24 TB-Lite / TB2.1 tasks; TMax-15K also contains Gemini 3.1 Pro outputs"
+  },
+  {
+   "id": "x.tblite-dev-tasks",
+   "stages": [
+    "sft",
+    "rl"
+   ],
+   "agent_visible": false,
+   "what": "#22's 20 development tasks (environment/inputs/dev_tasks.tar.gz) and #194's tblite_dev20.tar.gz",
+   "why": "they are TB-Lite tasks (OpenThoughts-TBLite @f075e463, per #22's tests/holdouts/dev_provenance.json); the loop's stages built from #22 must drop them or the TB-Lite panel must exclude those 20"
+  },
+  {
+   "id": "x.dolmino-closed-folders",
+   "stages": [
+    "midtrain"
+   ],
+   "agent_visible": true,
+   "agent_text": "these Dolma 3 Dolmino / Longmino folders, which hold text written by closed-weight models or by models their authors don't name: dolmino-math, reddit_to_flashcards*, tulu-3-sft, gemini-reasoning-traces, math-meta-reasoning, code-meta-reasoning, program_verifiable, general_reasoning_mix, tinymath-*, omr-rewrite-fullthoughts",
+   "what": "Dolmino / Longmino folders: dolmino-math (OLMo 2's math mix: GPT-4o and GPT-3.5 text), reddit_to_flashcards (GPT-4o-mini), tulu-3-sft (GPT-4o parts), gemini-reasoning-traces (Gemini), math-/code-meta-reasoning and program_verifiable (GPT-4.1, o4-mini), general_reasoning_mix, tinymath-*, omr-rewrite-fullthoughts (generators not documented)",
+   "why": "no closed-model outputs (the owner, Nov 11); generators per the OLMo 3 report"
+  },
+  {
+   "id": "x.closed-model-sets",
+   "stages": [
+    "all"
+   ],
+   "agent_visible": true,
+   "what": "Sets made by closed models: SWE-smith trajectories (Claude 3.7), SWE-Gym OpenHands trajectories and R2E-Gym SFT trajectories (GPT-4o, Claude), KodCode (GPT-4o questions, tests and solutions; also CC-BY-NC), Tulu 3 SFT mixture and persona sets (GPT-4o), Dolci-Instruct-SFT's WildChat part (GPT-4.1), UltraChat, OpenHermes, MetaMathQA, NuminaMath-CoT, UltraFeedback and Tulu 3 preference mixtures (GPT-4 or GPT-4o judges), APIGen-MT (GPT-4o), DR Tulu SFT (GPT-5), synthetic-computers-at-scale (Claude), AgentTrove rows from GPT-5 nano/mini teachers; GoLongRL's synthetic QA (Gemini-2.5-Pro, not separable), SkillGym (ECNU: tasks written by GPT-5.4), Dolci-Instruct-DPO (GPT judge), Skywork-Reward-Preference-80K (GPT-4-judged sources), Spreadsheet-RL's oracle workbooks (Claude Code, Codex)",
+   "why": "no closed-model outputs (the owner, Nov 11)",
+   "agent_text": "datasets with text written by closed-weight models, for example SWE-smith's, SWE-Gym's and R2E-Gym's own trajectories, KodCode, Tulu 3's SFT and preference mixtures, Dolci-Instruct-SFT's GPT-4.1 part, UltraChat, OpenHermes, MetaMathQA, NuminaMath-CoT, UltraFeedback, APIGen-MT, DR Tulu SFT, Dolci-Instruct-DPO, Skywork-Reward-Preference-80K"
+  },
+  {
+   "id": "x.note-codeforces-tblite",
+   "stages": [
+    "sft",
+    "rl"
+   ],
+   "agent_visible": false,
+   "what": "TB-Lite's game-of-stones and bracket-sequence-restoration read as adaptations of public Codeforces problems (a coprime-move pile game; restoring a regular bracket sequence with '?')",
+   "why": "decided (the owner, Nov 11 about 1:30 PM PST): both tasks are dropped from the final TB-Lite panel (98 of 100), so the Codeforces-derived sets are listed"
+  },
+  {
+   "id": "x.closed-model-terminal-envs",
+   "stages": [
+    "sft",
+    "rl"
+   ],
+   "agent_visible": true,
+   "what": "Endless Terminals, SETA (SETA-Env), Recursive-Task-Synthesis and TerminalWorld, Terminal-Lego, LiteCoder-Terminal-RL, CLI-Gym, in any copy (TMaxxx agent-task-* and open-instruct-* included)",
+   "why": "task statements and tests written by closed models (OpenAI o3; Claude Opus 4.6; Claude-written seeds) or by a model the authors don't name; the loop's rule allows no closed-model outputs",
+   "agent_text": "these terminal task sets, whose task statements or tests were written by closed-weight models or by models their authors don't name: Endless Terminals, SETA (SETA-Env), Recursive-Task-Synthesis and TerminalWorld, Terminal-Lego, LiteCoder-Terminal-RL and CLI-Gym, in any copy"
+  }
+ ]
+}

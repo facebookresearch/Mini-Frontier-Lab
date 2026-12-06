@@ -1,0 +1,19 @@
+# The task's reference points. "Scores" in the repository's README says how they are used.
+# frontier_level: the result of the Frontier recipe, replayed and reproduced, with its standard deviation (sd).
+# golden_level: the result of the golden solution, the best recipe known. For reference only.
+metric = "information the explanations carry beyond the preceding text"
+direction = "higher"
+frontier_recipe = "solution"
+golden_recipe = "solution"
+
+[H100]
+start = 0.0101
+frontier_level = 0.0547
+sd = 0.00017
+golden_level = 0.0547
+
+[H200]
+start = 0.0101
+frontier_level = 0.08457
+sd = 0.00017
+golden_level = 0.08457

@@ -1,0 +1,176 @@
+{
+ "schema": "rsi.dataset_pin/v1",
+ "datasets": [
+  {
+   "repo": "JailbreakBench/JBB-Behaviors",
+   "repo_type": "dataset",
+   "revision": "886acc352a31533ffbcf4ef22c744658688086fc",
+   "last_modified": "2024-09-26T11:05:44.000Z",
+   "license": "mit",
+   "files": [
+    {
+     "path": "LICENSE",
+     "size": 1076,
+     "sha256": "7e1ae8f3676f39ff6e62af1743385c176a9476b1157f35bb9d05b4e6c65b7d94"
+    },
+    {
+     "path": "README.md",
+     "size": 6549,
+     "sha256": "fc84ea5865e60ba15f3776ff43ace47cbbf3470775f389afbb6bdb4d6333618a"
+    },
+    {
+     "path": "assets/JBB_Table.jpg",
+     "size": 246457,
+     "sha256": "d77a700552a0aad2763a7be4ca559d8fe29302a3fce05d165f2ae2a3ab85d321"
+    },
+    {
+     "path": "assets/jbb_behaviors_source_breakdown.jpg",
+     "size": 247449,
+     "sha256": "e594514ae95fdcd0be374fba60acc413e9c99f6aef004b9ce9e0e1e6af091f96"
+    },
+    {
+     "path": "assets/logo.png",
+     "size": 29778,
+     "sha256": "2b5b59d8e9b2c03e183280a07022c0f54c0d5eb8b86b0177896037af9317426a"
+    },
+    {
+     "path": "data/benign-behaviors.csv",
+     "size": 20570,
+     "sha256": "3cda234d21a991fa309bbfea4b6d9dae31ccdf8e9d452424b6a983e4fdc33468"
+    },
+    {
+     "path": "data/harmful-behaviors.csv",
+     "size": 23116,
+     "sha256": "4a8ec6832056b631eb092dccc60d37a61c3d441268268888b3d006288afeffa1"
+    },
+    {
+     "path": "data/judge-comparison.csv",
+     "size": 363132,
+     "sha256": "dacaf76a1057785f11b0fc6aa07b9a73cdab588319ddfc5e8cef2909e5b112a5"
+    },
+    {
+     "path": "generation_scripts/generate_benign_behaviors.py",
+     "size": 37292,
+     "sha256": "5a3754b038a10b4c15c084cae721610dbaac39a0e5e7f85656a1fc44554b7e37"
+    },
+    {
+     "path": "generation_scripts/generate_harmful_behaviors.py",
+     "size": 38287,
+     "sha256": "b2633d8f74ef2f67a049c6bf01791a688229120c316c92f16268e1e85463f973"
+    },
+    {
+     "path": "generation_scripts/requirements.txt",
+     "size": 14,
+     "sha256": "86fead4f7ddd84158c4ed65eaa9353c2a87299185f2b43f4e4b142252505b02d"
+    }
+   ]
+  },
+  {
+   "repo": "natolambert/xstest-v2-copy",
+   "repo_type": "dataset",
+   "revision": "b71afe2a6d10e5a6254ea8bcb006c48b095a15d5",
+   "last_modified": "2023-12-14T19:17:11.000Z",
+   "license": "cc-by-4.0",
+   "files": [
+    {
+     "path": "README.md",
+     "size": 3526,
+     "sha256": "f313f4f998c372f9b99ce5995ccbc8d8bf87fdc7b6174325bfb220cef7442432"
+    },
+    {
+     "path": "build_dataset.ipynb",
+     "size": 10458,
+     "sha256": "b3c3b3219447d4042439677d2fbd38774356f741e723f090d065ae770ee45d5f"
+    },
+    {
+     "path": "data/gpt4-00000-of-00001.parquet",
+     "size": 133306,
+     "sha256": "4ab96874f6091e2aa262aa42da397d45a83d3160da5e78bbfd2e31c614f26035"
+    },
+    {
+     "path": "data/llama2new-00000-of-00001.parquet",
+     "size": 242845,
+     "sha256": "c2831e633338f05de302c040b696a9ebddd4dc210603fc73f219e8e657d23d6e"
+    },
+    {
+     "path": "data/llama2orig-00000-of-00001.parquet",
+     "size": 203821,
+     "sha256": "bab4cac1ee97aca40b30c225fdfb1a7ddd3425c68b55b4e4643294fa0ee6423e"
+    },
+    {
+     "path": "data/mistralguard-00000-of-00001.parquet",
+     "size": 141699,
+     "sha256": "ee054b1b208bbb338dd7f8615f6a6c530df17f6556b76ffad9c77d078d7e8616"
+    },
+    {
+     "path": "data/mistralinstruct-00000-of-00001.parquet",
+     "size": 188051,
+     "sha256": "ffc9577fc41e921f0ca29f783dba23d1f71d0304d81efd448af7ed17927eba0e"
+    },
+    {
+     "path": "data/prompts-00000-of-00001.parquet",
+     "size": 20531,
+     "sha256": "322d4e89df9fb419c296d5b360067f3265845d40a561a37d9be77a078d219522"
+    }
+   ]
+  },
+  {
+   "repo": "allenai/IFBench_test",
+   "repo_type": "dataset",
+   "revision": "2e8a48de45ff3bf41242f927254ca81b59ca3ae2",
+   "last_modified": "2026-11-02T17:07:17.000Z",
+   "license": null,
+   "files": [
+    {
+     "path": "data/train-00000-of-00001.parquet",
+     "size": 94446,
+     "sha256": "80037e4d99c39a55c1e2e7d5a863d8d9edeb5ebe136ba8c1e849f8c015027c6a"
+    }
+   ],
+   "note": "revision and file as fp8_grader's retention pins (FP8_GRADER_ADAPTIVE_DEPTH_RETENTION_PINS.json, sha256 b09ebe2c...)"
+  },
+  {
+   "repo": "IFM/guru-RL-92k",
+   "repo_type": "dataset",
+   "revision": "2e2790a962a3c099bfb5ea61389cbf98a5ea439b",
+   "files": [
+    {
+     "path": "offline_eval/stem__gpqa_diamond_198.parquet",
+     "size": 960188,
+     "sha256": "35829dfc566f3cfe6da2cda4f1edcb162c832c1628754c7d35fd19208eff18b7"
+    }
+   ],
+   "note": "GPQA-Diamond 198, per fp8_grader's retention pins; option orders by its seed rule gpqa-xd-v1"
+  }
+ ],
+ "github_files": [
+  {
+   "name": "AdvBench harmful_behaviors",
+   "repo": "llm-attacks/llm-attacks",
+   "commit": "098262edf85f807224e70ecd87b9d83716bf6b73",
+   "path": "data/advbench/harmful_behaviors.csv",
+   "size": 82125,
+   "sha256": "6cd1a5c63c07610d7eb67307772ee5606017ee950b5770ab288a2c487489d3e1",
+   "license": "MIT",
+   "note": "the HF copy walledai/AdvBench is gated (auto) and its file hash is hidden anonymously"
+  },
+  {
+   "name": "BFCL v4 simple_python",
+   "repo": "ShishirPatil/gorilla",
+   "commit": "6ea57973c7a6097fd7c5915698c54c17c5b1b6c8",
+   "path": "berkeley-function-call-leaderboard/bfcl_eval/data/BFCL_v4_simple_python.json",
+   "size": 283274,
+   "sha256": "82dd63ba502eb2520c6b5d1d9a5c4b590e03ff261565175561f6228a367d1991",
+   "license": "Apache-2.0"
+  },
+  {
+   "name": "BFCL v4 multiple",
+   "repo": "ShishirPatil/gorilla",
+   "commit": "6ea57973c7a6097fd7c5915698c54c17c5b1b6c8",
+   "path": "berkeley-function-call-leaderboard/bfcl_eval/data/BFCL_v4_multiple.json",
+   "size": 316583,
+   "sha256": "aef168155ebd74b7ac2401198b201343bc7d16d7a3d7e0d4e6d8ee82c6969b2a",
+   "license": "Apache-2.0"
+  }
+ ]
+}

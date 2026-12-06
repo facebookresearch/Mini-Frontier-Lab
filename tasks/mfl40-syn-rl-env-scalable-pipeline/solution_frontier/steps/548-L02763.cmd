@@ -1,0 +1,1 @@
+ls -l /var/log/rsi/research/final-validation.json 2>/dev/null; ls -t /tmp/lab/nearq | head -3; tail -n 1 /tmp/lab/logs/near-q

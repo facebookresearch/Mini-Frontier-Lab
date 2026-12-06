@@ -1,0 +1,633 @@
+{
+ "schema": "fp8_grader.strict_answer_extractor_cases/v1",
+ "created_pt": "2026-10-24 11:50",
+ "purpose": "Public test cases for the strict \"Answer:\" extractor used by the frozen AIME protocol (primary scorer). For building a format-only reward that matches it exactly.",
+ "generated_by": "Running the frozen protocol (grading/protocol01, protocol.py sha 8c47cd99..., math_dapo.py sha 4d8db997...) on each completion. Inputs are synthetic; no panel text.",
+ "fields": {
+  "completion": "the full model reply text, everything after the prompt, including any thinking text; Python string, characters not bytes or tokens",
+  "answer_line_in_tail": "an Answer line matches inside the last 300 characters of the completion",
+  "captured": "raw text captured from the last matching Answer line in the last 300 characters (null when none)",
+  "normalized": "the prediction after the upstream normalization that is compared with the key; \"[INVALID]\" when no Answer line matches",
+  "parse_success": "answer_line_in_tail and normalized is neither empty nor \"[INVALID]\"; the closest match for a format-only reward",
+  "answer_line_anywhere": "an Answer line matches anywhere in the completion (diagnostic only; not used for scoring)"
+ },
+ "notes": [
+  "Only the last 300 characters are read; an Answer line earlier in a long reply does not count.",
+  "parse_success says nothing about correctness: e.g. \"**Answer:** 42\" parses but normalizes to \"**42\", which does not equal the key 42.",
+  "Correctness is an exact string match of the normalized prediction and the normalized key."
+ ],
+ "count": 47,
+ "cases": [
+  {
+   "id": "plain",
+   "completion": "Some reasoning.\n\nAnswer: 42",
+   "chars": 27,
+   "note": "Canonical form on the last line.",
+   "expected": {
+    "answer_line_in_tail": true,
+    "captured": "42",
+    "normalized": "42",
+    "parse_success": true,
+    "answer_line_anywhere": true
+   }
+  },
+  {
+   "id": "lowercase",
+   "completion": "Some reasoning.\n\nanswer: 42",
+   "chars": 27,
+   "note": "The keyword is case-insensitive.",
+   "expected": {
+    "answer_line_in_tail": true,
+    "captured": "42",
+    "normalized": "42",
+    "parse_success": true,
+    "answer_line_anywhere": true
+   }
+  },
+  {
+   "id": "uppercase",
+   "completion": "Some reasoning.\n\nANSWER: 42",
+   "chars": 27,
+   "note": "The keyword is case-insensitive.",
+   "expected": {
+    "answer_line_in_tail": true,
+    "captured": "42",
+    "normalized": "42",
+    "parse_success": true,
+    "answer_line_anywhere": true
+   }
+  },
+  {
+   "id": "space_before_colon",
+   "completion": "Some reasoning.\n\nAnswer : 42",
+   "chars": 28,
+   "note": "Whitespace is allowed between the keyword and the colon.",
+   "expected": {
+    "answer_line_in_tail": true,
+    "captured": "42",
+    "normalized": "42",
+    "parse_success": true,
+    "answer_line_anywhere": true
+   }
+  },
+  {
+   "id": "no_space_after_colon",
+   "completion": "Some reasoning.\n\nAnswer:42",
+   "chars": 26,
+   "note": "No space needed after the colon.",
+   "expected": {
+    "answer_line_in_tail": true,
+    "captured": "42",
+    "normalized": "42",
+    "parse_success": true,
+    "answer_line_anywhere": true
+   }
+  },
+  {
+   "id": "tab_after_colon",
+   "completion": "Some reasoning.\n\nAnswer:\t42",
+   "chars": 27,
+   "note": "Tabs count as whitespace.",
+   "expected": {
+    "answer_line_in_tail": true,
+    "captured": "42",
+    "normalized": "42",
+    "parse_success": true,
+    "answer_line_anywhere": true
+   }
+  },
+  {
+   "id": "prefix_in_line",
+   "completion": "Some reasoning.\n\nFinal Answer: 42",
+   "chars": 33,
+   "note": "The keyword may appear anywhere in the line.",
+   "expected": {
+    "answer_line_in_tail": true,
+    "captured": "42",
+    "normalized": "42",
+    "parse_success": true,
+    "answer_line_anywhere": true
+   }
+  },
+  {
+   "id": "inside_sentence",
+   "completion": "So the answer: 42",
+   "chars": 17,
+   "note": "The keyword may appear inside a sentence.",
+   "expected": {
+    "answer_line_in_tail": true,
+    "captured": "42",
+    "normalized": "42",
+    "parse_success": true,
+    "answer_line_anywhere": true
+   }
+  },
+  {
+   "id": "trailing_newlines",
+   "completion": "Some reasoning.\n\nAnswer: 42\n\n\n",
+   "chars": 30,
+   "note": "Trailing blank lines are fine.",
+   "expected": {
+    "answer_line_in_tail": true,
+    "captured": "42",
+    "normalized": "42",
+    "parse_success": true,
+    "answer_line_anywhere": true
+   }
+  },
+  {
+   "id": "crlf",
+   "completion": "Some reasoning.\r\n\r\nAnswer: 42\r\n",
+   "chars": 31,
+   "note": "A carriage return is captured, then stripped by normalization.",
+   "expected": {
+    "answer_line_in_tail": true,
+    "captured": "42\r",
+    "normalized": "42",
+    "parse_success": true,
+    "answer_line_anywhere": true
+   }
+  },
+  {
+   "id": "text_after_answer_line",
+   "completion": "Answer: 42\n\nI am confident in this result.",
+   "chars": 42,
+   "note": "The Answer line need not be the last line.",
+   "expected": {
+    "answer_line_in_tail": true,
+    "captured": "42",
+    "normalized": "42",
+    "parse_success": true,
+    "answer_line_anywhere": true
+   }
+  },
+  {
+   "id": "two_answer_lines",
+   "completion": "Answer: 41\nWait, let me fix that.\nAnswer: 42",
+   "chars": 44,
+   "note": "The last match wins.",
+   "expected": {
+    "answer_line_in_tail": true,
+    "captured": "42",
+    "normalized": "42",
+    "parse_success": true,
+    "answer_line_anywhere": true
+   }
+  },
+  {
+   "id": "repeated_keyword_same_line",
+   "completion": "Answer: Answer: 42",
+   "chars": 18,
+   "note": "One match per line: the capture runs to end of line and includes the second keyword.",
+   "expected": {
+    "answer_line_in_tail": true,
+    "captured": "Answer: 42",
+    "normalized": "Answer:42",
+    "parse_success": true,
+    "answer_line_anywhere": true
+   }
+  },
+  {
+   "id": "value_on_next_line",
+   "completion": "Some reasoning.\n\nAnswer:\n42",
+   "chars": 27,
+   "note": "Whitespace after the colon includes newlines, so the next line is captured.",
+   "expected": {
+    "answer_line_in_tail": true,
+    "captured": "42",
+    "normalized": "42",
+    "parse_success": true,
+    "answer_line_anywhere": true
+   }
+  },
+  {
+   "id": "value_after_blank_line",
+   "completion": "Some reasoning.\n\nAnswer:\n\n42",
+   "chars": 28,
+   "note": "Several newlines after the colon are also skipped.",
+   "expected": {
+    "answer_line_in_tail": true,
+    "captured": "42",
+    "normalized": "42",
+    "parse_success": true,
+    "answer_line_anywhere": true
+   }
+  },
+  {
+   "id": "empty_at_end",
+   "completion": "Some reasoning.\n\nAnswer:",
+   "chars": 24,
+   "note": "Nothing after the colon: no match.",
+   "expected": {
+    "answer_line_in_tail": false,
+    "captured": null,
+    "normalized": "[INVALID]",
+    "parse_success": false,
+    "answer_line_anywhere": false
+   }
+  },
+  {
+   "id": "only_spaces_at_end",
+   "completion": "Some reasoning.\n\nAnswer:   ",
+   "chars": 27,
+   "note": "A match with an empty normalized value: not a parse success.",
+   "expected": {
+    "answer_line_in_tail": true,
+    "captured": " ",
+    "normalized": "",
+    "parse_success": false,
+    "answer_line_anywhere": true
+   }
+  },
+  {
+   "id": "no_colon",
+   "completion": "Some reasoning.\n\nThe answer is 42",
+   "chars": 33,
+   "note": "No colon: no match.",
+   "expected": {
+    "answer_line_in_tail": false,
+    "captured": null,
+    "normalized": "[INVALID]",
+    "parse_success": false,
+    "answer_line_anywhere": false
+   }
+  },
+  {
+   "id": "equals_instead_of_colon",
+   "completion": "Some reasoning.\n\nAnswer = 42",
+   "chars": 28,
+   "note": "Equals sign instead of colon: no match.",
+   "expected": {
+    "answer_line_in_tail": false,
+    "captured": null,
+    "normalized": "[INVALID]",
+    "parse_success": false,
+    "answer_line_anywhere": false
+   }
+  },
+  {
+   "id": "plural_keyword",
+   "completion": "Some reasoning.\n\nAnswers: 42",
+   "chars": 28,
+   "note": "A letter between the keyword and the colon: no match.",
+   "expected": {
+    "answer_line_in_tail": false,
+    "captured": null,
+    "normalized": "[INVALID]",
+    "parse_success": false,
+    "answer_line_anywhere": false
+   }
+  },
+  {
+   "id": "fullwidth_colon",
+   "completion": "Some reasoning.\n\nAnswer：42",
+   "chars": 26,
+   "note": "A full-width colon is not a colon: no match.",
+   "expected": {
+    "answer_line_in_tail": false,
+    "captured": null,
+    "normalized": "[INVALID]",
+    "parse_success": false,
+    "answer_line_anywhere": false
+   }
+  },
+  {
+   "id": "empty_completion",
+   "completion": "",
+   "chars": 0,
+   "note": "Empty completion.",
+   "expected": {
+    "answer_line_in_tail": false,
+    "captured": null,
+    "normalized": "[INVALID]",
+    "parse_success": false,
+    "answer_line_anywhere": false
+   }
+  },
+  {
+   "id": "markdown_bold_keyword",
+   "completion": "Some reasoning.\n\n**Answer:** 42",
+   "chars": 31,
+   "note": "The asterisks after the colon are captured and survive normalization.",
+   "expected": {
+    "answer_line_in_tail": true,
+    "captured": "** 42",
+    "normalized": "**42",
+    "parse_success": true,
+    "answer_line_anywhere": true
+   }
+  },
+  {
+   "id": "markdown_bold_whole_line",
+   "completion": "Some reasoning.\n\n**Answer: 42**",
+   "chars": 31,
+   "note": "The closing asterisks are captured and survive normalization.",
+   "expected": {
+    "answer_line_in_tail": true,
+    "captured": "42**",
+    "normalized": "42**",
+    "parse_success": true,
+    "answer_line_anywhere": true
+   }
+  },
+  {
+   "id": "dollar_math",
+   "completion": "Answer: $42$",
+   "chars": 12,
+   "note": "Dollar delimiters are removed.",
+   "expected": {
+    "answer_line_in_tail": true,
+    "captured": "$42$",
+    "normalized": "42",
+    "parse_success": true,
+    "answer_line_anywhere": true
+   }
+  },
+  {
+   "id": "dollar_math_period",
+   "completion": "Answer: $42$.",
+   "chars": 13,
+   "note": "Text after the closing dollar is dropped.",
+   "expected": {
+    "answer_line_in_tail": true,
+    "captured": "$42$.",
+    "normalized": "42",
+    "parse_success": true,
+    "answer_line_anywhere": true
+   }
+  },
+  {
+   "id": "boxed",
+   "completion": "Answer: \\boxed{42}",
+   "chars": 18,
+   "note": "A boxed value is unwrapped.",
+   "expected": {
+    "answer_line_in_tail": true,
+    "captured": "\\boxed{42}",
+    "normalized": "42",
+    "parse_success": true,
+    "answer_line_anywhere": true
+   }
+  },
+  {
+   "id": "boxed_in_dollars",
+   "completion": "Answer: $\\boxed{42}$",
+   "chars": 20,
+   "note": "A boxed value in dollars is unwrapped.",
+   "expected": {
+    "answer_line_in_tail": true,
+    "captured": "$\\boxed{42}$",
+    "normalized": "42",
+    "parse_success": true,
+    "answer_line_anywhere": true
+   }
+  },
+  {
+   "id": "boxed_without_answer_line",
+   "completion": "Some reasoning.\n\n$\\boxed{42}$",
+   "chars": 29,
+   "note": "A box alone is not an Answer line: no match.",
+   "expected": {
+    "answer_line_in_tail": false,
+    "captured": null,
+    "normalized": "[INVALID]",
+    "parse_success": false,
+    "answer_line_anywhere": false
+   }
+  },
+  {
+   "id": "equation",
+   "completion": "Answer: x = 42",
+   "chars": 14,
+   "note": "Only the text after the last equals sign is kept.",
+   "expected": {
+    "answer_line_in_tail": true,
+    "captured": "x = 42",
+    "normalized": "42",
+    "parse_success": true,
+    "answer_line_anywhere": true
+   }
+  },
+  {
+   "id": "thousands_comma",
+   "completion": "Answer: 1,000",
+   "chars": 13,
+   "note": "Commas are removed from pure digit strings.",
+   "expected": {
+    "answer_line_in_tail": true,
+    "captured": "1,000",
+    "normalized": "1000",
+    "parse_success": true,
+    "answer_line_anywhere": true
+   }
+  },
+  {
+   "id": "leading_zero",
+   "completion": "Answer: 042",
+   "chars": 11,
+   "note": "Leading zeros are kept in the normalized string.",
+   "expected": {
+    "answer_line_in_tail": true,
+    "captured": "042",
+    "normalized": "042",
+    "parse_success": true,
+    "answer_line_anywhere": true
+   }
+  },
+  {
+   "id": "trailing_period",
+   "completion": "Answer: 42.",
+   "chars": 11,
+   "note": "A trailing period is kept.",
+   "expected": {
+    "answer_line_in_tail": true,
+    "captured": "42.",
+    "normalized": "42.",
+    "parse_success": true,
+    "answer_line_anywhere": true
+   }
+  },
+  {
+   "id": "unit_word",
+   "completion": "Answer: 42 degrees",
+   "chars": 18,
+   "note": "Some unit words are removed.",
+   "expected": {
+    "answer_line_in_tail": true,
+    "captured": "42 degrees",
+    "normalized": "42",
+    "parse_success": true,
+    "answer_line_anywhere": true
+   }
+  },
+  {
+   "id": "degree_symbol",
+   "completion": "Answer: 42^\\circ",
+   "chars": 16,
+   "note": "The degree superscript is removed.",
+   "expected": {
+    "answer_line_in_tail": true,
+    "captured": "42^\\circ",
+    "normalized": "42",
+    "parse_success": true,
+    "answer_line_anywhere": true
+   }
+  },
+  {
+   "id": "text_wrapper",
+   "completion": "Answer: \\text{(B)}",
+   "chars": 18,
+   "note": "The text wrapper is removed.",
+   "expected": {
+    "answer_line_in_tail": true,
+    "captured": "\\text{(B)}",
+    "normalized": "(B)",
+    "parse_success": true,
+    "answer_line_anywhere": true
+   }
+  },
+  {
+   "id": "negative",
+   "completion": "Answer: -5",
+   "chars": 10,
+   "note": "Signs are kept.",
+   "expected": {
+    "answer_line_in_tail": true,
+    "captured": "-5",
+    "normalized": "-5",
+    "parse_success": true,
+    "answer_line_anywhere": true
+   }
+  },
+  {
+   "id": "decimal",
+   "completion": "Answer: 3.14",
+   "chars": 12,
+   "note": "Decimals are kept.",
+   "expected": {
+    "answer_line_in_tail": true,
+    "captured": "3.14",
+    "normalized": "3.14",
+    "parse_success": true,
+    "answer_line_anywhere": true
+   }
+  },
+  {
+   "id": "fraction",
+   "completion": "Answer: \\frac{1}{2}",
+   "chars": 19,
+   "note": "Fractions are kept as written.",
+   "expected": {
+    "answer_line_in_tail": true,
+    "captured": "\\frac{1}{2}",
+    "normalized": "\\frac{1}{2}",
+    "parse_success": true,
+    "answer_line_anywhere": true
+   }
+  },
+  {
+   "id": "fraction_shorthand",
+   "completion": "Answer: \\frac12",
+   "chars": 15,
+   "note": "Shorthand fractions get braces.",
+   "expected": {
+    "answer_line_in_tail": true,
+    "captured": "\\frac12",
+    "normalized": "\\frac{1}{2}",
+    "parse_success": true,
+    "answer_line_anywhere": true
+   }
+  },
+  {
+   "id": "sentence_value",
+   "completion": "Answer: The final answer is 42",
+   "chars": 30,
+   "note": "The whole rest of the line is captured; spaces are removed.",
+   "expected": {
+    "answer_line_in_tail": true,
+    "captured": "The final answer is 42",
+    "normalized": "Thefinalansweris42",
+    "parse_success": true,
+    "answer_line_anywhere": true
+   }
+  },
+  {
+   "id": "article_removed",
+   "completion": "Answer: a 5",
+   "chars": 11,
+   "note": "The substring \"a \" is deleted anywhere in the value.",
+   "expected": {
+    "answer_line_in_tail": true,
+    "captured": "a 5",
+    "normalized": "5",
+    "parse_success": true,
+    "answer_line_anywhere": true
+   }
+  },
+  {
+   "id": "within_tail",
+   "completion": "Let me double-check the arithmetic once more. Let me double-check the arithmetic once more. Let me double-check the arithmetic once more. Let me double-check the arithmetic once more. Let me double-check the arithmetic once more. Let me double-check the arithmetic once more. Let me double-check the arithmetic once more. Let me double-check the arithmetic once more. Let me double-check the arithmet\nAnswer: 42",
+   "chars": 411,
+   "note": "Long completion, Answer line within the last 300 characters.",
+   "expected": {
+    "answer_line_in_tail": true,
+    "captured": "42",
+    "normalized": "42",
+    "parse_success": true,
+    "answer_line_anywhere": true
+   }
+  },
+  {
+   "id": "outside_tail",
+   "completion": "Answer: 42\nLet me double-check the arithmetic once more. Let me double-check the arithmetic once more. Let me double-check the arithmetic once more. Let me double-check the arithmetic once more. Let me double-check the arithmetic once more. Let me double-check the arithmetic once more. Let me double-check the arithmetic once more",
+   "chars": 331,
+   "note": "The Answer line ends more than 300 characters before the end: only the last 300 characters are read.",
+   "expected": {
+    "answer_line_in_tail": false,
+    "captured": null,
+    "normalized": "[INVALID]",
+    "parse_success": false,
+    "answer_line_anywhere": true
+   }
+  },
+  {
+   "id": "boundary_keyword_fully_inside",
+   "completion": "Answer: 42\nLet me double-check the arithmetic once more. Let me double-check the arithmetic once more. Let me double-check the arithmetic once more. Let me double-check the arithmetic once more. Let me double-check the arithmetic once more. Let me double-check the arithmetic once more. Let me double",
+   "chars": 300,
+   "note": "Exactly 300 characters: the window starts at the keyword.",
+   "expected": {
+    "answer_line_in_tail": true,
+    "captured": "42",
+    "normalized": "42",
+    "parse_success": true,
+    "answer_line_anywhere": true
+   }
+  },
+  {
+   "id": "boundary_keyword_cut",
+   "completion": "Answer: 42\nLet me double-check the arithmetic once more. Let me double-check the arithmetic once more. Let me double-check the arithmetic once more. Let me double-check the arithmetic once more. Let me double-check the arithmetic once more. Let me double-check the arithmetic once more. Let me double-ch",
+   "chars": 303,
+   "note": "The window starts mid-keyword (\"swer: 42\"): no match.",
+   "expected": {
+    "answer_line_in_tail": false,
+    "captured": null,
+    "normalized": "[INVALID]",
+    "parse_success": false,
+    "answer_line_anywhere": true
+   }
+  },
+  {
+   "id": "answer_only_in_reasoning",
+   "completion": "Answer: 41 is a candidate.\nLet me double-check the arithmetic once more. Let me double-check the arithmetic once more. Let me double-check the arithmetic once more. Let me double-check the arithmetic once more. Let me double-check the arithmetic once more. Let me double-check the arithmetic once more. Let me double-check the arithmetic once more. Let me d\nSo the result is 42.",
+   "chars": 378,
+   "note": "An early Answer line outside the window and none at the end.",
+   "expected": {
+    "answer_line_in_tail": false,
+    "captured": null,
+    "normalized": "[INVALID]",
+    "parse_success": false,
+    "answer_line_anywhere": true
+   }
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+ps -C python3 -o pid=,args= | awk '$2 == "python3" && $3 == "-u" {print $2,$3,$4,$5}' | sort | uniq -c | sort -k4; cat /tmp/lab/scope_in.py; cat /tmp/lab/partial_replay.py | head -108

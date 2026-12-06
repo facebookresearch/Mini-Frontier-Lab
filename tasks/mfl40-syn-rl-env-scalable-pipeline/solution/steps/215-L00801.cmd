@@ -1,0 +1,1 @@
+nproc; free -g | sed -n 2p; cd /work/forge; sleep 30; tail -4 logs/asm2.log | cut -c1-220; date -u +%H:%M:%S

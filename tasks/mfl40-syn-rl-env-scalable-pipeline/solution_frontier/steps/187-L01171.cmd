@@ -1,0 +1,1 @@
+cat /tmp/lab/bridge/connected-component-size-distribution-migration/pack.err | head -32; ls /tmp/lab/synth | head; rg -n 'def build|w=' bridge_pack.py; cat /app/substrate/README.md | head -45

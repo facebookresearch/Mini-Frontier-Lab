@@ -1,0 +1,1 @@
+cat lateqa.py; tail -45 sample.py; tail -35 report_write.py

@@ -1,0 +1,1 @@
+cat /tmp/lab/extra/ps-font-outline-normalization-and-contours.json | cut -c1-600; cat /tmp/lab/err/tensor-factorization-exact-reconstruction.txt | tail -23; tail -3 /tmp/lab/logs/qa | cut -c1-260; ls /tmp/lab/cand | rg 'col|geom|packet' | head -10; ps -eo pcpu,comm --sort=-pcpu | head -12

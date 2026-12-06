@@ -1,0 +1,1 @@
+cd /work/forge && ls samp/s2/run | head -20 && for d in samp/s2/run/*/; do echo "$d $(ls $d | tr '\n' ' ')"; done | head -20 && tail -3 logs/s2.log | cut -c1-300

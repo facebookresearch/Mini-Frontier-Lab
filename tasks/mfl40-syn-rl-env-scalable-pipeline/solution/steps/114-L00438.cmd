@@ -1,0 +1,1 @@
+cd /work/forge && grep "^SPEC" logs/spec2.log | head -20; sleep 30; cat logs/qtest.log | cut -c1-3000; grep -c "^SPEC " logs/spec2.log; date

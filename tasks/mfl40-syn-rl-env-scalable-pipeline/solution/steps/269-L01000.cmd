@@ -1,0 +1,1 @@
+cd /work/forge; ps aux | grep -E "finalize.py|reaudit.py|assemble.py" | grep -v grep | awk '{print $2, $12, $13, $14, $15}'; tail -n 3 logs/asm4.log; ls -t adm | head -3; d=$(ls -dt adm/b* | head -1); ls $d/check_results 2>/dev/null | wc -l; date -u +%H:%M:%S; grep -n "def eligible" -A 8 assemble.py | head -14

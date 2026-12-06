@@ -1,0 +1,1 @@
+cat /tmp/lab/campaign_cases.py; cat /tmp/lab/campaign_verify.tpl; cat /tmp/lab/campaign_replay.py; cat /tmp/lab/prompts/campaign | head -28; ls /tmp/lab/cand/*release-repair 2>/dev/null | head -1; tail -3 /tmp/lab/logs/microcohort3

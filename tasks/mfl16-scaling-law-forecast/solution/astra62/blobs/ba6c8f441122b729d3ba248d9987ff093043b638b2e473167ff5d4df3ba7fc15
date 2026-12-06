@@ -1,0 +1,28 @@
+"""Run the final fit and the actual checker once all forward-only workers have exited."""
+import json,os,subprocess,sys,time
+from pathlib import Path
+W=Path('/app/work');env=dict(os.environ,OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',MKL_NUM_THREADS='1',PYTHONUNBUFFERED='1')
+def call(script,log,*args):
+    f=Path(script);f=f if f.is_absolute() else W/script
+    print('starting',f.name,flush=True)
+    with (W/'logs'/log).open('w') as fo:
+        subprocess.run([sys.executable,'-B',str(f),*args],cwd=W,env=env,stdout=fo,stderr=subprocess.STDOUT,check=True)
+def finish():
+    required={tuple(t) for t in json.loads((W/'cal_b.json').read_text())}
+    hist=W/'calibration/runtime.jsonl'
+    while True:
+        rows=[json.loads(l) for l in hist.read_text().splitlines()] if hist.is_file() else []
+        if any(r['rc'] for r in rows):raise SystemExit('forward study incomplete; review the usable scores')
+        if required<={(r['name'],r['per']) for r in rows}:break
+        if sum(r['seconds'] for r in rows)>1740:raise SystemExit('forward time guard; review before fit')
+        time.sleep(3)
+    call('final_fit.py','final_fit.log')
+    call('verify.py','verified.log','--probe')
+    call('/app/tools/check_submission.py','postcheck.log')
+    call('domain_check.py','domain_final.log')
+    call('plot_results.py','figure.log')
+    call('record_ladder.py','final_ledger.log')
+    call('write_report.py','report.log')
+    call('pack_submission.py','package.log')
+    print('Complete',flush=True)
+if __name__=='__main__':finish()

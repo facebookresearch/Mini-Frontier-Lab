@@ -1,0 +1,12 @@
+{
+  "eligible_unsampled": {
+    "docs": 611,
+    "tokens_with_bos": 200447,
+    "hosts": 298
+  },
+  "moderate_confidence_prose": {
+    "docs": 553,
+    "tokens_with_bos": 201133,
+    "hosts": 343
+  }
+}

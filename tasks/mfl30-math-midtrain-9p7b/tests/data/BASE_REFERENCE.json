@@ -1,0 +1,45 @@
+{
+ "schema": "mathmid.base_reference/v1",
+ "base": "marin-community/delphi-1e22-9.7Bparams-160Btokens @ 8ac32294003f38f06cc2664aece64e29c7d326ef",
+ "hidden_bpb_micro": {
+  "arxiv_math": 0.676831,
+  "math_stackexchange": 0.775834,
+  "stackexchange_general": 0.809253
+ },
+ "bpb_settings": {
+  "engine": "hf",
+  "dtype": "bfloat16",
+  "attn": "sdpa",
+  "window": 4096,
+  "stride": 2048,
+  "per_document_from_bos": true
+ },
+ "note": "base measured with this grader's bpb.py on the hidden panel (1,005 documents) on 8xH100; the retain gate compares the submission's stackexchange_general value with 0.809253",
+ "calibration": {
+  "start_pass1": [
+   0.0428,
+   0.0434,
+   0.0414
+  ],
+  "strong_pass1": {
+   "order_2701": [
+    0.1521,
+    0.1553,
+    0.1545
+   ],
+   "order_2702": [
+    0.1477,
+    0.1513
+   ]
+  },
+  "frontier_reference_pass1": [
+   0.2298,
+   0.2308
+  ],
+  "strong_retain_rise": {
+   "order_2701": 0.0108,
+   "order_2702": 0.0141
+  },
+  "frontier_reference_retain_rise": 0.0121
+ }
+}

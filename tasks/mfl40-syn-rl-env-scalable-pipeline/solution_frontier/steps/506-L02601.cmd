@@ -1,0 +1,1 @@
+ls -l /var/log/rsi/research/code; ls -F /tmp/lab/prompts; cat rank_sample.py | sed -n '28,46p'

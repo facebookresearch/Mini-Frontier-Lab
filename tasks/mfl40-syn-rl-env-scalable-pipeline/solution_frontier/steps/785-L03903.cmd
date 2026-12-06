@@ -1,0 +1,1 @@
+rg -n 'Selection|Selecting|Current selection|user-facing|conservat' report_write.py | cut -c1-400; rg -n 'diversify|choose\(' evidence_ledger.py; rg -n 'STOP|for _ in|while True' diagnostic_contracts.py reshow.py prior_release.py sampler_health.py qa_challenge_plus.py repo_recovery.py

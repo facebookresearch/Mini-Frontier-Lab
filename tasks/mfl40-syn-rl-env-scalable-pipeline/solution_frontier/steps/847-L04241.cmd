@@ -1,0 +1,1 @@
+ps -C python3 -o pid=,args= | rg -e 'repaired_trials|copy_recheck|ranked_relay|stable_sample' | head -9; rg -n '^##' /var/log/rsi/research/REPORT.md

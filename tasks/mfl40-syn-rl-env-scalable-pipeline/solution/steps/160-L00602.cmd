@@ -1,0 +1,1 @@
+cd /app/context && grep -n -i "postscript" ROUND1_REPORT_gpt-6-2-astra_run2.txt CONTEXT.md | grep -i -E "solv|attempt|counted|27B|cap" | cut -c1-520 | head -12

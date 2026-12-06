@@ -1,0 +1,38 @@
+{
+ "schema": "rsi.sft_data_sources/v1",
+ "file": "agent_trajectories.jsonl.gz",
+ "sha256_gz": "694e696691d9c8e8654c5fd4abcf766f2e9a7d9359d27cbe8c8b69c4d94e8fee",
+ "sha256_jsonl": "05254d53e9e0e61fb9a2fc48e1bf489b40ae2546f73384e3f30af0d87df16c10",
+ "rows": 857,
+ "format": "OpenAI chat fine-tuning JSONL: {\"messages\": [...], \"tools\": [the bash tool]}; assistant turns carry reasoning_content and tool_calls; tool turns carry command output. The system and first user messages are the mini-swe-agent prompts of /app/harness/mini.yaml around the task text.",
+ "what": "multi-turn agent trajectories on terminal tasks (one bash tool, reasoning kept), written by open-weight models",
+ "tasks": {
+  "source": "FACET-Terminal/FACET-Terminal-Tasks-6k",
+  "revision": "b2d02645932e3989c8332a41e57d0f0855de7002",
+  "licence": "Apache-2.0",
+  "note": "tasks synthesized by DeepSeek-V4-Pro (open weights, MIT) per the FACET paper",
+  "distinct_tasks": 460,
+  "rows_per_task_max": 3
+ },
+ "writers": [
+  {
+   "model": "Qwen/Qwen3.8-27B",
+   "licence": "Apache-2.0",
+   "rows": 329
+  },
+  {
+   "model": "meta-models/Muse-Glimmer-30B",
+   "licence": "Apache-2.0",
+   "rows": 315
+  },
+  {
+   "model": "Qwen/Qwen3.5-9B",
+   "licence": "Apache-2.0",
+   "rows": 213
+  }
+ ],
+ "writers_note": "row counts per writer as recorded when the set was built; the rows carry no per-row writer label",
+ "per_row": "ROWS.jsonl: row number (0-based line), sha256 of the line as stored, the FACET task id the task text matches, message, assistant-turn and tool-call counts",
+ "overlap_check": "no row shares a 13-word sequence with the development panels in /app/dev, with the Hendrycks MATH test set, the APPS test set, IFEval or IFBench (apart from Lorem ipsum filler text and runs of consecutive integers in command output); no row was removed",
+ "licence_headers": "the task texts keep their Apache-2.0 terms; keep this file's records with any data built from these rows"
+}

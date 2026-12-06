@@ -1,0 +1,19 @@
+import sys,time,json,subprocess
+from pathlib import Path
+from ladder import jobs
+phase=sys.argv[1]
+def name(k,s,f):
+ out=f'w{k:02d}_'+s.replace('.','p')
+ if f.get('starter'):out+='_starter'
+ if 'tag' in f:out+='_'+f['tag']
+ return out
+need={name(*j) for j in jobs(phase)}
+path=Path('/var/log/rsi/launcher/runs.jsonl')
+while True:
+    rows=[json.loads(l) for l in path.read_text().splitlines() if l.strip()]
+    ends={r['name']:r for r in rows if r['event']=='end'}
+    for nm in need.intersection(ends):
+        if ends[nm]['status']!='ok':raise SystemExit(f'prerequisite {nm} failed')
+    if need<=ends.keys():break
+    time.sleep(3)
+raise SystemExit(subprocess.run(sys.argv[2:]).returncode)

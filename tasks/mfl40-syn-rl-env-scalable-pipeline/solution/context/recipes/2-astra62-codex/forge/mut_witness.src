@@ -1,0 +1,9 @@
+import json
+import sys
+sys.path.insert(0, "/tests")
+from verify import exercise
+from mutation_case import regression_case
+f = regression_case()
+if len(f["steps"]) != 1 or f["steps"][0].get("out", "json") != "json" or "expect" not in f["steps"][0]:
+    raise ValueError("A known-answer JSON case is required")
+print(json.dumps(exercise(f), allow_nan=False))

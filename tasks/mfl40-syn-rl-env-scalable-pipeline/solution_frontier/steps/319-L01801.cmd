@@ -1,0 +1,1 @@
+cat /tmp/lab/manual_lane.py /tmp/lab/manual_fix.py; cat /tmp/lab/bridge_auth.py /tmp/lab/repair_special.py

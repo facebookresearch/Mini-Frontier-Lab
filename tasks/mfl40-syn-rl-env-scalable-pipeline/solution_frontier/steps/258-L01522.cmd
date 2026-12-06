@@ -1,0 +1,1 @@
+ls -U archive-guides/*/summary | wc -l; ls /tmp/lab/qa | wc -l; head -25 /tmp/lab/probe.py; cat fuzz-in.py | head -95; cat logs/near | tail -1

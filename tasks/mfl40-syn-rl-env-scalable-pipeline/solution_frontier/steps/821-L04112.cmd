@@ -1,0 +1,1 @@
+rg -n 'tool.*count|tool_calls|traj\.json' /tmp/lab/partial_replay.py /tmp/lab/microcohort.py /tmp/lab/roll*.py /app/harness/shared_harness/runner.py | head -25; head -21 /tmp/lab/author.py; cat /tmp/lab/ideas.py | head -13; rg 'def main|sys.argv' /tmp/lab/pack.py /tmp/lab/author.py /tmp/lab/archive_lane.py /tmp/lab/repo_pack.py | tail -12

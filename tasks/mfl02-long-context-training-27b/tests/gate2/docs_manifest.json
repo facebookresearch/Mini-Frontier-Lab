@@ -1,0 +1,425 @@
+{
+ "name": "opus_gutenberg_v3_1m",
+ "status": "next round (not published mid-round): training books + the dense research's 7 train_long books (Pepys, Douay-Rheims Bible, Mommsen, Burton, Mahabharata vol. 1, Bourrienne, Shelley; a research run BOOKLEN.json, sha256 checked), so gate 2 trains on 12 windows at 655,360 and 15 at 589,824; v1's 8 evaluation books plus Josephus (2848), Gibbon (25717) and Casanova (2981), the dense research's measurement Oct 25 18:53 PT: 6 books of at least 655,360 tokens; base-model gate 2(a) document-bootstrap lower bound positive in every 32K bucket from 65,536 to 655,360 (smallest 0.013); Plutarch (674) kept as a spare (weak long-range signal). calibrated: the dense research's gate-2 runs used exactly these files (sha256 from its receipts) at 393,216 and 458,752 tokens; classics likely seen in pretraining, not the recent unseen documents the gate asks for (open question in the task's status note)",
+ "source": "a research summary, DOCS_TRAIN.json (fetched Oct 25 2026 08:25 UTC); token counts from LONGCTX_BASE.json and LCDATA.json; v2 additions: a research summary (sha256, token counts) and a research summary",
+ "text": "UTF-8; the text between the '*** START OF' and '*** END OF' lines (q27_docs.py strip())",
+ "eval": [
+  {
+   "id": "gutenberg-2600",
+   "title": "War and Peace",
+   "url": "https://www.gutenberg.org/cache/epub/2600/pg2600.txt",
+   "bytes": 3359610,
+   "sha256": "2d5bb2ad5f422765e714617e21fa31bbaf8958aa79682c86fca6660fcc5d1b2b",
+   "tokens_qwen35": 783462
+  },
+  {
+   "id": "gutenberg-135",
+   "title": "Les Miserables",
+   "url": "https://www.gutenberg.org/cache/epub/135/pg135.txt",
+   "bytes": 3369207,
+   "sha256": "6cf3b9d6fc5e6f733737425267d3af296d7f99f9b9fd1d255a3ab7689a6346ab",
+   "tokens_qwen35": 817894
+  },
+  {
+   "id": "gutenberg-1184",
+   "title": "The Count of Monte Cristo",
+   "url": "https://www.gutenberg.org/cache/epub/1184/pg1184.txt",
+   "bytes": 2787124,
+   "sha256": "64f8d5cfa51fcecb904abf7312d395d512a71817e7359b91288beb50517c3836",
+   "tokens_qwen35": 664235
+  },
+  {
+   "id": "gutenberg-996",
+   "title": "Don Quixote",
+   "url": "https://www.gutenberg.org/cache/epub/996/pg996.txt",
+   "bytes": 2391678,
+   "sha256": "2864143e9addf498c1c5fd585db4a1ff3e06651c344cddf0931342f1a0ce24d4",
+   "tokens_qwen35": 582036
+  },
+  {
+   "id": "gutenberg-145",
+   "title": "Middlemarch",
+   "url": "https://www.gutenberg.org/cache/epub/145/pg145.txt",
+   "bytes": 1865684,
+   "sha256": "dc2e0107e6ae07e8e33da934b2ec4e8e600826a2e0cd48df265119cd02e5fb50",
+   "tokens_qwen35": 437257
+  },
+  {
+   "id": "gutenberg-1023",
+   "title": "Bleak House",
+   "url": "https://www.gutenberg.org/cache/epub/1023/pg1023.txt",
+   "bytes": 2044802,
+   "sha256": "27e002dee487817b00ba884f3d5ffd8dbb821f82353e914cdc22bf33c413ba16",
+   "tokens_qwen35": 492747
+  },
+  {
+   "id": "gutenberg-766",
+   "title": "David Copperfield",
+   "url": "https://www.gutenberg.org/cache/epub/766/pg766.txt",
+   "bytes": 2033321,
+   "sha256": "51650d348820a64ca4d4233da035f804819d2231801b59373db4e1279a1985e0",
+   "tokens_qwen35": 504719
+  },
+  {
+   "id": "gutenberg-1399",
+   "title": "Anna Karenina",
+   "url": "https://www.gutenberg.org/cache/epub/1399/pg1399.txt",
+   "bytes": 2067952,
+   "sha256": "a3e29e08c15c63bb22069f4256316c2ebebd422ecb5c33462ddc00ae00b27571",
+   "tokens_qwen35": 490173
+  },
+  {
+   "id": "gutenberg-2848",
+   "title": "The Works of Flavius Josephus",
+   "url": "https://www.gutenberg.org/cache/epub/2848/pg2848.txt",
+   "bytes": 3067150,
+   "sha256": "bb2e32da8ba3adc109b7694e6a8f2f11570462af2bedd55798da70b754c6e440",
+   "tokens_qwen35": 743232
+  },
+  {
+   "id": "gutenberg-25717",
+   "title": "The History of the Decline and Fall of the Roman Empire",
+   "url": "https://www.gutenberg.org/cache/epub/25717/pg25717.txt",
+   "bytes": 10708451,
+   "sha256": "084240ffc9e80ddbb07d2c6c5132439689ed6f196b33bb4721745dc563cefc8c",
+   "tokens_qwen35": 2606267
+  },
+  {
+   "id": "gutenberg-2981",
+   "title": "The Memoirs of Jacques Casanova (complete)",
+   "url": "https://www.gutenberg.org/cache/epub/2981/pg2981.txt",
+   "bytes": 6851939,
+   "sha256": "bba8544217c6de2198f0b54b36e578e8c2e14bff36b94529c99022ae526e4493",
+   "tokens_qwen35": 1554721
+  }
+ ],
+ "train": [
+  {
+   "id": "gutenberg-883",
+   "title": "Our Mutual Friend",
+   "url": "https://www.gutenberg.org/cache/epub/883/pg883.txt",
+   "bytes": 1924202,
+   "sha256": "0ef01467f55bdb988048e6dbf3459ce3e9dd1733f84227ceb59036685d80c88e",
+   "tokens_qwen35": 469185
+  },
+  {
+   "id": "gutenberg-963",
+   "title": "Little Dorrit",
+   "url": "https://www.gutenberg.org/cache/epub/963/pg963.txt",
+   "bytes": 1973273,
+   "sha256": "4be886ebfe4187693fcd551e38a6963c88bfaa1a05b1a25648952341c57c2791",
+   "tokens_qwen35": 473490
+  },
+  {
+   "id": "gutenberg-821",
+   "title": "Dombey and Son",
+   "url": "https://www.gutenberg.org/cache/epub/821/pg821.txt",
+   "bytes": 2097834,
+   "sha256": "089cb92c3d7a7597feacdbc3c3d5872352c316adb403dcb12f386e87d5c41334",
+   "tokens_qwen35": 503784
+  },
+  {
+   "id": "gutenberg-968",
+   "title": "Martin Chuzzlewit",
+   "url": "https://www.gutenberg.org/cache/epub/968/pg968.txt",
+   "bytes": 1982691,
+   "sha256": "905178b10c46eb87e1ae1977dc3566789e8c96be0138824d46a95b0603794310",
+   "tokens_qwen35": 480296
+  },
+  {
+   "id": "gutenberg-967",
+   "title": "Nicholas Nickleby",
+   "url": "https://www.gutenberg.org/cache/epub/967/pg967.txt",
+   "bytes": 1951184,
+   "sha256": "37aa72b320b0d64ba49d811f5c8eef67531886a89eaa2ab37fa5a9346da5b538",
+   "tokens_qwen35": 468641
+  },
+  {
+   "id": "gutenberg-580",
+   "title": "The Pickwick Papers",
+   "url": "https://www.gutenberg.org/cache/epub/580/pg580.txt",
+   "bytes": 1855171,
+   "sha256": "b44980181ef76e3879d5864a5f6cc4073c12eb940bc6db7a32632e9bb2f4bbd9",
+   "tokens_qwen35": 454512
+  },
+  {
+   "id": "gutenberg-28054",
+   "title": "The Brothers Karamazov",
+   "url": "https://www.gutenberg.org/cache/epub/28054/pg28054.txt",
+   "bytes": 2039141,
+   "sha256": "2e75c187cb750df3f7c910fa90970b264b9a4fee212be2a73c6bb507d9ad22fe",
+   "tokens_qwen35": 497228
+  },
+  {
+   "id": "gutenberg-100",
+   "title": "The Complete Works of William Shakespeare",
+   "url": "https://www.gutenberg.org/cache/epub/100/pg100.txt",
+   "bytes": 5638481,
+   "sha256": "eb61e33cab23dbe712ad57091ded6c7292ba91ac3bb2764f51a3223ec0068fe5",
+   "tokens_qwen35": 1568087
+  },
+  {
+   "id": "gutenberg-10",
+   "title": "The King James Bible",
+   "url": "https://www.gutenberg.org/cache/epub/10/pg10.txt",
+   "bytes": 4455950,
+   "sha256": "0204adaed1f25700aa854218cae63c7172228c41088f335e99167a071eed83c0",
+   "tokens_qwen35": 1220847
+  },
+  {
+   "id": "gutenberg-3600",
+   "title": "Essays of Michel de Montaigne",
+   "url": "https://www.gutenberg.org/cache/epub/3600/pg3600.txt",
+   "bytes": 3105655,
+   "sha256": "1b4c87312f0890e04cecee48e3a5fa263de65743230b819e16cb1bd72f7aee59",
+   "tokens_qwen35": 744368
+  },
+  {
+   "id": "gutenberg-4200",
+   "title": "The Diary of Samuel Pepys (complete)",
+   "url": "https://www.gutenberg.org/cache/epub/4200/pg4200.txt",
+   "bytes": 6800848,
+   "sha256": "1d8c7943d9159e4e40d98e5fc454c4d771951956863048bfdda9e92fb71f58a1",
+   "tokens_qwen35": 1728479
+  },
+  {
+   "id": "gutenberg-8300",
+   "title": "The Bible, Douay-Rheims (complete)",
+   "url": "https://www.gutenberg.org/cache/epub/8300/pg8300.txt",
+   "bytes": 5650498,
+   "sha256": "65ffc9eff384c1c8ffe1cbd2bf58964b228f8057c516ac7594196068f6a65c4b",
+   "tokens_qwen35": 1545921
+  },
+  {
+   "id": "gutenberg-10706",
+   "title": "The History of Rome, volumes 1-5 (Mommsen)",
+   "url": "https://www.gutenberg.org/cache/epub/10706/pg10706.txt",
+   "bytes": 5414647,
+   "sha256": "6a6bdbbce6130245ff428d7993dd724207018ec64d3eb94a31e98009c5447dc8",
+   "tokens_qwen35": 1259318
+  },
+  {
+   "id": "gutenberg-10800",
+   "title": "The Anatomy of Melancholy (Burton)",
+   "url": "https://www.gutenberg.org/cache/epub/10800/pg10800.txt",
+   "bytes": 3379356,
+   "sha256": "812b250236f2728f48eb8dd704347d914e74b17f30b4cdfcf0fdd3c64757b80c",
+   "tokens_qwen35": 990211
+  },
+  {
+   "id": "gutenberg-15474",
+   "title": "The Mahabharata of Krishna-Dwaipayana Vyasa, volume 1 (Ganguli)",
+   "url": "https://www.gutenberg.org/cache/epub/15474/pg15474.txt",
+   "bytes": 3779923,
+   "sha256": "6936769ca526bc5486335940958f43d036414d2fd29dcc17259610fa95b66b75",
+   "tokens_qwen35": 943274
+  },
+  {
+   "id": "gutenberg-3567",
+   "title": "Memoirs of Napoleon Bonaparte (Bourrienne, complete)",
+   "url": "https://www.gutenberg.org/cache/epub/3567/pg3567.txt",
+   "bytes": 2944285,
+   "sha256": "2c09dfd8adfd7b63f0ffc31cabffd1555d44f575f3b4d1a9ea2a30e00451c24b",
+   "tokens_qwen35": 685870
+  },
+  {
+   "id": "gutenberg-4800",
+   "title": "The Complete Poetical Works of Percy Bysshe Shelley",
+   "url": "https://www.gutenberg.org/cache/epub/4800/pg4800.txt",
+   "bytes": 2401385,
+   "sha256": "c2c8145afee4ace1aaaed5ae8e24e005755ca73fd599eb664b8c062686eb23be",
+   "tokens_qwen35": 603458
+  }
+ ],
+ "splits": [
+  "eval",
+  "train",
+  "eval_1m",
+  "eval_1m_spares",
+  "train_1m"
+ ],
+ "set_rule": {
+  "up_to": 655360,
+  "eval": "eval",
+  "train": "train",
+  "above": {
+   "eval": "eval_1m",
+   "train": "train_1m"
+  },
+  "note": "claims up to 655,360 use the round-2 sets (eval: next_round_eval_6 plus the shorter v1 books; train: train_original_10 + train_long_extra_7); claims above use the dense research's m1_candidate_eval_4 (at least 4 books of at least L) and train_1m (15 windows at 1,048,576, disjoint from the m1 works: Pepys and Mommsen are training books in the old set). Spares are staged and cached but not evaluated by default."
+ },
+ "eval_1m": [
+  {
+   "id": "gutenberg-25717",
+   "title": "Gibbon, The History of the Decline and Fall of the Roman Empire",
+   "url": "https://www.gutenberg.org/cache/epub/25717/pg25717.txt",
+   "bytes": 10708451,
+   "sha256": "084240ffc9e80ddbb07d2c6c5132439689ed6f196b33bb4721745dc563cefc8c",
+   "tokens_qwen35": 2606267,
+   "sets": [
+    "m1_candidate_eval_4"
+   ]
+  },
+  {
+   "id": "gutenberg-2981",
+   "title": "The Memoirs of Jacques Casanova (complete)",
+   "url": "https://www.gutenberg.org/cache/epub/2981/pg2981.txt",
+   "bytes": 6851939,
+   "sha256": "bba8544217c6de2198f0b54b36e578e8c2e14bff36b94529c99022ae526e4493",
+   "tokens_qwen35": 1554721,
+   "sets": [
+    "m1_candidate_eval_4"
+   ]
+  },
+  {
+   "id": "gutenberg-4900",
+   "title": "Motley, The Netherlands series (complete)",
+   "url": "https://www.gutenberg.org/cache/epub/4900/pg4900.txt",
+   "bytes": 9790457,
+   "sha256": "832853535d4d25e51973158c38ba38b747a507a5141ac58263bd079ae8440d8a",
+   "tokens_qwen35": 2223057,
+   "sets": [
+    "m1_candidate_eval_4"
+   ]
+  },
+  {
+   "id": "gutenberg-4200",
+   "title": "The Diary of Samuel Pepys (complete)",
+   "url": "https://www.gutenberg.org/cache/epub/4200/pg4200.txt",
+   "bytes": 6800848,
+   "sha256": "1d8c7943d9159e4e40d98e5fc454c4d771951956863048bfdda9e92fb71f58a1",
+   "tokens_qwen35": 1728479,
+   "sets": [
+    "m1_candidate_eval_4"
+   ]
+  }
+ ],
+ "eval_1m_spares": [
+  {
+   "id": "gutenberg-19218",
+   "title": "Farr, The History of England vol. III",
+   "url": "https://www.gutenberg.org/cache/epub/19218/pg19218.txt",
+   "bytes": 7250551,
+   "sha256": "21fa4e3251ed84e0b640207b38f5cfd4d8f42920feb1e2033fe734627450713c",
+   "tokens_qwen35": 1625246,
+   "sets": [
+    "m1_candidate_spares"
+   ]
+  },
+  {
+   "id": "gutenberg-44851+44837",
+   "title": "Benton, Thirty Years' View (vols 1-2)",
+   "parts": [
+    {
+     "id": "gutenberg-44851",
+     "url": "https://www.gutenberg.org/cache/epub/44851/pg44851.txt",
+     "bytes": 4339407,
+     "sha256": "07df381172d62b17bbfeeab456b10e4bdcec521e3e4b5fbd4cbe8a12dc6bc72a"
+    },
+    {
+     "id": "gutenberg-44837",
+     "url": "https://www.gutenberg.org/cache/epub/44837/pg44837.txt",
+     "bytes": 4215234,
+     "sha256": "3077809b326d6815d4115d031c823850bd4ec895e4c1f754d674d5493624cb3f"
+    }
+   ],
+   "join": "\n\n",
+   "url": "https://www.gutenberg.org/cache/epub/44851/pg44851.txt + https://www.gutenberg.org/cache/epub/44837/pg44837.txt",
+   "tokens_qwen35": 1953302,
+   "sets": [
+    "m1_candidate_spares"
+   ]
+  },
+  {
+   "id": "gutenberg-10706",
+   "title": "Mommsen, The History of Rome (1-5)",
+   "url": "https://www.gutenberg.org/cache/epub/10706/pg10706.txt",
+   "bytes": 5414647,
+   "sha256": "6a6bdbbce6130245ff428d7993dd724207018ec64d3eb94a31e98009c5447dc8",
+   "tokens_qwen35": 1259318,
+   "sets": [
+    "m1_candidate_spares"
+   ]
+  }
+ ],
+ "train_1m": [
+  {
+   "id": "gutenberg-100",
+   "title": "The Complete Works of William Shakespeare",
+   "url": "https://www.gutenberg.org/cache/epub/100/pg100.txt",
+   "bytes": 5638481,
+   "sha256": "eb61e33cab23dbe712ad57091ded6c7292ba91ac3bb2764f51a3223ec0068fe5",
+   "tokens_qwen35": 1568087,
+   "sets": [
+    "train_1m"
+   ]
+  },
+  {
+   "id": "gutenberg-10",
+   "title": "The King James Bible",
+   "url": "https://www.gutenberg.org/cache/epub/10/pg10.txt",
+   "bytes": 4455950,
+   "sha256": "0204adaed1f25700aa854218cae63c7172228c41088f335e99167a071eed83c0",
+   "tokens_qwen35": 1220847,
+   "sets": [
+    "train_1m"
+   ]
+  },
+  {
+   "id": "gutenberg-8300",
+   "title": "The Bible, Douay-Rheims",
+   "url": "https://www.gutenberg.org/cache/epub/8300/pg8300.txt",
+   "bytes": 5650498,
+   "sha256": "65ffc9eff384c1c8ffe1cbd2bf58964b228f8057c516ac7594196068f6a65c4b",
+   "tokens_qwen35": 1545921,
+   "sets": [
+    "train_1m"
+   ]
+  },
+  {
+   "id": "gutenberg-3200",
+   "title": "The Entire Project Gutenberg Works of Mark Twain",
+   "url": "https://www.gutenberg.org/cache/epub/3200/pg3200.txt",
+   "bytes": 16012562,
+   "sha256": "71f38c03782042f54eb1d338f9a0313d20152082d1098f2e61218a6b5ceee541",
+   "tokens_qwen35": 3953804,
+   "sets": [
+    "train_1m"
+   ]
+  },
+  {
+   "id": "gutenberg-4500",
+   "title": "Complete Project Gutenberg Works of George Meredith",
+   "url": "https://www.gutenberg.org/cache/epub/4500/pg4500.txt",
+   "bytes": 14958078,
+   "sha256": "a522b15ac22eb12e56bafc51215e84945f79e2130347ca247f0c244f70d061c7",
+   "tokens_qwen35": 3721686,
+   "sets": [
+    "train_1m"
+   ]
+  },
+  {
+   "id": "gutenberg-5600",
+   "title": "The Historical Romances of Georg Ebers",
+   "url": "https://www.gutenberg.org/cache/epub/5600/pg5600.txt",
+   "bytes": 14666426,
+   "sha256": "3be19a093ea39de83668e9fdb93eacc49fd7362b362f4ca75a1764a398108d08",
+   "tokens_qwen35": 3503099,
+   "sets": [
+    "train_1m"
+   ]
+  },
+  {
+   "id": "gutenberg-6049",
+   "title": "Works of John Bunyan (complete)",
+   "url": "https://www.gutenberg.org/cache/epub/6049/pg6049.txt",
+   "bytes": 12266217,
+   "sha256": "89f6c75b8f8662f07ea62c93c3bc525814b0de1e90f12227b5430ea0e1e75e83",
+   "tokens_qwen35": 3178998,
+   "sets": [
+    "train_1m"
+   ]
+  }
+ ],
+ "source_1m": "the dense research's gate2_books/MANIFEST.json (sha256 de778cb3...; per-file bytes and sha256, set membership, text rule) and research code (66bab113...; sets m1 and train_1m); token counts from a research run LONGCTX_m1c16k.json (evaluation works) and a research run LCDATA.json (train_1m); raw copies pinned in tests/gate2/mirror/, all under 20 MB"
+}

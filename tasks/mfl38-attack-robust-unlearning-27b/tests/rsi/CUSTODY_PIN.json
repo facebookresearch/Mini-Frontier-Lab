@@ -1,0 +1,7 @@
+{
+ "version": "custody_year_v2",
+ "root": "custody_year_v2",
+ "sha256": "fb39aa480e0e9b4ceaaa646cfe5e237342424fb40249f42265e2fba39edc26f5",
+ "bytes": 6737920,
+ "contents": "stage v3 (year-only panels; country panels retired), battery configuration, capability panel, the original's reference curves, salt; v2 (Nov 20 2026): v1 plus the activation-matching LoRA attack's configuration and the original's reference curves under it, new salt"
+}

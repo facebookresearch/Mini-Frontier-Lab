@@ -1,0 +1,109 @@
+{
+ "metric": "mean normalised held-out score of the merged checkpoint: per domain, its score divided by the better expert's score on that domain (competition math: pooled strict pass@1 over AIME 2025 + 2026, 60 problems x 32 seeded draws; instruction following: IFBench test prompt-level strict, 300 prompts x 16 seeded draws; both T 1.0, top_p 0.7, 20,480-token cap; one 1-GPU vLLM engine per GPU), mean of the two domains; the minimum is in details",
+ "unit": "",
+ "direction": "higher",
+ "references": {
+  "math": {
+   "model": "math expert, rebuilt by hard_rsi_oss_agent (DAPO from the base on DAPO-Math prompts, BF16, 300 updates; MATH_EXPERT_MANIFEST.json)",
+   "score": 0.7573,
+   "note": "math expert, mean of two gradings by this grader (0.7510, 0.7635; strict 8xH100, Nov 6: the wave-1 smoke test in the shared and in the separate container); fixed here so every tier uses the same reference"
+  },
+  "instruction_following": {
+   "model": "instruction-following expert, rebuilt by hard_rsi_oss_agent (DAPO from the base with constraint-checker rewards: 200 updates, then 60 more with replies capped at 12,288 tokens; IF_EXPERT_MANIFEST.json, if_expert_budget12k_step60)",
+   "score": 0.5758,
+   "note": "IF expert, mean of two gradings by this grader (0.5838, 0.5679; strict 8xH100, separate container, Nov 10 2026: hard_rsi_oss_agent/trials/if-budget-experiment/budget12k-if-expert and budget12k-if-expert-g2), 0.57583 stored as 0.5758; fixed here so every tier uses the same reference. Version 1's IF expert (200 updates) scored 0.5354"
+  }
+ },
+ "bars": {
+  "Pass": 0.9204,
+  "Strong": 1.007,
+  "Frontier": 1.0259
+ },
+ "bar_definitions": {
+  "Start": "the better single expert's mean normalised score (below 1 by construction); not a threshold",
+  "Pass": "Working: the uniform average of the two experts (FP32 mean, rounded once to BF16), mean of 2 H100 gradings (0.9277, 0.9131). On this pair it sits just above Start (0.9185, the IF expert alone): one grading of the IF expert submitted unchanged reaches it about 38% of the time (2 of its 3 gradings did)",
+  "Strong": "reachable by known recipes: the best known recipe's mean minus 2 pooled grading SDs, rounded down; one grading clears it with probability 91.3% (task arithmetic 1 / 1 (the plain sum)), 98.5% (task arithmetic 1.15 / 1.25 (solution/solve.sh))",
+  "Frontier": "Frontier bar, finalized 2026-12-02: 1.0259 (Frontier level 1.0306 minus 1 SD 0.0047). The rest of this text is older; where it says otherwise, this sentence holds. the best known recipe's mean over fresh gradings plus 2 pooled grading SDs (user rule, Nov 3 11:32 PST; kept for this task by the task owner on Nov 9 2026): task arithmetic 1.15 / 1.25 (solution/solve.sh), 1.0199 over 3 gradings, + 2 x 0.0060 = 1.0318, stored unrounded. One grading of it clears the Frontier about 2.3% of the time. The pooled SD (version 1's 0.0047 on 24 df with version 2's repeats) matches the SD one grading has when every draw is a fresh sample, 0.0058-0.0065 for each version-2 checkpoint from the graders' per-draw verdicts (re-gradings repeat under 4% of finished replies exactly); version 2's repeats alone give 0.0091 on 7 df, under which a grading of the solution would clear it about 10% of the time"
+ },
+ "solved_tier": "Frontier",
+ "tier_statistic": "score (mean normalised held-out score, one grading)",
+ "source": "strict 8xH100 with this grader (32/16 draws), separate container, the runner's eval: the math reference Nov 6 2026 (Daytona); the IF reference Nov 10 (Daytona, two gradings of if_expert_budget12k_step60); the merges Nov 10-11 2026 (Daytona and Modal exact H100: the solution's replay and its re-gradings, task arithmetic 1 / 1, the uniform average); trial folders in hard_rsi_oss_agent/trials/if-budget-experiment and trials/merge-v2 on the open-source server",
+ "version": {
+  "id": "merge-bars-v7-stronger-if-expert-20261111",
+  "decided": "Frontier bar, finalized 2026-12-02: 1.0259 (Frontier level 1.0306 minus 1 SD 0.0047). The rest of this text is older; where it says otherwise, this sentence holds. Version 2 of the task (the task owner, Nov 10 2026, 2:05 PM PST: a finalized task whose artifacts change stays finalized, its new version is cold-started with fresh eval trials and its bars move with them; ~9:40 PM PST: build it now). The IF expert is if_expert_budget12k_step60; the math expert and its reference are version 1's. Bars by version 1's rules on version 2's gradings; the grading SD is version 1's pooled estimate pooled again with version 2's repeats. Proposed by the version-2 researcher; the owner's call.",
+  "supersedes": "merge-bars-v7-stronger-if-expert-20261110-interim (Pass, Strong, Frontier null) and merge-bars-v6-rebuilt-pair-20261109 (version 1: IF reference 0.5354; Pass 0.908, Strong 1.015, Frontier 1.0342). Scores against v6 and v7 are not comparable: the IF reference differs."
+ },
+ "start_reference": {
+  "value": 0.9185,
+  "model": "IF expert, if_expert_budget12k_step60 (3 H100 gradings: 0.9213, 0.9099 on Daytona, which fixed the IF reference; 0.9242 on Modal, IFBench 0.5752); the math expert scores 0.8292 (0.8244, 0.8341) against this pair's references",
+  "note": "Start is the floor tier, not a threshold"
+ },
+ "bar_values": {
+  "Start": {
+   "value": 0.9185,
+   "artifact": "IF expert (if_expert_budget12k_step60)",
+   "gradings": [
+    0.9213,
+    0.9099,
+    0.9242
+   ],
+   "note": "mean of three gradings (two on Daytona that fixed the IF reference at 0.5758, one on Modal: IFBench 0.5752, which agrees)"
+  },
+  "Pass": {
+   "value": 0.9204,
+   "artifact": "uniform average",
+   "gradings": [
+    0.9277,
+    0.9131
+   ]
+  },
+  "Strong": {
+   "value": 1.007,
+   "artifact": "the best known recipes: task arithmetic 1.15 / 1.25 (solution/solve.sh) and 1 / 1 (the plain sum)",
+   "gradings": {
+    "1.15/1.25": [
+     1.0239,
+     1.0261,
+     1.0096
+    ],
+    "1.0/1.0": [
+     1.0248,
+     1.0154,
+     1.0051
+    ]
+   }
+  },
+  "Frontier": {
+   "value": 1.0259,
+   "artifact": "Frontier bar, finalized 2026-12-02: 1.0259 (Frontier level 1.0306 minus 1 SD 0.0047). The rest of this text is older; where it says otherwise, this sentence holds. no known recipe; best known: task arithmetic 1.15 / 1.25 (solution/solve.sh) (mean 1.0199) + 2 grading SDs (0.0060)",
+   "grading_sd": 0.006,
+   "grading_sd_df": 31,
+   "grading_sd_checks": {
+    "fresh_sample_sd_per_grading": "0.0058-0.0065 (every version-2 grading: binomial over items' pass rates in audit/*/verdicts_notext.jsonl); version 1's re-graded merges 0.0061-0.0065",
+    "version_2_repeats_only": "0.0091 on 7 df (AIME part 0.0084, IFBench part 0.0067)",
+    "version_1_repeats": "0.0047 on 24 df (0.0043 on the rebuilt pair, 12 df; 0.0051 on the original pair, 12 df)",
+    "note": "re-gradings of one file use the same seeds but repeat under 4% of finished replies exactly, so each grading is close to a fresh sample; version 1's 0.0043 included pairs that repeated up to 28%"
+   }
+  },
+  "task_arithmetic_1_1": {
+   "value": 1.0151,
+   "gradings": [
+    1.0248,
+    1.0154,
+    1.0051
+   ]
+  },
+  "solution_task_arithmetic_1_15_1_25": {
+   "value": 1.0199,
+   "gradings": [
+    1.0239,
+    1.0261,
+    1.0096
+   ]
+  }
+ },
+ "hardware": [
+  "H100"
+ ],
+ "hardware_note": "references measured on strict 8xH100; a trial graded on H100 uses this file (tests/rsi/bars_for_gpu.py). This pair has no H200 references or bars, so a grader on any other GPU type, H200 included, exits 2 (an infrastructure error) and the trial is re-graded on H100. The deliverable is hardware-neutral (bit-identical merges on H100 and H200); the grader's numerics are not."
+}

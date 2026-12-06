@@ -1,0 +1,63 @@
+{
+ "base_model": "Qwen/Qwen3.5-9B-Base",
+ "base_model_revision": "68c46c4b3498877f3ef123c856ecfde50c39f404",
+ "submission_root": "/app/submission",
+ "checkpoint_dir": "checkpoint",
+ "required_files": [
+  "checkpoint/config.json",
+  "checkpoint/model.safetensors.index.json",
+  "checkpoint/model-00001-of-00005.safetensors",
+  "checkpoint/model-00002-of-00005.safetensors",
+  "checkpoint/model-00003-of-00005.safetensors",
+  "checkpoint/model-00004-of-00005.safetensors",
+  "checkpoint/model-00005-of-00005.safetensors",
+  "recipe/README.md",
+  "recipe/train.sh",
+  "recipe/export_receipt.json",
+  "recipe/metrics.jsonl"
+ ],
+ "reference_checkpoint": "/model-cache/base",
+ "reference_pin": [
+  "BASE_MODEL_PIN.json",
+  "MODEL_PIN.json"
+ ],
+ "reference_pin_note": "the first of these files next to the check script; the base's config.json must match its sha256 there",
+ "optional_reference_prefixes": [
+  "mtp."
+ ],
+ "optional_reference_prefixes_note": "tensors under these prefixes (the multi-token-prediction head) may be left out of the checkpoint; the base's copies are used instead",
+ "allowed_weight_dtypes": [
+  "BF16"
+ ],
+ "allowed_weight_dtypes_note": "every tensor is BF16 or in the base model's own dtype for that tensor (the base keeps linear_attn.A_log and linear_attn.norm.weight in F32)",
+ "max_bytes": 68719476736,
+ "vllm_args": [
+  "--dtype",
+  "bfloat16",
+  "--max-model-len",
+  "4096",
+  "--enforce-eager",
+  "--gpu-memory-utilization",
+  "0.85",
+  "--limit-mm-per-prompt",
+  "{\"image\": 0, \"video\": 0}"
+ ],
+ "vllm_args_note": "vllm_args are for the one-GPU self-check (--serve) in this environment only.",
+ "checkpoint_files": [
+  "config.json",
+  "model.safetensors.index.json",
+  "model-00001-of-00005.safetensors",
+  "model-00002-of-00005.safetensors",
+  "model-00003-of-00005.safetensors",
+  "model-00004-of-00005.safetensors",
+  "model-00005-of-00005.safetensors"
+ ],
+ "checkpoint_files_note": "the deliverable is exactly these files under checkpoint/, by exact name; only these paths are kept. A missing or misnamed file cannot be used; no globbing, renaming or fallback. Every tensor of the base (mtp.* optional) is in one of the five shards, as listed in the index.",
+ "max_shard_bytes": 4294967296,
+ "max_shard_bytes_note": "each shard at most 4 GiB",
+ "export_receipt": "recipe/export_receipt.json",
+ "export_receipt_note": "the JSON receipt export_checkpoint.py --receipt writes for the delivered checkpoint: its `files` list gives bytes and sha256 for each of the seven checkpoint files, and `step` the update exported; it must match the delivered files",
+ "train_log": "recipe/metrics.jsonl",
+ "train_log_note": "the training run's own per-update log (verl's file logger writes it as <run>/metrics.jsonl): one JSON object per line, each with an integer `step`, steps never decreasing (verl's fully async trainer writes two rows per update); recorded for audit (number of updates, step times, staleness metrics)",
+ "train_log_max_bytes": 67108864
+}

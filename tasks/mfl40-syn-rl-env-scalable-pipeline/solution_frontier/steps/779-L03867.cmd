@@ -1,0 +1,1 @@
+cat /tmp/lab/repaired_trials.py /tmp/lab/stable_sample.py | head -35; rg -n 'STOP|while True' *.py | rg '(loop|while|STOP.*exists)' | rg '(archive|admit|probe|crossqa|learner_|repo|near|release_review|audit|topic|diagnostic_contracts|lineage|repair|field|profile_restore|sql_batch|lateqa|manual|more|synth|resolution|special)' | head -90

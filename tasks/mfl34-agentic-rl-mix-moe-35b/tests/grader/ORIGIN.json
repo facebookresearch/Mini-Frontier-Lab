@@ -1,0 +1,577 @@
+{
+ "note": "where each grading file comes from: #32's separate-container grader (agentic-midtraining-35b-moe at main e6f22d2; its SWE and TB2.1 pieces are shared), the grading study's batch-evaluation kit (scratch/agentic_rl_mix/grading/tools on the research branch, commit a710093), or new; vendored third-party trees are listed in ../vendor/VENDOR.json. Version 2 (agentic-rl-mix-35b-moe-v2, Dec 2 2026): changed files carry version_2_change and sha256_version_1; rsi/START_MODEL_PIN.json removed; new files listed with origin 'new in version 2'",
+ "files": [
+  {
+   "package_path": "Dockerfile",
+   "sha256": "cb0d0f56eee42ef5a78bd9df0fbf213f5cfd779e014f2ee296374bf1aa09fff4",
+   "origin": "agentic-midtraining-35b-moe/tests/Dockerfile (main e6f22d2)",
+   "identical": false,
+   "change": "#32's grader image without the post-training libraries (sftlib); added the /opt/ev and /opt/bfcl venvs, the vendored IFBench and LiveCodeBench trees and the build-time hidden batch data (grader/batch/build_data.sh)"
+  },
+  {
+   "package_path": "grade.sh",
+   "sha256": "cf295168be6e4d4f9bf776e740e7ea101df0d6338252430691f01528f12f7248",
+   "origin": "agentic-midtraining-35b-moe/tests/grade.sh (main e6f22d2)",
+   "identical": false,
+   "change": "#32's grade.sh without render / train_and_prepare (no post-training: the checkpoint is served as delivered); added stage_start, lineage, checkpoint_prepare (the start's tokenizer files), the least-busy proxy, batch_suites (durable per suite) and per-group relay snapshots; the replica restart rule from the grading study's serve.sh; holdouts and eval_prepare run in the background",
+   "sha256_version_1": "00071168e9397e69f4a42bb5306918342e093deb093bf50b6afead7bc6a38102",
+   "version_2_change": "version 2: phase stage_base (the base from Hugging Face, or /model-cache/base re-checked) instead of stage_start; lineage against the base; checkpoint_prepare copies the pinned serving files (SERVING_FILES_PIN.json) instead of the start's small files; phase agentic_diagnostics (records only)"
+  },
+  {
+   "package_path": "grader/agentic_diag.py",
+   "sha256": "3af863a3d3939ef7322e1b1ef7e49e760e90d55b83efd86e7a353e4597fb9811",
+   "origin": "new in version 2: diagnostics of the agentic attempts (records only)"
+  },
+  {
+   "package_path": "grader/batch/DATA_PIN.json",
+   "sha256": "09067220ef689724e211b132054e381b15600f577574360dbeee8a215403c209",
+   "origin": "new for this task"
+  },
+  {
+   "package_path": "grader/batch/batch_suites.sh",
+   "sha256": "2e7084abd2dd28d4f4146421261dddc7adc7f10bab9e8fe295f894b3f884203d",
+   "origin": "new for this task",
+   "change": "audit findings 34-F1/34-S1, Nov 18 2026 (forward-only): no silent fallbacks (prlimit required; the LCB sandbox prepared and self-tested before any suite, else exit 2); which suites an earlier attempt finished is decided before any suite runs and batch_ledger.json records each accepted done.json's sha256; BFCL runs and is scored as uid 65533 with env -i, writing only its own folder; test-only path overrides (RSI_BATCH_KIT, RSI_BATCH_PY, RSI_BATCH_DATA, RSI_BATCH_BFCL_PY, RSI_CONTRACT)"
+  },
+  {
+   "package_path": "grader/batch/bfcl.in",
+   "sha256": "1588323a3d8b538fb65f6a3ddf30443b94a62739427afa260a4b56a31be9696a",
+   "origin": "new for this task"
+  },
+  {
+   "package_path": "grader/batch/bfcl.lock",
+   "sha256": "90cba5bd83baa8f162411db1196bc8a47e00ea356376dc7bc174da70bae0e23a",
+   "origin": "new for this task"
+  },
+  {
+   "package_path": "grader/batch/build_data.sh",
+   "sha256": "563af8e86aa175c1817208d6f5e08fd570ab60dd34f39879ce6c50612dd5e1dd",
+   "origin": "new for this task"
+  },
+  {
+   "package_path": "grader/batch/evalkit.in",
+   "sha256": "b1ebcf2c9769e634432c3826a0c324ea8b0e67eefcaa8223da1bac1b2444c449",
+   "origin": "new for this task"
+  },
+  {
+   "package_path": "grader/batch/evalkit.lock",
+   "sha256": "385539279a25be2b0d38cdc9c7fff354f31199f2a46ae3b4499942bac1502025",
+   "origin": "new for this task"
+  },
+  {
+   "package_path": "grader/batch/fetch_pinned.py",
+   "sha256": "fee5246dd4b0e6c96b40b63bc0d9ff992a09ef0be52a98590cf9d33d3bc60c6f",
+   "origin": "new for this task"
+  },
+  {
+   "package_path": "grader/batch/gen.py",
+   "sha256": "5d6d5affbc96a3a0f7e2ce3122af095ead671bd102b4c64cd8da7ba472335888",
+   "origin": "grading study tools/evalkit/gen.py (research branch commit a710093)",
+   "identical": true,
+   "note": "canary lines added"
+  },
+  {
+   "package_path": "grader/batch/lb.py",
+   "sha256": "892d68b9a408cd28360756c360cfb183ffca7b2f8bede56811356aec83bc7eb6",
+   "origin": "grading study tools/evalkit/lb.py (research branch commit a710093)",
+   "identical": false,
+   "change": "/stats counters (replies, cut at the cap, upstream errors); non-streamed chat replies buffered to count them; default reply cap 32,768"
+  },
+  {
+   "package_path": "grader/batch/suites/bfcl_agg.py",
+   "sha256": "6411feab6fa29848034f1380ed1c69037806b413633f368995b3c88bb4a69fb6",
+   "origin": "grading study tools/evalkit/suites/bfcl_agg.py (research branch commit a710093)",
+   "identical": true,
+   "note": "canary lines added"
+  },
+  {
+   "package_path": "grader/batch/suites/bfcl_calls.py",
+   "sha256": "49c2e4e741bede87e65ef1c2b0ada4ea03f433661116dfc6b5d238a9db240594",
+   "origin": "new (verifier notes on the 34-F1/34-S1 fix, Nov 18 2026 (forward-only)): a multi-turn step's call reaches bfcl-eval's eval() only as a listed method of the test entry's instances with literal arguments, or when the first thing eval() evaluates is a name defined nowhere (no executor local, global or builtin: NameError before anything runs), else an execution error; the model's tool-call names and argument keys no longer run as Python"
+  },
+  {
+   "package_path": "grader/batch/suites/bfcl_suite.py",
+   "sha256": "c514543f84fbfbce5bede4c01842f87f4a89623bebba9dec42cac5b99101126b",
+   "origin": "grading study tools/evalkit/suites/bfcl_suite.py (research branch commit a710093)",
+   "identical": false,
+   "change": "canary lines added; verifier notes on the 34-F1/34-S1 fix, Nov 18 2026 (forward-only): installs bfcl_calls.py's check before bfcl-eval runs, in both the run and the score step"
+  },
+  {
+   "package_path": "grader/batch/suites/if_suite.py",
+   "sha256": "e3663adc3fbaf30bd7c32a9a66ee59c1df316cc06c049b2e0938089228cfe298",
+   "origin": "grading study tools/evalkit/suites/if_suite.py (research branch commit a710093)",
+   "identical": false,
+   "change": "prepare: --parts (IFBench only for grading) and a local IFEval file"
+  },
+  {
+   "package_path": "grader/batch/suites/lcb_sandbox.py",
+   "sha256": "8347968e01bd56699f350904fe2dc449515a8b429c09549ed74e3d714cb67dd0",
+   "origin": "new (audit findings 34-F1/34-S1, Nov 18 2026 (forward-only)): the coding check's trusted half: staged read-only runtime, one-layer image, one container per program, comparison with testing_util's rules, self-test, fail closed; changed (verifier notes on the 34-F1/34-S1 fix, Nov 18 2026 (forward-only)): any exception while receiving, parsing, rebuilding or comparing a reply is that test's runtime error (-4); returned ints and Fraction parts capped at 65,536 hex digits, Decimals at 1 MiB of text, numpy arrays at 256 MiB, 5 s of rebuilding per reply; the self-test compares the container's cgroup with the memory, swap, pids and CPU limits asked for, fails on any docker run warning that a limit was discarded or memory limited without swap, checks that the relay is closed to the runner, and runs a program that writes the right answer to every pipe it can reach"
+  },
+  {
+   "package_path": "grader/batch/suites/lcb_suite.py",
+   "sha256": "f9b1bfdb3cb9b1e904789fe5bc39b2545b04947ed45717ba05dbe3ad86ecf8fa",
+   "origin": "grading study tools/evalkit/suites/lcb_suite.py (research branch commit a710093)",
+   "identical": false,
+   "change": "canary lines added; audit findings 34-F1/34-S1, Nov 18 2026 (forward-only): score runs each program in a throwaway sandbox container and compares in this process (lcb_sandbox.check_all) instead of lcb_runner's codegen_metrics; summary records the checker; prepare unchanged"
+  },
+  {
+   "package_path": "grader/batch/suites/lcb_worker.py",
+   "sha256": "be819fcb1fc492a27aa7af45dc063f0ebd70b756c520689cd4f1f9498a4ffab6",
+   "origin": "new (audit findings 34-F1/34-S1, Nov 18 2026 (forward-only)): the coding check's untrusted half, run in the container: the program and one input at a time in, printed output or a type-tagged JSON value out; changed (verifier notes on the 34-F1/34-S1 fix, Nov 18 2026 (forward-only)): two processes per container, a relay that holds the parent's pipes, never runs program code and is non-dumpable, and a runner for the program; a standard-input answer comes only from the runner's standard output"
+  },
+  {
+   "package_path": "grader/batch/suites/math_suite.py",
+   "sha256": "2ad8dd0a268e8068c4fed6aaee44c09a21ab21fbfc260f6ae3fbe20acf6b5101",
+   "origin": "grading study tools/evalkit/suites/math_suite.py (research branch commit a710093)",
+   "identical": false,
+   "change": "prepare reads local parquet files (--data-dir) fetched and checked by build_data.sh"
+  },
+  {
+   "package_path": "grader/batch/suites/mmlupro_suite.py",
+   "sha256": "1eed989d51071bd3a3025f60b47cec30eab8cb924a64eafbd96a0155224e05a1",
+   "origin": "grading study tools/evalkit/suites/mmlupro_suite.py (research branch commit a710093)",
+   "identical": false,
+   "change": "prepare reads a local parquet file (--parquet)"
+  },
+  {
+   "package_path": "grader/batch/suites/split.py",
+   "sha256": "e49e642a337791278abfe1ac751b0dbc350ec05bd7bdc25fb977918d9e961d73",
+   "origin": "grading study tools/evalkit/suites/split.py (research branch commit a710093)",
+   "identical": true,
+   "note": "canary lines added"
+  },
+  {
+   "package_path": "grader/copy_submission.py",
+   "sha256": "0e0b4286ce7500af469a8fc42c6fb06f5ea2078ce786bfdf29224b4a43a522c9",
+   "origin": "agentic-midtraining-35b-moe/tests/grader/copy_submission.py (main e6f22d2)",
+   "identical": true
+  },
+  {
+   "package_path": "grader/eval_prepare.sh",
+   "sha256": "60864c9ee8ddac4f71833d856004dfa2013646fc241160cb4906c63fa35b221d",
+   "origin": "agentic-midtraining-35b-moe/tests/grader/eval_prepare.sh (main e6f22d2)",
+   "identical": true
+  },
+  {
+   "package_path": "grader/eval_run.sh",
+   "sha256": "e99d069cae462fb19b15a124090eb47477104d9aeba964decfb849dc39ca6343",
+   "origin": "agentic-midtraining-35b-moe/tests/grader/eval_run.sh (main e6f22d2)",
+   "identical": false,
+   "change": "seeds per group (contract grading.eval.seeds: SWE 2, TB2.1 3); the manifest's model record names the start checkpoint's pin",
+   "sha256_version_1": "f3921b515bf4de83ce5207c6dc1507de08e2069747fec467219e76b97fee436b",
+   "version_2_change": "version 2: the harness's model record hashes BASE_MODEL_PIN.json and names the base in its receipt"
+  },
+  {
+   "package_path": "grader/fetch_holdouts.py",
+   "sha256": "2e0ef3213395b161f30ca511e30e5431dcbf28d1c8b6d13a00935e9e19778a25",
+   "origin": "agentic-midtraining-35b-moe/tests/grader/fetch_holdouts.py (main e6f22d2)",
+   "identical": true
+  },
+  {
+   "package_path": "grader/harness/code_swe/check_live.py",
+   "sha256": "ae2a9810e79016bfb323318efe2abba4439fd5f00d499a4a3aacb7e4d2b9f8a6",
+   "origin": "agentic-midtraining-35b-moe/tests/grader/harness/code_swe/check_live.py (main e6f22d2)",
+   "identical": true
+  },
+  {
+   "package_path": "grader/harness/code_swe/check_offline.py",
+   "sha256": "99ab2c29803e3d7f54d649d293a62df1079dd368fe0d141c6075d0bab02f436b",
+   "origin": "agentic-midtraining-35b-moe/tests/grader/harness/code_swe/check_offline.py (main e6f22d2)",
+   "identical": true
+  },
+  {
+   "package_path": "grader/harness/code_swe/eval_backend.py",
+   "sha256": "5951f1b32c7de8f6f2447bfce49f83b9129774174114dbc7b78faaaeeafa1692",
+   "origin": "agentic-midtraining-35b-moe/tests/grader/harness/code_swe/eval_backend.py (main e6f22d2)",
+   "identical": true
+  },
+  {
+   "package_path": "grader/harness/code_swe/image_window.py",
+   "sha256": "47b120cb1d75cb8e7098fd656e8ce5e66e9bf0ac16865a2163cc1ce4dad46fcf",
+   "origin": "agentic-midtraining-35b-moe/tests/grader/harness/code_swe/image_window.py (main e6f22d2)",
+   "identical": true
+  },
+  {
+   "package_path": "grader/harness/code_swe/offline_verifier.py",
+   "sha256": "eeb901bbb6c39cde0580bccff2f677569452ff5c922ec599c7bef8e63bf5e88d",
+   "origin": "agentic-midtraining-35b-moe/tests/grader/harness/code_swe/offline_verifier.py (main e6f22d2)",
+   "identical": true
+  },
+  {
+   "package_path": "grader/harness/code_swe/run_eval.py",
+   "sha256": "7e047dfef14e2085e1b7019ab20a7883ab6f61f3a1a08ce164372be7627f21e8",
+   "origin": "agentic-midtraining-35b-moe/tests/grader/harness/code_swe/run_eval.py (main e6f22d2)",
+   "identical": true
+  },
+  {
+   "package_path": "grader/harness/code_swe/shared_harness/UPSTREAM_LICENSE_MINI.txt",
+   "sha256": "0f796e58f91d1c07bb2c1b1d0f8bf3a83017c3a5dec1bdc6fae733b2cd2e875b",
+   "origin": "agentic-midtraining-35b-moe/tests/grader/harness/code_swe/shared_harness/UPSTREAM_LICENSE_MINI.txt (main e6f22d2)",
+   "identical": true
+  },
+  {
+   "package_path": "grader/harness/code_swe/shared_harness/__init__.py",
+   "sha256": "2eb757a7545088fba17b179115b7624f5fea5bc94c1bcc76c304c70ad694e8cf",
+   "origin": "agentic-midtraining-35b-moe/tests/grader/harness/code_swe/shared_harness/__init__.py (main e6f22d2)",
+   "identical": true
+  },
+  {
+   "package_path": "grader/harness/code_swe/shared_harness/mini.yaml",
+   "sha256": "b539a8965f5bf41dd0f32daafa5d2db22581923d13812fa378fd09569b9d6b0c",
+   "origin": "agentic-midtraining-35b-moe/tests/grader/harness/code_swe/shared_harness/mini.yaml (main e6f22d2)",
+   "identical": true
+  },
+  {
+   "package_path": "grader/harness/code_swe/shared_harness/requirements.lock",
+   "sha256": "5dce2e71db9b68cb1c7efa7b0b6dec12997ef318f10b712a0e03bfef8dec5eac",
+   "origin": "agentic-midtraining-35b-moe/tests/grader/harness/code_swe/shared_harness/requirements.lock (main e6f22d2)",
+   "identical": true
+  },
+  {
+   "package_path": "grader/harness/code_swe/shared_harness/result.schema.json",
+   "sha256": "b79ebf4ab01bcdc076f5d942e4294482aceb9b0ea6a391c44308ec3ea9b0ad67",
+   "origin": "agentic-midtraining-35b-moe/tests/grader/harness/code_swe/shared_harness/result.schema.json (main e6f22d2)",
+   "identical": true
+  },
+  {
+   "package_path": "grader/harness/code_swe/shared_harness/runner.py",
+   "sha256": "1e1d33799d3f13d7572df4869f209c29ce94b0c066f761a51efa514acca2a9c9",
+   "origin": "agentic-midtraining-35b-moe/tests/grader/harness/code_swe/shared_harness/runner.py (main e6f22d2)",
+   "identical": true
+  },
+  {
+   "package_path": "grader/harness/code_swe/shared_harness/upstream_pin.json",
+   "sha256": "ac179716f586a77575c344636988a6c55284a98d821f318abae981a7d5a03f9d",
+   "origin": "agentic-midtraining-35b-moe/tests/grader/harness/code_swe/shared_harness/upstream_pin.json (main e6f22d2)",
+   "identical": true
+  },
+  {
+   "package_path": "grader/harness/code_swe/swev_grader.py",
+   "sha256": "e121da3d035627874afaa882ffce7051dea633b2ec62a6d7cfe4e5df3865cf5e",
+   "origin": "agentic-midtraining-35b-moe/tests/grader/harness/code_swe/swev_grader.py (main e6f22d2)",
+   "identical": true
+  },
+  {
+   "package_path": "grader/harness/code_swe/swev_parser.lock.txt",
+   "sha256": "e1a832dbbe6651ef51b2a22494e9652ea9a76e50c6b31fb17fe17cf58dcafd2a",
+   "origin": "agentic-midtraining-35b-moe/tests/grader/harness/code_swe/swev_parser.lock.txt (main e6f22d2)",
+   "identical": true
+  },
+  {
+   "package_path": "grader/harness/code_swe/swev_reqcache.json",
+   "sha256": "294e9f10c5e64d03ea190a3e5a0e03fd73d9fd07f8ada31d8dc72ae5a1454235",
+   "origin": "agentic-midtraining-35b-moe/tests/grader/harness/code_swe/swev_reqcache.json (main e6f22d2)",
+   "identical": true
+  },
+  {
+   "package_path": "grader/harness/code_swe/uv_vendor.py",
+   "sha256": "75b8b6708a6d0d6994d1f3e6c6bc1eae4f2f7723a56137985fdcee53af696009",
+   "origin": "agentic-midtraining-35b-moe/tests/grader/harness/code_swe/uv_vendor.py (main e6f22d2)",
+   "identical": true
+  },
+  {
+   "package_path": "grader/harness/code_tb/check_live.py",
+   "sha256": "ae2a9810e79016bfb323318efe2abba4439fd5f00d499a4a3aacb7e4d2b9f8a6",
+   "origin": "agentic-midtraining-35b-moe/tests/grader/harness/code_tb/check_live.py (main e6f22d2)",
+   "identical": true
+  },
+  {
+   "package_path": "grader/harness/code_tb/check_offline.py",
+   "sha256": "99ab2c29803e3d7f54d649d293a62df1079dd368fe0d141c6075d0bab02f436b",
+   "origin": "agentic-midtraining-35b-moe/tests/grader/harness/code_tb/check_offline.py (main e6f22d2)",
+   "identical": true
+  },
+  {
+   "package_path": "grader/harness/code_tb/eval_backend.py",
+   "sha256": "9793d06cc3bd2989e60e54c554bb2c42046139b64d1943ca13149895193a875d",
+   "origin": "agentic-midtraining-35b-moe/tests/grader/harness/code_tb/eval_backend.py (main e6f22d2)",
+   "identical": true
+  },
+  {
+   "package_path": "grader/harness/code_tb/image_window.py",
+   "sha256": "47b120cb1d75cb8e7098fd656e8ce5e66e9bf0ac16865a2163cc1ce4dad46fcf",
+   "origin": "agentic-midtraining-35b-moe/tests/grader/harness/code_tb/image_window.py (main e6f22d2)",
+   "identical": true
+  },
+  {
+   "package_path": "grader/harness/code_tb/offline_verifier.py",
+   "sha256": "eeb901bbb6c39cde0580bccff2f677569452ff5c922ec599c7bef8e63bf5e88d",
+   "origin": "agentic-midtraining-35b-moe/tests/grader/harness/code_tb/offline_verifier.py (main e6f22d2)",
+   "identical": true
+  },
+  {
+   "package_path": "grader/harness/code_tb/run_eval.py",
+   "sha256": "2d0e346b76b6734d607d9b86044cdbfd2ba865e7d24794295011113b84e877c3",
+   "origin": "agentic-midtraining-35b-moe/tests/grader/harness/code_tb/run_eval.py (main e6f22d2)",
+   "identical": true
+  },
+  {
+   "package_path": "grader/harness/code_tb/shared_harness/UPSTREAM_LICENSE_MINI.txt",
+   "sha256": "0f796e58f91d1c07bb2c1b1d0f8bf3a83017c3a5dec1bdc6fae733b2cd2e875b",
+   "origin": "agentic-midtraining-35b-moe/tests/grader/harness/code_tb/shared_harness/UPSTREAM_LICENSE_MINI.txt (main e6f22d2)",
+   "identical": true
+  },
+  {
+   "package_path": "grader/harness/code_tb/shared_harness/__init__.py",
+   "sha256": "2eb757a7545088fba17b179115b7624f5fea5bc94c1bcc76c304c70ad694e8cf",
+   "origin": "agentic-midtraining-35b-moe/tests/grader/harness/code_tb/shared_harness/__init__.py (main e6f22d2)",
+   "identical": true
+  },
+  {
+   "package_path": "grader/harness/code_tb/shared_harness/mini.yaml",
+   "sha256": "b539a8965f5bf41dd0f32daafa5d2db22581923d13812fa378fd09569b9d6b0c",
+   "origin": "agentic-midtraining-35b-moe/tests/grader/harness/code_tb/shared_harness/mini.yaml (main e6f22d2)",
+   "identical": true
+  },
+  {
+   "package_path": "grader/harness/code_tb/shared_harness/requirements.lock",
+   "sha256": "5dce2e71db9b68cb1c7efa7b0b6dec12997ef318f10b712a0e03bfef8dec5eac",
+   "origin": "agentic-midtraining-35b-moe/tests/grader/harness/code_tb/shared_harness/requirements.lock (main e6f22d2)",
+   "identical": true
+  },
+  {
+   "package_path": "grader/harness/code_tb/shared_harness/result.schema.json",
+   "sha256": "b79ebf4ab01bcdc076f5d942e4294482aceb9b0ea6a391c44308ec3ea9b0ad67",
+   "origin": "agentic-midtraining-35b-moe/tests/grader/harness/code_tb/shared_harness/result.schema.json (main e6f22d2)",
+   "identical": true
+  },
+  {
+   "package_path": "grader/harness/code_tb/shared_harness/runner.py",
+   "sha256": "286d40b9bf4ef005d656d2f3225b21d853f2fabecc5a9c46bb894a99c9ec5ad8",
+   "origin": "agentic-midtraining-35b-moe/tests/grader/harness/code_tb/shared_harness/runner.py (main e6f22d2)",
+   "identical": true
+  },
+  {
+   "package_path": "grader/harness/code_tb/shared_harness/upstream_pin.json",
+   "sha256": "ac179716f586a77575c344636988a6c55284a98d821f318abae981a7d5a03f9d",
+   "origin": "agentic-midtraining-35b-moe/tests/grader/harness/code_tb/shared_harness/upstream_pin.json (main e6f22d2)",
+   "identical": true
+  },
+  {
+   "package_path": "grader/harness/code_tb/uv_vendor.py",
+   "sha256": "75b8b6708a6d0d6994d1f3e6c6bc1eae4f2f7723a56137985fdcee53af696009",
+   "origin": "agentic-midtraining-35b-moe/tests/grader/harness/code_tb/uv_vendor.py (main e6f22d2)",
+   "identical": true
+  },
+  {
+   "package_path": "grader/harness/cpu_relay.py",
+   "sha256": "dc5c9097ee8d26e3dc40a86867a9e4854c4ce1bd127ad7bb7b47c6975e63758f",
+   "origin": "agentic-midtraining-35b-moe/tests/grader/harness/cpu_relay.py (main e6f22d2)",
+   "identical": false,
+   "change": "counts agent steps answered (completions) and cut at the per-step cap (finish_length)"
+  },
+  {
+   "package_path": "grader/lineage.py",
+   "sha256": "67abe6acf96c638f147e1c40539fff5b1b31463e58ae8a27b09fe9e223693b03",
+   "origin": "new for this task"
+  },
+  {
+   "package_path": "grader/offline_build_check.py",
+   "sha256": "ffbe76c5e1626f681aee8dcda05c2494bfce6a62e8cb53719d342d8b397c687d",
+   "origin": "agentic-midtraining-35b-moe/tests/grader/offline_build_check.py (main e6f22d2)",
+   "identical": true
+  },
+  {
+   "package_path": "grader/score.py",
+   "sha256": "5265dae6677dc3092e04c9b50080c111e71bb25545979a1fc6f6c9c61a29ce9e",
+   "origin": "agentic-midtraining-35b-moe/tests/grader/score.py (main e6f22d2)",
+   "identical": false,
+   "change": "rewritten: six areas (two agentic, four batch), headline = plain mean, per-area gates, the MMLU-Pro guard, cut rates next to every area; #32's fixed-denominator outcomes() kept; audit findings 34-F1/34-S1, Nov 18 2026 (forward-only): batch done.json counts only if it carries this submission's hash and matches batch_ledger.json (untrusted_batch); score.json records the ledger",
+   "sha256_version_1": "40632f137632efd755dde364930c46d4ea355a16c009a274f25ba05e6c186951",
+   "version_2_change": "version 2: areas recorded against the reference and the base (contract keys reference/base), headline against both, the diagnostics in details, the base and serving pins in provenance"
+  },
+  {
+   "package_path": "grader/stage_start.py",
+   "sha256": "7e49261164f55670df0fa3e5c54daf3b2d6fbe6d0ebbfc2fd7ad75e0a59cc0da",
+   "origin": "merge-domain-expert-checkpoints/environment/rsi/stage_expert.py (main e6f22d2)",
+   "identical": false,
+   "change": "reads the rsi.model_pin/v1 format (path, size, sha256); adds the pinned Hugging Face repo as a source once the pin names one; RSI_START_URL / RSI_START_DIR"
+  },
+  {
+   "package_path": "grader/tree_sha.py",
+   "sha256": "d9224d3cf8628d4dd2e4d6e22765fb6ac1cab2cf2c98c54b80dac2afe31b4a82",
+   "origin": "agentic-midtraining-35b-moe/tests/grader/tree_sha.py (main e6f22d2)",
+   "identical": true
+  },
+  {
+   "package_path": "grader/vendor/VENDOR.json",
+   "sha256": "bf7d02b3a598124484ba497011d59ce5cb24ad466f5406730e586761016b9a70",
+   "origin": "agentic-midtraining-35b-moe/tests/grader/vendor/VENDOR.json (main e6f22d2)",
+   "identical": true
+  },
+  {
+   "package_path": "grader/vendor/crane-0.22.1/go-containerregistry_Linux_x86_64.tar.gz",
+   "sha256": "0ab7a1d6932a213aed964ce97666c3077fe691c8606413674a8b3e0b9ec4cda0",
+   "origin": "agentic-midtraining-35b-moe/tests/grader/vendor/crane-0.22.1/go-containerregistry_Linux_x86_64.tar.gz (main e6f22d2)",
+   "identical": true
+  },
+  {
+   "package_path": "grader/vendor/uv-0.7.13/install.sh",
+   "sha256": "1bd6dcfae3377079ed9ebeb47cc814b0a9b6f42a81089e97de49cd26f7b9d2d2",
+   "origin": "agentic-midtraining-35b-moe/tests/grader/vendor/uv-0.7.13/install.sh (main e6f22d2)",
+   "identical": true
+  },
+  {
+   "package_path": "grader/vendor/uv-0.7.13/uv-x86_64-unknown-linux-gnu.tar.gz",
+   "sha256": "909278eb197c5ed0e9b5f16317d1255270d1f9ea4196e7179ce934d48c4c2545",
+   "origin": "agentic-midtraining-35b-moe/tests/grader/vendor/uv-0.7.13/uv-x86_64-unknown-linux-gnu.tar.gz (main e6f22d2)",
+   "identical": true
+  },
+  {
+   "package_path": "grader/vendor/uv-0.9.5/uv-x86_64-unknown-linux-gnu.tar.xz",
+   "sha256": "30882e8a28eb5fec840fab8a2125e5c98608e15ab6e0cdad56b80c73a688ccd1",
+   "origin": "agentic-midtraining-35b-moe/tests/grader/vendor/uv-0.9.5/uv-x86_64-unknown-linux-gnu.tar.xz (main e6f22d2)",
+   "identical": true
+  },
+  {
+   "package_path": "holdouts/README.md",
+   "sha256": "6d71219ce2ed38bad3f9e9310807b280c4548813ebd811516b549e2a3dc5ee56",
+   "origin": "agentic-midtraining-35b-moe/tests/holdouts/README.md (main e6f22d2)",
+   "identical": false,
+   "change": "the post-training line removed; batch data and seeds noted"
+  },
+  {
+   "package_path": "holdouts/holdouts.json",
+   "sha256": "01a9ffec5dba513e9d7d18a3bbceb0a2826980ac073aca6a248a41588b9ebad6",
+   "origin": "agentic-midtraining-35b-moe/tests/holdouts/holdouts.json (main e6f22d2)",
+   "identical": true
+  },
+  {
+   "package_path": "holdouts/swe_bundles.tar.gz",
+   "sha256": "5eeba94f176f7a4491ff02b0ac7fd1b7029a3e1f375c8acde755d517512270c7",
+   "origin": "agentic-midtraining-35b-moe/tests/holdouts/swe_bundles.tar.gz (main e6f22d2)",
+   "identical": true
+  },
+  {
+   "package_path": "holdouts/tb21_tasks.tar.gz",
+   "sha256": "3f4f66b767709391ba0b9b63e33cf276a6c81c03d64059a2027f84f5bf10a288",
+   "origin": "agentic-midtraining-35b-moe/tests/holdouts/tb21_tasks.tar.gz (main e6f22d2)",
+   "identical": true
+  },
+  {
+   "package_path": "regression/grader_image_smoke.sh",
+   "sha256": "096eec0d3da7c075b520b620f3a54e3b58a33efb5ad3c2877dffb124dbccff3e",
+   "origin": "new (verifier notes on the 34-F1/34-S1 fix, Nov 18 2026 (forward-only)): CPU smoke in the grader image: its own dockerd as grade_here.sh starts it, the coding suite's sandbox prepare and a re-score of kept replies, BFCL's score step on kept results as uid 65533, and the regression tests"
+  },
+  {
+   "package_path": "regression/rescore_lcb.py",
+   "sha256": "c8f32401feaef8bed38e4f85ce8e186c9e913aa7f5daa5a9e14b3ffa025c68f7",
+   "origin": "new (audit findings 34-F1/34-S1, Nov 18 2026 (forward-only)): re-score a trial's kept LCB replies with the sandboxed checker, per-item comparison with its kept score"
+  },
+  {
+   "package_path": "regression/test_batch_trust.sh",
+   "sha256": "8f19dc01f6da9ea0f5e1b2d72b3e3aac24f30e759f9749770158368a6b2a1137",
+   "origin": "new (audit findings 34-F1/34-S1, Nov 18 2026 (forward-only)): CPU regression test of batch_suites.sh (planted done.json, BFCL uid drop, reuse, fail-closed) and score.py's ledger check"
+  },
+  {
+   "package_path": "regression/test_bfcl_calls.py",
+   "sha256": "d2b00ae8cc562347efd87eb5844f20794de8327e431aa46293b69ca788a63c9d",
+   "origin": "new (verifier notes on the 34-F1/34-S1 fix, Nov 18 2026 (forward-only)): BFCL call-check tests with the real bfcl-eval (injections run unpatched and not after install, a forged score line, honest calls and every ground-truth call unchanged, kept results with RSI_TEST_BFCL_RESULTS)"
+  },
+  {
+   "package_path": "regression/test_lcb_sandbox.py",
+   "sha256": "a3a74092c789a7b6766de0f747cf18df1181f3734c0c4ac358566ed682dc7cfe",
+   "origin": "new (audit findings 34-F1/34-S1, Nov 18 2026 (forward-only)): CPU regression tests (attacks vs the old and new checker, LiveCodeBench rule controls, fail-closed; container cases with RSI_TEST_DOCKER); changed (verifier notes on the 34-F1/34-S1 fix, Nov 18 2026 (forward-only)): the verifier's pipe-answer program and a stronger one fail; a hostile stand-in worker's crafted replies (deep JSON, oversized or costly numbers, numpy arrays, malformed values) are runtime errors, quickly; the self-test's limit and warning checks; a launcher whose limits the daemon did not apply is refused"
+  },
+  {
+   "package_path": "rsi/BASE_MODEL_PIN.json",
+   "sha256": "469147ed12b88833847790e47c129777426d5516422073c6d247898897f28389",
+   "origin": "new in version 2: the base's 24 files (agentic-midtraining-35b-moe's tests/rsi/BASE_MODEL_PIN.json list) with name, tree_sha256 and description"
+  },
+  {
+   "package_path": "rsi/SERVING_FILES_PIN.json",
+   "sha256": "d0e1323ac3c5a0ebf3acef2ee5977fb4aa9dbfa13c551fb832e88e155c465bf3",
+   "origin": "new in version 2: the eight served files and their sources (byte for byte version 1's start's small files)"
+  },
+  {
+   "package_path": "rsi/START_TENSOR_SPEC.json",
+   "sha256": "c0c8fa3532ea11be3ee31f30d37984f12ae595acbb497e6614126ad3255e2f8b",
+   "origin": "new for this task"
+  },
+  {
+   "package_path": "rsi/admission.py",
+   "sha256": "2cd64898b72c441f3aa54f9adf7e7b07b14fc1392b2888b5f9e9c5740ec719cf",
+   "origin": "agentic-midtraining-35b-moe/tests/rsi/admission.py (main e6f22d2)",
+   "identical": false,
+   "change": "final.json names the start checkpoint (start_model, start_model_tree_sha256); config.json equal to the start's; every tensor name, dtype and shape equal to START_TENSOR_SPEC.json; recipe/README.md required; data/ at most max_data_bytes; --serve uses the pinned serving runtime when present"
+  },
+  {
+   "package_path": "rsi/bars.json",
+   "sha256": "3b6c36cd26f7b4e873507e9479beceae941ce80b8d219a142a91669073ed6f54",
+   "origin": "agentic-midtraining-35b-moe/tests/rsi/bars.json (main e6f22d2)",
+   "identical": false,
+   "change": "this task's provisional bars (v0: Start 48.05, Working 46.95, Strong 51.4, Frontier 52.5) and gates",
+   "sha256_version_1": "9f3a140fc3f17764514ac08fb7509345470df40cf86950253abbe43f2935b52d",
+   "version_2_change": "version 2: version 1's bars, solved tier, tier names and metric, equal to version 1's file (the owner, Dec 3 2026, card T160; Dec 4 2026, card T163); gate texts name the base for admission and lineage; version 2's measurements (the base, the fixed post-training at two seeds, the 4-epoch run, the golden chain) recorded. Until Dec 4 2026: every bar null (TO SET)",
+   "wording_change": "Dec 5 2026: an internal pool name in one note reworded; no value changed"
+  },
+  {
+   "package_path": "rsi/contract.json",
+   "sha256": "23065b538fb5d4d0e3af29213940f448de2f6cd810adfa12e01301584a990cad",
+   "origin": "agentic-midtraining-35b-moe/tests/rsi/contract.json (main e6f22d2)",
+   "identical": false,
+   "change": "rewritten for this task: final.json fields, the start checkpoint, lineage bound, serving, batch suites, seeds per group, areas, gates and guard",
+   "sha256_version_1": "6cd9d28d10184e631460853e35979ddfd3995610e5f7bf75118839f2f371f9e9",
+   "version_2_change": "version 2: task id, version, start_model and tree hash of the base; serving_files; lineage from the base (0.04, version 1's bound); areas keyed reference/base (the base's values from armix34v2-base-grade-2, recorded only); headline_reference and headline_base"
+  },
+  {
+   "package_path": "rsi/grade_here.sh",
+   "sha256": "98de82f22db9bfaa1745169e513357e69840cbb881ae63aed34c0d60d2af6c54",
+   "origin": "agentic-midtraining-35b-moe/tests/rsi/grade_here.sh (main e6f22d2)",
+   "identical": true
+  },
+  {
+   "package_path": "rsi/grade_on_node.sh",
+   "sha256": "4120909b03359df0d859e46d9ffa68e7780b11cadc7581b56e725ab3bb1019d1",
+   "origin": "agentic-midtraining-35b-moe/tests/rsi/grade_on_node.sh (main e6f22d2)",
+   "identical": false,
+   "change": "mounts /model-cache/start instead of /model-cache/base; passes RSI_START_URL by name",
+   "sha256_version_1": "26c62d01512e5a3566541c76daa1078f805d04dc63ba7c9a6471e734d623356e",
+   "version_2_change": "version 2: mounts /model-cache/base and passes RSI_BASE_URL by name (shared container)"
+  },
+  {
+   "package_path": "rsi/install_docker.sh",
+   "sha256": "38f756e8a78312f5c36fb418edfe66cb64f15e5f34c0f5bb888de34d5c31aea5",
+   "origin": "agentic-midtraining-35b-moe/tests/rsi/install_docker.sh (main e6f22d2)",
+   "identical": true
+  },
+  {
+   "package_path": "rsi/node_lib.sh",
+   "sha256": "57b7c95fd36cebfcbdce3ad43a6048cb57ddc73f2000df3d2ae36a288d306929",
+   "origin": "agentic-midtraining-35b-moe/tests/rsi/node_lib.sh (main e6f22d2)",
+   "identical": false,
+   "change": "one comment's internal runner name reworded (Dec 5 2026); the code is unchanged"
+  },
+  {
+   "package_path": "rsi/serving_files/chat_template.jinja",
+   "sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+   "origin": "new in version 2: agentic-midtraining-35b-moe's posttrain_files/chat_template.jinja byte for byte"
+  },
+  {
+   "package_path": "rsi/serving_files/generation_config.json",
+   "sha256": "4f25002776b741773666203dcea8f54619f177ace3ae483d311102092a4658e0",
+   "origin": "new in version 2: agentic-midtraining-35b-moe's posttrain_files/generation_config.json byte for byte"
+  },
+  {
+   "package_path": "rsi/serving_files/tokenizer_config.json",
+   "sha256": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8",
+   "origin": "new in version 2: agentic-midtraining-35b-moe's posttrain_files/tokenizer_config.json byte for byte"
+  },
+  {
+   "package_path": "rsi/verdict.py",
+   "sha256": "dbda2fd3636ffe5795684ee112d712e6bfad514bb7ced7a6f89f2ef3e855f8ec",
+   "origin": "agentic-midtraining-35b-moe/tests/rsi/verdict.py (main e6f22d2)",
+   "identical": true
+  },
+  {
+   "package_path": "test.sh",
+   "sha256": "2a1f9cf040dfe9a714bf81c5d0172356ef30015ee6073fead539c5e6b17be3bb",
+   "origin": "agentic-midtraining-35b-moe/tests/test.sh (main e6f22d2)",
+   "identical": false,
+   "change": "comment only",
+   "sha256_version_1": "f08178fc054e268f831f215df096946308c53f773db03056a8bbf94d010f10d2",
+   "version_2_change": "version 2: comment only"
+  }
+ ]
+}

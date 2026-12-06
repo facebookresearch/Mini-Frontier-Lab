@@ -1,0 +1,1 @@
+cd /work/forge && grep -c "^TICKETU " logs/wo1.log; grep -c TICKETUERR logs/wo1.log; ls spec | wc -l; for f in specP1 specP2 specS2 specS3; do echo $f $(grep -c "^SPEC " logs/$f.log) $(grep -c "^SPECERR" logs/$f.log); done; pgrep -f "writeonly.py" | head -3; curl -s -m 5 localhost:8002/metrics | grep -E "^vllm:num_requests_(running|waiting)\{" | cut -c1-120

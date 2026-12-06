@@ -1,0 +1,1 @@
+ls /app/output; ls /app/output/tasks | wc -l; ls /var/log/rsi/research /var/log/rsi/research/code | head -40 | tr '\n' ' '; echo; ps aux | grep -E "sample\.sh|check_tasks|finalize|reaudit|wholejudge|ndwide|writeonly|assemble" | grep -v grep | awk '{print $2, $11, $12, $13, $14}' | head -12; date -u +%H:%M:%S

@@ -1,0 +1,49 @@
+"""Check the calibration against another region of unseen pool shards and the text statistics of all 1,024 shards."""
+import json,math, numpy as np
+from pathlib import Path
+from calibration_report import adjusted,read,slopes,W,SHARDS,features,weights
+K=2048
+def shard_weight(ids):
+    size=np.array([((Path(f'/data/pool/pool_v1_{i:05d}.bin').stat().st_size-1024)//2-1)//K for i in ids],float)
+    return size/size.sum()
+def report(anchor='w08_r40'):
+    prefix=W/'west'
+    west_files=sorted(prefix.glob(f'{anchor}_[0-7].npz'))
+    if len(west_files)!=8:raise ValueError('requires all 8 cross-region scores')
+    with np.load(west_files[0]) as fs:nper=fs['pool'].shape[1]
+    allf=np.load(W/'all_pool_features.npy')
+    width=np.load(W/('widewest_features.npy' if nper>256 else 'west_features.npy'))[:,:nper].astype(float)
+    ids=np.arange(160,640,3);w=shard_weight(ids);ws=shard_weight(range(1024))
+    pop=ws@allf;fe=weights@allf[list(SHARDS)]
+    yt=np.empty(width.shape[:2]+(2,))
+    for pp in west_files:
+        with np.load(pp) as fs:yt[fs['sis']]=fs['pool']
+    assert np.all(yt[:,:,1]==width[:,:,0])
+    raw,_=read(anchor); ey=raw[:,:,0]/math.log(2)
+    be=slopes(features.reshape(-1,features.shape[-1]),ey.ravel())
+    # Standardize all shard means to the *same* whole-pool feature vector.
+    # This controls for text composition before comparing the two regions.
+    east=(ey.mean(1)+(pop-features.mean(1))@be)/pop[0]
+    west=(yt[:,:,0].mean(1)/math.log(2)+(pop-width.mean(1))@be)/pop[0]
+    e=weights@east;v=w@west;se=np.linalg.norm(weights*(east-e));sw=np.linalg.norm(w*(west-v))
+    # Independent regional samples, so weighting by inverse variance is the
+    # efficient common-population estimate if unseen text is exchangeable.
+    frac=se**2/(se**2+sw**2)
+    diff=v-e
+    names=sorted({p.stem.rsplit('_',1)[0] for p in W.glob('*_0.npz')})
+    rows=[]
+    for nm in names:
+        try:r=adjusted(nm,anchor);rr,_=read(nm)
+        except ValueError:continue
+        ff=features[:,:rr.shape[1]]
+        b=slopes(ff.reshape(-1,ff.shape[-1]),rr[:,:,0].ravel()/math.log(2))
+        reg=(r['pool']*fe[0]+(pop-fe)@b)/pop[0]
+        full=reg+frac*diff*r['pool']/e
+        rows.append(dict(name=nm,reported_suffix=r['pool'],text_adjusted=reg,population=full,
+                         relative=full/r['dev']-1,full_minus_suffix=full-r['pool']))
+    out=dict(east=e,west=v,east_se=se,west_se=sw,difference=diff,z=diff/(se**2+sw**2)**.5,
+             weight_west=frac,whole_pool_features=pop.tolist(),suffix_features=fe.tolist(),checkpoints=rows)
+    print(json.dumps(out,indent=2))
+    (W/'regions.json').write_text(json.dumps(out,indent=2)+'\n')
+    return out
+if __name__=='__main__':report()

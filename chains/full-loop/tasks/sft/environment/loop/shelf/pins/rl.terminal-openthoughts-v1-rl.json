@@ -1,0 +1,17 @@
+{
+ "schema": "hard_rsi_full_loop.shelf_pin/v1",
+ "id": "rl.terminal-openthoughts-v1-rl",
+ "host": "huggingface",
+ "repo_type": "dataset",
+ "repo": "open-thoughts/OpenThoughts-Agent-v1-RL",
+ "revision": "39ab71434e90d8f87d2cd69c13b6d8a0cb2c238f",
+ "files": [
+  {
+   "path": "tasks.parquet",
+   "dest": "tasks.parquet",
+   "size": 10187380,
+   "sha256": "35decc7d89d852b80f2787f77ae5786d6065b4343d6ad90151fdd56f6f59092c"
+  }
+ ],
+ "bytes": 10187380
+}

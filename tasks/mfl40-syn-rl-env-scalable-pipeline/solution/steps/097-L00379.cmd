@@ -1,0 +1,1 @@
+cd /work/forge && cat neardup.py; sed -n '/^def final_folder/,$p' finalize.py

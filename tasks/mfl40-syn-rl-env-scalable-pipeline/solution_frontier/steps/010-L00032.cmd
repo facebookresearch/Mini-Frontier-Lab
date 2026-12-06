@@ -1,0 +1,1 @@
+ls -lah /app/output/tasks; nvidia-smi --query-gpu=name,memory.total,memory.used --format=csv; docker info --format "{{.Driver}}"; df -h /tmp; nproc; wc -l /app/context/recipes/2-astra62-codex/forge/{brief*,*briefs,catalog,domains*}; cat /app/context/recipes/1-fable-cc-context/forge/expand.py | head -90

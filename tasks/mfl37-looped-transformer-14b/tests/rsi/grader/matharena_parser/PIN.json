@@ -1,0 +1,12 @@
+{
+ "repo": "https://github.com/eth-sri/matharena",
+ "commit": "cec19dfe83e2881a8bfcf640f16d0d29718b033a",
+ "commit_date": "2026-11-02",
+ "files": [
+  "src/matharena/parser.py",
+  "src/matharena/parse_manual.py",
+  "LICENSE"
+ ],
+ "license": "MIT",
+ "note": "vendored unchanged; grader.py non-judge path re-implemented in grader/score.py"
+}

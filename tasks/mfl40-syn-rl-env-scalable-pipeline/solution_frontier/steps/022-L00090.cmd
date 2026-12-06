@@ -1,0 +1,1 @@
+ls /tmp/lab/ideas | wc -l; tail -c 500 /tmp/lab/logs/author; curl -s http://127.0.0.1:8002/metrics | rg '^(vllm:num_requests_running|vllm:num_requests_waiting\{|vllm:kv_cache_usage)' | head -4; cat /app/harness/shared_harness/runner.py | sed -n '68,90p'; sed -n '1,110p' /app/harness/harness_ext/tb21_backend.py | tail -58

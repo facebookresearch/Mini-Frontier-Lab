@@ -1,0 +1,1 @@
+cat sample.py curate.py; ls -l /app/harness/

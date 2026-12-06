@@ -1,0 +1,1 @@
+cd /work/forge && (timeout 110 python3 pslane.py briefs/ps1.txt 0 8 8 2>&1 | cut -c1-260 | tail -12)

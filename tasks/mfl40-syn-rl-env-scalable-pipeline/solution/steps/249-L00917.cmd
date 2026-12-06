@@ -1,0 +1,1 @@
+cd /work/forge && date -u +%H:%M:%S; b=$(ls -t adm | grep '^b' | head -1); ls adm/$b/check_results/*/task.json 2>/dev/null | wc -l; cat logs/ndwide1.log | tail -2; ls spec | wc -l; for f in specP1 specP2 specS2 specS3; do echo $f $(grep -c "^SPEC " logs/$f.log) $(grep -c "^SPECERR" logs/$f.log); done; cat logs/reaud2.log | tail -3; ls wj | wc -l; ls wj | grep -c think

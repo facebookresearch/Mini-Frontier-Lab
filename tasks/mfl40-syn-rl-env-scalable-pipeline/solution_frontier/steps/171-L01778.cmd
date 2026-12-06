@@ -1,0 +1,1 @@
+python3 -u pack.py 14 >> logs/pack 2>&1

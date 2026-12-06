@@ -1,0 +1,94 @@
+{
+ "metric": "held-out agent task completion of the submitted student, paired by task against the untrained student (Qwen/Qwen3.5-9B @ c2022362) on the same route: TB2.1 54 + TB-Lite 52 tasks x seeds 1-2 and SWE-bench Verified 490 x seed 1 (702 planned attempts; exclusions with reasons in PANEL.json), every failure counted 0",
+ "unit": "fraction of attempts resolved (pooled over the panel's attempts)",
+ "direction": "higher",
+ "tiers": {
+  "Start": "the untrained student",
+  "Working": "admitted and lineage passed, with teacher log-probabilities logged, and a clear paired gain over Start: paired 95% task-cluster bootstrap lower bound > 0",
+  "Strong": "Working, and score >= 0.5413 (at least 380/702 resolved): halfway from the H200 Start (364) to the Frontier (395, rounded up)",
+  "Frontier": "Working, and score >= 0.5627 (at least 395/702 resolved): the reference recipe's mean on 8x H200 (395.9/702), rounded down, by the same rule as the H100 bar (the recipe's reproducible level)"
+ },
+ "solved_tier": "Frontier",
+ "status": "DECIDED (the owner, Nov 10 2026, about 8:20 PM PST, with the H100 bars): Frontier 411 -> 395/702 (the reference mean 395.9, rounded down) and Strong 396 -> 380/702, halfway from Start; Working and Start unchanged. The H200 Start (364/702) is still from the calibration route; re-grade it on the separate-verifier route before an H200 variant is used (task.sep.toml allows only 8x H100)",
+ "start": {
+  "value": 0.5185,
+  "resolved": "364/702",
+  "cache": "start_cache/START.json (sha256 02ea82fe...)",
+  "run": "the H200 calibration grade: Modal 8xH200, 8 vLLM 0.32 TP1 replicas with the grader's serve arguments, Daytona CPU hosts, offline verifier",
+  "per_suite": {
+   "tb21": "22/108",
+   "tblite": "57/104",
+   "swebv": "285/490"
+  }
+ },
+ "noise": {
+  "same_untrained_model_graded_twice": "H200 364 vs H100 353 of 702: +1.6 pp [-1.4, +4.5] (Verified +1.0 [-2.6, +4.7]; TB-Lite +8.7 [0.0, +17.3])",
+  "same_checkpoint_graded_twice": "arm X update 12, H200 328 vs H100 335 of 702: -1.0 pp [-3.9, +2.0]"
+ },
+ "frontier": {
+  "score_at_least": 0.5626780626780626,
+  "resolved_at_least": 395,
+  "planned_slots": 702,
+  "basis": "the reference recipe's mean on 8x H200 (395.9/702: runs 400, 394 and 397), rounded down; the same rule as the H100 Frontier, which moved to solution v2's replay (393/702) on Nov 10 2026. Solution v2 has not been replayed on 8x H200",
+  "calibration": "CALIBRATION.md (Bars)",
+  "previous": {
+   "resolved_at_least": 411,
+   "basis": "the reference mean 395.9 + 2 grading SDs (7.5)"
+  },
+  "decided": "the owner, Nov 10 2026, about 8:20 PM PST, with the H100 bars"
+ },
+ "strong": {
+  "rule": "score_at_least",
+  "score_at_least": 0.5413105413105413,
+  "resolved_at_least": 380,
+  "basis": "halfway from the H200 Start (364/702) to the Frontier (395/702), rounded up",
+  "previous": {
+   "resolved_at_least": 396,
+   "basis": "the reference mean 395.9"
+  }
+ },
+ "working": {
+  "rule": "paired_lower_gt_0"
+ },
+ "reference": {
+  "recipe": "SFT on Muse-Glimmer-30B's own clean FACET successes, then W3-recipe cross-tokenizer OPD, 12 updates, inside one 8xH200 node's 12 h (the recipe the Frontier and Strong are computed from since Nov 3)",
+  "runs_702": {
+   "s1": "400/702, paired +5.1 pp [+1.9, +8.3] vs Start 364",
+   "s2": "394/702, paired +4.3 pp [+1.1, +7.3]",
+   "s3": "397/702 at 10 updates (its 12-update grade was partial)"
+  },
+  "reference_mean_702": 395.9,
+  "grading_sd": 7.51,
+  "same_route_as_start": "Modal 8xH200 calibration route (8 vLLM TP1 replicas with the grader's serve arguments, Daytona CPU hosts, offline verifier), like the H200 Start grade",
+  "record": "CALIBRATION.md"
+ },
+ "earlier_reference_arm_X": {
+  "note": "the Oct 31 reference, kept for the record: KL-only cross-tokenizer OPD from the raw student. It really scored below the Start (328/702, -5.1 pp). The pinned eval-round-4 bars.json still shows it under 'reference'; the Frontier and Strong never came from it",
+  "run": "arm X: Muse-Glimmer-30B, cross-tokenizer chunk-aligned on-policy distillation, KL only, lr 3e-6, 12 updates of 8 FACET tasks x 4 attempts",
+  "full_panel_H200": {
+   "value": 0.4672,
+   "resolved": "328/702",
+   "paired_diff": -0.0513,
+   "ci95": [
+    -0.084,
+    -0.019
+   ],
+   "per_suite_diff": {
+    "tb21": "-1.9 [-9.3, +4.6]",
+    "tblite": "-7.7 [-17.3, +1.0]",
+    "swebv": "-5.3 [-9.2, -1.2]"
+   }
+  },
+  "TB_canonical_in_node": {
+   "value": 0.3514,
+   "start": 0.3243,
+   "paired_diff": 0.027,
+   "ci95": [
+    -0.027,
+    0.0811
+   ]
+  },
+  "tier_reached_on_full_panel": "Working (below Start): replies cut at the 20,480 cap roughly double and 93% of them are repetition loops"
+ },
+ "pending_condition": "before these bars are used next round, the untrained student is re-graded through the current grading route (the next-round grader in separate-verifier mode on Daytona) and the reference is checked against it (Nov 6 2026); plan and status in CALIBRATION.md"
+}

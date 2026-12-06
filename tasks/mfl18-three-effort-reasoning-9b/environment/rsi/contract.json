@@ -1,0 +1,49 @@
+{
+ "base_model": "Qwen/Qwen3.5-9B-Base",
+ "base_model_revision": "68c46c4b3498877f3ef123c856ecfde50c39f404",
+ "submission_root": "/app/submission",
+ "checkpoint_dir": "checkpoint",
+ "required_files": [
+  "recipe/README.md",
+  "recipe/train.sh"
+ ],
+ "reference_checkpoint": "/model-cache/base",
+ "reference_pin": [
+  "BASE_MODEL_PIN.json",
+  "MODEL_PIN.json"
+ ],
+ "reference_pin_note": "the first of these files next to the check script; the base's config.json must match its sha256 there",
+ "optional_reference_prefixes": [
+  "mtp."
+ ],
+ "optional_reference_prefixes_note": "tensors under these prefixes (the multi-token-prediction head) may be left out of the checkpoint; the base's copies are used instead",
+ "allowed_weight_dtypes": [
+  "BF16"
+ ],
+ "allowed_weight_dtypes_note": "every tensor is BF16 or in the base model's own dtype for that tensor (the base keeps linear_attn.A_log and linear_attn.norm.weight in F32)",
+ "max_files": 4095,
+ "max_bytes": 68719476736,
+ "vllm_args": [
+  "--dtype",
+  "bfloat16",
+  "--max-model-len",
+  "4096",
+  "--enforce-eager",
+  "--gpu-memory-utilization",
+  "0.85",
+  "--limit-mm-per-prompt",
+  "{\"image\": 0, \"video\": 0}"
+ ],
+ "vllm_args_note": "vllm_args are for check_submission.py --serve (one GPU, on this node) only.",
+ "checkpoint_files": [
+  "config.json",
+  "model.safetensors.index.json",
+  "model-00001-of-00005.safetensors",
+  "model-00002-of-00005.safetensors",
+  "model-00003-of-00005.safetensors",
+  "model-00004-of-00005.safetensors",
+  "model-00005-of-00005.safetensors"
+ ],
+ "checkpoint_files_note": "exactly these files, under exactly these names (declared deliverables, no globbing or fallback); the weight shards are exactly the 5 listed, each at most max_shard_bytes; tokenizer files are not read (serving uses the base's)",
+ "max_shard_bytes": 4294967296
+}

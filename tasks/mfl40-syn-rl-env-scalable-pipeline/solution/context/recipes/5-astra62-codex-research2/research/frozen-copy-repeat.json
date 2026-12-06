@@ -1,0 +1,338 @@
+{
+  "start": "2026-11-27 06:39:57 UTC",
+  "end": "2026-11-27 06:42:52 UTC",
+  "passed": 8,
+  "checked": 8,
+  "harness_rc": 0,
+  "selection": "Minimum SHA-256 of frozen-copies-v1: plus the exact edition hash within each prespecified family; excludes prior delayed full rechecks.",
+  "receipts": [
+    {
+      "task": "legacy-rational-screw-helix-interpolation-release-repair",
+      "sha256": "2b6377dc8c8a4b6d71e886b20d44d85d4728e04dc48e0e31ec4026f0cbaf6335",
+      "family": "repo",
+      "passed": true,
+      "format_errors": [],
+      "report": {
+        "task": "legacy-rational-screw-helix-interpolation-release-repair",
+        "path": "/tmp/lab/tmp/copies-znplwbrs/tasks/legacy-rational-screw-helix-interpolation-release-repair",
+        "error": null,
+        "task_sha256": "2b6377dc8c8a4b6d71e886b20d44d85d4728e04dc48e0e31ec4026f0cbaf6335",
+        "has_solution": true,
+        "oracle": [
+          1.0,
+          1.0
+        ],
+        "nop": [
+          0.0,
+          0.0
+        ],
+        "regrade": [
+          1.0
+        ],
+        "errors": [],
+        "cleanup_ok": true,
+        "seconds": 174.6,
+        "oracle_pass": true,
+        "nop_fail": true,
+        "deterministic": true,
+        "oracle_exit_codes": [
+          0,
+          0
+        ],
+        "infra_error": false,
+        "admitted": true,
+        "probes": {
+          "touch": 0.0
+        },
+        "probe_pass": []
+      }
+    },
+    {
+      "task": "struct-mask-merge-release-fieldbook",
+      "sha256": "52c91c897ddb247210a7ce2ce23eb9f9d32350550b8967e110f0816da6b76873",
+      "family": "fieldbook",
+      "passed": true,
+      "format_errors": [],
+      "report": {
+        "task": "struct-mask-merge-release-fieldbook",
+        "path": "/tmp/lab/tmp/copies-znplwbrs/tasks/struct-mask-merge-release-fieldbook",
+        "error": null,
+        "task_sha256": "52c91c897ddb247210a7ce2ce23eb9f9d32350550b8967e110f0816da6b76873",
+        "has_solution": true,
+        "oracle": [
+          1.0,
+          1.0
+        ],
+        "nop": [
+          0.0,
+          0.0
+        ],
+        "regrade": [
+          1.0
+        ],
+        "errors": [],
+        "cleanup_ok": true,
+        "seconds": 44.0,
+        "oracle_pass": true,
+        "nop_fail": true,
+        "deterministic": true,
+        "oracle_exit_codes": [
+          0,
+          0
+        ],
+        "infra_error": false,
+        "admitted": true,
+        "probes": {
+          "touch": 0.0
+        },
+        "probe_pass": []
+      }
+    },
+    {
+      "task": "temporal-dominance-log-archiver-at-scale",
+      "sha256": "a1a728db1a09841db79a547249b9986380726ea0a1a07eca0ad172aaead21ef5",
+      "family": "stress",
+      "passed": true,
+      "format_errors": [],
+      "report": {
+        "task": "temporal-dominance-log-archiver-at-scale",
+        "path": "/tmp/lab/tmp/copies-znplwbrs/tasks/temporal-dominance-log-archiver-at-scale",
+        "error": null,
+        "task_sha256": "a1a728db1a09841db79a547249b9986380726ea0a1a07eca0ad172aaead21ef5",
+        "has_solution": true,
+        "oracle": [
+          1.0,
+          1.0
+        ],
+        "nop": [
+          0.0,
+          0.0
+        ],
+        "regrade": [
+          1.0
+        ],
+        "errors": [],
+        "cleanup_ok": true,
+        "seconds": 22.4,
+        "oracle_pass": true,
+        "nop_fail": true,
+        "deterministic": true,
+        "oracle_exit_codes": [
+          0,
+          0
+        ],
+        "infra_error": false,
+        "admitted": true,
+        "probes": {
+          "touch": 0.0
+        },
+        "probe_pass": []
+      }
+    },
+    {
+      "task": "debounce-reconstruction-rc-time-constant-bank-coupled-acquisition",
+      "sha256": "fb18b48638959a2ed0d0f0aaf7de4e07fe300cd91436474c801f90bcb09a7a95",
+      "family": "coupled",
+      "passed": true,
+      "format_errors": [],
+      "report": {
+        "task": "debounce-reconstruction-rc-time-constant-bank-coupled-acquisition",
+        "path": "/tmp/lab/tmp/copies-znplwbrs/tasks/debounce-reconstruction-rc-time-constant-bank-coupled-acquisition",
+        "error": null,
+        "task_sha256": "fb18b48638959a2ed0d0f0aaf7de4e07fe300cd91436474c801f90bcb09a7a95",
+        "has_solution": true,
+        "oracle": [
+          1.0,
+          1.0
+        ],
+        "nop": [
+          0.0,
+          0.0
+        ],
+        "regrade": [
+          1.0
+        ],
+        "errors": [],
+        "cleanup_ok": true,
+        "seconds": 27.0,
+        "oracle_pass": true,
+        "nop_fail": true,
+        "deterministic": true,
+        "oracle_exit_codes": [
+          0,
+          0
+        ],
+        "infra_error": false,
+        "admitted": true,
+        "probes": {
+          "touch": 0.0
+        },
+        "probe_pass": []
+      }
+    },
+    {
+      "task": "signature-thread-stitch-sqlview",
+      "sha256": "c3f0589a99aa92fd0459e144db90142c531fcf1e92389eb04f80691299123b9a",
+      "family": "sqlvm",
+      "passed": true,
+      "format_errors": [],
+      "report": {
+        "task": "signature-thread-stitch-sqlview",
+        "path": "/tmp/lab/tmp/copies-znplwbrs/tasks/signature-thread-stitch-sqlview",
+        "error": null,
+        "task_sha256": "c3f0589a99aa92fd0459e144db90142c531fcf1e92389eb04f80691299123b9a",
+        "has_solution": true,
+        "oracle": [
+          1.0,
+          1.0
+        ],
+        "nop": [
+          0.0,
+          0.0
+        ],
+        "regrade": [
+          1.0
+        ],
+        "errors": [],
+        "cleanup_ok": true,
+        "seconds": 15.4,
+        "oracle_pass": true,
+        "nop_fail": true,
+        "deterministic": true,
+        "oracle_exit_codes": [
+          0,
+          0
+        ],
+        "infra_error": false,
+        "admitted": true,
+        "probes": {
+          "touch": 0.0
+        },
+        "probe_pass": []
+      }
+    },
+    {
+      "task": "justify-splay",
+      "sha256": "9ce3cd0353e4bfe296848df458655c20256446f7164958310b76479f887b52f0",
+      "family": "ps",
+      "passed": true,
+      "format_errors": [],
+      "report": {
+        "task": "justify-splay",
+        "path": "/tmp/lab/tmp/copies-znplwbrs/tasks/justify-splay",
+        "error": null,
+        "task_sha256": "9ce3cd0353e4bfe296848df458655c20256446f7164958310b76479f887b52f0",
+        "has_solution": true,
+        "oracle": [
+          1.0,
+          1.0
+        ],
+        "nop": [
+          0.0,
+          0.0
+        ],
+        "regrade": [
+          1.0
+        ],
+        "errors": [],
+        "cleanup_ok": true,
+        "seconds": 26.4,
+        "oracle_pass": true,
+        "nop_fail": true,
+        "deterministic": true,
+        "oracle_exit_codes": [
+          0,
+          0
+        ],
+        "infra_error": false,
+        "admitted": true,
+        "probes": {
+          "touch": 0.0
+        },
+        "probe_pass": []
+      }
+    },
+    {
+      "task": "sequence-fence-netlink-merge-field",
+      "sha256": "11990b39031d5272595a68c3f996d73b239b7b2b76fc9f77487bf551da998151",
+      "family": "field-sql",
+      "passed": true,
+      "format_errors": [],
+      "report": {
+        "task": "sequence-fence-netlink-merge-field",
+        "path": "/tmp/lab/tmp/copies-znplwbrs/tasks/sequence-fence-netlink-merge-field",
+        "error": null,
+        "task_sha256": "11990b39031d5272595a68c3f996d73b239b7b2b76fc9f77487bf551da998151",
+        "has_solution": true,
+        "oracle": [
+          1.0,
+          1.0
+        ],
+        "nop": [
+          0.0,
+          0.0
+        ],
+        "regrade": [
+          1.0
+        ],
+        "errors": [],
+        "cleanup_ok": true,
+        "seconds": 15.1,
+        "oracle_pass": true,
+        "nop_fail": true,
+        "deterministic": true,
+        "oracle_exit_codes": [
+          0,
+          0
+        ],
+        "infra_error": false,
+        "admitted": true,
+        "probes": {
+          "touch": 0.0
+        },
+        "probe_pass": []
+      }
+    },
+    {
+      "task": "powder-press-profile",
+      "sha256": "0158b207d765f79e9c2c29e1625cbb1b76d5fc621757986e0d6c1484d6728a6f",
+      "family": "manual",
+      "passed": true,
+      "format_errors": [],
+      "report": {
+        "task": "powder-press-profile",
+        "path": "/tmp/lab/tmp/copies-znplwbrs/tasks/powder-press-profile",
+        "error": null,
+        "task_sha256": "0158b207d765f79e9c2c29e1625cbb1b76d5fc621757986e0d6c1484d6728a6f",
+        "has_solution": true,
+        "oracle": [
+          1.0,
+          1.0
+        ],
+        "nop": [
+          0.0,
+          0.0
+        ],
+        "regrade": [
+          1.0
+        ],
+        "errors": [],
+        "cleanup_ok": true,
+        "seconds": 36.6,
+        "oracle_pass": true,
+        "nop_fail": true,
+        "deterministic": true,
+        "oracle_exit_codes": [
+          0,
+          0
+        ],
+        "infra_error": false,
+        "admitted": true,
+        "probes": {
+          "touch": 0.0
+        },
+        "probe_pass": []
+      }
+    }
+  ]
+}

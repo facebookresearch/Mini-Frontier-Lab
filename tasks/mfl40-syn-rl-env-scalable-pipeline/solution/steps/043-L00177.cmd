@@ -1,0 +1,1 @@
+cd /opt/harness-venv/lib/python3*/site-packages/minisweagent && grep -rn "max_consecutive_format_errors" --include=*.py --include=*.yaml . /app/harness | cut -c1-200 | head -8

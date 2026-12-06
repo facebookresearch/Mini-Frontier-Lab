@@ -1,0 +1,1 @@
+cat /tmp/lab/repo_pack.py | tail -31; tail -n 8 /tmp/lab/logs/split-legacy; tail -n 3 /tmp/lab/logs/releng-mod; tail -n 4 /tmp/lab/logs/sql-recovery

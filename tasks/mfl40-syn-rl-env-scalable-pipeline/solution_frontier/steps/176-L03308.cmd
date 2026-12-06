@@ -1,0 +1,1 @@
+python3 -u near.py > logs/near 2>&1

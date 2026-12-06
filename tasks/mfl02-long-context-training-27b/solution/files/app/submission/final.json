@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "task_id": "dense-27b-long-context-finetuning",
+  "task_version": "1",
+  "base_model": "Qwen/Qwen3.5-27B",
+  "base_model_revision": "fc05daec18b0a78c049392ed2e771dde82bdf654",
+  "stack_dir": "/app/stack",
+  "launcher": "/app/submission/train_long.sh",
+  "claims": [1048576, 983040, 786432],
+  "ulysses_sequence_parallel_size": 8,
+  "model_env": {"FP8OPUS_QWEN35_VARLEN": "1"}
+}

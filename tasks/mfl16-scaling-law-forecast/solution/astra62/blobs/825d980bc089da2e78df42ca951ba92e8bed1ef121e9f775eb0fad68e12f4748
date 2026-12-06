@@ -1,0 +1,27 @@
+"""Exercise the two remaining high-memory grid shapes past optimizer state initialization, via the launcher."""
+import json, math, os, sys, subprocess
+from pathlib import Path
+from candidate_rule import config
+from ladder import plan,spent,W
+def run():
+    for nominal,r,steps,k in [(3e19,60,3,17),(3e19,20,2,21)]:
+        nt=(nominal/(6*r))**.5;args=config(nt,nt*r)
+        dd=dict(a[2:].split('=',1) for a in args)
+        assert int(dd['depth'])==k
+        b=int(dd['total-batch-size']);name=f'w{k:02d}_grid_shape_stress'
+        d=b*steps;_,_,_,ft=plan(k,'r5')
+        if (Path('/ckpt/runs')/name/'metrics.json').is_file():continue
+        assert d*ft<1e18 and spent()+d*ft<1.4999e19
+        args=[f'--target-tokens={d}' if a.startswith('--target-tokens=') else a for a in args]
+        out=Path('/ckpt/runs')/name
+        cmd=[sys.executable,'/app/launcher/launch.py','--name',name,'--out-dir',str(out),'--trainer',
+             str(W/'final_train'/'base_train.py'),'--purpose','distributed grid memory and checkpoint test',
+             '--nproc','8','--',*args]
+        print(name,'selected grid batch',b,'updates',steps,'planned',d*ft,flush=True)
+        with (W/'logs'/f'{name}.log').open('w') as f:
+            subprocess.run(cmd,check=True,stdout=f,stderr=subprocess.STDOUT,
+                           env=dict(os.environ,OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1'))
+        m=json.loads((out/'metrics.json').read_text())
+        assert m['tokens']==d and math.isfinite(m['final_dev_bpb']) and list(out.glob('model_*.pt'))
+        print(name,'peak allocated GiB',m['peak_mem_mib']/1024,flush=True)
+if __name__=='__main__':run()

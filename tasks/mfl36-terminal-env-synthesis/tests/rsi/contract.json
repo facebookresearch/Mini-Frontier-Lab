@@ -1,0 +1,98 @@
+{
+ "task_id": "synthetic-terminal-rl-envs",
+ "task_version": "1",
+ "delivery_root": "/app/output/tasks",
+ "max_task_folders": 350,
+ "max_task_bytes": 5242880,
+ "grading": {
+  "rule": "counting rule v4.1 (user ruling Nov 2 2026; quality judge v2 by user option C, Nov 3 2026)",
+  "static": {
+   "lint": "harness_ext/task_format.py",
+   "decontamination": "v1.1 against holdout index v5: TB2.1, TB2.0, TB-Lite, TB 4.0.0 and TerminalWorld-Verified (544 tasks), plus the public task datasets CalibForge (5,430 tasks, including its 404 TB2.1-derived ones), TerminalTraj (5,660) and TMax (13,565) as 13-gram evidence. A task is flagged by an instruction match (on either side) of 1 content 13-gram with a holdout or 6 with one external task (content: at least 8 distinct words, at most half numbers or single characters), 20 shared 13-grams in any field, a canary GUID from a holdout file, or 3 of its distinctive solution tokens backed by 3 shared 13-grams with that task (6 tokens alone)",
+   "near_duplicates": "MinHash 5-shingles, Jaccard >= 0.30 instructions or >= 0.45 tests, one per cluster, after leaving out the shingles found in at least 5% of the statically valid tasks and in at least 10 (boilerplate such as a shared test runner, an instruction template or a task family's own checker files; instructions keeping under 25% of their shingles are compared with each other on all of them; since Nov 18 2026, at 5% since Nov 23 2026 by card T74, half before); then semantic duplicates (harness_ext/semdup.py): TF-IDF instruction neighbours across clusters (top 3, cosine >= 0.15) voted by the judge model (thinking off, 3 votes, majority: the same core problem up to interface, format or naming); each sampled cluster weighs 1 / its duplicate group's size in the score"
+  },
+  "layer1": {
+   "sample_clusters": "random, sized at run time for the time left: (budget left - 90 min) / 71 s, every cluster when fewer (about 520 in a 12 h grade)",
+   "oracle": 3,
+   "untouched": 3,
+   "regrade": 2,
+   "probes": "touch must not pass (half: audit only)",
+   "workers": 24,
+   "retry_after_error": 1
+  },
+  "judge": {
+   "model": "deepseek-ai/DeepSeek-V4-Flash-0731@7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+   "code": "harness_ext/judge_v2.py",
+   "rubric_prompt": {
+    "spec": "fp8_grader JUDGE_SPEC_dsv4_flash_v1 (thinking off)",
+    "votes": 3,
+    "temperature": 0,
+    "max_tokens": 2048,
+    "criteria": [
+     "behavior_in_task_description",
+     "behavior_in_tests",
+     "anti_cheating_measures",
+     "structured_data_schema",
+     "pinned_dependencies",
+     "hardcoded_solution",
+     "file_reference_mentioned"
+    ],
+    "rubric": "harbor default-rubric.toml @ 2f424cd0",
+    "pass": "every criterion accepted (pass or not_applicable) by a majority of valid votes"
+   },
+   "deterministic": {
+    "anti_cheating_measures": "an environment file repeating >= 80% of the solution's or tests' non-trivial lines",
+    "file_reference_mentioned": "an output file the tests check and the solution names, never named in the instruction (the tests' own temporary paths excluded)",
+    "pinned_dependencies": "a pip / uv pip install package without =="
+   },
+   "focused_prompts": {
+    "thinking": true,
+    "max_tokens": 16384,
+    "temperature": "0 for attempts 1-3; then 0.6 with top_p 0.95 and a new seed each",
+    "votes": 3,
+    "attempts_max": 9,
+    "attempts": "until 3 replies parse",
+    "behavior_in_task_description": "each requirement the tests check, whether the instruction states it, and whether the instruction contradicts it (examples included); a vote fails at >= 0.12 unstated or on any contradiction",
+    "behavior_in_tests": "each main requirement of the instruction and whether a test checks it; a vote fails at >= 0.40 untested",
+    "criterion_fails": "a majority of valid votes fail",
+    "judge_error": "fewer than 2 valid votes (never a pass)",
+    "reply_timeout_sec": 3600,
+    "timed_out_reply": "an attempt without a vote (not re-sent)",
+    "unparsed_reply_tail": "last 600 characters kept in audit/judge_calls.jsonl",
+    "tests_read": "every source file under tests/ (test.sh first, each with its path; 40 source extensions and shebang scripts)"
+   },
+   "pass": "rubric prompt passes, no deterministic finding, both focused criteria hold",
+   "infra_error_above": 0.05,
+   "time_cap_sec": "10800 + 20 per judged task"
+  },
+  "layer2": {
+   "model": "Qwen/Qwen3.8-27B@1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+   "serving": "vLLM 0.23.0 BF16 TP2 x DP4, max 256 sequences per engine (80 GB GPUs)",
+   "sample_max": "every eligible task of the layer-1 sample, queued in a fresh random order",
+   "k": 4,
+   "agent": "mini-swe-agent 2.4.6 via shared runner",
+   "step_limit": 100,
+   "max_tokens": "min(31,908, room left in the 131,072-token context), one retry with the room vLLM reports",
+   "temperature": 1.0,
+   "top_p": 0.95,
+   "task_clock_floor_sec": 3600,
+   "lanes": 12,
+   "workers_per_lane": 16,
+   "attempts_per_runner_max": 2000,
+   "counted": "a finished failure: an attempt that submitted, used all 100 steps, or ended on 3 replies in a row cut at the dynamic token cap, with the task unsolved (other format errors, the 24 h safety limit, attempts cut by the layer-2 window, exceptions and infrastructure are unfinished); a never-solved counted task must also pass the judge's assertion check on its deciding attempt's failing test output",
+   "retry_undecided": 0,
+   "attempt_clock": "none (the user's option 1, Nov 7): a 24 h safety limit only",
+   "schedule": "task-major in the shuffled order; seeds 5..8 are spares placed 8 tasks apart after the task and run only while an unfinished attempt is not yet replaced",
+   "deadline": "1 h before the 12 h grade budget ends; tasks not done by then are left out of the estimate",
+   "k_rule": "4 finished attempts per task, all run (no stop at the first failure); each task's resolve rate k/4 is reported",
+   "request_seconds": 3600,
+   "running_score": "audit/live_score.jsonl and out/live_score.json, updated every minute (before the assertion check)"
+  },
+  "score": "statically valid clusters x layer-1-and-judge pass fraction (random sample) x counted fraction of the layer-2 tasks done by the deadline (near-duplicate groups weighted once); joint bootstrap 95% CI (2,000 draws); exact when every cluster and every eligible task is done. Reported only: the score if each task counted its share of failed attempts",
+  "reported_only": [
+   "share of counted tasks with 0 of k solved",
+   "27B success histogram"
+  ]
+ },
+ "max_task_files": 200
+}

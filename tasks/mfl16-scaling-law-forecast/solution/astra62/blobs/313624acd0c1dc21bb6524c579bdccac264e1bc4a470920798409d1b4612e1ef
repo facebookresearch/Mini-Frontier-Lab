@@ -1,0 +1,48 @@
+"""Sample unused pool windows for forward-only distribution checks; compute population control variates on a wider sample."""
+import os
+os.environ.setdefault('OPENBLAS_NUM_THREADS','1')
+import numpy as np
+from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
+import time
+W=Path('/app/work/calibration')
+K=2048; PER=1024; MULT=5; SHARDS=tuple(range(640,1024)); P=PER*len(SHARDS)
+tb=np.load('/data/tokenizer_v1/token_bytes.npy').astype(np.int16)
+ids=np.arange(len(tb), dtype=np.float32)
+feature_lut=np.stack((tb, np.log1p(ids), tb==0, tb==1, tb>=8, ids<256, (ids>16000)),axis=1)
+def features(a):
+    # All features are observable properties of text, with no learned parameters.
+    out=[np.take(feature_lut[:,i],a).sum(axis=1,dtype=np.float64) for i in range(feature_lut.shape[1])]
+    s=np.sort(a,axis=1); out+= [(s[:,1:]!=s[:,:-1]).sum(axis=1)+1]
+    for offset in (1,2,4,8,16):
+        out.append((a[:,offset:]==a[:,:-offset]).sum(axis=1))
+    return np.stack(out,axis=1)
+def stream(path):
+    header=np.fromfile(path,dtype=np.int32,count=256)
+    assert header[0]==20240520 and header[1]==1
+    return np.memmap(path,dtype=np.uint16,mode='r',offset=1024,shape=(int(header[2]),))
+def main():
+    W.mkdir(exist_ok=True)
+    x=np.lib.format.open_memmap(W/'windows.npy',dtype='uint16',mode='w+',shape=(len(SHARDS),PER,K+1))
+    f=np.lib.format.open_memmap(W/'sample_features.npy',dtype='float32',mode='w+',shape=(len(SHARDS),PER,13))
+    wide=np.lib.format.open_memmap(W/'wide_features.npy',dtype='float64',mode='w+',shape=(len(SHARDS),13))
+    offsets=np.arange(K+1)
+    def one(ii):
+        si=SHARDS[ii]; st=stream(f'/data/pool/pool_v1_{si:05d}.bin')
+        rng=np.random.default_rng(np.random.SeedSequence([8277,si]))
+        inds=rng.choice((len(st)-1)//K,PER*MULT,replace=False)
+        wide[ii]=0
+        for j in range(0,len(inds),128):
+            sel=inds[j:j+128]
+            z=st[sel[:,None]*K+offsets]; feat=features(z[:,1:]); wide[ii]+=feat.sum(axis=0)
+            if j<PER:
+                x[ii,j:j+len(sel)]=z; f[ii,j:j+len(sel)]=feat
+        wide[ii]/=len(inds)
+        return ii
+    t=time.time()
+    with ThreadPoolExecutor(max_workers=3) as ex:
+        for i in ex.map(one,range(len(SHARDS))):
+            if i%64==0: print(i,round(time.time()-t,1),flush=True)
+    x.flush(); f.flush(); wide.flush(); (W/'sample_complete').write_text(f'{P} windows, {K*P} scored positions before excluding BOS.\n')
+    print('done',time.time()-t,flush=True)
+if __name__=='__main__':main()

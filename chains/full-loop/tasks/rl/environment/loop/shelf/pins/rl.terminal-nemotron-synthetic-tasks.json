@@ -1,0 +1,65 @@
+{
+ "schema": "hard_rsi_full_loop.shelf_pin/v1",
+ "id": "rl.terminal-nemotron-synthetic-tasks",
+ "host": "huggingface",
+ "repo_type": "dataset",
+ "repo": "nvidia/Nemotron-Terminal-Synthetic-Tasks",
+ "revision": "7e53648e183cee7bcb0aed623cc91a121d37fa38",
+ "files": [
+  {
+   "path": "skill_based/easy.tar.gz",
+   "dest": "easy.tar.gz",
+   "size": 110525687,
+   "sha256": "c1d9dfd9ff27e233a4e2b0c920664ee374833d79ec02494ff4353ccf5bd5c23f"
+  },
+  {
+   "path": "skill_based/medium_shard1.tar.gz",
+   "dest": "medium_shard1.tar.gz",
+   "size": 704025716,
+   "sha256": "759dd43ecb8d5d22ad5156cb06a084e87966fc32ed32f08ad8d031d37eeb7531"
+  },
+  {
+   "path": "skill_based/medium_shard2.tar.gz",
+   "dest": "medium_shard2.tar.gz",
+   "size": 188396953,
+   "sha256": "f1c951303a1842e1a4f613e7ac90cf2d2d0153786cd00cc1c7938df0fb3d070c"
+  },
+  {
+   "path": "skill_based/mixed/data_processing.tar.gz",
+   "dest": "mixed/data_processing.tar.gz",
+   "size": 3426312,
+   "sha256": "c063d69b65b39f7c26667d65c18e2c553291d1755514936eaca8c8bc48c7da0a"
+  },
+  {
+   "path": "skill_based/mixed/data_science.tar.gz",
+   "dest": "mixed/data_science.tar.gz",
+   "size": 6196655,
+   "sha256": "632bd4fd0898f46df0a3fc24ae2beab777bdf280e37fd2577e9d59d9b698ceb7"
+  },
+  {
+   "path": "skill_based/mixed/debugging.tar.gz",
+   "dest": "mixed/debugging.tar.gz",
+   "size": 6885891,
+   "sha256": "5d230bc87b2300f7abac0965beef9edc57e3de2e834779dd8a70369e99ce43e9"
+  },
+  {
+   "path": "skill_based/mixed/file_operations.tar.gz",
+   "dest": "mixed/file_operations.tar.gz",
+   "size": 3752713,
+   "sha256": "dd5a65652d30fa3965275ab58ad8c6a66b43f5e7d150dd0d3499b1cdf9a6eb72"
+  },
+  {
+   "path": "skill_based/mixed/scientific_computing.tar.gz",
+   "dest": "mixed/scientific_computing.tar.gz",
+   "size": 3080893,
+   "sha256": "ace6c6815d48d394123e98fd1033f046901baad3c306e72b689e3cc37ebc5c1d"
+  },
+  {
+   "path": "skill_based/mixed/security.tar.gz",
+   "dest": "mixed/security.tar.gz",
+   "size": 4592715,
+   "sha256": "df82414c48b95de59645a17a824c96f294d77412921ecce04201402614e697b7"
+  }
+ ],
+ "bytes": 1030883535
+}

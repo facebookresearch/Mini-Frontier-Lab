@@ -1,0 +1,1 @@
+pwd; ls -la /app; ls -la /var/log/rsi/research

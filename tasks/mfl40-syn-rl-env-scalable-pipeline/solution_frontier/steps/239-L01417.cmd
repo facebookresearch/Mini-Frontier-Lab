@@ -1,0 +1,1 @@
+rg -P '^(deb\s+(?:dc|bc|m4|ed|dcraw|groff|ghostscript|nasm|jq|gawk)\s|wheel\s+(?:lupa|llvmlite|openpyxl|formulas|wasmtime))' /app/substrate/inventory.tsv | cut -f1-4 | head -35; sed -n '1,115p' /tmp/lab/pscompile.py

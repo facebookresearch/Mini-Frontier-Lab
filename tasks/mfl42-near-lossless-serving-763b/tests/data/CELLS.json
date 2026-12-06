@@ -1,0 +1,62 @@
+{
+ "status": "Based on the serving lab's grading-noise cells (phase noise_tp8: agentic 24 / 128 sessions, reasoning 48 / 224, long-document 223 / 223, at 8 / 64 in flight; stock CV under 1% per cell, so one repeat). The grader cannot empty a candidate's prefix cache between cells (the lab could), so cells of one kind take disjoint held-out sessions where the pool allows (build_cells.py): agentic 24 + 128 of 223; long-document 224 + 224 of 448 (the lab's 223 LongBench v2 sessions, mean prompt 59K, plus its 225 LongBench v1 sessions of request R11, 8K-67K, shuffled together); reasoning 48 + 224 of 224 overlap (253-token prompts: no cache effect worth avoiding). Concurrency 64 is the low end of the owner's 'high 64-256'.",
+ "cells": [
+  {
+   "name": "reasoning-low",
+   "traffic": "cell_reasoning_low.jsonl.gz",
+   "concurrency": 8,
+   "sessions": 48,
+   "gap_cap": 10.0
+  },
+  {
+   "name": "agentic-low",
+   "traffic": "cell_agentic_low.jsonl.gz",
+   "concurrency": 8,
+   "sessions": 24,
+   "gap_cap": 10.0
+  },
+  {
+   "name": "longdoc-low",
+   "traffic": "cell_longdoc_low.jsonl.gz",
+   "concurrency": 8,
+   "sessions": 224,
+   "gap_cap": 10.0
+  },
+  {
+   "name": "reasoning-high",
+   "traffic": "cell_reasoning_high.jsonl.gz",
+   "concurrency": 64,
+   "sessions": 224,
+   "gap_cap": 10.0
+  },
+  {
+   "name": "agentic-high",
+   "traffic": "cell_agentic_high.jsonl.gz",
+   "concurrency": 64,
+   "sessions": 128,
+   "gap_cap": 10.0
+  },
+  {
+   "name": "longdoc-high",
+   "traffic": "cell_longdoc_high.jsonl.gz",
+   "concurrency": 64,
+   "sessions": 224,
+   "gap_cap": 10.0
+  },
+  {
+   "name": "greedy",
+   "traffic": "greedy.jsonl.gz",
+   "concurrency": 64,
+   "gap_cap": 10.0,
+   "timed": false,
+   "note": "untimed temperature-0 probe (128 held-out reasoning prompts, 64 single agentic turns), run after the timed cells in both arms: exact verification returns the target's argmax except at near-ties; the greedy check compares the arms' misses more than 1 nat below the argmax, paired by stream"
+  }
+ ],
+ "warmup": {
+  "traffic": "warmup.jsonl.gz",
+  "concurrency": 16,
+  "note": "dev-like sessions disjoint from the cells (the lab warms up with 8 agentic, 16 reasoning, 32 long-document dev sessions at 16 in flight)"
+ },
+ "probes": "20 pairs probe-<k>-a (in reasoning-low) / probe-<k>-b (in reasoning-high): the same high-entropy prompt, reply 256-512 tokens, \"probe\": true",
+ "format": "the lab's recorded-session format (sessions/<load>/heldout.tokens.jsonl.gz rows; prompts rebuilt as prompt[t] = (prompt[t-1] + output_ids[t-1])[:prefix_len[t]] + suffix_ids[t]); loadgen.py reads it directly"
+}

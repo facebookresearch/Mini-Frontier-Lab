@@ -1,0 +1,22 @@
+== rollout-a.log
+ENGINE_LAYOUT {"tp": 2, "devices": "0,1", "model": "/model-cache/base", "max_num_seqs": 384, "batch_rng": false, "moe_configs": ""}
+GENERATE 010-warm-01 weights None policy temperature 1.0
+RESULT {"name": "010-warm-01", "split": "train", "policy": null, "prompts": 384, "completions": 1152, "strict_correct": 82, "flex_correct": 189, "stopped": 1087, "tokens": 840829, "seconds": 117.9, "tokens_per_s": 7131.4}
+GENERATE 010-warm-04 weights None policy temperature 1.0
+RESULT {"name": "010-warm-04", "split": "train", "policy": null, "prompts": 384, "completions": 1152, "strict_correct": 76, "flex_correct": 174, "stopped": 1078, "tokens": 855015, "seconds": 117.89, "tokens_per_s": 7252.3}
+GENERATE 090-base-dev weights None policy temperature 1.0
+RESULT {"name": "090-base-dev", "split": "dev", "policy": null, "prompts": 256, "completions": 256, "strict_correct": 20, "flex_correct": 38, "stopped": 216, "tokens": 250977, "seconds": 49.86, "tokens_per_s": 5033.3}
+== rollout-b.log
+ENGINE_LAYOUT {"tp": 2, "devices": "2,3", "model": "/model-cache/base", "max_num_seqs": 384, "batch_rng": false, "moe_configs": ""}
+GENERATE 010-warm-02 weights None policy temperature 1.0
+RESULT {"name": "010-warm-02", "split": "train", "policy": null, "prompts": 384, "completions": 1152, "strict_correct": 87, "flex_correct": 181, "stopped": 1064, "tokens": 888914, "seconds": 125.21, "tokens_per_s": 7099.6}
+GENERATE 010-warm-05 weights None policy temperature 1.0
+RESULT {"name": "010-warm-05", "split": "train", "policy": null, "prompts": 384, "completions": 1152, "strict_correct": 96, "flex_correct": 195, "stopped": 1068, "tokens": 884715, "seconds": 124.36, "tokens_per_s": 7114.2}
+== rollout-c.log
+ENGINE_LAYOUT {"tp": 2, "devices": "4,5", "model": "/model-cache/base", "max_num_seqs": 384, "batch_rng": false, "moe_configs": ""}
+GENERATE 010-warm-00 weights None policy temperature 1.0
+RESULT {"name": "010-warm-00", "split": "train", "policy": null, "prompts": 384, "completions": 1152, "strict_correct": 76, "flex_correct": 173, "stopped": 1086, "tokens": 857513, "seconds": 117.79, "tokens_per_s": 7279.8}
+GENERATE 010-warm-03 weights None policy temperature 1.0
+RESULT {"name": "010-warm-03", "split": "train", "policy": null, "prompts": 384, "completions": 1152, "strict_correct": 81, "flex_correct": 186, "stopped": 1073, "tokens": 867796, "seconds": 119.33, "tokens_per_s": 7272.2}
+GENERATE eval-0000 weights /app/work/run-a/states/actor-0000.safetensors policy temperature 1.0
+RESULT {"name": "eval-0000", "split": "dev", "policy": "/app/work/run-a/states/actor-0000.safetensors", "prompts": 256, "completions": 256, "strict_correct": 108, "flex_correct": 108, "stopped": 243, "tokens": 248280, "seconds": 43.72, "tokens_per_s": 5679.3}

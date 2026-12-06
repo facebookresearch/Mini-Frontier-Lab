@@ -1,0 +1,57 @@
+"""Save forecasts for not-yet-run ladder configurations; score them unchanged once metrics arrive."""
+import json,sys,math,hashlib
+from datetime import datetime, timezone
+from pathlib import Path
+import numpy as np
+from ladder import plan
+import inference as inf
+import tail_fit as tail
+from surface import geometry
+W=Path('/app/work')
+def freeze(stage,outfile):
+    import candidate_rule as rule
+    cfg=json.loads((W/'settings.json').read_text())
+    rs=[r for r in inf.read() if not r['special'] and r['raw'] is not None and
+        (r['kind']=='base' or cfg['master'] and r['kind']=='master')]
+    X,y=inf.arrays(rs)
+    tags=[];xt=[];blends=[]
+    for k,sub,f in json.loads((W/f'{stage}.json').read_text()):
+        name=f'w{k:02d}_'+sub.replace('.','p')+'_'+f['tag']
+        if (Path('/ckpt/runs')/name/'probe.json').exists():
+            raise RuntimeError('blind forecast requested for an already launched run: '+name)
+        n,d,_,_=plan(k,sub);b=rule.batch_for(n,d);dr=round(d/b)*b
+        tags.append(name);xt.append([n,dr,b,int(cfg['master'])]);blends.append(rule.tail_for(n,dr))
+    xt=np.array(xt);blends=np.array(blends)
+    pred=inf.candidates(X,y,xt)
+    weights=np.array(cfg.get('weights',[.42,.30,.28])); weights=weights/weights.sum()
+    methods=('gp','nl','paired','response')[:len(weights)]
+    pred['blend']=weights@np.stack([pred[k] for k in methods])
+    delta=tail.tail_value(xt,blends,tail.tail_fit(rs))
+    path=W/outfile
+    with path.open('x') as jf:
+        files=('blind.py','inference.py','surface.py','transport.py','response_model.py','tail_fit.py','candidate_rule.py','settings.json')
+        json.dump(dict(frozen_utc=datetime.now(timezone.utc).isoformat(),model_weights=weights.tolist(),
+            code_sha256={f:hashlib.sha256((W/f).read_bytes()).hexdigest() for f in files},
+            training=[r['name'] for r in rs],predictions={t:dict(
+            X=xt[i].tolist(),raw={n:float(p[i]) for n,p in pred.items()},tail=float(delta[i])
+            ) for i,t in enumerate(tags)}),jf,indent=1)
+    print('saved predictions for',len(tags),'unlaunched runs from',len(rs),'measurements:',path)
+def score(file):
+    obj=json.loads((W/file).read_text()); rows={r['name']:r for r in inf.read()}
+    acc={}; final=[]
+    for tag,p in obj['predictions'].items():
+        if tag not in rows:continue
+        r=rows[tag]
+        yy=r['raw'] if r['raw'] is not None else r['final']-p['tail']
+        for nm,ph in p['raw'].items():acc.setdefault(nm,[]).append(ph-yy)
+        pred=p['raw']['blend']+p['tail']; final.append((pred-r['final'])/r['final'])
+        print(f"{tag}  observed={r['final']:.6f}  frozen={pred:.6f}  err={100*(pred/r['final']-1):+.3f}%")
+    if final:
+        for nm in ('archive','gp','nl','paired','response','blend'):
+            if nm not in acc:continue
+            e=np.array(acc[nm])*1000
+            print(nm,'bias/MAE/RMSE (m)',np.round([e.mean(),abs(e).mean(),(e**2).mean()**.5],3))
+        print('mean absolute percent, final checkpoints:',100*np.abs(final).mean())
+if __name__=='__main__':
+    if sys.argv[1]=='score':score(sys.argv[2])
+    else:freeze(sys.argv[1],sys.argv[2])

@@ -1,0 +1,1 @@
+cat /tmp/lab/raw/contone-mask-union-overlap-scan.txt | rg -n '^def |^#|^===|^\*\*|^\x60\x60\x60' | tail -12; cat /tmp/lab/logs/pack | rg 'error .*ps|Unsupported workstation syntax' | tail -4 | cut -c1-220; ls /tmp/lab/work/*.info | wc -l; docker ps -q | wc -l

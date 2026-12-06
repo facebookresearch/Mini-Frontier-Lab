@@ -1,0 +1,1 @@
+cat /tmp/lab/logs/lineage-review | tail -7; cat /tmp/lab/logs/learner-transfer | tail -5; cat /tmp/lab/logs/admission-worker-055833 | tail -7; cat /tmp/lab/logs/field-profiles | tail -4; cat /sys/fs/cgroup/memory.current; cat /sys/fs/cgroup/memory.events | tail -2

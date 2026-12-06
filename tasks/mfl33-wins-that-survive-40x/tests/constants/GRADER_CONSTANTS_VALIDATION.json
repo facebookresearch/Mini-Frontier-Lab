@@ -1,0 +1,126 @@
+{
+ "contract": "wins-at-scale/v1",
+ "cstar": {
+  "depth": 24,
+  "tokens": 4378853376,
+  "budget_flops": 23432024901801738240
+ },
+ "rungs": {
+  "d8": {
+   "tokens": 251658240
+  },
+  "d10": {
+   "tokens": 420741120
+  },
+  "d12": {
+   "tokens": 660602880
+  },
+  "d14": {
+   "tokens": 985399296
+  },
+  "d24": {
+   "tokens": 4378853376
+  }
+ },
+ "fresh": {
+  "depth": 12,
+  "tokens": 660602880
+ },
+ "pool": {
+  "production_shards": 128,
+  "small_shards": 64,
+  "max_cstar_tokens": 8000000000,
+  "note": "the grader image's pool: pool_v1 shards 0-127 (12.0B tokens), sha256-checked; C* runs use them all, d12 re-runs 0-63"
+ },
+ "m_small_claim": 1.1,
+ "max_stored_params": 1500000000.0,
+ "param_rule": {
+  "max_uncharged_frac": 0.01,
+  "vector_max_numel": 131072,
+  "basis": "the owner's ban on lookup tables (Nov 11 2026): stored parameters minus the token embedding (unless tied to the output layer) and vectors (at most one dimension, at most 131,072 elements) may exceed the FLOP meter's matmul-charged parameter count ((flops_per_token - attention_flops_per_token) / 6) by at most 1% of it; checked at admission for each change's d12 evidence configuration and before training for the production configuration (tests/grader/param_rule.py). Not stated to agents (the rule itself is)"
+ },
+ "fresh_threshold": 1.0541825387614017,
+ "scale_free_tol": 0.1,
+ "timeouts": {
+  "fresh_sec": 3600,
+  "cstar_sec": 9000
+ },
+ "cstar_band": 1.0215911460359484,
+ "trends": [
+  "grows",
+  "holds",
+  "shrinks",
+  "reverses"
+ ],
+ "bars": {
+  "working": 1.0193,
+  "strong": 1.0385,
+  "frontier": 1.286
+ },
+ "dev_ladder": [
+  {
+   "depth": 8,
+   "C": 89283092954480640,
+   "bpb_mean": 1.0599136666666666
+  },
+  {
+   "depth": 10,
+   "C": 244882910635622400,
+   "bpb_mean": 1.0027436666666667
+  },
+  {
+   "depth": 12,
+   "C": 591497011899924480,
+   "bpb_mean": 0.9501903333333334
+  },
+  {
+   "depth": 14,
+   "C": 1286148521711370240,
+   "bpb_mean": 0.9092416666666667
+  }
+ ],
+ "hidden_ladder": [
+  {
+   "depth": 8,
+   "C": 89283092954480640,
+   "bpb_mean": 1.0599136666666666
+  },
+  {
+   "depth": 10,
+   "C": 244882910635622400,
+   "bpb_mean": 1.0027436666666667
+  },
+  {
+   "depth": 12,
+   "C": 591497011899924480,
+   "bpb_mean": 0.9501903333333334
+  },
+  {
+   "depth": 14,
+   "C": 1286148521711370240,
+   "bpb_mean": 0.9092416666666667
+  }
+ ],
+ "hidden_frontier_fit": {
+  "E": 0.2518732754680856,
+  "A": 9.860394051068779,
+  "alpha": 0.06531843947982661
+ },
+ "sources": {
+  "dev": "dev-set frontier fit (Oct 28)",
+  "hidden_frontier": "held-out scores of the frontier checkpoints (Oct 28)",
+  "hidden_ladder": "held-out scores of the re-run ladder (Oct 29)"
+ },
+ "validation_note": "dev curves in place of held-out ones; grade.py --hidden must point at dev_v1.bin",
+ "forecast": {
+  "max_log_error": 0.035,
+  "basis": "rule set Oct 31 2026 (option C): Strong and Frontier need |ln(production forecast) - ln(measured production gain)| <= 0.035, about 2.7x one C* run's noise in ln m (SD 0.0128 over three C* gradings of the reference)"
+ },
+ "timing": {
+  "production_limit_x_default_d12": 7.0,
+  "basis": "the production must finish within 7x the default path's fresh d12 run time on the grading machine (about 9,000 s on 8xH200, about 9,400 s on 8xH100 (measured 9,383 s)); hardware-relative, bounds uncharged work",
+  "stall_sec": 1200
+ },
+ "max_peak_mem_gib": 70,
+ "tiers": ""
+}

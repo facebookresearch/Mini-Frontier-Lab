@@ -1,0 +1,1 @@
+cd /work/forge/adm/b1796006840541/check_results && cut -c1-400 summary.json; echo; ls | wc -l; ls alias-definition-pending-table; ls */task.json | wc -l; ls -la --time-style=+%H:%M:%S summary.json | cut -c1-120

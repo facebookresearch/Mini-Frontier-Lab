@@ -1,0 +1,1 @@
+ps -C python3 -o pid=,etime=,args= | rg '/tmp/lab|^ *[0-9]+ +[0-9:]+ +(python3|/usr/bin/python3) [-a-z0-9_]+\.py' | head -150

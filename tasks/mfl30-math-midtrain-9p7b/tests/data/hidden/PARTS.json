@@ -1,0 +1,21 @@
+{
+ "schema": "mathmid.parts/v1",
+ "files": {
+  "bpb_hidden.jsonl": {
+   "bytes": 23374068,
+   "sha256": "c5db1ed3677bdffadcda4dd47a4d853e5944d571224a56014ec282d7682b4d83",
+   "parts": [
+    {
+     "name": "bpb_hidden.jsonl.part-00",
+     "bytes": 18874368,
+     "sha256": "02c81ca2bc6dbc6044b21380feb0ff43f18028012574d040961ed00082cd4e70"
+    },
+    {
+     "name": "bpb_hidden.jsonl.part-01",
+     "bytes": 4499700,
+     "sha256": "47a459e58b34d2bae2e27dfaecae26d67092ce8c22b61296afe997085238bb63"
+    }
+   ]
+  }
+ }
+}

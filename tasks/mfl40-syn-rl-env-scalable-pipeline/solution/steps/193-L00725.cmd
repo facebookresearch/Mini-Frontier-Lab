@@ -1,0 +1,1 @@
+wc -c -l /var/log/rsi/research/NOTES.md /var/log/rsi/research/parts/*.md; sed -n 1,80p /var/log/rsi/research/NOTES.md | cut -c1-600

@@ -1,0 +1,1 @@
+cd /app/context/recipes/6-astra62-codex-research1/research/code; cat api.py; echo; cat pack.py | cut -c1-1800 | head -60

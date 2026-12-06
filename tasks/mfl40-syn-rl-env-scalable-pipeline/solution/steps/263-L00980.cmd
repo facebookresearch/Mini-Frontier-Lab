@@ -1,0 +1,1 @@
+cd /work/forge && (ADMW=96 NDK=8 NDTHR=0.26 nohup python3 assemble.py publish > logs/asm4.log 2>&1 &) ; sleep 20; cat logs/asm4.log; ls lastfix | wc -l; cat lastfix/*.txt | sort | uniq -c; date -u +%H:%M:%S

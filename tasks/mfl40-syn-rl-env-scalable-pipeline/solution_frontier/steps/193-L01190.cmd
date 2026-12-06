@@ -1,0 +1,1 @@
+ls -R studies/s1795753603629181102/out/run/contour-vertex-marching-sqlview--seed-1 | head -30; rg --files studies | rg 'overlap-span-intersection-sqlview--seed-1/(traj|result|attempt)' | head -7

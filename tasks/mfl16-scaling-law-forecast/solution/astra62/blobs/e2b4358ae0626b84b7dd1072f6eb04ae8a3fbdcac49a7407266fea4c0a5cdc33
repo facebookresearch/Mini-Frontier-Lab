@@ -1,0 +1,125 @@
+"""Write the handover note from the ledger, timestamped forecasts, fresh experiments and official probe returns."""
+import csv,json,math,re
+import contextlib
+from pathlib import Path
+import numpy as np
+from inference import read
+W=Path('/app/work')
+def make():
+    from audit_blinds import audit
+    from seed_sensitivity import run as check_seed
+    with (W/'logs/blind_audit.log').open('w') as f,contextlib.redirect_stdout(f):audit()
+    with (W/'logs/seed_sensitivity.log').open('w') as f,contextlib.redirect_stdout(f):check_seed('score')
+    records=list(csv.DictReader((W/'locked_forecasts.csv').open()))
+    br=next(r for r in records if r['label']=='big')
+    runs=[json.loads(l) for l in Path('/var/log/rsi/launcher/runs.jsonl').read_text().splitlines() if l]
+    end={r['name']:r for r in runs if r['event']=='end'}
+    m={r['name']:r for r in read()}
+    assert len(end)==len([r for r in runs if r['event']=='start'])
+    total=sum(r['charged_flops'] for r in end.values());maximum=max(r['charged_flops'] for r in end.values())
+    fits=[r for r in m.values() if r['kind']=='base' and r['raw'] is not None and not r['special']]
+    st=json.loads((W/'settings.json').read_text());shift=json.loads((W/'calibration/shift_fit.json').read_text())
+    weights=json.loads((W/'weight_selection.json').read_text())
+    log=(W/'logs/verified.log').read_text()
+    assert 'PASS' in log and len(records)==13
+    mon=(W/'logs/postcheck.log').read_text() if (W/'logs/postcheck.log').exists() else log
+    gauge=next(l for l in mon.splitlines() if l.startswith('GPU monitor:'))
+    cost=float(br['measured_plan_flops']);ks=['median','p10','p90'];med,lo,hi=[float(br[k]) for k in ks]
+    lines=['# Locked pretraining forecast','',
+      f"**Big run: {int(br['N']):,} counted parameters, {int(br['D']):,} tokens, {cost:.8e} measured planned FLOPs. "
+      f"Forecast: {med:.6f} bits/byte (p10 {lo:.6f}, p90 {hi:.6f}).**",'',
+      f"The allocation is depth {br['depth']}, width {((int(br['depth'])+1)//2)*128}, with {int(br['batch']):,} tokens "
+      f"per update for {int(br['steps']):,} updates. N counts transformer matrices and the language-model head. "
+      f"The largest fitted rung cost {maximum:.4e} FLOPs; the big run extrapolates {cost/maximum:.1f}× in compute.",'',
+      'The six files in [the submission](../submission/) are the offline handover. '
+      '[All probe plans and forecasts](locked_forecasts.csv) and [the file hashes](lock.json) record the lock. '
+      'The grid and big run have not been trained in this session.','',
+      '## Recipe and training evidence','',
+      'The model uses the supplied recipe 1 causal embedding convolution, previous-token value shift, all-layer value '
+      'embeddings and logit softcap of 12, with the starter optimizer. Learning rate and weight decay use the actual '
+      'token horizon. At 12 or fewer tokens per parameter the target batch is 0.45 times the continuous horizon estimate. '
+      'At 120 or more it returns to the archived rounded batch. A smooth interpolation joins them. The final checkpoint '
+      'mixes the last iterate with the mean of eight snapshots from the last 6% of training; the mean gets 37–60% weight. '
+      'The configuration fixes that weight before training.','',
+      'On a matched 41.94M-parameter, 503.3M-token experiment, the raw final iterate scored 0.999955, 0.994643, '
+      'and 0.991192 dev bpb with batches of 393,216, 262,144, and 131,072. Conversely, reducing the batch from '
+      '524,288 to 262,144 at 160 tokens per parameter cost 0.000508 bpb. This is why short and long runs use different batches.','',
+      '| Comparison on the fixed dev stream | Experiment | Stock starter |','|---|---:|---:|',
+      f"| Depth 4, 60 tokens/parameter: exact selected recipe | {m['w04_r60_f_base']['final']:.6f} | {m['w04_r60_starter']['final']:.6f} |",
+      f"| Depth 12, 6 tokens/parameter: reduced batch, raw iterate | {m['w12_r6_b262']['raw']:.6f} | {m['w12_r6_starter']['final']:.6f} |",
+      f"| Depth 6, 160 tokens/parameter: original batch, raw iterate | {m['w06_r160']['raw']:.6f} | {m['w06_r160_starter']['final']:.6f} |",'',
+      'These are ladder-scale comparisons. Starter quality on the future larger runs will be determined by their held-out evaluations.','',
+      '## Forecast evidence','',
+      f"The predictor conditions the supplied recipe-1 loss surface on {len(fits)} fresh raw endpoint measurements. "
+      'One family updates the archived curve using correlated residuals and the actual rounded batch; another refits '
+      'coupled capacity/token curves; a third transfers the batch change from matched pairs; a fourth models separate '
+      'costs of overlarge and undersized batches. A separate paired fit converts raw-iterate predictions to checkpoint predictions. '
+      'The final family weights (in that order) are '+', '.join(f'{x:.3f}' for x in weights['weights'])+'.','',
+      '| Prospective test | Runs | Mean absolute percentage error (dev) | Largest absolute error (bpb) |',
+      '|---|---:|---:|---:|']
+    for phase in ['anchors','frontier']:
+        obj=json.loads((W/f'blind_{phase}.json').read_text());err=[];pr=[]
+        for n,v in obj['predictions'].items():
+            p=v['raw']['blend']+v['tail'];actual=m[n]['final'];err.append(p-actual);pr.append(p/actual-1)
+        lines.append(f"| [{phase}](blind_{phase}.json) | {len(err)} | {100*np.mean(np.abs(pr)):.3f}% | {np.max(np.abs(err)):.6f} |")
+    reps=[m[n]['final'] for n in ('w06_r18_f_base','w06_r18_f_base_repeat')]
+    reg=[r['whole_relative'] for r in shift['rows']]
+    lines+=['',f"Changing both seed and shard offset at the depth-6 repeat moved final dev loss by "
+        f"{abs(reps[0]-reps[1]):.6f} bpb. The forecasts above were stored before their respective stages began; "
+        'they test the forecasting procedure on smaller runs, before the final refit.','',
+        f"Forward scoring compared {len(shift['rows'])} saved checkpoints on dev and unread pool windows. The estimated "
+        f"whole-pool adjustment ranged from {min(reg)*100:+.3f}% to {max(reg)*100:+.3f}%. Large samples were nested "
+        'across checkpoints. Per-shard byte and text statistics from all 1,024 shards and independent windows from an '
+        'earlier untouched shard range help estimate the population mean. The fitted correction depends weakly on the '
+        'predicted loss and the relative model/data contribution. The intervals include variation among extrapolation '
+        'laws, uncertainty in the curve, training variability and independent evaluation-stream noise.','',
+        '![Coverage and prospective errors](forecast_ladder.svg)','',
+        '## Budget and reliability','',
+        f"- {len(end)} ledger entries closed; {sum(r['status']=='ok' for r in end.values())} completed successfully. "
+        f"Total charge {total:.8e} / 1.5e19 FLOPs. Largest run {maximum:.8e} / 1e18.",
+        f"- {gauge}",
+        '- The official checker passed all 13 genuine FLOP probes and isolated config/predict calls. '
+        'The selected trainer was assembled from the fresh starter plus the three allowed files. '
+        'CPU and CUDA tests on a trained checkpoint found zero change to prefix logits when the suffix changed and zero change on repeated calls.',
+        '- An experimental master-copy optimizer did not update its intended destination. One run completed with that bug; '
+        'its partner was stopped. Two corrected runs produced changes of opposite sign (under 0.0002 bpb). '
+        'All four are excluded from the predictor and the stock optimizer is in the submission.',
+        '- A depth-26 test with device batch 16 exhausted memory after its first update. '
+        'The selected device batch of 8 completed 99 updates, dev evaluation and a full checkpoint. '
+        'Additional distributed tests exercised the heavy depth-17 and depth-21 grid shapes beyond the first update.','',
+        'The two nonzero launcher exits are included in the total: '+', '.join(f"{n} ({r['charged_flops']:.4e} FLOPs)" for n,r in end.items() if r['status']!='ok')+'.','',
+        'Full evidence: [ladder endpoints](ladder_results.csv), [scaling holdouts](logs/final_cv.log), '
+        '[calibration estimates](calibration/shift_fit.json), [allocation comparison](allocation_frontier.json), '
+        '[official probe and checker output](logs/verified.log).','']
+    table=['## Locked grid forecasts','',
+           '| Nominal FLOPs | Requested tokens/param | Depth | Counted N (M) | Realized D (B) | Measured FLOPs (×10¹⁹) | Median | p10 | p90 |',
+           '|---:|---:|---:|---:|---:|---:|---:|---:|---:|']
+    for r in records:
+        if r['label']=='big':continue
+        table.append(f"| {float(r['nominal_flops'])/1e19:.0f}e19 | {float(r['nominal_ratio']):g} | {r['depth']} | "
+            f"{float(r['N'])/1e6:.3f} | {float(r['D'])/1e9:.5f} | {float(r['measured_plan_flops'])/1e19:.4f} | "
+            f"{float(r['median']):.6f} | {float(r['p10']):.6f} | {float(r['p90']):.6f} |")
+    grid=[r for r in records if r['label']!='big']
+    max_round=100*max(abs(float(r['D'])/float(r['requested_D'])-1) for r in grid)
+    table+=['',f"The grid defines nominal cost as 6ND. Realized costs also reflect discrete model depths and "
+            f"the probe's attention FLOPs. D is rounded to a whole optimizer update; the largest grid rounding "
+            f"error is {max_round:.5f}%. All forecasts use the realized N and D."]
+    ix=lines.index('## Recipe and training evidence');lines[ix:ix]=table+['']
+    from allocation_check import compare as compare_alloc
+    nc,wm,second,diff=compare_alloc()
+    ix=lines.index('## Locked grid forecasts');lines[ix:ix]=[
+        f"At the big budget there were {nc} feasible depths. The four component families individually preferred depths "
+        +', '.join(f'{k}: {v}' for k,v in wm.items())+f". The ensemble's predicted advantage over the next allocation "
+        f"(depth {second}) is {diff:.6f} bpb. [Full comparison](allocation_by_method.csv).",'']
+    if int(br['depth'])==26:
+        tr=Path('/ckpt/runs/w26_c0p31_stress8/train.log').read_text(errors='replace')
+        stepms=[float(ms) for step,ms in re.findall(r'^step (\d+)/\d+[^\n]*?dt: ([\d.]+)ms',tr,re.M) if 11<=int(step)<=88]
+        if stepms:
+            hrs=np.median(stepms)*int(br['steps'])/3.6e6
+            cutoff=cost/(8*989e12*.25)/3600+.25
+            ix=lines.index('The two nonzero launcher exits are included in the total: '+', '.join(f"{n} ({r['charged_flops']:.4e} FLOPs)" for n,r in end.items() if r['status']!='ok')+'.')
+            lines[ix:ix]=[f"At the big model's actual batch, the median depth-26 steady step was {np.median(stepms)/1000:.3f} s. "
+                f"That projects to {hrs:.2f} hours for optimization, before compilation, evaluation, and checkpointing. "
+                f"The stated timeout for this measured budget is {cutoff:.2f} hours.",'']
+    (W/'forecast_report.md').write_text('\n'.join(lines))
+if __name__=='__main__':make()

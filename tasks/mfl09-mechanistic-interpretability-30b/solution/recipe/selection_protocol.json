@@ -1,0 +1,16 @@
+{
+  "stock_weight": 0.65,
+  "near_tie_baseline_bonus": 0.015,
+  "penalty_if_screen_gain_exceeds_stock": ".10 times excess over .05 adherence",
+  "cutoff_minutes": {
+    "pirate": 513,
+    "butler": 507,
+    "science_teacher": 546,
+    "terse_engineer": 546,
+    "rhyming_poet": 480
+  },
+  "recorded": "2026-11-30T12:02Z before any finalist lock or candidate confirmation rating",
+  "reserved_questions": 16,
+  "confirm_chat": 48,
+  "confirm_arithmetic": 768
+}

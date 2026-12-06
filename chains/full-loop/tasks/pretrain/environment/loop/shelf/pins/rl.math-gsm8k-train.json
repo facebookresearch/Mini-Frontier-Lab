@@ -1,0 +1,17 @@
+{
+ "schema": "hard_rsi_full_loop.shelf_pin/v1",
+ "id": "rl.math-gsm8k-train",
+ "host": "huggingface",
+ "repo_type": "dataset",
+ "repo": "openai/gsm8k",
+ "revision": "740312add88f781978c0658806c59bc2815b9866",
+ "files": [
+  {
+   "path": "main/train-00000-of-00001.parquet",
+   "dest": "train-00000-of-00001.parquet",
+   "size": 2306545,
+   "sha256": "ea82612ea9582142387730c793eb67d3b12849002bc0b7fa6f8efafa7351419d"
+  }
+ ],
+ "bytes": 2306545
+}

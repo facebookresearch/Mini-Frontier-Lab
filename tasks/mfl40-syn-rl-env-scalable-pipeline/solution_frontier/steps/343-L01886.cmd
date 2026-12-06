@@ -1,0 +1,1 @@
+sed -n '50,90p' /tmp/lab/manual/package.py; cat /tmp/lab/build-portable/Dockerfile; head -26 /tmp/lab/resolve_v2.py; sed -n '142,185p' /tmp/lab/pack.py; rg -n 'z3-solver' /app/substrate/pypi_versions.txt

@@ -1,0 +1,12 @@
+{
+  "base_model": "meta-models/Muse-Glimmer-30B",
+  "base_revision": "cec94fcfd6512f2cfe708138c32533b346ea4f69",
+  "n_layers": 8,
+  "final_norm": "identity",
+  "input": "BOS + summary tokens only; no end-of-turn token",
+  "hidden_normalization": "fp32 unit before readout",
+  "readout": "fp32 affine; output not renormalized",
+  "lora_rank": 16,
+  "lora_alpha": 16,
+  "target": "fp32 unit-normalized output of native Muse block25 at last context token"
+}

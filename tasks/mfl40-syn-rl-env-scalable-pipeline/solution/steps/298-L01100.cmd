@@ -1,0 +1,1 @@
+cd /work/forge && (ADMW=96 NDK=8 NDTHR=0.26 nohup python3 assemble.py publish > logs/asm6.log 2>&1 &) ; sleep 40; cat logs/asm6.log | cut -c1-300; ls trim2 | wc -l; ls trim2done | wc -l; grep -c "^REAUD " logs/reaud3.log logs/reaud4.log; date -u +%H:%M:%S

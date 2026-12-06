@@ -1,0 +1,1 @@
+cd /work/forge && grep -c WJERR logs/wj3t.log; sed 's/ final$/ final3/' /tmp/wj3.txt > /tmp/wj3b.txt; sleep 1; pkill -f "wholejudge.py /tmp/wj3.tx[t]"; nohup python3 wholejudge.py /tmp/wj3b.txt 48 think > logs/wj3bt.log 2>&1 & sleep 5; cat /work/forge/logs/wj3bt.log | head -3; date -u +%H:%M:%S

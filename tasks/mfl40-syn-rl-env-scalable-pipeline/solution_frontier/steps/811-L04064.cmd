@@ -1,0 +1,1 @@
+cat /tmp/lab/late_measures.py | sed -n '24,56p' | cut -c1-420; rg -n 'timed|other|0.0|solve rate' /var/log/rsi/research/REPORT.md | cut -c1-240 | head -15

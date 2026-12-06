@@ -1,0 +1,47 @@
+"""Estimate the change from using a convex average of the last iterate and eight late snapshots.
+The paired design estimates the loss along this line much more accurately than unpaired seed comparisons."""
+import json,math
+import numpy as np
+from inference import read
+def tf(X):
+    n,d,b=np.asarray(X,float).T[:3]
+    return np.stack((np.ones_like(n),np.tanh(np.log((d/n)/30.)/1.70),
+                     np.tanh(np.log((d/b)/3500.)/1.5),np.tanh(np.log(n/7e7)/1.6)),axis=1)
+def tail_data(rows):
+    out=[]
+    for r in rows:
+        cfg=r['cfg']; s=r['survey']
+        if r['raw'] is None or abs(cfg.get('tail_fraction',0)-.06)>1e-6:continue
+        a=cfg.get('tail_blend',1.)
+        sp=cfg.get('tail_position')
+        vals={}
+        if s:
+            for j,v in s.items():
+                if j=='None' or j.startswith('blend'):
+                    w=1. if j=='None' else float(j[5:])
+                    vals[w]=(v-s['raw'])*1000
+        if sp is None and a>0:
+            vals[a]=(r['final']-r['raw'])*1000
+        if vals:out.append((r,vals))
+    return out
+def tail_fit(rows):
+    # Delta(w) = w U - w (1-w) H, where U is the paired loss change
+    # for the plain mean and H is curvature along mean-to-endpoint.
+    A=[];Y=[]
+    for r,vals in tail_data(rows):
+        phi=tf([[r['n'],r['d'],r['b']]])[0]
+        for w,delta in vals.items():
+            A.append(np.r_[w*phi,-w*(1-w)*phi]); Y.append(delta)
+    A=np.asarray(A).reshape(-1,8);Y=np.asarray(Y)
+    # Weak shrinkage in milli-bits. Curvature is not identified from endpoints alone.
+    prior=np.r_[0.,0.,0.,0.,1.,0.,0.,0.]
+    sd=np.r_[2.,.9,.6,.5,2.,1.,.75,.6]; P=np.diag((.12/sd)**2)
+    return np.linalg.solve(A.T@A+P,A.T@Y+P@prior)
+def tail_value(X,w,th):
+    phi=tf(X);u=phi@th[:4];h=phi@th[4:]
+    return .001*(w*u-w*(1-w)*h)
+if __name__=='__main__':
+    rows=read()
+    for r,vals in tail_data(rows):
+        print(r['name'],{str(k):round(v,3) for k,v in vals.items()})
+    print('coefficients',np.round(tail_fit(rows),3))

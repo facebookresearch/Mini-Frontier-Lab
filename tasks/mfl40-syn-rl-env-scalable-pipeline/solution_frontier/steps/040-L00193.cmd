@@ -1,0 +1,1 @@
+rg -i 'iverilog|verilator|yosys|ghdl|sqlite|xslt|lxml|saxon|jq\s|gawk|mawk|bison|flex\s|postgresql|llvm|wasm|openscad|graphviz|z3|ortools|pysat|sympy|pypy3|lua5|tcl' /app/substrate/inventory.tsv | cut -f1-4 | head -95

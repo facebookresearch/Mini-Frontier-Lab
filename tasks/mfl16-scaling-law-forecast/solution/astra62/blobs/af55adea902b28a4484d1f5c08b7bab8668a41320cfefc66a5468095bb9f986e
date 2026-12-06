@@ -1,0 +1,71 @@
+"""Forward-only bpb of a saved checkpoint on nested pool samples and dev, using the evaluator's 2,049-position inputs."""
+import os, sys, time
+from pathlib import Path
+import numpy as np
+import torch
+sys.path.insert(0,'/app/work/train')
+from nanochat.eval_bpb import BOS_ID, WINDOW, read_stream
+from nanochat.checkpoint_manager import find_last_step, build_model
+
+@torch.inference_mode()
+def main(name, per):
+    w=Path('/app/work/calibration'); assert (w/'sample_complete').is_file()
+    west=name.startswith('west:')
+    if west:name=name.split(':',1)[1]
+    rank=int(os.environ.get('RANK',0)); world=int(os.environ.get('WORLD_SIZE',1))
+    device=torch.device('cuda',int(os.environ.get('LOCAL_RANK',0))); torch.cuda.set_device(device)
+    ckpt=Path('/ckpt/runs')/name
+    model,_,_=build_model(str(ckpt),find_last_step(str(ckpt)),device,phase='eval')
+    if rank==0:
+        x=torch.arange(96,device=device).view(1,-1)
+        y=x.clone();y[:,40:]+=125
+        first=model(x);changed=model(y);again=model(x)
+        pe=(first[:,:40]-changed[:,:40]).abs().max().item()
+        re=(first-again).abs().max().item()
+        assert pe<1e-5 and re<1e-5,(pe,re)
+        print('CUDA causal-prefix / repeated-call max error',pe,re,flush=True)
+        del first,changed,again
+    data=np.load(w/(('widewest_windows.npy' if per>256 else 'west_windows.npy') if west else 'windows.npy'),mmap_mode='r')
+    if west:assert (w/'all_pool_features.npy').is_file()
+    if west and per>256:assert (w/'west_extended').is_file()
+    batch=12
+    tb=torch.as_tensor(np.load('/data/tokenizer_v1/token_bytes.npy'),device=device)
+    def run(z):
+        y=torch.from_numpy(np.array(z,dtype=np.int64)).to(device)
+        x=torch.empty_like(y); x[:,0]=BOS_ID; x[:,1:]=y[:,:-1]
+        with torch.autocast('cuda',torch.bfloat16):
+            nll=model(x,y,loss_reduction='none').reshape_as(y)[:,1:]
+        nb=tb[y[:,1:]]
+        return torch.stack((torch.where(nb>0,nll,0).sum(1,dtype=torch.float64),nb.sum(1)),1).cpu().numpy()
+    t=time.perf_counter()
+    dev=read_stream('/data/dev/dev_v1.bin'); nd=(len(dev)-1)//WINDOW
+    ks=np.arange(rank,nd,world)
+    offsets=np.arange(WINDOW+1)
+    if west:
+        with np.load(w/f'{name}_{rank}.npz') as f:
+            assert np.array_equal(ks,f['ks'])
+            ds=f['dev']
+    else:
+        ds=np.concatenate([run(dev[ks[i:i+batch,None]*WINDOW+offsets]) for i in range(0,len(ks),batch)])
+    sis=np.arange(rank,len(data),world)
+    out=np.empty((len(sis),per,2),np.float64)
+    subdir=w/'west' if west else w
+    file=subdir/f'{name}_{rank}.npz'
+    begin=0
+    if file.is_file():
+        with np.load(file) as old:
+            assert np.array_equal(sis,old['sis'])
+            begin=min(per,old['pool'].shape[1])
+            out[:,:begin]=old['pool'][:,:begin]
+    for j,si in enumerate(sis):
+        for i in range(begin,per,batch):
+            b=min(batch,per-i); out[j,i:i+b]=run(data[si,i:i+b])
+        if rank==0 and j%8==0:
+            print(name,'shards',j+1,'of',len(sis),'seconds',round(time.perf_counter()-t,1),flush=True)
+    subdir.mkdir(exist_ok=True)
+    temporary=file.with_suffix('.partial.npz')
+    np.savez(temporary,dev=ds,ks=ks,sis=sis,pool=out)
+    os.replace(temporary,file)
+    if rank==0: print('complete rank0',name,time.perf_counter()-t,flush=True)
+
+if __name__=='__main__':main(sys.argv[1],int(sys.argv[2]))

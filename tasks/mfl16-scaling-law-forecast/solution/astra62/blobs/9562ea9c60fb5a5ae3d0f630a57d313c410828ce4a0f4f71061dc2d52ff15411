@@ -1,0 +1,10 @@
+"""Check for retained low-order bits in a saved embedding optimizer shard, CPU only."""
+import sys,torch
+from pathlib import Path
+p=next(Path(sys.argv[1]).glob('optim_*_rank0.pt'))
+s=torch.load(p,map_location='cpu',mmap=True,weights_only=True)
+v=next(q['master_param'] for q in s['state'].values() if 'master_param' in q)
+t=v.flatten()[::max(1,v.numel()//32768)]
+fraction=(t!=t.bfloat16().float()).float().mean().item()
+print('non-BF16-representable fraction in FP32 master:',fraction)
+assert v.dtype==torch.float32 and fraction>.05

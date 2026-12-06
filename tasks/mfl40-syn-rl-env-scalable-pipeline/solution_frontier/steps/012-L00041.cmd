@@ -1,0 +1,1 @@
+cat /app/harness/sample.sh | head -76; cat /app/harness/check_tasks.sh; cat /app/substrate/bases.txt; cat /app/context/recipes/1-fable-cc-context/forge/sections.py

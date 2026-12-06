@@ -1,0 +1,1 @@
+cat /tmp/lab/algebra_pairs.py | rg 'mark='; cat /tmp/lab/control_probe.py | tail -14; rg -n 'function' /app/output/tasks/trim-stack-debt-recovery-shift-plan/instruction.md | cut -c1-300; sed -n '1,24p' /tmp/lab/author.py

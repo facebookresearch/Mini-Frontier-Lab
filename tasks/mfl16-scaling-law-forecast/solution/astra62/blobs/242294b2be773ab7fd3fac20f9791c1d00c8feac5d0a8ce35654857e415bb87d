@@ -1,0 +1,49 @@
+"""Sensitivity test: allow the training stream and initialization to move a group of batch comparisons together."""
+import json,math,time
+from pathlib import Path
+from datetime import datetime,timezone
+import numpy as np
+from inference import read,arrays
+from surface import geometry,cov,SPECS
+from design import target
+W=Path('/app/work')
+def nuisance(rows,sd):
+    n=np.array([r['n'] for r in rows]);d=np.log([r['d']/1e9 for r in rows])
+    seed=np.array([r['cfg'].get('seed',42) for r in rows]);off=np.array([r['cfg'].get('skip_shards',0) for r in rows])
+    overlap=np.exp(-np.abs(d[:,None]-d)/1.4)
+    stream=np.exp(-abs(d[:,None]-d)/.38-.5*((np.log(n)[:,None]-np.log(n))/.9)**2)
+    same=(seed[:,None]==seed)&(off[:,None]==off)
+    amplitude=sd*np.clip(np.exp(-.24*d),.6,1.65)
+    kin=same*(.58*overlap*(n[:,None]==n)+.42*stream)
+    return amplitude[:,None]*amplitude*kin+np.eye(len(rows))*.43**2
+def predict(rows,xt):
+    x,y=arrays(rows);g=geometry(x);h=geometry(xt);v=[]
+    for sd in (0.,.65,1.1,1.5):
+        per=[]
+        for spec in SPECS:
+            K=cov(g,g,spec)+(np.eye(len(y))*.65**2 if sd==0 else nuisance(rows,sd))
+            dual=np.linalg.solve(K,(y-g['prior'])*1000)
+            per.append(h['prior']+.001*cov(h,g,spec)@dual)
+        v.append(np.mean(per,axis=0))
+    return np.array(v)
+def run(mode):
+    rs=[r for r in read() if r['kind']=='base' and r['raw'] is not None and not r['special']]
+    p=W/'seed_sensitivity_forecasts.json'
+    if mode=='freeze':
+        prior=json.loads((W/'blind_frontier.json').read_text())
+        tags=list(prior['predictions'])
+        assert not any((Path('/ckpt/runs')/t/'probe.json').is_file() for t in tags)
+        vals=predict(rs,np.array([prior['predictions'][t]['X'] for t in tags]))
+        with p.open('x') as f:
+            json.dump(dict(utc=datetime.now(timezone.utc).isoformat(),training=[r['name'] for r in rs],
+                    tags=tags,sd=[0,.65,1.1,1.5],predictions=vals.tolist()),f,indent=1)
+    if mode=='score':
+        a=json.loads(p.read_text());m={r['name']:r['raw'] for r in rs}
+        hold=np.array([m[n] for n in a['tags']]);d=(np.array(a['predictions'])-hold)*1e3
+        print('prospective RMSE (m) default and correlated SD .65, 1.1, 1.5',np.sqrt(np.mean(d*d,axis=1)))
+    grid=predict(rs,target())
+    print('target mean/max absolute shift (m) when adapting GP noise',
+          np.mean(abs(grid-grid[0]),axis=1)*1e3,np.max(abs(grid-grid[0]),axis=1)*1e3)
+if __name__=='__main__':
+    import sys
+    run(sys.argv[1])

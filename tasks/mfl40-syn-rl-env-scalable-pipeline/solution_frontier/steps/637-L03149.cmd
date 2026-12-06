@@ -1,0 +1,1 @@
+cat /tmp/lab/report_write.py | cut -c1-600; cat /tmp/lab/age_recheck.py | head -85; cat /tmp/lab/metrics.py | tail -35; cat /tmp/lab/field_profiles.py | head -135

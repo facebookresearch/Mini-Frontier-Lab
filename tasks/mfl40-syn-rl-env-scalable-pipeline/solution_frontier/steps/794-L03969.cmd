@@ -1,0 +1,1 @@
+ls -lat /tmp/lab/studies/*/out/run/*/result.json 2>/dev/null | head -8; tail -6 /tmp/lab/logs/lateqa; head -7 /tmp/lab/logs/repaired-trials; cat /tmp/lab/sampler_health.py | tail -30

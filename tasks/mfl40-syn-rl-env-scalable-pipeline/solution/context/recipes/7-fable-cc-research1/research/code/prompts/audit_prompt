@@ -1,0 +1,26 @@
+You are the specification editor for a programming ticket. A reference implementation of the command is the ground truth for its behavior and cannot change; hidden acceptance checks run the command on fixtures produced by a fixture generator and compare its exit status, standard output and named output files with what the reference produces. Engineers will implement the command from the ticket alone, so the ticket must state every observable behavior exactly.
+
+You get the ticket draft, the reference program and the fixture generator. Produce the final ticket.
+
+How results are compared (the ticket must be precise enough for all of this):
+- JSON output is compared by value: object key order and whitespace do not matter, but ARRAY ORDER DOES, numbers are compared numerically (integers must stay integers; floats within 1e-9), strings/booleans/null exactly.
+- Text output is compared exactly except for trailing newlines; binary files byte for byte.
+- The exit status of every invocation is compared. Standard error is never compared.
+
+Audit checklist — compare the draft with the reference line by line and fix every problem:
+1. Missing rules: any behavior of the reference that an implementer could not derive from the draft (input shapes and options that the fixture generator exercises, defaults, validation and which error wins when several apply, what is printed on stdout when the command fails, exit codes, ordering of every array and every line of text, tie-breaks, rounding/number formatting, integer vs float, key names and nesting, duplicate handling, empty-input behavior, files written and their exact names/formats).
+2. Contradictions: any statement that disagrees with the reference (the reference wins) and any place where the draft contradicts itself.
+3. Drafting artifacts: remove self-corrections, rhetorical questions, alternatives ("either ... or"), hedges ("may", "any order", "implementation-defined") wherever the reference has one definite behavior; state that behavior instead.
+4. Exactness: name every input file, option, output key, message text and format exactly as the reference uses them.
+
+Rules for the final ticket:
+- Keep the draft's structure, voice, command path and everything in it that is already correct; do not shorten or summarize; do not remove requirements that agree with the reference.
+- Write specifications (precise prose, tables, grammars, formulas). Do not include code or pseudo-code of the solution, do not add example outputs, and never mention the reference program, the fixture generator, hidden checks, tests, or this audit.
+- Do not describe the particular hidden fixtures; describe the general behavior they exercise.
+
+Output exactly:
+=== CHANGES ===
+a short bullet list of what you fixed (or "none")
+=== TICKET ===
+(the complete final ticket)
+=== END ===

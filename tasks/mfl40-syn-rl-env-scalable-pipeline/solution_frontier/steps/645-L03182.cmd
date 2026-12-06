@@ -1,0 +1,1 @@
+cat fieldbook_pack.py | tail -77; cat repo_reader.py; ls -d /tmp/lab/artifact-transfer /tmp/lab/transfer; cat /tmp/lab/logs/coupled-trials; ls -t /tmp/lab/logs/curate* | head -1 | xargs tail -5

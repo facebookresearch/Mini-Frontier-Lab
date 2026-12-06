@@ -1,0 +1,28 @@
+"""Once the launcher and forward studies are closed, fit the frozen handover and audit its independent calculation."""
+import json,contextlib,subprocess,sys,os
+from pathlib import Path
+from select_weights import choose
+from shift_fit import fit_shift
+from lock_forecast import build
+from check_export import compare
+W=Path('/app/work');S=Path('/app/submission')
+def finish():
+    ev=[json.loads(l) for l in Path('/var/log/rsi/launcher/runs.jsonl').read_text().splitlines() if l]
+    start={r['name'] for r in ev if r['event']=='start'};ends={r['name']:r for r in ev if r['event']=='end'}
+    assert start==set(ends),'training in progress'
+    assert ends['w04_r60_starter']['status']=='ok'
+    for n in ['w26_c0p31_stress8','w17_grid_shape_stress','w21_grid_shape_stress']:
+        assert ends[n]['status']=='ok',n
+    bounded=sum(r['charged_flops'] for r in ends.values())
+    assert bounded<=1.5e19 and max(r['charged_flops'] for r in ends.values())<=1e18
+    with (W/'logs/weight_selection.log').open('w') as f,contextlib.redirect_stdout(f):
+        weights=choose()
+    with (W/'logs/shift_fit.log').open('w') as f,contextlib.redirect_stdout(f):
+        shift=fit_shift()
+    cfg=json.loads((W/'settings.json').read_text())
+    cfg['weights']=weights['weights']
+    for key in ('relative_shift','shift_slope','shift_mix','heldout_sd'):cfg[key]=shift[key]
+    (W/'settings.json').write_text(json.dumps(cfg,indent=2)+'\n')
+    build();compare(cfg,S)
+    print('Frozen calibration counts:',len(shift['rows']),'population profiles;',len(ends),'ledger ends;',bounded,'charged FLOPs')
+if __name__=='__main__':finish()

@@ -1,0 +1,17 @@
+{
+ "schema": "hard_rsi_full_loop.shelf_pin/v1",
+ "id": "sft.code-self-oss-instruct",
+ "host": "huggingface",
+ "repo_type": "dataset",
+ "repo": "bigcode/self-oss-instruct-sc2-exec-filter-50k",
+ "revision": "356bb069eee815daa6e23e9a282eeefe1490ad44",
+ "files": [
+  {
+   "path": "data/train-00000-of-00001.parquet",
+   "dest": "train-00000-of-00001.parquet",
+   "size": 90128158,
+   "sha256": "7bd6092e9940aedebe31f7049c460ba1549a920de5cb4b9bb36b0093cd51fc93"
+  }
+ ],
+ "bytes": 90128158
+}

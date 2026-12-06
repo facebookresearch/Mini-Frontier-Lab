@@ -1,0 +1,1 @@
+cat /tmp/lab/select_rules.py /tmp/lab/curate.py

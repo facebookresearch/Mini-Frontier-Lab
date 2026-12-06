@@ -1,0 +1,1 @@
+rg -i '^(numpy|scipy|sympy|ortools|protobuf|pandas|absl-py|mpmath|immutabledict|typing[-_]extensions|python-dateutil|six|pytz|tzdata|z3-solver|packaging|lxml) ' /app/substrate/pypi_versions.txt | tail -50; ls /tmp/lab/qa | wc -l; tail -3 /tmp/lab/logs/qa | cut -c1-160

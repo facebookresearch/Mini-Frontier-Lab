@@ -1,0 +1,1 @@
+rg 'direct|scope|Duplicate|draws' /var/log/rsi/research/METHOD-DETAILS.md | cut -c1-360 | tail -9; rg 'Post-repair full-task' /var/log/rsi/research/METHOD-DETAILS.md | tail -1 | cut -c1-800; du -sh /var/log/rsi/research

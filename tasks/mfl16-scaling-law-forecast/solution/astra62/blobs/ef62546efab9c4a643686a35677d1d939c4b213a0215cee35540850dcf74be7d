@@ -1,0 +1,22 @@
+"""Start the fitted-recipe ladder when (and only when) the starter controls and forward scoring have closed."""
+import json, os, subprocess, sys, time
+from pathlib import Path
+W=Path('/app/work')
+env=dict(os.environ, PYTHONUNBUFFERED='1', OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='1')
+def do(file,*args):
+    subprocess.run([sys.executable,'-B',str(W/file),*args],check=True,cwd=W,env=env)
+if __name__=='__main__':
+    do('after_phase.py','checks2',sys.executable,'-B',str(W/'build_main.py'))
+    do('blind.py','anchors','blind_anchors.json')
+    targets={e[0] for e in json.loads((W/'cal_a.json').read_text())}
+    hist=W/'calibration'/'runtime.jsonl'
+    while True:
+        rows=[json.loads(l) for l in hist.read_text().splitlines() if l] if hist.is_file() else []
+        if any(r['rc'] for r in rows):raise SystemExit('forward scoring stopped; inspect log before continuing')
+        if targets<={r['name'] for r in rows}:break
+        if sum(r['seconds'] for r in rows)>=1740:
+            raise SystemExit('forward time guard reached; review completed scores')
+        time.sleep(3)
+    do('calibration_report.py','w08_r40')
+    do('ladder.py','anchors')
+    do('blind.py','score','blind_anchors.json')

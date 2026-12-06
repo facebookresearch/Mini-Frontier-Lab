@@ -1,0 +1,45 @@
+{
+ "whole": {
+  "name": "holdout_index_v5.pkl.xz",
+  "size": 119334676,
+  "sha256": "7bd1005409c9c5eedd6d076e1d91c1460af322a8504d146a3bf7a88eac68adfe"
+ },
+ "parts": [
+  {
+   "name": "holdout_index_v5.pkl.xz.part00",
+   "size": 19000000,
+   "sha256": "f4684af944fc323b8e9502a60b691ac3ec4d8dfc9c833707af152f1f0706f935"
+  },
+  {
+   "name": "holdout_index_v5.pkl.xz.part01",
+   "size": 19000000,
+   "sha256": "cec0900f0d797555b1bf2fad6d5e9613a0cb43ed0b25474f64fa765ca421a09b"
+  },
+  {
+   "name": "holdout_index_v5.pkl.xz.part02",
+   "size": 19000000,
+   "sha256": "f3fcbbd7837b10b7c78ff8a9c00db8927b78a5c458b8a93b5a75ad5ab4ed873b"
+  },
+  {
+   "name": "holdout_index_v5.pkl.xz.part03",
+   "size": 19000000,
+   "sha256": "ba48ba8f7bd32fff67ac3005cb0f8996c327824c2a01047ac189653c5981418f"
+  },
+  {
+   "name": "holdout_index_v5.pkl.xz.part04",
+   "size": 19000000,
+   "sha256": "332434acaad30c301893473c68df075c4bdae2d7f0c0660d45d40f446a9f346b"
+  },
+  {
+   "name": "holdout_index_v5.pkl.xz.part05",
+   "size": 19000000,
+   "sha256": "80aa706bb6e3f188b1d2abc0b33836d7006a7738b0a86be101940cf576eb36cc"
+  },
+  {
+   "name": "holdout_index_v5.pkl.xz.part06",
+   "size": 5334676,
+   "sha256": "c6766c73d62039ad204e60479118c57b059d5a8ae2b46d8de8d162c375776dd1"
+  }
+ ],
+ "note": "parts of at most 19,000,000 bytes (no repository file over 19 MB); grade.sh checks each part and the whole file"
+}

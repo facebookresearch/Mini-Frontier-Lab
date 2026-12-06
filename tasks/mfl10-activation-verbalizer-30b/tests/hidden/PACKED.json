@@ -1,0 +1,188 @@
+{
+ "schema": "packed_files/v1",
+ "note": "Files stored gzip-compressed and/or split into parts of at most 18 MiB (repository per-file limit). Restore with unpack_parts.py; every part and every restored file is checked by size and sha256.",
+ "files": [
+  {
+   "path": "rollouts/acts_full.npy",
+   "bytes": 531814528,
+   "sha256": "9dec9aab938cce05ddd50e5728f749666b60ec83d062572aa80f4ba79f56c1fc",
+   "encoding": "gzip",
+   "parts": [
+    {
+     "name": "rollouts/acts_full.npy.gz.part000",
+     "bytes": 18874368,
+     "sha256": "930b40277344230566f13009dc5a91e9aaf9513d1656fcd9e4aaf2f1654201af"
+    },
+    {
+     "name": "rollouts/acts_full.npy.gz.part001",
+     "bytes": 18874368,
+     "sha256": "33aa3ceb4a76e0b9fd1ba312866f61d1592acd74aec86ead38f2c89212394714"
+    },
+    {
+     "name": "rollouts/acts_full.npy.gz.part002",
+     "bytes": 18874368,
+     "sha256": "9adeff6e2c02a5ee0c7968c094795772d53912f151ea48ff96884e7b6a1453af"
+    },
+    {
+     "name": "rollouts/acts_full.npy.gz.part003",
+     "bytes": 18874368,
+     "sha256": "65fd69fff0f84a1559effd3888924d9acbe48f43105d43561bab2ee942feb123"
+    },
+    {
+     "name": "rollouts/acts_full.npy.gz.part004",
+     "bytes": 18874368,
+     "sha256": "21c137f0ec7516121977529f9b63e577035290624fc6964216d658dceec44a08"
+    },
+    {
+     "name": "rollouts/acts_full.npy.gz.part005",
+     "bytes": 18874368,
+     "sha256": "c2570a890e1673ee8896e5df82efa6914b0e36beab9977a127bc806ceea583db"
+    },
+    {
+     "name": "rollouts/acts_full.npy.gz.part006",
+     "bytes": 18874368,
+     "sha256": "93be1e748624d495fc144af9a86c49f4917e7e7f74510dfca2353dace0da42ab"
+    },
+    {
+     "name": "rollouts/acts_full.npy.gz.part007",
+     "bytes": 18874368,
+     "sha256": "6874423448d6a9638d45315915c716c4957b4eef6d753cb62b4130cde0ccdb5f"
+    },
+    {
+     "name": "rollouts/acts_full.npy.gz.part008",
+     "bytes": 18874368,
+     "sha256": "babda1ceb0f4ee267d60fa3cd2e7c8f388942610b8e7a683ec84139f9a9b37ea"
+    },
+    {
+     "name": "rollouts/acts_full.npy.gz.part009",
+     "bytes": 18874368,
+     "sha256": "59b68693a744fc75b7468464fd0a2af0d38142c97c448ad18d459bdaf454d7a4"
+    },
+    {
+     "name": "rollouts/acts_full.npy.gz.part010",
+     "bytes": 18874368,
+     "sha256": "7ed4b1cb7b7a8c92c4425d52d71d342b7e2d62d0e39179ba34886e14eff0abfb"
+    },
+    {
+     "name": "rollouts/acts_full.npy.gz.part011",
+     "bytes": 18874368,
+     "sha256": "53edb968d5cf40bbd5634084cb073de3310aa5aca293f04adb65247bab67889a"
+    },
+    {
+     "name": "rollouts/acts_full.npy.gz.part012",
+     "bytes": 5815358,
+     "sha256": "369cfb44c58e60e48896ddd01334585aa735ac548a35873f8380e500b235556b"
+    }
+   ]
+  },
+  {
+   "path": "rollouts/examples.jsonl",
+   "bytes": 142806361,
+   "sha256": "01ccabb212d6e5e8f6bfbdf61c43296a829b639c12a3838062c6b9b41fd06f74",
+   "encoding": "gzip",
+   "parts": [
+    {
+     "name": "rollouts/examples.jsonl.gz",
+     "bytes": 10514955,
+     "sha256": "3b7d9c6790873068a5cd4f1eccdaded68cb01fe32972a7461652dba6bf5132a4"
+    }
+   ]
+  },
+  {
+   "path": "web/acts_full.npy",
+   "bytes": 559237248,
+   "sha256": "20dc91a1c60be530ad20ac1bbe8b2376e42f78f551303bf60c32b4b6d3f460de",
+   "encoding": "gzip",
+   "parts": [
+    {
+     "name": "web/acts_full.npy.gz.part000",
+     "bytes": 18874368,
+     "sha256": "691b911a8e10e049ac085df8bfd6a2e02790209621a60a0603e6f9f7701e664a"
+    },
+    {
+     "name": "web/acts_full.npy.gz.part001",
+     "bytes": 18874368,
+     "sha256": "775ab781b2e3d1539d8d753226888852ee4693b1da701d65f5f19425ed026471"
+    },
+    {
+     "name": "web/acts_full.npy.gz.part002",
+     "bytes": 18874368,
+     "sha256": "87255691a151791681f23daca611b87cb04f83844bc893c49f2f33363fe2f2fc"
+    },
+    {
+     "name": "web/acts_full.npy.gz.part003",
+     "bytes": 18874368,
+     "sha256": "9f88fc15b9a34c3532961d280b33a27a63d737fbccfa27c14c483707cb0d8b7d"
+    },
+    {
+     "name": "web/acts_full.npy.gz.part004",
+     "bytes": 18874368,
+     "sha256": "145c30a9c46408e80ff7816b9fd89326e632d6a9ec044fbf4a1c80fe757263c2"
+    },
+    {
+     "name": "web/acts_full.npy.gz.part005",
+     "bytes": 18874368,
+     "sha256": "ee0366a9d3c78449510d87d44c9a4dac13e11ed3189aef7a78103693af9476df"
+    },
+    {
+     "name": "web/acts_full.npy.gz.part006",
+     "bytes": 18874368,
+     "sha256": "cd21287169a7892e86eb1bc6c79d5942f78c56de031f8488b91eaf9d5b5418b5"
+    },
+    {
+     "name": "web/acts_full.npy.gz.part007",
+     "bytes": 18874368,
+     "sha256": "a7dd5c6083485d8bab730297ea904b69ef2ad02cc6a5a954a2d5d9abebb98adf"
+    },
+    {
+     "name": "web/acts_full.npy.gz.part008",
+     "bytes": 18874368,
+     "sha256": "bf4fadbc4dfc5c023cad7aac8145c5579f421e956d850595daba25371a330477"
+    },
+    {
+     "name": "web/acts_full.npy.gz.part009",
+     "bytes": 18874368,
+     "sha256": "018a6f0dceac85c33edd839bdcc808204b57ee23af3fee601b68f87e6e137584"
+    },
+    {
+     "name": "web/acts_full.npy.gz.part010",
+     "bytes": 18874368,
+     "sha256": "921b9e304f5345a3096ddbb6eece8ec60ad39803e6abb9bcfb92b26a4e63441a"
+    },
+    {
+     "name": "web/acts_full.npy.gz.part011",
+     "bytes": 18874368,
+     "sha256": "77aa7199f60353b5c568660e2d4a3d671bfe0034986c4d049be02fe00ec8de21"
+    },
+    {
+     "name": "web/acts_full.npy.gz.part012",
+     "bytes": 17778367,
+     "sha256": "296942926c288fc2c6a3192c1d94940db477ba4f587d9797281f6440872223a0"
+    }
+   ]
+  },
+  {
+   "path": "web/examples.jsonl",
+   "bytes": 129387250,
+   "sha256": "d82c5409decbb5c94134c5d987350984d932db72ef0c22d8d80322cfbb044029",
+   "encoding": "gzip",
+   "parts": [
+    {
+     "name": "web/examples.jsonl.gz.part000",
+     "bytes": 18874368,
+     "sha256": "2797ec749c9d521183b53488894c094db40391650e4f39ee269ba36bf82a30a8"
+    },
+    {
+     "name": "web/examples.jsonl.gz.part001",
+     "bytes": 18874368,
+     "sha256": "64bf16d8979e9a86e10356e6bb966eaaaf7c54b3c578d955f6713885e5364b1b"
+    },
+    {
+     "name": "web/examples.jsonl.gz.part002",
+     "bytes": 10264991,
+     "sha256": "6e0535325bda508b3d67faa4a262da52d17ed5eaaf5fc9d3ac7302b2e9410be3"
+    }
+   ]
+  }
+ ]
+}

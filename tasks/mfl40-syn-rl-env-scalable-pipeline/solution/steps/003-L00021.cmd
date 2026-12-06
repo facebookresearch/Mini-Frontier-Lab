@@ -1,0 +1,1 @@
+cat /app/context/ROUND1_REPORT_gpt-6-2-astra_run2.txt | head -c 31000

@@ -1,0 +1,1 @@
+rg -n 'emit_code_comments|CYTHON|recovery|line.*comment' archive_lane.py archive_pack.py lineage_in.py || true; gzip -cd /app/output/tasks/ar-index-refresh-portable/environment/work/archive/released.c.gz | rg -m 4 -n 'ar-index-refresh\.py|# <<|def main\(|\.py":' | cut -c1-180; cat /app/output/tasks/slug-1-shift-plan/instruction.md | head -20

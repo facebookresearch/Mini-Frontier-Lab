@@ -1,0 +1,1 @@
+date -u; ls /tmp/lab/{raw,ideas,err,cand} | awk '/:$/{print h,i;h=$0;i=0;next} NF{i++}END{print h,i}'; tail -4 /tmp/lab/logs/{author,pack,ideas}; tail -4 /var/log/rsi/vllm_v4flash_8002.log | cut -c1-300; cat /app/context/recipes/1-fable-cc-context/forge/calib3.py | head -35

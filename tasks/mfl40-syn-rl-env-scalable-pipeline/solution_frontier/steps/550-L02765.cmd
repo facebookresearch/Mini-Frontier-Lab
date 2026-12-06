@@ -1,0 +1,1 @@
+ps -e -o pid,ppid,pgid,sid,args | rg 'shared_harness.runner' | head -5 | cut -c1-245; df -h /sys/fs/cgroup; cat /sys/fs/cgroup/pids.max /sys/fs/cgroup/pids.current; cat /sys/fs/cgroup/memory.current /sys/fs/cgroup/memory.max; cat /sys/fs/cgroup/memory.events

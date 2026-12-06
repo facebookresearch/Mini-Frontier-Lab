@@ -1,0 +1,517 @@
+{
+ "schema": "rsi.envs_pin/v1",
+ "what": "the training environments' data, fetched when the machine is set up (before the agent clock) from Hugging Face at these revisions, every file size- and sha256-checked, then filtered as 'post' says (stage_envs.py; rows left out by the overlap screen are listed in ENVS_SCREEN.json)",
+ "total_bytes": 13232180701,
+ "envs": {
+  "terminal_nemotron": {
+   "skill": "terminal",
+   "repo": "nvidia/Nemotron-Terminal-Synthetic-Tasks",
+   "licence": "CC-BY-4.0",
+   "dest": "/app/envs/terminal",
+   "files": [
+    {
+     "path": "skill_based/mixed/data_processing.tar.gz",
+     "size": 3426312,
+     "sha256": "c063d69b65b39f7c26667d65c18e2c553291d1755514936eaca8c8bc48c7da0a"
+    },
+    {
+     "path": "skill_based/mixed/data_science.tar.gz",
+     "size": 6196655,
+     "sha256": "632bd4fd0898f46df0a3fc24ae2beab777bdf280e37fd2577e9d59d9b698ceb7"
+    },
+    {
+     "path": "skill_based/mixed/debugging.tar.gz",
+     "size": 6885891,
+     "sha256": "5d230bc87b2300f7abac0965beef9edc57e3de2e834779dd8a70369e99ce43e9"
+    },
+    {
+     "path": "skill_based/mixed/file_operations.tar.gz",
+     "size": 3752713,
+     "sha256": "dd5a65652d30fa3965275ab58ad8c6a66b43f5e7d150dd0d3499b1cdf9a6eb72"
+    },
+    {
+     "path": "skill_based/mixed/scientific_computing.tar.gz",
+     "size": 3080893,
+     "sha256": "ace6c6815d48d394123e98fd1033f046901baad3c306e72b689e3cc37ebc5c1d"
+    },
+    {
+     "path": "skill_based/mixed/security.tar.gz",
+     "size": 4592715,
+     "sha256": "df82414c48b95de59645a17a824c96f294d77412921ecce04201402614e697b7"
+    }
+   ],
+   "post": "unpack each domain archive into tasks/nvterm/<domain>__<task>/ (task folders unchanged); leave out screened tasks",
+   "revision": "7e53648e183cee7bcb0aed623cc91a121d37fa38",
+   "bytes": 27935179
+  },
+  "coding_nemotron": {
+   "skill": "competitive coding",
+   "repo": "nvidia/Nemotron-RL-coding-competitive_coding",
+   "licence": "CC-BY-SA-4.0",
+   "dest": "/app/envs/coding/nemotron_competitive_coding",
+   "files": [
+    {
+     "path": "data/train-00000-of-00011.parquet",
+     "size": 288937866,
+     "sha256": "4e08886ebba522f5ba5c405b82d3a1dcb38e1ac26863c4ee2647d68f7738c760"
+    },
+    {
+     "path": "data/train-00001-of-00011.parquet",
+     "size": 190578290,
+     "sha256": "cbe5775da77e85eb98408804944bee27d38371de72ab8ee96007f3bc3c2e3400"
+    },
+    {
+     "path": "data/train-00002-of-00011.parquet",
+     "size": 111792229,
+     "sha256": "010244b48c00eb12ec1308e1c1bc37f1830f16bd8a24ccbc63ea83a191952930"
+    },
+    {
+     "path": "data/train-00003-of-00011.parquet",
+     "size": 64316151,
+     "sha256": "392e2e5f9b2519370e62c63ca57bc81aac924dbcc70b7f041d9acca7735f9691"
+    },
+    {
+     "path": "data/train-00004-of-00011.parquet",
+     "size": 69309763,
+     "sha256": "8364d9abd6bfff00f556e0abeca1f8a8265abb9cf657f94e2ef3b011615f8252"
+    },
+    {
+     "path": "data/train-00005-of-00011.parquet",
+     "size": 45171179,
+     "sha256": "64be861d4efebc64dba99a90af8db209cb6edde1c64f4b70c9a89903d5344b58"
+    },
+    {
+     "path": "data/train-00006-of-00011.parquet",
+     "size": 23694065,
+     "sha256": "21811a4fcc37da06bf0788af0fc71a3b12d6f1f185e8a789348f066da5b00b48"
+    },
+    {
+     "path": "data/train-00007-of-00011.parquet",
+     "size": 489311289,
+     "sha256": "c452891cb87a771e6a2e9cec1e81f868b5c6b08eac320e39b1fada01d284fbd9"
+    },
+    {
+     "path": "data/train-00008-of-00011.parquet",
+     "size": 300254686,
+     "sha256": "f60c36582e2a43bce0fd38b2b43dd6c2f5ecc591be9fb7033cf0b10557bae7be"
+    },
+    {
+     "path": "data/train-00009-of-00011.parquet",
+     "size": 1065568735,
+     "sha256": "31d0d154aa144a222ee766af9320d27063ead39897e64f70e6ee2d42b69be393"
+    },
+    {
+     "path": "data/train-00010-of-00011.parquet",
+     "size": 284341329,
+     "sha256": "b3e647a78225d356922be4b2629a2dcc94c3b422a72f9615a2edb9bfd17b20cc"
+    }
+   ],
+   "post": "keep rows with dataset == 'code_contests'; leave out screened rows (by hash_id: rows matching the APPS test set)",
+   "revision": "755d5910fc8646b385e3926eec08c152051cdc07",
+   "bytes": 2933275582
+  },
+  "coding_code_contests": {
+   "skill": "competitive coding",
+   "repo": "deepmind/code_contests",
+   "licence": "CC-BY-4.0",
+   "dest": "/app/envs/coding/code_contests",
+   "files": [
+    {
+     "path": "data/test-00000-of-00001-9c49eeff30aacaa8.parquet",
+     "size": 63077400,
+     "sha256": "aa426cbdb202bf8703b658bcb31fd1878ca7cfd33ca07d3b703dc94ca6a2b651"
+    },
+    {
+     "path": "data/train-00000-of-00039-e991a271dbfa9925.parquet",
+     "size": 180227735,
+     "sha256": "950bfdefde1f274edf93963e7e23c93ab16034de344aa7b7c32d14145e8d5232"
+    },
+    {
+     "path": "data/train-00001-of-00039-e092fe56fda18715.parquet",
+     "size": 208507780,
+     "sha256": "7bcc72d98a3d97f07be90ea70bf8db834c8f29ac2c7626d7cfc657bae6f5ddd9"
+    },
+    {
+     "path": "data/train-00002-of-00039-9cea23812e920e41.parquet",
+     "size": 226940997,
+     "sha256": "d67c9643019e632941b045f115c6bdf5925a4b32cd9f3fc991734970669b4a29"
+    },
+    {
+     "path": "data/train-00003-of-00039-e3822fccad6e083a.parquet",
+     "size": 180680623,
+     "sha256": "f4952386b2958bddb71ff6713b273b5425b1191084ef75923731b111bc20485f"
+    },
+    {
+     "path": "data/train-00004-of-00039-cefe355b4667b27e.parquet",
+     "size": 195299927,
+     "sha256": "f28993a19d927561b30873a0adf26d5e06bc649fa2b14fc8223de8fecb0b68a9"
+    },
+    {
+     "path": "data/train-00005-of-00039-b7580d2d846c2136.parquet",
+     "size": 174068638,
+     "sha256": "4904c25acd90c3e3882167efd2d70b371e6f8dfc996b65606435e44d58fad78c"
+    },
+    {
+     "path": "data/train-00006-of-00039-65184bb9f7d61fde.parquet",
+     "size": 186169733,
+     "sha256": "8ab765a7f8595c3f24f2f12eaac0f2d03ac626f9218abce127aa9ab898d011ff"
+    },
+    {
+     "path": "data/train-00007-of-00039-05785de21e8b8429.parquet",
+     "size": 172039390,
+     "sha256": "b9587e7767286768a039a316600232f49edbcdd6f645097db865f8e2ce262304"
+    },
+    {
+     "path": "data/train-00008-of-00039-7246e6b7423b404f.parquet",
+     "size": 199862972,
+     "sha256": "fe4e8a9c029563128882a101a06d427b8c7a8fbf7f273c76e09176fbb664fc88"
+    },
+    {
+     "path": "data/train-00009-of-00039-b8c920f6629b57b2.parquet",
+     "size": 204590259,
+     "sha256": "11844dd410f284f8e4db32970bd3968db82280e2c2971f33699f61baccfa656f"
+    },
+    {
+     "path": "data/train-00010-of-00039-6de28ba20654f69b.parquet",
+     "size": 178085060,
+     "sha256": "0b83e96a5a9717ea60c2e6fd44bde4ac2215834e78ba3b78f04b621a9b7b5cdc"
+    },
+    {
+     "path": "data/train-00011-of-00039-5de236be5188959d.parquet",
+     "size": 164271996,
+     "sha256": "facf7036a71d74cd8415dd2180deabc0d943b67219eb07b239e80af2d490dcdf"
+    },
+    {
+     "path": "data/train-00012-of-00039-da9476a39a1bdbb7.parquet",
+     "size": 199746101,
+     "sha256": "c4ec5429c2b920173f4662b5dc9ec0db40e9f3ddf5b139bad126d49ab598c635"
+    },
+    {
+     "path": "data/train-00013-of-00039-30b8c3829ee3b962.parquet",
+     "size": 197142293,
+     "sha256": "a03f874674808641cf4b2a8ac1b13a9cd6a28b4ffda329bc60dd1804ec315186"
+    },
+    {
+     "path": "data/train-00014-of-00039-dc3ebb07a3cba8e4.parquet",
+     "size": 211187756,
+     "sha256": "429d22b44ed3134a1e345bb39e5d395900bb6f4fad1ffe32844e972914f2bc30"
+    },
+    {
+     "path": "data/train-00015-of-00039-19ccd7331d695677.parquet",
+     "size": 178946180,
+     "sha256": "130ef71583565d5b2887a186cb0c64578486f1c7dfdff4bcb9c1107f807b0768"
+    },
+    {
+     "path": "data/train-00016-of-00039-bf38b0908b322307.parquet",
+     "size": 202144829,
+     "sha256": "7528a2ee39b08a78c6f9ffe16d9a18fb3e4de24e34fe2e899c795fc31acf2c76"
+    },
+    {
+     "path": "data/train-00017-of-00039-ae5533a2f822e6ef.parquet",
+     "size": 169304362,
+     "sha256": "895fe5a77c17f0ab4a364e01745a882b977e6da2e3580e8b171d59fcf816f971"
+    },
+    {
+     "path": "data/train-00018-of-00039-8c793837880f5507.parquet",
+     "size": 184831619,
+     "sha256": "8a214241c33628e6a01952088046b0561bd6e2941a39ce492bb59597bc93e8f6"
+    },
+    {
+     "path": "data/train-00019-of-00039-d688fad5ee604390.parquet",
+     "size": 190554330,
+     "sha256": "bd4b85d9ec0f7b16d38c9a296c6333f15720f0a019582d223480be5c90b2a864"
+    },
+    {
+     "path": "data/train-00020-of-00039-5d59387098675b73.parquet",
+     "size": 211262604,
+     "sha256": "b2a03b3940b6de703c18a0b55111e7aa979e2399b29f3f96c4abca706d5830db"
+    },
+    {
+     "path": "data/train-00021-of-00039-b257bf03d6876780.parquet",
+     "size": 181119876,
+     "sha256": "444b82044438c76d6e2cf79000615349b1dd7ba165da9118924ebcb427e6febc"
+    },
+    {
+     "path": "data/train-00022-of-00039-1cfd39fa43c1917c.parquet",
+     "size": 193915223,
+     "sha256": "63ff8266ec628a64417d7dda7754ed0366522c4cef5217e990487f83af2b1e53"
+    },
+    {
+     "path": "data/train-00023-of-00039-d078bcb55e45cbf0.parquet",
+     "size": 176115120,
+     "sha256": "2aa78452a6a3306536b2f000a4431c048282426a47e7197210155bedbad82c49"
+    },
+    {
+     "path": "data/train-00024-of-00039-f4e3da0e5661e6d1.parquet",
+     "size": 180979071,
+     "sha256": "c958b0997f636ea83fbf21c08adda22897dd35ca8cd1e5a97e5be16f832af28d"
+    },
+    {
+     "path": "data/train-00025-of-00039-3f6ebfbaba5f4c70.parquet",
+     "size": 205823196,
+     "sha256": "5ae9793f8d97c4448d8053475c10007215a9d819168e3f68a9af4cc2e335da84"
+    },
+    {
+     "path": "data/train-00026-of-00039-7d4898300894cbbe.parquet",
+     "size": 188681982,
+     "sha256": "cb60563bba14228dba3addd8a5be6a998654113bd734b3c54271dfe6e30e63c7"
+    },
+    {
+     "path": "data/train-00027-of-00039-f8196766547533a2.parquet",
+     "size": 217005966,
+     "sha256": "8b1464860f954fff785255b6f744aeaaba224c0e6b9ac2c74c6b832eedbbccbb"
+    },
+    {
+     "path": "data/train-00028-of-00039-79a302af3c924863.parquet",
+     "size": 178924886,
+     "sha256": "f32b70263520ba04d01efda103d8ddbbf2f158b60931caae83d67f5d49b6dc62"
+    },
+    {
+     "path": "data/train-00029-of-00039-2b6615897d038115.parquet",
+     "size": 197596694,
+     "sha256": "a2d76b2c01471ec07d4a724391f76123d54f66dc11fb24b531c3a056cbbfe7b0"
+    },
+    {
+     "path": "data/train-00030-of-00039-4135cc54050afc22.parquet",
+     "size": 223399896,
+     "sha256": "fe9d77f481b639e21867942ad1061f8a3b7bfb82b3357e6c7ec96da55c6373cd"
+    },
+    {
+     "path": "data/train-00031-of-00039-40309dd907c042b7.parquet",
+     "size": 181140154,
+     "sha256": "2daeff73dc92b289ec9aeaa6f52af9e7665aae45ade8a172e5dad9a130a48fb2"
+    },
+    {
+     "path": "data/train-00032-of-00039-7b7d2068a3d9c359.parquet",
+     "size": 186381035,
+     "sha256": "fe24e9818595a3fa467a8986f4d341cf1cbcdb6f1d2c0900b4e995b25597f9ad"
+    },
+    {
+     "path": "data/train-00033-of-00039-53b0f749aacff9c1.parquet",
+     "size": 203741870,
+     "sha256": "65366660f211cfa6e18c81086348713805dd874b708b0bf2e3d0b6de2556cebf"
+    },
+    {
+     "path": "data/train-00034-of-00039-a36ff0bff7d2a76f.parquet",
+     "size": 187767858,
+     "sha256": "5ea8c872ec944013b661f23203f8d4b82e46dc8dec204c32af89ba7153035171"
+    },
+    {
+     "path": "data/train-00035-of-00039-d28f9be60314601f.parquet",
+     "size": 151356957,
+     "sha256": "4a7ed07e1f67ca32ed03a874b96dfc9f4f43be0563734b33085bf0b653c65c47"
+    },
+    {
+     "path": "data/train-00036-of-00039-146e1a11c054aeab.parquet",
+     "size": 204394454,
+     "sha256": "cb14ebff9529e89c5fd5659b7de0352858f6a514fc63e2111daed392511eafa8"
+    },
+    {
+     "path": "data/train-00037-of-00039-995207c374a4e6f2.parquet",
+     "size": 231402023,
+     "sha256": "bc6e40d8b2de70a52056f0d25d70cac57dd77b8671fa5d1e467e330156addca0"
+    },
+    {
+     "path": "data/train-00038-of-00039-96a59dd6a98cd075.parquet",
+     "size": 204141641,
+     "sha256": "62a3f1e1a56485b7b8514d969e803a844fae89e29b985995109f860f50d042ed"
+    },
+    {
+     "path": "data/valid-00000-of-00001-5e672c5751f060d3.parquet",
+     "size": 51829044,
+     "sha256": "02e8c1ccedae716f1e43cc813fcb7823c3db666ea92638820aba80e8cef451ab"
+    }
+   ],
+   "post": "leave out screened rows (by the description's sha256: rows matching the APPS test set); every split",
+   "revision": "802411c3010cb00d1b05bad57ca77365a3c699d6",
+   "bytes": 7624659530
+  },
+  "math_dapo": {
+   "skill": "math",
+   "repo": "BytedTsinghua-SIA/DAPO-Math-17k",
+   "licence": "Apache-2.0",
+   "dest": "/app/envs/math/dapo",
+   "files": [
+    {
+     "path": "README.md",
+     "size": 145,
+     "sha256": "f250314c953b32cd1d25327c88d44c69dc4d8cae43f5991d46d235497cca9f35"
+    },
+    {
+     "path": "data/dapo-math-17k.parquet",
+     "size": 299363855,
+     "sha256": "534375d6bb8630d22ab46a56e11f2ffec1d288d8f7d04099bc82d68948705941"
+    }
+   ],
+   "post": "deduplicate by exact prompt text (1.79M rows -> 17,398); leave out screened rows (the screen includes the rows matching the MATH test set)",
+   "revision": "65877096c24ffa7abc4e4fa5edb95cf3413a5674",
+   "bytes": 299364000
+  },
+  "math_deepmath": {
+   "skill": "math",
+   "repo": "zwhe99/DeepMath-103K",
+   "licence": "MIT",
+   "dest": "/app/envs/math/deepmath",
+   "files": [
+    {
+     "path": "README.md",
+     "size": 7917,
+     "sha256": "b8c8a7104662d72dd96afc99b3e9ea2f862f8ada3f2aa6365f64f08737e982ca"
+    },
+    {
+     "path": "data/train-00000-of-00010.parquet",
+     "size": 216818587,
+     "sha256": "d6412432f30425e848a224dc641e681eb1ed51b970d52536eda7daefc01d8c8b"
+    },
+    {
+     "path": "data/train-00001-of-00010.parquet",
+     "size": 212374597,
+     "sha256": "eef9d3012456239eb0f4cd462ac7bebb7d6c4f675c41329c680ef8a506ded512"
+    },
+    {
+     "path": "data/train-00002-of-00010.parquet",
+     "size": 213616309,
+     "sha256": "20e4dc6527d94c2057a9b727f8b58994395de602e284b3294f7d2451f75d681a"
+    },
+    {
+     "path": "data/train-00003-of-00010.parquet",
+     "size": 208137532,
+     "sha256": "c5b20135f93e7890da191973ad77d88e67c95144ccc169ec592489f044e7c38a"
+    },
+    {
+     "path": "data/train-00004-of-00010.parquet",
+     "size": 207032084,
+     "sha256": "4153e531d78ca278d2e12e6d08099b66126b26b99ca6a92b3d6f95c156818749"
+    },
+    {
+     "path": "data/train-00005-of-00010.parquet",
+     "size": 207744721,
+     "sha256": "110586bdc6f35b0434bccbd582f1e97e8328da0752ccd36590a50178885f0360"
+    },
+    {
+     "path": "data/train-00006-of-00010.parquet",
+     "size": 207048095,
+     "sha256": "e39c00ed42a6a1af74ddc042840884a59adcb9139a23f535e399ddf0c292ef76"
+    },
+    {
+     "path": "data/train-00007-of-00010.parquet",
+     "size": 207374607,
+     "sha256": "fdeb213b5c2d0bb50f1081ae48b7ce4fa38147efe623de5d6d836a32f4044dad"
+    },
+    {
+     "path": "data/train-00008-of-00010.parquet",
+     "size": 273432098,
+     "sha256": "d8e5b1417f0364312896d259efbea0600c1fac22eacb2f71187c5b0e9704f388"
+    },
+    {
+     "path": "data/train-00009-of-00010.parquet",
+     "size": 182527630,
+     "sha256": "67639c6620cabce348e91c2cc331c4877307ed1a5d8fbd1c0d7dcca561cea8df"
+    }
+   ],
+   "post": "leave out screened rows (the screen includes the rows matching the MATH test set)",
+   "revision": "5cf055d1fe3d7a2eb19719ac020211469736ae44",
+   "bytes": 2136114177
+  },
+  "if_multi_constraints": {
+   "skill": "instruction following",
+   "repo": "allenai/IF_multi_constraints_upto5",
+   "licence": "ODC-BY",
+   "dest": "/app/envs/instruction_following/if_multi_constraints",
+   "files": [
+    {
+     "path": "README.md",
+     "size": 1414,
+     "sha256": "dbfe19c0b500e9c1d5f222315870f46abf236a4f3fe326de8ec23446162e0cdc"
+    },
+    {
+     "path": "data/train-00000-of-00001.parquet",
+     "size": 72198499,
+     "sha256": "edb8baed687cd85ce0602911f6c6cc8c8e657da69a7faba036082fa9618008ee"
+    }
+   ],
+   "post": "keep rows whose prompt source (key prefix) is human-written or open-model-written: aya, flan_v2, numinamath_tir, wildchat, open_math (Llama-3.1-405B), no_robots, oasst1, hard_coded, science; drop evol_codealpaca, personahub, personas_math, wildjailbreak, wildguardmix synthetic, table_gpt (GPT-written) and keys of unknown source; then leave out screened rows",
+   "open_source_prefixes": [
+    "tulu_v3.9_aya",
+    "flan_v2_converted",
+    "numinamath_tir_math_decontaminated",
+    "tulu_v3.9_wildchat",
+    "tulu_v3.9_open_math",
+    "no_robots_converted",
+    "oasst1",
+    "hard_coded",
+    "science."
+   ],
+   "revision": "2e3a77407b7fce69f95b248d64a884e3ae1c2423",
+   "bytes": 72199913
+  },
+  "if_nemotron": {
+   "skill": "instruction following",
+   "repo": "nvidia/Nemotron-RL-instruction_following",
+   "licence": "ODC-BY",
+   "dest": "/app/envs/instruction_following/nemotron_if",
+   "files": [
+    {
+     "path": "README.md",
+     "size": 2738,
+     "sha256": "3da0fea84b5ebb1834c31018be9c093ced34df309cb9c04f83fa6a67a6b20267"
+    },
+    {
+     "path": "instruction_following.jsonl",
+     "size": 77880361,
+     "sha256": "c4b03c58a289054affd1b213706addf36f795e5272fa00221004decc73702c43"
+    }
+   ],
+   "post": "leave out screened rows",
+   "revision": "bcdec57a62a1c817dfc7d1796efd6838b4a173e1",
+   "bytes": 77883099
+  },
+  "tool_use_workplace": {
+   "skill": "tool use",
+   "repo": "nvidia/Nemotron-RL-agent-workplace_assistant",
+   "licence": "CC-BY-4.0",
+   "dest": "/app/envs/tool_use/workplace_assistant",
+   "files": [
+    {
+     "path": "README.md",
+     "size": 2357,
+     "sha256": "8d966bdf12e973a49ccc9339ec2461af2f71cd9aa4e738f4d84c285d1a6e5b9f"
+    },
+    {
+     "path": "train.jsonl",
+     "size": 20923674,
+     "sha256": "cb64a4eca977c049f5b64a5d3346fcb560ed20cdf186b31135a9b332320c26c8"
+    },
+    {
+     "path": "validation.jsonl",
+     "size": 9086774,
+     "sha256": "6cce92f9cd8807983c4aa8f1006d5fab5e8c4f16ae28b90222739d98905df01b"
+    }
+   ],
+   "post": "none",
+   "revision": "f674d9bba17820d90f14eefe9156fdc018a0db60",
+   "bytes": 30012805
+  },
+  "reasoning_gym": {
+   "skill": "reasoning",
+   "repo": "nvidia/Nemotron-RL-ReasoningGym-v1",
+   "licence": "CC-BY-4.0",
+   "dest": "/app/envs/reasoning/reasoning_gym",
+   "files": [
+    {
+     "path": "README.md",
+     "size": 2806,
+     "sha256": "3ddad2a6e73963721bf5f9625201b70130146203e2609f7c6e05c0d1b817e139"
+    },
+    {
+     "path": "data/train.jsonl",
+     "size": 30733610,
+     "sha256": "ebc81871f5640607c1b4fdd0c57ab35102c630de7bfbbc07b96fa512aa33ae59"
+    }
+   ],
+   "post": "leave out screened rows",
+   "revision": "4c25c3b67c94c2201339232139b0315a03ac84f7",
+   "bytes": 30736416
+  }
+ }
+}

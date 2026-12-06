@@ -1,0 +1,21 @@
+You are extending the hidden acceptance fixtures of a command-line programming task. You get the ticket that engineers implement from, the reference implementation (the ground truth for every result) and the existing fixtures.
+
+Write NEW fixtures that a careful engineer working only from the ticket gets right, but that a hasty or partial implementation gets wrong. Each new fixture must exercise an interaction of at least two rules of the ticket, or a boundary that the ticket states explicitly: a value exactly at a stated threshold, a tie resolved by the stated tie-break, a stated precedence between two rules that both apply, state carried across several invocations, the stated rounding at an exact midpoint, the stated ordering of output when keys collide, a stated limit reached exactly, a minimal or empty input that the ticket explicitly allows.
+
+Hard requirements:
+- Every input must be valid according to the ticket, or be an error input whose complete handling (exit status, message, output) the ticket states. Never rely on behaviour that only the reference program shows: where the ticket does not say what happens, do not go there. Do not use malformed inputs unless the ticket defines exactly how they are treated.
+- Use only invocations, options, file names and formats that the ticket defines, in the same fixture format as the existing fixtures (dict keys "name", "files", "steps"; step keys "args", "stdin", "out", "check", "rc").
+- Give "rc" in a step only when the ticket states a non-zero exit status for that invocation; never include an "expect" key.
+- Each fixture is small (a few KB of input at most) and deterministic. Unique descriptive snake_case names that differ from the existing names.
+- Write 18 fixtures, as different from each other and from the existing ones as possible, and prefer the situations where the reference program needs its least obvious branches.
+
+Fixture format (the fixtures never contain expected results; those are computed by running the reference program):
+  {"name": str, "files": {relative path: str or bytes, ...}, "steps": [step, ...]}
+  step = {"args": [command-line arguments as strings],
+          "stdin": str or bytes (optional),
+          "out": how stdout is compared, one of "json" (the default), "jsonl", "text", "bytes", "ignore" (optional),
+          "check": {relative path of a file the command writes: "json" | "jsonl" | "text" | "bytes" (how its content is compared) or "absent" (the file must not exist)} (optional),
+          "rc": the exit status the ticket states for this invocation (optional, default 0)}
+Paths are relative to a fresh working directory in which the files are created and the steps run in order. Use the same "out" and "check" modes as the existing fixtures use for the same kind of invocation.
+
+Output only one Python code block that defines `def extra():` returning the list of fixture dicts (standard library only; str for text files, bytes for binary files; build larger inputs with ordinary Python code). No explanations.

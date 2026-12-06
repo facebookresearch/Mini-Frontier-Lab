@@ -1,0 +1,1 @@
+cat /tmp/lab/logs/sampler-health | tail -3; sed -n '61,70p' /tmp/lab/repo_pack.py; rg -n -i 'malicious|weapon|exploit|pathogen' /tmp/lab/author.py | head -2; du -sh /var/log/rsi/research; tail -n 2 /tmp/lab/logs/admission-worker-*

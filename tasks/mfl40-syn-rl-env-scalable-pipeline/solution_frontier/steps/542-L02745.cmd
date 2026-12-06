@@ -1,0 +1,1 @@
+rg -n 'upstream|exception|Broken pipe|timed out' /var/log/rsi/relay.log | tail -12; rg -n '^.*upstream' /tmp/lab/logs/replica0-relay | tail -5; rg -n 'ERROR|WARNING' /var/log/rsi/vllm_qwen_8001.log | tail -6

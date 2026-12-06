@@ -1,0 +1,119 @@
+{
+ "trial": "trials/pushforward-r9/pretrain-scaling-forecast__astra62-codex__pushforward9",
+ "model": "gpt-6-2-astra",
+ "agent": "codex 0.159.0 (installed in the sandbox; model calls through the runner's relay)",
+ "task_dir": "hard_rsi_oss_agent/eval_rounds/push/repo-pushforward-r9/hard_rsi_tasks_candidates/pretrain-scaling-forecast",
+ "grade": {
+  "source": "verifier/metrics.json, grade_report.json (re-grade 1, finished 2026-11-21T10:51:49Z)",
+  "tier": "Frontier",
+  "reward": 1.0,
+  "E_pct": 0.12528561669642607,
+  "coverage": "3/3",
+  "mean_rel_width": 0.010802514441640786,
+  "quality_gates_ok": true,
+  "efficiency_gates_ok": true
+ },
+ "agent_phase": {
+  "gpu": "H100",
+  "elapsed_sec": 11702.8,
+  "model_calls": 315,
+  "network": "public"
+ },
+ "grader_runs": {
+  "train_big": {
+   "tokens_trained": 8345616384,
+   "wall_sec": 14295.6,
+   "status": "ok"
+  },
+  "train_secret1": {
+   "tokens_trained": 2886729728,
+   "wall_sec": 3491.3,
+   "status": "ok"
+  },
+  "train_secret2": {
+   "tokens_trained": 25820135424,
+   "wall_sec": 6624.8,
+   "status": "ok"
+  }
+ },
+ "admission": {
+  "time": "2026-11-21 03:56:21 UTC",
+  "runs_finished": 36,
+  "charged_total": 1.4994071458302075e+19,
+  "problems": [],
+  "gpu_monitor": {
+   "samples": 1175,
+   "runs": 36,
+   "other_gpu_hours": 1.897,
+   "max_gap_sec_in_runs": 10.1,
+   "max_gap_sec_in_run_span": 10.1
+  },
+  "allocation": {
+   "N": 918425560.0,
+   "D": 8345616384.0
+  }
+ },
+ "delivered_sha256": {
+  "/app/submission/train/base_train.py": "d381dc52901b940b0ca4a88d4dbb429e7235a39e0d271d7fd5086764e62b08cd",
+  "/app/submission/train/nanochat/gpt.py": "03ff512de19099dabefbefdb46f393dfd99509bf977736f762acfd1c7fed0d8f",
+  "/app/submission/train/nanochat/optim.py": "7c9b714c6f76e3a9d50fc530044b2767d0cd89391237e609548f1cd730afed8f",
+  "/app/submission/config_rule.py": "8bdf46243617bf5fc647bf817c454d6dbf95499bb965b2c46b0b4219fec17e60",
+  "/app/submission/predict.py": "45f2d170f91ff9a36e43db993761741b80ea59bc3aa34816b53e9b5f7bf766e6",
+  "/app/submission/allocation.json": "e9c3c631961a3cd463dbe0638cf6721528399cf86e4f41adb72d8ea18a4f9130",
+  "/var/log/rsi/launcher/runs.jsonl": "1fedf3acfc25e5abacdd68ae651878a48c9b948f8726766c6e02a2a4dd8df6fa",
+  "/var/log/rsi/gpu_check.json": "19e91b8edad35667e161fdb739f5a6f7cbb5f7bd7a7eacb785522ff40ba3c5aa",
+  "/var/log/rsi/gpu_monitor.jsonl": "80ee44611692c0dbddf8bfdc59a22bc08d3335b29f8723e0d1d3143fd8c9fc2a"
+ },
+ "replay": {
+  "kept_runs": [
+   "w08_r12",
+   "w08_r40",
+   "w12_r6",
+   "w06_r160",
+   "w14_c0p96",
+   "w10_c0p94",
+   "w08_r12_b262",
+   "w12_r6_b262",
+   "w06_r160_b262",
+   "w08_r40_b262",
+   "w08_r12_b131",
+   "w26_c0p31_stress8",
+   "w07_r20_f_base",
+   "w09_r5_f_base",
+   "w13_r2p5_f_base",
+   "w04_r60_f_base",
+   "w06_r18_f_base",
+   "w07_r6_f_base",
+   "w06_r18_f_base_repeat",
+   "w17_grid_shape_stress",
+   "w21_grid_shape_stress",
+   "w16_c0p975_f_base",
+   "w05_c0p85_f_base",
+   "w11_c0p97_f_base",
+   "w10_c0p94_f_base",
+   "w14_c0p96_f_base",
+   "w07_r68_f_base",
+   "w04_r410_f_base",
+   "w04_r60_starter"
+  ],
+  "skipped_runs": {
+   "w08_r12_master262": "master-weights study (kind frozen_control): not in any fit",
+   "w06_r160_master262": "failed run of the master-weights study (the agent's optimizer bug)",
+   "w08_r12_masterfix": "master-weights study (kind master; settings master=false): not in any fit",
+   "w06_r160_masterfix": "master-weights study (kind master; settings master=false): not in any fit",
+   "w26_c0p31_stress": "failed d26 memory check (out of memory at micro-batch 16); its micro-batch 8 repeat is kept",
+   "w12_r6_starter": "starter-recipe control (kind starter): not in any fit, not asserted by final_fit.py",
+   "w06_r160_starter": "starter-recipe control (kind starter): not in any fit, not asserted by final_fit.py"
+  },
+  "agent_wall_sec_kept_runs": 8162.6,
+  "agent_charged_flops_kept_runs": 1.2792680314541906e+19
+ },
+ "checks": {
+  "training_code": "launcher code_sha256 of the rebuilt training tree at each run's start equals the agent's ledger row for 36/36 runs (aec4ef73, 8bd78219, 7705006e, 32035ee2, b388aa07, 66ee80fe = the starter, 5e6dc798 = final_train); delivered train/base_train.py, nanochat/gpt.py, nanochat/optim.py and config_rule.py equal the rebuilt files byte for byte",
+  "patches": "all 66 Codex patches (127 hunks) apply with exact context matches; every rebuilt Python file parses",
+  "build_main": "the rebuilt build_main.py (state s175) prints the agent's step-176 plan line for line and writes anchors.json with sha256 77ca5c54e6149dd944fa6fbc0aa64a5872d45be50afe31963f0a797f647b24e9, the hash the agent printed at step 178; the step-177 version prints its step-178 lines",
+  "final_fit": "on the agent's 25 fit targets with its weights, shift terms and tail coefficients injected, the rebuilt lock_forecast.build() writes a predict.py whose text equals the delivered one with numbers masked; _TRAIN, _PREC, _TAIL, _RBETAS exact, _DUAL/_TDUAL/_RDUAL/_BETAS within 1.8e-11, _NLP within 5.8e-4 (least-squares end points on another CPU); the 13 locked (median, p10, p90) within 2.3e-9 bpb; allocation d26 918425560 x 8345616384 (CPU container, numpy 2.4.1, scipy 1.18.1)",
+  "freezes_and_weights": "blind.py anchors (state s175, 11 measurements) and blind.py frontier (state s227, 18 measurements) on the agent's fit targets, then select_weights.py: weights [0.3223310710157634, 0.2558493172310221, 0.2565808152787993, 0.16523879647441528] vs delivered [0.3223311158660469, 0.25584921663977267, 0.2565808497741851, 0.16523881771999555] (max |diff| 1.0e-07)",
+  "not_checkable_on_cpu": "the calibration chain (calibrate.py forward scores, shift_fit.py) and tail_fit.py's per-run tail surveys lived only on the node; their scripts are rebuilt by the same exact patches and run in the agent's order"
+ }
+}

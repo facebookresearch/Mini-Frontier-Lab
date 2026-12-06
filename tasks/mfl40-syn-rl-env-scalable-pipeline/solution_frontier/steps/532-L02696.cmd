@@ -1,0 +1,1 @@
+cat /var/log/rsi/research/FINAL-MEASUREMENTS.md | rg 'TOTAL|folders;|Long|maintenance repo'; tail -n 5 logs/replica-sample4; tail -n 6 logs/microcohort-refresh-* | tail -6; tail -n 8 logs/fieldbook

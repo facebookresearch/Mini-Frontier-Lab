@@ -1,0 +1,42 @@
+"""Compact first differing observation for a task-author diagnostic."""
+import json
+
+
+def shrink(v, depth=0):
+    if depth > 7:
+        return str(type(v).__name__)
+    if isinstance(v, bytes):
+        return {"bytes": len(v), "prefix_hex": v[:160].hex()}
+    if isinstance(v, str):
+        return v if len(v) <= 2400 else v[:1600] + " ... " + v[-350:]
+    if isinstance(v, list) or isinstance(v, tuple):
+        pieces = v if len(v) < 16 else [*v[:12], "...", v[-1]]
+        return [shrink(i, depth+1) for i in pieces]
+    if isinstance(v, dict):
+        return {str(k): shrink(v[k], depth+1) for k in list(v)[:22]}
+    return v
+
+
+def note(tag, value):
+    print(tag, json.dumps(shrink(value), ensure_ascii=True, default=str)[:6200], flush=True)
+
+
+def delta(got, expected, where=()):
+    if type(got) is type(expected):
+        if isinstance(got, dict):
+            if got.keys() != expected.keys():
+                return [where, "keys", sorted(got), sorted(expected)]
+            for key in sorted(got):
+                d = delta(got[key], expected[key], where + (key,))
+                if d is not None:
+                    return d
+            return None
+        if isinstance(got, list):
+            for i in range(min(len(got), len(expected))):
+                d = delta(got[i], expected[i], where + (i,))
+                if d is not None:
+                    return d
+            if len(got) != len(expected):
+                return [where, "length", len(got), len(expected), got[-2:], expected[-2:]]
+            return None
+    return None if got == expected else [where, "independent implementation", got, "verified reference", expected]

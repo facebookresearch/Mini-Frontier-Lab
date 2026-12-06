@@ -1,0 +1,29 @@
+"""Forward evaluation only. The independent wall-time guard allots <4.1 GPU-hours even at continuous 8-GPU utilization."""
+import json, time, subprocess, os, sys, signal
+from pathlib import Path
+W=Path('/app/work'); budget=1800.
+history=W/'calibration'/'runtime.jsonl'
+def run(plan):
+    for name,per in plan:
+        if len(list((W/'calibration').glob(f'{name}_*.npz')))==8:continue
+        prior=sum(json.loads(l)['seconds'] for l in history.read_text().splitlines()) if history.is_file() else 0.
+        remaining=budget-prior
+        if remaining<60:break
+        env=dict(os.environ,OMP_NUM_THREADS='1',MKL_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',PYTHONUNBUFFERED='1',
+                 PYTORCH_ALLOC_CONF='expandable_segments:True')
+        cmd=['torchrun','--standalone','--nproc_per_node=8',str(W/'calibrate.py'),name,str(per)]
+        t=time.monotonic()
+        with (W/'logs'/f'cal_{name}.log').open('w') as f:
+            proc=subprocess.Popen(cmd,env=env,stdout=f,stderr=subprocess.STDOUT,start_new_session=True)
+            try: rc=proc.wait(timeout=remaining)
+            except subprocess.TimeoutExpired:
+                os.killpg(proc.pid,signal.SIGTERM)
+                try:proc.wait(timeout=8)
+                except subprocess.TimeoutExpired:
+                    os.killpg(proc.pid,signal.SIGKILL);proc.wait()
+                rc=124
+        entry=dict(name=name,per=per,seconds=time.monotonic()-t,rc=rc)
+        with history.open('a') as f:f.write(json.dumps(entry)+'\n')
+        print(entry,flush=True)
+        if rc:raise SystemExit(rc)
+if __name__=='__main__':run(json.loads(Path(sys.argv[1]).read_text()))

@@ -1,0 +1,1 @@
+DOCKER_BUILDKIT=0 docker build --network host --add-host aptcache:127.0.0.1 --add-host pypi:127.0.0.1 -t lab-synth /tmp/lab/build-synth > /tmp/lab/logs/buildsynth 2>&1

@@ -1,0 +1,37 @@
+{
+ "what": "scan_reenc.py over the pinned tokenizations of every pool and both development sets: every adjacent token pair (a, b) is looked up in the re-encoding table; a violation is a pair the table forbids that actually occurs where the rule is applied (a ends with a Latin letter, b starts with one, no ASCII apostrophe in a or in the two tokens before it)",
+ "total": {
+  "token_pairs": 50287521126,
+  "violations_at_safe_letter_junctions": 0,
+  "table_forbidden_pairs_seen_near_an_apostrophe_(rule_not_applied_there)": 318932
+ },
+ "by_pool": {
+  "D_E": {
+   "token_pairs": 4000988,
+   "viol_safe": 0,
+   "viol_near_apostrophe": 34
+  },
+  "D_S": {
+   "token_pairs": 4007435,
+   "viol_safe": 0,
+   "viol_near_apostrophe": 13
+  },
+  "R": {
+   "token_pairs": 150001688,
+   "viol_safe": 0,
+   "viol_near_apostrophe": 1740
+  },
+  "S": {
+   "token_pairs": 150001406,
+   "viol_safe": 0,
+   "viol_near_apostrophe": 759
+  },
+  "E (34 chunks, the whole pool)": {
+   "token_pairs": 49979509609,
+   "viol_safe": 0,
+   "viol_near_apostrophe": 316386,
+   "chunks": 34
+  }
+ },
+ "examples_of_violations": []
+}

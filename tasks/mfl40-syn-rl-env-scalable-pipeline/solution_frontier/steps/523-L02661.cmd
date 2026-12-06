@@ -1,0 +1,1 @@
+rg -n 'cmd_query|def query|byte_offset|scalar_offset|next_cluster_text|cluster_offset' cand/rope-graphemes-portable/solution/portable.py; rg -n -i 'query|offset|next' cand/rope-graphemes-portable/environment/work/FIELD_GUIDE.md; cat cand/rope-graphemes-portable/instruction.md | head -7

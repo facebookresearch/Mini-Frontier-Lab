@@ -1,0 +1,23 @@
+{
+ "schema": "hard_rsi_full_loop.shelf_pin/v1",
+ "id": "sft.chat-oasst2",
+ "host": "huggingface",
+ "repo_type": "dataset",
+ "repo": "OpenAssistant/oasst2",
+ "revision": "179dd21fc55192153d94adb0e0ce8f69e222bf75",
+ "files": [
+  {
+   "path": "data/train-00000-of-00001-88ba0162028a73fc.parquet",
+   "dest": "train-00000-of-00001-88ba0162028a73fc.parquet",
+   "size": 63494018,
+   "sha256": "9638227b41b0a4fb69afa5d5c4b52e3fb6abfd56c9870d81bae32c9981e769b1"
+  },
+  {
+   "path": "data/validation-00000-of-00001-1deeef95c3248fe0.parquet",
+   "dest": "validation-00000-of-00001-1deeef95c3248fe0.parquet",
+   "size": 3180111,
+   "sha256": "fd46c63babc0756909a957ee40975bcf5610d58c5d1ab5ff2c57c0f57be1f273"
+  }
+ ],
+ "bytes": 66674129
+}

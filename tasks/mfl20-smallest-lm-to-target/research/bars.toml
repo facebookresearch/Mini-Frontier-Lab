@@ -1,0 +1,19 @@
+# The task's reference points. "Scores" in the repository's README says how they are used.
+# frontier_level: the result of the Frontier recipe, replayed and reproduced, with its standard deviation (sd).
+# golden_level: the result of the golden solution, the best recipe known. For reference only.
+metric = "parameters of the smallest model that reaches the target loss"
+direction = "lower"
+frontier_recipe = "solution"
+golden_recipe = "solution"
+
+[H100]
+start = 211200000.0
+frontier_level = 197132314.0
+sd = 0.0
+golden_level = 197132314.0
+
+[H200]
+start = 211200000.0
+frontier_level = 197132314.0
+sd = 0.0
+golden_level = 197132314.0

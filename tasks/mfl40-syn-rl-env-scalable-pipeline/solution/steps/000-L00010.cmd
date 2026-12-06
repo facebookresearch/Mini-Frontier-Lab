@@ -1,0 +1,1 @@
+date; cat /app/README.md; echo ----; ls -la /app /app/context /app/context/recipes 2>/dev/null | head -100

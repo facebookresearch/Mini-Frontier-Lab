@@ -1,0 +1,9 @@
+# Substrate v1 base: the pinned upstream image with apt pointed at the flat offline repo and pip/uv at the wheelhouse.
+ARG BASE
+FROM ${BASE}
+RUN if [ -d /etc/apt ]; then . /etc/os-release && \
+      rm -f /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources && \
+      echo "deb [trusted=yes] http://aptcache:3142/${VERSION_CODENAME} ./" > /etc/apt/sources.list; fi
+ENV PIP_INDEX_URL=http://pypi:8000/simple PIP_TRUSTED_HOST=pypi UV_INDEX_URL=http://pypi:8000/simple \
+    UV_INSECURE_HOST=pypi PIP_DISABLE_PIP_VERSION_CHECK=1
+LABEL org.rsi.substrate="v1"

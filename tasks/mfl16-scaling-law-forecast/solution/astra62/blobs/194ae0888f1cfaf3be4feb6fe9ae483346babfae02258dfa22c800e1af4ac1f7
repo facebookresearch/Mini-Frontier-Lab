@@ -1,0 +1,61 @@
+"""Sequential launcher runs. Each requested rung is costed before it is submitted."""
+import json, math, os, subprocess, sys
+from pathlib import Path
+from datetime import datetime, timezone
+sys.path.insert(0, '/app/submission')
+from base_rule import config, family_n
+W=Path('/app/work')
+L=Path('/var/log/rsi/launcher/runs.jsonl')
+REF=12*110100912
+def plan(k, design):
+    n = family_n(k)
+    dmodel = (k*64 + 127)//128*128
+    win = sum(2048 if j%4==3 or j==k-1 else 512 for j in range(k))
+    ft = 6*(n+24) + 12*dmodel*win
+    d = (float(design[1:])*1e18/ft if design.startswith('c') else float(design[1:])*n)
+    t12 = 12*n
+    h = min(d, t12**.65*d**.35)
+    b0 = 524288*(h/REF)**.383
+    q = 65536 if b0<163840 else 131072 if b0<393216 else 262144
+    b = max(65536, round(b0/q)*q)
+    return n, round(d), b*round(d/b), ft
+def spent():
+    entries=[json.loads(x) for x in L.read_text().splitlines() if x.strip()]
+    closed={e['name']:e['charged_flops'] for e in entries if e['event']=='end'}
+    return sum(closed.values())+sum(e['planned_flops'] for e in entries if e['event']=='start' and e['name'] not in closed)
+def jobs(phase): return json.loads((W/f'{phase}.json').read_text())
+def run(phase):
+    for k, design, flags in jobs(phase):
+        n, d, dr, ft = plan(k,design)
+        tag=f"w{k:02d}_{design.replace('.','p')}"
+        if flags.get('starter'): tag += '_starter'
+        if 'tag' in flags: tag += '_'+flags['tag']
+        args=config(n,d)
+        trainer='/app/starter/base_train.py' if flags.get('starter') else '/app/work/train/base_train.py'
+        if flags.get('final'):
+            from candidate_rule import config as final_config
+            args=final_config(n,d)
+            trainer='/app/work/final_train/base_train.py'
+        if flags.get('pair'): args.append('--measure-tail-gain')
+        args+=flags.get('args',[])
+        if '--total-batch-size=' in ' '.join(args):
+            b=int(next(a.split('=')[1] for a in args if a.startswith('--total-batch-size=')))
+            dr=b*round(d/b)
+        c=ft*dr
+        out='/ckpt/runs/'+tag
+        if (Path(out)/'metrics.json').exists(): continue
+        assert c<9.99e17 and spent()+c<1.4995e19, (tag,c,spent())
+        if flags.get('master'):
+            trainer='/app/work/master_train/base_train.py'
+        cmd=[sys.executable, '/app/launcher/launch.py','--name',tag,'--out-dir',out,'--trainer',trainer,'--purpose',f'{phase}: independent endpoint, depth {k}, {design}','--nproc','8','--']+args
+        print(datetime.now(timezone.utc),tag,format(c,'.4e'),cmd[-len(args):],flush=True)
+        env=dict(os.environ, TORCHINDUCTOR_COMPILE_THREADS='2', OPENBLAS_NUM_THREADS='1', MKL_NUM_THREADS='1')
+        with (W/'logs'/f'{tag}.log').open('w') as f:
+            p=subprocess.run(cmd,stdout=f,stderr=subprocess.STDOUT,env=env)
+        if p.returncode: raise SystemExit(f'{tag} returned {p.returncode}')
+        if flags.get('verify_master'):
+            subprocess.run([sys.executable,'-B',str(W/'master_check.py'),out],check=True,env=dict(env,CUDA_VISIBLE_DEVICES=''))
+        m=json.loads((Path(out)/'metrics.json').read_text())
+        print(tag,m['final_dev_bpb'],m.get('last_iterate_dev_bpb'),flush=True)
+if __name__=='__main__':
+    run(sys.argv[1])

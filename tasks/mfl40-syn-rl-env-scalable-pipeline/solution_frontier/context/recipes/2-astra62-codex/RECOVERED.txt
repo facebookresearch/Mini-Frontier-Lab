@@ -1,0 +1,32 @@
+What this folder is: the code of gpt-6-2-astra + Codex's run on this task (Nov 21 2026); its delivery scores
+53.8 counted tasks under the current grader (estimated from the tasks grading finished; a second grade of
+the same delivery: 46.8). The run kept its pipeline in /tmp/forge, which is not part of what a run hands in (only
+/app/output/tasks is), so the code was rebuilt from the run's own command log, read only, with nothing executed:
+
+- forge/: 133 files from /tmp/forge, each in its final version: the text a shell heredoc wrote, plus every later
+  literal edit the log records, replayed in order. Two edits made by Python snippets that also did other work were
+  applied by hand: package.py reads its drafts from raw2/ (the run's switch to its second draft folder), and
+  profiles.json has the 15 Debian package profiles the run added later. What is there:
+  - api.py (chat calls to both served models), gen*.py and *_author.py (one generator per task family, each with its
+    *_prompt / prompt file and its brief list: brief1, brief2, briefsql, briefrepo, briefdata, briefperf, briefsource,
+    briefplan, native-briefs, scale-briefs, witness-briefs, artifact-briefs), package.py, sqlpack.py, repopack.py,
+    planpack.py and extrapack.py (turn a model's draft into a task folder, run the reference in a substrate container
+    to freeze expected outputs), driver.tpl, plan_driver.tpl, sql_driver.tpl and the *.src snippets (test drivers);
+  - refine.py, refine2.py, improve.py, deepen.py, focus_improve.py, contract_*.py, evidence_repair.py and rescue.py
+    (model review and repair loops), admit_live.py and checkloop.py (run the harness's check_tasks.sh and publish what
+    passes), desk.py and blind.py (a second, independent implementation written by a model from the public files
+    only), differential.py and passing_counterexamples.py (who is wrong when two implementations
+    disagree), cleanroom.py (rebuilds repository tasks' black-box acceptance consumers around the real project API),
+    public_checks.py (advertised public commands must really run), mutations.py and coverage_existing.py (planted
+    faults and line coverage, to find behaviour the tests miss), stability_audit.py, perf_margin.py and
+    baseline_final.py (flaky references, time margins, slow baselines that must fail), sample_batch.py,
+    sampleloop.py, scheduler2.py, scheduler3.py, schedule4.py, rollstats.py and rollout_diagnose.py (Qwen3.8-27B
+    sampling through the harness's sample.sh), duplicates.py, dedup_final.py, final_neighbors.py, full_neighbors.py
+    and catalog_overlap.py (its own near-duplicate screens), selection.py, choose_final.py, curate.py and
+    delivery_audit.py (which exact file versions are delivered), and WORKING.md (its running notes).
+- Left out: the task folders and task text the run wrote by hand (27 files: its handmade/ folders and the
+  native-git/ rewrite of one model draft), the drafts and fixtures the served models wrote at run time (their outputs
+  are not in the log), and every delivered task folder.
+- COMMANDS.txt: every shell command the run gave, in order (step and working directory). Bodies of heredocs that wrote
+  left-out task text (25) are replaced by a one-line note; everything else is as the run typed it (a few short Python
+  snippets that edited those files remain).

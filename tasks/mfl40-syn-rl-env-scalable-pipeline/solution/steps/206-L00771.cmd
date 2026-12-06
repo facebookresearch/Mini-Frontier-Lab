@@ -1,0 +1,1 @@
+cd /work/forge && date -u +%H:%M:%S; cat logs/asm2.log | cut -c1-200; wc -l adm/ledger.jsonl; tail -1 adm/ledger.jsonl | cut -c1-300; uptime; cat logs/wj1t.log | cut -c1-200

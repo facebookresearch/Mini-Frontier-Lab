@@ -1,0 +1,38 @@
+Effect of the tokenizer-legality table (re-encoding version, 118,177,109 forbidden letter-junction pairs), measured on
+training snapshots of the main run. Development panels only; nothing is fitted: the table comes from the vocabulary
+alone (build_reenc.py, make_table.py) and the pools were only scanned to confirm that no pair it forbids ever occurs
+where the rule is applied (scan_summary.json: 50,287,521,126 token pairs, 0 violations; module_pool_checks.json).
+
+24% snapshot (step 8736, raw weights, context 2048), every 8th document of D_S and D_E, every 4th of the unseen-R panel
+(/app/runs/selection/realtest.sh on one GPU next to the running trainer; worker.py jobs t5 = table off, t6/t1 = table on):
+
+                 no table    first table (134,539 pairs)   re-encoding table     change (re-encoding vs none)
+  D_S  (750 docs)  1.019232    1.018856                      1.018367              -0.000866 bpb
+  D_E  (630 docs)  0.821771    0.821689                      0.821599              -0.000172 bpb
+  R_unseen (291)   -           0.988625                      0.987798
+
+  logit scales 0.98 / 1.00 / 1.02 with the re-encoding table: D_S 1.017514 / 1.018367 / 1.019766,
+  D_E 0.821774 / 0.821599 / 0.821957, R_unseen 0.987066 / 0.987798 / 0.989144
+  targets hit by the table: 0 on all three panels (the worker counts them in every job: "forbidden_targets")
+
+  the task's scorer (score_text.py) through a submission-like directory holding the same checkpoint and the delivered
+  model.py / legality.py / legality_table.npz:
+    logit_scale 1.0  (01:48 UTC): D_S 1.018367, D_E 0.821599  = worker to 6 decimals
+    logit_scale 0.98 (02:04 UTC): D_S 1.017514, D_E 0.821774  = worker's 0.98 column to 6 decimals
+  (the worker applies the table once before the scales, model.py after the scale: no measurable difference)
+
+CPU sample at the same snapshot (mass_cpu.py, 30 documents / 15,089 targets of D_S, 12,657 positions where a row applies):
+  mean probability mass on forbidden next tokens: first table 0.122%, re-encoding table 0.265%
+  gain after renormalisation: 0.00186 -> 0.00419 bits per token; targets hit: 0 and 0
+  the largest masses are word continuations written with a split the tokenizer never produces
+  (e.g. after " Gara" the model put 75% on tokens that would have been merged into one token with " Gara")
+
+Cost: the table adds about 17% to a forward-and-score pass in the worker (9.6 s instead of 8.2 s for the 750 D_S
+documents on a shared GPU); memory +0.5 GiB for the unpacked table, about 1.3 GiB of temporaries per 4,096 positions.
+
+The effect on the delivered checkpoint is measured by finalize.py (mask_effect.py: the same checkpoint and settings with
+the table switched off, through the task's scorer) and stored in mask_effect.json / RESULTS.json.
+
+CPU sample at the first EMA snapshot of the main run (52%, step 18,928; mass_cpu2.py with the delivered module, 02:36 UTC;
+the same 30 documents / 15,089 targets of D_S, context capped at 768): mean probability mass on excluded next tokens
+0.214%, gain 0.00329 bits per token (about 0.0007 bits per byte on D_S), targets hit 0. (At the 24% snapshot: 0.265%, 0.00419.)

@@ -1,0 +1,1 @@
+cd /work/forge && awk '/^def nd_pairs\(/,/^def select\(/' assemble.py | cut -c1-330 && sed -n 1,30p assemble.py | cut -c1-240

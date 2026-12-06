@@ -1,0 +1,1 @@
+cd /tmp/lab && python3 -u demo_repair.py > logs/demo-fix2 2>&1

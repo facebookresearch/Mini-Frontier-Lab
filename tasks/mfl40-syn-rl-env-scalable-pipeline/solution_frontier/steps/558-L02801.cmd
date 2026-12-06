@@ -1,0 +1,1 @@
+cat /app/substrate/bases.txt; rg -n -i 'archive|cython|compiled|manuscr' /tmp/lab/prompts/archive-program | head -3; ls /app/context/recipes/1-fable-cc-context

@@ -1,0 +1,1 @@
+cd /var/log/rsi/research && grep -n "275\|350 \|fill with unaudited\|not re-audited\|16 of 16\|16/16\|49%\|no solved" REPORT.md | cut -c1-220; sed -n 1,12p REPORT.md | cut -c1-200; date -u +%H:%M:%S

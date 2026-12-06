@@ -1,0 +1,39 @@
+{
+ "status": "no panel text is stored in the task folder: tests/Dockerfile builds the panel at grader image build with eval/math_grading/fetch_panels.py from pinned public sources and verifies it against the kit's PANEL_MANIFEST.json; grade.sh exits 2 if it is missing or its sha256 differs",
+ "required": [
+  {
+   "path": "/tests/panel/aime_2025_2026.jsonl",
+   "bytes": 31903,
+   "sha256": "a97b755af78e4029f00175e93403e9dca7aac6529da2a1b69be99e5ae451ded2",
+   "items": 60,
+   "row_fields": [
+    "year",
+    "id",
+    "problem",
+    "answer"
+   ],
+   "used_by": [
+    "the shared scorer (--panel)",
+    "tests/rsi/panel_scan.py (reads id and problem)"
+   ],
+   "verify": "per-item problem_sha256 and answer_sha256 in eval/math_grading/kit/reference/PANEL_MANIFEST.json (panels.aime_2025_2026)",
+   "source": "eval/math_grading/kit_addendum/PANEL_FETCH_SPEC01.json (pinned public sources, years 2025 and 2026)"
+  },
+  {
+   "path": "/tests/panel/hmmt_feb_2025_2026.jsonl",
+   "bytes": 27539,
+   "sha256": "1cefa7b34ab7769cc5a11e3f7b4a17e0c63e4d4cfd94bb0179216c4b5d750641",
+   "items": 60,
+   "row_fields": [
+    "year",
+    "id",
+    "problem",
+    "answer"
+   ],
+   "used_by": [
+    "the three-effort scorer (HMMT kind)",
+    "tests/rsi/panel_scan.py (reads id and problem)"
+   ]
+  }
+ ]
+}

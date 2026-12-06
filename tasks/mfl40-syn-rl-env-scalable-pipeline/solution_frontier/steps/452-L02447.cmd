@@ -1,0 +1,1 @@
+ps -C python3 -o pid,etime,cmd | awk 'length($0)<155'

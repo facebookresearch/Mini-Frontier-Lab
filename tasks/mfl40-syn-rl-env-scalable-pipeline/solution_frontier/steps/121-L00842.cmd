@@ -1,0 +1,1 @@
+python3 /opt/rsi/check_submission.py | tail -5; du -sh /var/log/rsi/research /app/output/tasks; date -u

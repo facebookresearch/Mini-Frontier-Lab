@@ -1,0 +1,1 @@
+python3 -u rank_sample.py >logs/replica-sample4 2>&1

@@ -1,0 +1,1 @@
+python3 -u rank_sample.py > logs/rank-sample 2>&1

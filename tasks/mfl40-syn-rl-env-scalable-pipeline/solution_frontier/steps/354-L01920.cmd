@@ -1,0 +1,1 @@
+cat /tmp/lab/logs/campaign-ideas | tail -4; ls /tmp/lab/extra | head -7; ls -l /tmp/lab/logs/releng-mod; cat /tmp/lab/logs/final-report | tail -1

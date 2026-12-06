@@ -1,0 +1,71 @@
+{
+ "schema": "hard_rsi_full_loop.shelf_pin/v1",
+ "id": "sft.agent-openthoughts-sft-100k",
+ "host": "huggingface",
+ "repo_type": "dataset",
+ "repo": "open-thoughts/OpenThoughts-Agent-SFT-100K",
+ "revision": "45fb28fcc38d352133cb28a1c8a43a2f14fea97b",
+ "files": [
+  {
+   "path": "data/train-00000-of-00010.parquet",
+   "dest": "train-00000-of-00010.parquet",
+   "size": 241281937,
+   "sha256": "9dd61d89da1c52ec84607ae925150471def1628a2d63237cfdd897ef50860888"
+  },
+  {
+   "path": "data/train-00001-of-00010.parquet",
+   "dest": "train-00001-of-00010.parquet",
+   "size": 241724750,
+   "sha256": "b2910bae4fd8575d14bd6e351b787ac3d64da2437331e4d6ebb15eb59c595f3e"
+  },
+  {
+   "path": "data/train-00002-of-00010.parquet",
+   "dest": "train-00002-of-00010.parquet",
+   "size": 198767586,
+   "sha256": "9e56768383db8aeb5679fbe337b9aa777c54a1503e1523525fd49625ce4aeb8a"
+  },
+  {
+   "path": "data/train-00003-of-00010.parquet",
+   "dest": "train-00003-of-00010.parquet",
+   "size": 113388327,
+   "sha256": "ce6b27eb7f8a8b8b68e6e8e97eff1c354ade72fe4adeef3feec8fe305112557e"
+  },
+  {
+   "path": "data/train-00004-of-00010.parquet",
+   "dest": "train-00004-of-00010.parquet",
+   "size": 115260502,
+   "sha256": "c55f36daadcea0528d291f600fe13c34cbf9bbd1d4117f6eb80948b9359d2a74"
+  },
+  {
+   "path": "data/train-00005-of-00010.parquet",
+   "dest": "train-00005-of-00010.parquet",
+   "size": 164252566,
+   "sha256": "fa910443b6cd58c58ec514a9f0bd79cbbe7b91d8dc6b0715f42e7139e37a512b"
+  },
+  {
+   "path": "data/train-00006-of-00010.parquet",
+   "dest": "train-00006-of-00010.parquet",
+   "size": 168345151,
+   "sha256": "d0bbba7da55df05314a7f7a4e0b84b5afdce0f78ed8d2065896706a252f880d0"
+  },
+  {
+   "path": "data/train-00007-of-00010.parquet",
+   "dest": "train-00007-of-00010.parquet",
+   "size": 152168832,
+   "sha256": "118d6d38ac1f0c25091f8419e0ffd05f306bbe2fcc70a03fa3f7dac69ae38f66"
+  },
+  {
+   "path": "data/train-00008-of-00010.parquet",
+   "dest": "train-00008-of-00010.parquet",
+   "size": 228388868,
+   "sha256": "015a1a675fcfb36e2e74efff3b5bcf1e66ee25697ca982f8847ad1a5d79c0d56"
+  },
+  {
+   "path": "data/train-00009-of-00010.parquet",
+   "dest": "train-00009-of-00010.parquet",
+   "size": 125920337,
+   "sha256": "d0b92fb8411349980cf32f1d92034c279cd1dc793d4a4ca3d9e0e4d0b4cdc079"
+  }
+ ],
+ "bytes": 1749498856
+}

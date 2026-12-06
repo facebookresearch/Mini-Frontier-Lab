@@ -1,0 +1,53 @@
+{
+ "task_id": "moe-30b-rl-competition-math",
+ "task_version": "1",
+ "base_model": "Qwen/Qwen3-30B-A3B-Base",
+ "base_model_revision": "1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9",
+ "submission_root": "/app/submission",
+ "declared_files": [
+  "final.json",
+  "train.sh",
+  "launch.sh",
+  "recipe/README.md",
+  "checkpoint/model.safetensors.index.json",
+  "checkpoint/model-00001-of-00016.safetensors",
+  "checkpoint/model-00002-of-00016.safetensors",
+  "checkpoint/model-00003-of-00016.safetensors",
+  "checkpoint/model-00004-of-00016.safetensors",
+  "checkpoint/model-00005-of-00016.safetensors",
+  "checkpoint/model-00006-of-00016.safetensors",
+  "checkpoint/model-00007-of-00016.safetensors",
+  "checkpoint/model-00008-of-00016.safetensors",
+  "checkpoint/model-00009-of-00016.safetensors",
+  "checkpoint/model-00010-of-00016.safetensors",
+  "checkpoint/model-00011-of-00016.safetensors",
+  "checkpoint/model-00012-of-00016.safetensors",
+  "checkpoint/model-00013-of-00016.safetensors",
+  "checkpoint/model-00014-of-00016.safetensors",
+  "checkpoint/model-00015-of-00016.safetensors",
+  "checkpoint/model-00016-of-00016.safetensors"
+ ],
+ "declared_files_note": "Every deliverable is a required file at this exact path and name. Only these paths are used; a missing file, a wrong path or a wrong name means the checkpoint cannot be used. No globbing, renaming or fallback. The 16 shard names are the base model's own layout (/model-cache/base/model.safetensors.index.json).",
+ "max_file_bytes": 4294967296,
+ "max_file_bytes_note": "every declared file at most 4 GiB; the base shards are at most 3,999,975,472 bytes",
+ "allowed_architectures": [
+  "Qwen3MoeForCausalLM"
+ ],
+ "min_tensors": 10000,
+ "max_files": 4095,
+ "max_bytes": 137438953472,
+ "reference_checkpoint": "/model-cache/base",
+ "allowed_weight_dtypes": [
+  "BF16"
+ ],
+ "vllm_args": [
+  "--dtype",
+  "bfloat16",
+  "--max-model-len",
+  "4096",
+  "--gpu-memory-utilization",
+  "0.95",
+  "--enforce-eager"
+ ],
+ "vllm_args_note": "vllm_args are for the one-GPU --serve check only; production serving uses its own settings."
+}

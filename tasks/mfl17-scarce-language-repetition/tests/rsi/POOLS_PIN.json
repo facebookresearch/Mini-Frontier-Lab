@@ -1,0 +1,124 @@
+{
+ "status": "pinned",
+ "root": "/data",
+ "files": {
+  "pools/final/E_edu_score.npy": {
+   "size": 144901650,
+   "sha256": "2b947a1c1320e18b3f08adac11d34dfec1ddc3ee10bdbbc6f65763ba973eee85"
+  },
+  "pools/final/E_excluded.npy": {
+   "size": 32072,
+   "sha256": "a267e3d59ddeb1ca00231dd176207558133c5c809a84a8a0baaa3a6b4df0ada9"
+  },
+  "pools/final/R/POOL.json": {
+   "size": 275,
+   "sha256": "d2cc3eacc7573225c18302513b1287fe3e7c1729f3c7afae2369252916f814ee"
+  },
+  "pools/final/R/docs.parquet": {
+   "size": 43280575,
+   "sha256": "88edb48faad07197f745b2751d925eaf527c6af2c766cd8fa76e772857a38503"
+  },
+  "pools/final/R/offsets.npy": {
+   "size": 3238864,
+   "sha256": "a6bb1879f4b645b12b704850dcf63761926e2ca62ed2a2b59e05b8bc76072f38"
+  },
+  "pools/final/R/text.parquet": {
+   "size": 350535067,
+   "sha256": "2b5c3bf0652a802946221b986a44d5682549ef65b3cffce03c385711e1a248e8"
+  },
+  "pools/final/R/tokens.bin": {
+   "size": 300003378,
+   "sha256": "791b1d88242417de26665aa30c930e3352eac17327b11ae22f02b0c9ac5ca013"
+  },
+  "pools/final/S/POOL.json": {
+   "size": 275,
+   "sha256": "fe5e3382eb8510b29dda31052239a59ecc72cc1558fbbd758dfcd28cc59e6daa"
+  },
+  "pools/final/S/docs.parquet": {
+   "size": 28331127,
+   "sha256": "45e883cdb663f7f8d60e75919a7d75201005673085cdf14a84793254053ea6f2"
+  },
+  "pools/final/S/offsets.npy": {
+   "size": 1941400,
+   "sha256": "67c6b0b68a1a24a74f49db633c0ea37fe7c74b4bb0f4e67bfd41f6879e072931"
+  },
+  "pools/final/S/text.parquet": {
+   "size": 464286401,
+   "sha256": "0ace6de154f3353c838360cb0192e71f9df0aef201ac4dec6bc8e00f2c023c8d"
+  },
+  "pools/final/S/tokens.bin": {
+   "size": 300002814,
+   "sha256": "95a01615cbb711518340f57fc6c30892b67ca914c7f7e9be7bf6a3b4c80d0091"
+  },
+  "pools/final/dev/D_E/POOL.json": {
+   "size": 275,
+   "sha256": "f7d8909d7b2347cada35b1df3ed7fd9cfd7eadd823d9f03a344135696435d2d2"
+  },
+  "pools/final/dev/D_E/docs.parquet": {
+   "size": 646494,
+   "sha256": "ee51e609c6216028769780db55f9b4a237970bfadef98d08ef6bcc8e1cd2e28a"
+  },
+  "pools/final/dev/D_E/offsets.npy": {
+   "size": 40440,
+   "sha256": "9657bb0536678d9bd142ec3cb1a7fb53b68255bd1e6398189941a325ad97f82e"
+  },
+  "pools/final/dev/D_E/text.parquet": {
+   "size": 12245444,
+   "sha256": "263e916b08e05e2ae73924820b844d90a3952472708aaefb7c950b0cae75c04f"
+  },
+  "pools/final/dev/D_E/tokens.bin": {
+   "size": 8001978,
+   "sha256": "c491620784da2f554ed2875addc15542d82eff890b4dfee2dbbd7930ecd7060f"
+  },
+  "pools/final/dev/D_S/POOL.json": {
+   "size": 274,
+   "sha256": "5958639282fdbd88a845b11827f9c74ca201a01a0f1ad8b920168f6de5a92793"
+  },
+  "pools/final/dev/D_S/docs.parquet": {
+   "size": 757287,
+   "sha256": "a11c1dca69879af509da26bb537c2119561d3c235d6d0c6a78ad7211b5719bc0"
+  },
+  "pools/final/dev/D_S/offsets.npy": {
+   "size": 48104,
+   "sha256": "e6c05574de5b535558a2746786654eca575eb29d085c8cef1f11c6ec01008fab"
+  },
+  "pools/final/dev/D_S/text.parquet": {
+   "size": 12125998,
+   "sha256": "e578ad941f722813812452c4ac21c929e3334179d2a64330f70dfba1f27c0376"
+  },
+  "pools/final/dev/D_S/tokens.bin": {
+   "size": 8014872,
+   "sha256": "c2d83b2c27585ed979de268364882e736f2674f089d417c0113daf05588f5a19"
+  },
+  "pools/tok/E/POOL.json": {
+   "size": 4945,
+   "sha256": "5dc37556bce72af3fbba5b5136a80977f464a1ba19d9ced430270a2698f38ee9"
+  },
+  "pools/tok/E/docs.parquet": {
+   "size": 8136552616,
+   "sha256": "aa408c22862eff769886539ba0f9dd4ea6fb2933bbe05df4a310425f19d2dfd5"
+  },
+  "pools/tok/E/offsets.npy": {
+   "size": 579606224,
+   "sha256": "39dcac3d3c605b09f470986eda8370273df466d146faabbc1165ab86f06c8161"
+  },
+  "pools/tok/E/tokens.bin": {
+   "size": 99959019220,
+   "sha256": "54eea9ca135d1d96804ea4c348a7e05b51b62ddb83c8ccb0c13bab92b938f745"
+  },
+  "tokenizer/SHA256SUMS.json": {
+   "size": 180,
+   "sha256": "12f29f03078dea047732b3ab468287b6aa041f52a7ac8e7012f1ca30e6d474d1"
+  },
+  "tokenizer/tokenizer.json": {
+   "size": 512,
+   "sha256": "b1e5463fb2068b2755be26f2582b7ab92ed7290f3ef6e71c8d3799629949633c"
+  },
+  "tokenizer/tokenizer.tiktoken": {
+   "size": 1122647,
+   "sha256": "a973e8c1e3f83bf6e5d281808201ceab819933af3eac4aa019b52f4c4c9e0d1f"
+  }
+ },
+ "total_bytes": 110354741408
+}
+

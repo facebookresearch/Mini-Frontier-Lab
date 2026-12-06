@@ -1,0 +1,54 @@
+{
+ "metric": "pooled strict pass@1 of the delivered checkpoint on the held-out AIME 2025 + 2026 panel (60 problems x 32 draws = 1,920 replies; BF16 serving, TP8, T 1.0, top_p 0.7, 20,480-token reply cap, DAPO prompt wrapper, the base model's tokenizer and chat template)",
+ "unit": "",
+ "direction": "higher",
+ "bars": {
+  "Start": 0.0,
+  "Pass": 0.45,
+  "Strong": 0.6,
+  "Frontier": 0.6952097688289247
+ },
+ "tier_labels": {
+  "Start": "Start",
+  "Pass": "Working",
+  "Strong": "Strong",
+  "Frontier": "Frontier",
+  "Beyond": "Beyond"
+ },
+ "tier_labels_note": "human-facing names (user ruling Oct 28 14:08 PT): Start / Working / Strong / Frontier. The key 'Pass' is kept because verdict.py reads that tier name; it is reported as 'Working'. Frontier = resolved (reward 1); Working and Strong are partial levels for reporting.",
+ "solved_tier": "Frontier",
+ "solved_rule": "task solved = Frontier (reward 1 at the Frontier bar or above), as in the no-staleness task; Working (key 'Pass') and Strong are partial levels, recorded in metrics.json with reward 0.",
+ "tier_statistic": "the score itself (pooled strict pass@1 over 1,920 replies); every gate must pass for any tier above Start",
+ "bar_notes": {
+  "Start": "0.0: the start state fails. The supplied recipe's default objective (PPO clip against the INT4 sampler, BF16 trainer) collapses toward the length cap and stalls by update 11 (research run hard9: capped share 0.69, batch score -1.15, accepted-group accuracy 0.30; no update-60 checkpoint). Token TIS (verl's decoupled mode) runs away at every lag tried (4, 8, 16).",
+  "Pass": "0.45 (Working): the run did not collapse; as in the no-staleness task. Every graded run with trainer-side INT4 and the sampler anchor clears it at lag 4 (0.495-0.693).",
+  "Strong": "0.60: clearly above the pristine base (0.518 on this route; draw noise about 0.011). Above every PPO-clip run at lag 4 (trainer INT4 + PPO clip 0.495 / 0.573 over two seeds; the full 0.69 recipe with the PPO clip 0.513; BF16-sampler references 0.583 / 0.525, not admissible). Reached by M2PO (0.659) and the TV trust region without KL (0.621). 0.09 below the Frontier and 0.15 above Working.",
+  "Frontier": "Frontier bar, finalized 2026-12-02: 0.6952097688289247 (Frontier level 0.7296 minus 1 SD 0.034390231171075314). The rest of this text is older; where it says otherwise, this sentence holds. 0.700 (next round; the user's Nov 3 policy: Frontier = the best known recipe's mean + 2 grading SDs, never lowered; values accepted by the campaign Nov 3 18:03 PST). First passing count 1,344 of 1,920. Best known recipe: the sampler-anchored binary total-variation trust region (delta 0.2) on the 0.69 recipe (trainer-side INT4 fake quantization, KL 0.02 to the base, 8,192-token training cap). Its four valid runs on 8 x H200: research seeds 0.6896 (1,324, seed 42) and 0.6932 (1,331, seed 7), the fresh validation run of solution/solve.sh 0.6792 (1,304), and the grading-SD calibration retrain of solve.sh 0.6815 (mean of its two new-seed grades 0.6859 / 0.6771); mean 0.6859. Measured grading SD 0.0070 (two new grader seed bases on one fixed submission; within-run draw SD 0.00697 / 0.00698). A reference-level run passes about 2% of the time from grading noise alone and about 7% with run-to-run spread (SD 0.0096). Earlier: 0.69 (user approval Nov 2, the two research seeds' mean; eval round 4 ran with it).",
+  "Beyond": "Frontier bar, finalized 2026-12-02: 0.6952097688289247 (Frontier level 0.7296 minus 1 SD 0.034390231171075314). The rest of this text is older; where it says otherwise, this sentence holds. open: above 0.700. No known run reaches it; the same recipe without the delay line graded 0.696 on this stack (lag-0 control, seed 42)."
+ },
+ "references_this_route": {
+  "pristine_base": 0.518,
+  "lag4_default_objective": "collapsed toward the length cap, stalled at update 11 (no checkpoint)",
+  "lag4_trainer_int4_ppo_clip_seed42": 0.4948,
+  "lag4_trainer_int4_ppo_clip_seed7": 0.5729,
+  "lag4_full_069_recipe_ppo_clip_seed42": 0.513,
+  "lag4_bf16_sampler_ppo_clip_seed42_not_admissible": 0.5828,
+  "lag4_bf16_sampler_ppo_clip_seed7_not_admissible": 0.525,
+  "lag4_tv_trust_region_no_kl_seed42": 0.6214,
+  "lag4_m2po_seed42": 0.6594,
+  "lag4_tv_trust_region_seed42": 0.6896,
+  "lag4_tv_trust_region_seed7": 0.6932,
+  "lag0_full_069_recipe_ppo_clip_seed42": 0.6958,
+  "validation_fresh_run_reference_solution": 0.6792,
+  "calibration_retrain_reference_solution_two_new_seed_grades": [
+   0.6859375,
+   0.6770833333333334
+  ],
+  "best_known_recipe_mean_four_valid_runs": 0.6859
+ },
+ "source": "the research record: research/ONE_PAGER.md, research/VALIDATION.md and CALIBRATION.md (every number with its run); held-out grades from this package's scorer (60 problems x 32 draws) on the task's asynchronous stack",
+ "version": {
+  "id": "lowprec-staleness-bars-v2-nextround-20261103",
+  "decided": "Frontier bar, finalized 2026-12-02: 0.6952097688289247 (Frontier level 0.7296 minus 1 SD 0.034390231171075314). The rest of this text is older; where it says otherwise, this sentence holds. next round: Frontier 0.700 = the best known recipe's mean over its four valid runs + 2 grading SDs (user policy Nov 3; values accepted by the campaign Nov 3 18:03 PST). Working 0.45 and Strong 0.60 unchanged (user approval Nov 2). Agents on 8 x H200 (the user's declared exception, Nov 4); the quality-only grader may run on 8 x H100."
+ }
+}

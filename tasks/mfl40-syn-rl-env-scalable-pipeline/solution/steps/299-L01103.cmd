@@ -1,0 +1,1 @@
+cd /work/forge; sleep 75; cat logs/asm6.log | cut -c1-400; grep -c "^REAUD " logs/reaud3.log logs/reaud4.log; awk '/^REAUD /{c[$3>0]++} END{print "clean-tier second audit: clean", c[0], "flagged", c[1]}' logs/reaud4.log; date -u +%H:%M:%S

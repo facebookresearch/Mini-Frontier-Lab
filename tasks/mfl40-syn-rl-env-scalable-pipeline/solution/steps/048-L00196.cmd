@@ -1,0 +1,1 @@
+cd /work/forge && C=/app/context/recipes/6-astra62-codex-research1/research/code && cp $C/{irwork.py,ircompiler.py,irext.py,flowlang.py,pressnorm.py,live.py} . && ls $C/images/ && cat $C/images/press/Dockerfile 2>/dev/null; head -c 1500 irwork.py; echo; grep -n "^from\|^import" ircompiler.py irext.py flowlang.py pressnorm.py presscheck.py live.py | cut -c1-150

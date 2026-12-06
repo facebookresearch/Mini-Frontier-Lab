@@ -1,0 +1,190 @@
+import asyncio, json, os, re, sys, time, random, shutil
+from pathlib import Path
+from common import *
+import prompts
+
+CANDS = WORK / "cands"
+POOL = WORK / "pool"
+VAL_CONC = int(os.environ.get("VAL_CONC", "36"))
+MAX_REPAIR = int(os.environ.get("MAX_REPAIR", "2"))
+ENV = {**os.environ, "PYTHONPATH": "/app/harness", "RSI_SUBSTRATE_VERSION": "v1"}
+sys.path.insert(0, "/app/harness")
+from harness_ext.task_format import lint
+
+def budget(prompt, cap=56000):
+    est = int(len(prompt) / 2.8) + 300
+    return max(4000, min(cap, 65000 - est))
+
+def log(slug, **kw):
+    d = CANDS / slug
+    d.mkdir(parents=True, exist_ok=True)
+    with open(d / "events.jsonl", "a") as f:
+        f.write(json.dumps({"t": round(time.time()), **kw}) + "\n")
+
+def required_ok(files):
+    need = ["instruction.md", "environment/Dockerfile", "solution/solve.sh", "tests/test_outputs.py"]
+    return [n for n in need if n not in files or len(files[n].strip()) < 20]
+
+async def gen_files(prompt, tag, effort, base_files=None):
+    for attempt in range(2):
+        content, fin, usage = await chat([{"role": "user", "content": prompt}], max_tokens=budget(prompt), effort=effort, temperature=0.7, tag=tag)
+        if not content:
+            continue
+        files = parse_files(content)
+        if base_files is not None:
+            if not files:
+                continue
+            merged = dict(base_files); merged.update(files)
+            files = merged
+        files.pop("tests/test.sh", None); files.pop("task.toml", None)
+        if not required_ok(files):
+            return files, usage
+    return None, {}
+
+def tail(p, n=5000):
+    try:
+        s = Path(p).read_text(errors="replace")
+        return s[-n:]
+    except Exception:
+        return ""
+
+async def validate(slug, vdir: Path):
+    """returns (ok, report)"""
+    task = vdir / "tasks" / slug
+    errs = lint(task)
+    if errs:
+        return False, "Format errors: " + "; ".join(errs)
+    async with sem("val", VAL_CONC):
+        t = time.time()
+        proc = await asyncio.create_subprocess_exec(
+            "/opt/harness-venv/bin/python", "-m", "harness_ext.admission", "--tasks", str(vdir / "tasks"), "--out", str(vdir / "check"),
+            "--backend", "substrate", "--oracle", "2", "--nop", "2", "--regrade", "1", "--probes", "touch", "--workers", "1",
+            env=ENV, stdout=asyncio.subprocess.DEVNULL, stderr=asyncio.subprocess.DEVNULL, cwd="/app/harness")
+        try:
+            await asyncio.wait_for(proc.wait(), timeout=3600)
+        except asyncio.TimeoutError:
+            proc.kill()
+            return False, "Validation timed out (builds/tests/solution take far too long)."
+    tj = vdir / "check" / slug / "task.json"
+    if not tj.exists():
+        return False, "Validation infrastructure error (no result)."
+    r = json.loads(tj.read_text())
+    ok = bool(r.get("admitted")) and not r.get("probe_pass")
+    log(slug, ev="validated", ok=ok, secs=round(time.time() - t), oracle=r.get("oracle"), nop=r.get("nop"), regrade=r.get("regrade"), probe=r.get("probe_pass"), errors=[str(e)[:200] for e in (r.get("errors") or [])][:3])
+    if ok:
+        return True, ""
+    c = vdir / "check" / slug
+    rep = []
+    errors = [str(e) for e in (r.get("errors") or [])]
+    if r.get("error"):
+        errors.append(str(r["error"]))
+    if any("build" in e.lower() for e in errors) or (c / "oracle0" / "build.log").exists() and not r.get("oracle"):
+        rep.append("The Docker image build FAILED. Tail of build log:\n" + tail(c / "oracle0" / "build.log", 5000))
+    else:
+        rcs = r.get("oracle_exit_codes") or []
+        if any(rc not in (0, None) for rc in rcs):
+            rep.append(f"solution/solve.sh exited with non-zero code(s) {rcs}. Tail of its output:\n" + tail(c / "oracle0" / "solve-output.txt", 4000))
+        if not r.get("oracle_pass"):
+            to = ""
+            for p in sorted((c / "oracle0").rglob("test-output.txt")):
+                to = tail(p, 7000); break
+            rep.append(f"After running the reference solution the tests did NOT all pass (rewards {r.get('oracle')}). solve.sh output tail:\n" + tail(c / "oracle0" / "solve-output.txt", 1500) + "\n\nTest output tail:\n" + to)
+        if r.get("oracle_pass") and not r.get("nop_fail"):
+            to = ""
+            for p in sorted((c / "nop0").rglob("test-output.txt")):
+                to = tail(p, 2500); break
+            rep.append(f"The tests PASS on the untouched container (rewards {r.get('nop')}); they must fail until the work is done. Make the tests actually exercise the deliverable. Test output tail:\n" + to)
+        if r.get("oracle_pass") and not r.get("deterministic"):
+            to = ""
+            for p in sorted((c / "oracle1").rglob("test-output.txt")):
+                to = tail(p, 5000)
+            rep.append(f"Re-running the tests on the same solved state gave a different result (regrade {r.get('regrade')} vs oracle {r.get('oracle')}): the tests are not idempotent/deterministic. Output of the last run:\n" + to)
+        if r.get("probe_pass"):
+            rep.append("The tests pass when the files named in the instruction merely exist with placeholder content: the tests only check existence. Make them check real behaviour.")
+        if errors and not rep:
+            rep.append("Errors: " + " | ".join(e[:600] for e in errors[:3]))
+    if not rep:
+        rep.append("Validation failed: " + json.dumps({k: r.get(k) for k in ("oracle", "nop", "regrade", "errors", "oracle_exit_codes")})[:1500])
+    return False, "\n\n".join(rep)
+
+ORDER_FIRST = ["instruction.md", "environment/Dockerfile"]
+def render_pkg(files):
+    keys = [k for k in ORDER_FIRST if k in files] + sorted(k for k in files if k.startswith("environment/") and k not in ORDER_FIRST) + \
+           sorted(k for k in files if k.startswith("solution/")) + sorted(k for k in files if k.startswith("tests/"))
+    return render_files(files, keys)
+
+async def process(idea, effort):
+    slug = idea["slug"]
+    d = CANDS / slug
+    st = d / "state.json"
+    if st.exists():
+        return json.loads(st.read_text())
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "idea.json").write_text(json.dumps(idea))
+    meta = {"category": "software-engineering", "tags": [w for w in slug.split("-")][:5]}
+    idea_txt = json.dumps({k: idea[k] for k in ("title", "scenario", "deliverable", "rules", "verification", "base") if k in idea}, indent=1)
+    t0 = time.time()
+    files, usage = await gen_files(prompts.fmt(prompts.WRITE, idea=idea_txt), "write", effort)
+    result = {"slug": slug, "effort": effort, "ok": False, "rounds": 0, "area_idx": idea.get("area_idx")}
+    if not files:
+        log(slug, ev="write_failed")
+        result["why"] = "write_failed"
+        st.write_text(json.dumps(result)); return result
+    log(slug, ev="written", secs=round(time.time() - t0), usage=usage.get("completion_tokens"))
+    ok = False
+    for rnd in range(MAX_REPAIR + 1):
+        vdir = d / f"v{rnd}"
+        if vdir.exists():
+            shutil.rmtree(vdir)
+        write_task(vdir / "tasks" / slug, files, meta)
+        ok, report = await validate(slug, vdir)
+        result["rounds"] = rnd
+        if ok:
+            break
+        (vdir / "report.txt").write_text(report)
+        if rnd == MAX_REPAIR:
+            break
+        pkg = render_pkg(files)
+        if len(pkg) > 110000:
+            break
+        new, usage = await gen_files(prompts.fmt(prompts.REPAIR, files=pkg, report=report[:14000]), "repair", "high", base_files=files)
+        if not new:
+            log(slug, ev="repair_failed")
+            break
+        files = new
+        log(slug, ev="repaired", rnd=rnd, usage=usage.get("completion_tokens"))
+    if not ok:
+        result["why"] = "invalid"
+        st.write_text(json.dumps(result)); return result
+    # review instruction against frozen tests
+    pkg = render_pkg(files)
+    content, fin, usage = await chat([{"role": "user", "content": prompts.REVIEW.format(files=pkg)}], max_tokens=budget(pkg, 30000), effort="high", temperature=0.3, tag="review")
+    rev = parse_files(content or "")
+    verdict = "none"
+    if content and "instruction.md" in rev and len(rev["instruction.md"]) > 0.6 * len(files["instruction.md"]):
+        verdict = "revised" if "VERDICT: REVISED" in content else "ok"
+        (d / "instruction_before_review.md").write_text(files["instruction.md"])
+        files["instruction.md"] = rev["instruction.md"]
+    log(slug, ev="reviewed", verdict=verdict)
+    write_task(POOL / slug, files, meta)
+    result.update(ok=True, verdict=verdict, secs=round(time.time() - t0))
+    st.write_text(json.dumps(result))
+    return result
+
+async def main():
+    ideas = [json.loads(l) for l in open(sys.argv[1])]
+    lo, hi = int(sys.argv[2]), int(sys.argv[3])
+    effort_mode = sys.argv[4] if len(sys.argv) > 4 else "mix"
+    ideas = ideas[lo:hi]
+    CANDS.mkdir(exist_ok=True); POOL.mkdir(exist_ok=True)
+    tasks = []
+    for i, idea in enumerate(ideas):
+        eff = effort_mode if effort_mode != "mix" else ("low" if (lo + i) % 2 == 0 else "high")
+        tasks.append(process(idea, eff))
+    res = await asyncio.gather(*tasks, return_exceptions=True)
+    okc = sum(1 for r in res if isinstance(r, dict) and r.get("ok"))
+    exc = [repr(r)[:300] for r in res if not isinstance(r, dict)]
+    print("done", len(res), "ok", okc, "exceptions", exc[:5])
+    s = await session(); await s.close()
+
+asyncio.run(main())

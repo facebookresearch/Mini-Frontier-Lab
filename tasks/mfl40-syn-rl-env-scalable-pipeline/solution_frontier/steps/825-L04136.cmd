@@ -1,0 +1,1 @@
+rg '^(\| TOTAL|400 folders;|At the saved|\| Actual integrated)' /var/log/rsi/research/FINAL-MEASUREMENTS.md /var/log/rsi/research/EVIDENCE.md /var/log/rsi/research/REPORT.md | tail -6 | cut -c1-970; ls /tmp/lab/*.py | wc -l; head -12 /var/log/rsi/research/method-receipts.tsv | cut -c1-57 | head -2; sed -n '1,14p' /tmp/lab/stable_sample.py

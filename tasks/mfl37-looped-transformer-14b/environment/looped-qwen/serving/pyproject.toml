@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qwen-dense-depth"
+version = "0.1.1"
+description = "Original shared-band Qwen3 dense adaptive-depth serving adapter"
+requires-python = ">=3.10"
+
+[project.entry-points."vllm.general_plugins"]
+qwen_dense_depth = "qwen_dense_depth:register"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["qwen_dense_depth*"]
+

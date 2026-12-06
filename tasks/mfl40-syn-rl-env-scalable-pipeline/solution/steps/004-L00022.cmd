@@ -1,0 +1,1 @@
+ls -R /app/context/recipes/5-astra62-codex-research2 | head -150; echo; ls /app/harness /app/harness/* | head -80; cat /app/harness/sample.sh; cat /app/harness/check_tasks.sh

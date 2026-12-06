@@ -1,0 +1,1 @@
+curl -s http://127.0.0.1:8001/metrics | rg '^vllm:(kv_cache_usage_perc|num_requests_(running|waiting)\{)' | head -6; curl -s http://127.0.0.1:8002/metrics | rg '^vllm:(kv_cache_usage_perc|num_requests_(running|waiting)\{)' | head -4; cat /sys/fs/cgroup/cpu.stat | head -6; df -h /tmp; tail -3 /tmp/lab/logs/extraauth; ls /tmp/lab/cand | rg 'key|ps-' | head

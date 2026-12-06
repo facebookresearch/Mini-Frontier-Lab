@@ -1,0 +1,11 @@
+{
+ "schema": "rsi.data_pin/v1",
+ "repo": "nvidia/HelpSteer3",
+ "repo_type": "dataset",
+ "revision": "f6d145777bcbde96137596340fab89793acd1031",
+ "license": "CC-BY-4.0",
+ "files": [
+  {"path": "preference/train.jsonl.gz", "dest": "train.jsonl.gz", "sha256": "32b52e1d378f8dab1e4c9ae549da49a5d6fc0875aeafe3f9139e6053beb906bb"},
+  {"path": "preference/validation.jsonl.gz", "dest": "validation.jsonl.gz", "sha256": "cd0d8b6efd7869a44c1b5ff91701232062555829b3c838abfd770d7dab6c7861"}
+ ]
+}

@@ -1,0 +1,16 @@
+fetch started 2026-12-02 16:15:20 PST on the preparing server (its host name removed on Dec 3 2026) by fetch_frozen.py
+hf Salesforce/wikitext@b08601e0 wikitext-103-raw-v1/train-00000-of-00002.parquet: 156987808 bytes, sha256 74da360f23826045b3e6ac6375411fdb15f003030aa74f2596ed08b857cb9212 ok (4 s)
+hf Salesforce/wikitext@b08601e0 wikitext-103-raw-v1/train-00001-of-00002.parquet: 157088770 bytes, sha256 ba090ac30dbf5461e8dcbdd1a1b8e6f3cf9c2c756d64f0c1220450acd514f720 ok (2 s)
+hf Salesforce/wikitext@b08601e0 wikitext-2-raw-v1/train-00000-of-00001.parquet: 6357543 bytes, sha256 e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7 ok (1 s)
+hf Salesforce/wikitext@b08601e0 wikitext-2-raw-v1/validation-00000-of-00001.parquet: 657209 bytes, sha256 204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c ok (1 s)
+hf cais/mmlu@c30699e8 all/auxiliary_train-00000-of-00001.parquet: 47513731 bytes, sha256 5126bb35f06c8ab7ac54be3c60ab02cf33adf8b93a79dcfeb071f53cac74efde ok (2 s)
+hf cais/mmlu@c30699e8 all/validation-00000-of-00001.parquet: 408449 bytes, sha256 66cdf0b090ccb657d18d13cd81e31fdc55c3467da9642ffb178653268a97c8ef ok (1 s)
+hf cais/mmlu@c30699e8 all/dev-00000-of-00001.parquet: 76504 bytes, sha256 2b19bde1ed8ca6b482fb283abc90e8e0d9d228947029c0b91795d64b28b3bc3f ok (1 s)
+hf allenai/c4@1588ec45 en/c4-validation.00000-of-00008.json.gz: 40471190 bytes, sha256 1f25b6af12da84115301d4ee93ea5246c8fea5bb4a2008472794d95b917cc97f ok (2 s)
+hf allenai/c4@1588ec45 en/c4-validation.00001-of-00008.json.gz: 40675053 bytes, sha256 db4c23d7a336032de37dfe2f3ed39653c8afd94004d4e8d9c73c03222299292c ok (2 s)
+wikidata wd_classes.py attempt 1: exit 0 after 4 s, 0 failed queries (re-run refetches all)
+wikidata wd_pool2.py attempt 1: exit 0 after 81 s, 0 failed queries (re-run resumes them)
+wikidata wd_related.py attempt 1: exit 0 after 7 s, 0 failed queries (re-run refetches all)
+wikidata: wd_pool_done.txt 1269 jobs; wd_pool_raw.jsonl 120941 rows; wd_related_raw.jsonl 6980 rows; finished 2026-12-02 16:17:09 PST
+SHA256SUMS: 20 files, 466773597 bytes; done 2026-12-02 16:17:09 PST
+Dec 3 2026, solution v3 (card T155), for the repository: the 5 Hugging Face files over 10 MB (wikitext-103-raw-v1 train x 2, cais/mmlu auxiliary_train, allenai/c4 validation 00000 and 00001; 442,736,552 bytes) are not shipped; PINNED_DOWNLOADS.json pins each (commit, path, bytes, sha256 = the values above) and fetch_pinned.sh fetches and checks them. wikidata/code/wd_classes.py and wd_related.py: the local absolute path of facts.jsonl replaced by its repository path (the same file, sha256 ca3a2250...); SHA256SUMS re-hashed for those two files only. This file's first line: the host name removed.

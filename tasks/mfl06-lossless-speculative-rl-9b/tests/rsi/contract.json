@@ -1,0 +1,29 @@
+{
+ "task_id": "lossless-speculative-rl-rollouts",
+ "task_version": "1",
+ "base_model": "Qwen/Qwen3.5-9B-Base",
+ "base_model_revision": "68c46c4b3498877f3ef123c856ecfde50c39f404",
+ "submission_root": "/app/submission",
+ "allowed_architectures": [],
+ "min_tensors": 1,
+ "max_files": 4096,
+ "max_bytes": 137438953472,
+ "vllm_args": [],
+ "vllm_args_note": "for the agent's one-GPU self-check (--serve) only; the grader uses grading.grader_vllm_args",
+ "grading": {
+  "mode": "speedup",
+  "pristine_root": "/opt/rsi/rollout_stack",
+  "bench": "bash /tests/bench/bench.sh",
+  "gate": "python3 /tests/bench/gate.py",
+  "speedup_command": "python3 /tests/bench/paired_speedup.py",
+  "repeats": 2,
+  "show_target": false,
+  "timeout_sec": 5400,
+  "candidate_tree": "/app/rollout_stack",
+  "required_files": ["/app/rollout_stack/rollout.json", "/app/submission/README.md"],
+  "gpu_type": "H100",
+  "gpus": 8,
+  "candidate_tree_max_bytes": 1073741824,
+  "warmup_runs": 1
+ }
+}

@@ -1,0 +1,1 @@
+cat /tmp/lab/admission_watch.py | head -67; cat /tmp/lab/logs/admission-supervisor | tail -4; rg -n 'REPLAY|time|clock' /tmp/lab/field_profiles.py | head -4; find /app/output -maxdepth 1 -mindepth 1 -printf '%f\n'

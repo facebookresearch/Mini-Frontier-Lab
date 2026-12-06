@@ -1,0 +1,1 @@
+rg '^deb\s+(clang(-[0-9]+)?|lld(-[0-9]+)?|wabt|binaryen|nodejs|libclang-rt.*wasm|wasm.*|scons|ghostscript|gcc-multilib)\s' /app/substrate/inventory.tsv | cut -f1-3 | sort -u | head -30; cat /tmp/lab/scheduler.json; ls /tmp/lab/cand | wc -l; date -u

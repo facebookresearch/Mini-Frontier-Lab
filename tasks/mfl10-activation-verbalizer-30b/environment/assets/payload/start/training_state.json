@@ -1,0 +1,49 @@
+{
+  "status": "trained_ungraded",
+  "rank": 0,
+  "world_size": 8,
+  "contract_sha256": "d98216ed24f029cf9d9d14fa0a14b31f39c1113f70907f8031f74e10ab0009fb",
+  "started_utc": "2026-11-02T10:39:40.614581+00:00",
+  "quality_result": null,
+  "av_modules": 416,
+  "ar_modules": 64,
+  "av_last_step": {
+    "epoch": 0,
+    "step": 115,
+    "global_step": 115,
+    "loss": 1.4092623814940453,
+    "gradient_norm": 0.5960697531700134,
+    "global_tokens": 3281,
+    "mean_rank_seconds": 0.9369629847500391,
+    "global_examples": 32,
+    "time_utc": "2026-11-02T10:44:47.114953+00:00"
+  },
+  "av_position": {
+    "epoch": 1,
+    "step": 0,
+    "global_step": 115,
+    "seconds": 142.95544618300028
+  },
+  "ar_last_step": {
+    "epoch": 0,
+    "step": 115,
+    "global_step": 115,
+    "loss": 0.4256466031074524,
+    "gradient_norm": 0.46069270372390747,
+    "global_tokens": 3153,
+    "mean_rank_seconds": 0.2827544151249981,
+    "global_examples": 32,
+    "time_utc": "2026-11-02T10:45:22.714135+00:00"
+  },
+  "grader_merge_parity": {
+    "status": "skipped_by_flag_or_deadline"
+  },
+  "ar_position": {
+    "epoch": 1,
+    "step": 0,
+    "global_step": 115,
+    "seconds": 35.577362041000015
+  },
+  "peak_allocated_bytes": 74267349504,
+  "completed_utc": "2026-11-02T10:45:22.718630+00:00"
+}

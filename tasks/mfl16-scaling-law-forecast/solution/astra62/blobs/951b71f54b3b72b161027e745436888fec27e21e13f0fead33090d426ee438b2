@@ -1,0 +1,49 @@
+"""Run the shipped checker and save its unmodified probe returns for the locked forecast table."""
+import csv, hashlib, json, math, sys
+from datetime import datetime, timezone
+from pathlib import Path
+sys.path.insert(0,'/app/tools')
+import check_submission as checker
+W=Path('/app/work')
+def main():
+    captured={}
+    pre={x:hashlib.sha256((checker.SUB/x).read_bytes()).hexdigest() for x in checker.DECLARED}
+    upstream=checker.probe
+    def recording(args,gpu):
+        plan=upstream(args,gpu)
+        captured[tuple(args)]=plan
+        return plan
+    checker.probe=recording
+    checker.main()
+    if '--probe' not in sys.argv:return
+    allocation=json.loads((checker.SUB/'allocation.json').read_text())
+    targets=[]
+    for c in checker.GRID_C:
+        for r in checker.GRID_TPP:
+            n=math.sqrt(c/(6*r));targets.append((f'grid_{c/1e19:.0f}_{r}',c,r,n,r*n))
+    n,d=allocation['N'],allocation['D'];targets.append(('big',5.e19,d/n,n,d))
+    req=[(n,d) for _,_,_,n,d in targets]
+    args=checker.call('config',req)
+    plans=[captured[tuple(a)] for a in args]
+    forecasts=checker.call('predict',[(p['N'],p['tokens']) for p in plans])
+    records=[]
+    for (label,nominal,r,n,d),a,plan,pr in zip(targets,args,plans,forecasts):
+        med,lo,hi=pr
+        records.append(dict(label=label,nominal_flops=nominal,nominal_ratio=r,requested_N=n,requested_D=d,
+                            depth=plan['depth'],N=plan['N'],D=plan['tokens'],batch=plan['total_batch_size'],
+                            steps=plan['num_iterations'],flops_per_token=plan['probe']['flops_per_token'],
+                            measured_plan_flops=plan['planned_flops'],median=med,p10=lo,p90=hi))
+    hashes={x:hashlib.sha256((checker.SUB/x).read_bytes()).hexdigest() for x in checker.DECLARED}
+    assert pre==hashes,'a handover file changed while the checker was running'
+    dst=W/'locked_forecasts.csv'
+    with dst.open('w') as f:
+        writer=csv.DictWriter(f,fieldnames=records[0].keys());writer.writeheader();writer.writerows(records)
+    closed=[json.loads(l) for l in checker.LEDGER.read_text().splitlines() if l]
+    closed=[r for r in closed if r['event']=='end']
+    (W/'lock.json').write_text(json.dumps(dict(locked_at_utc=datetime.now(timezone.utc).isoformat(),
+        files_sha256=hashes,ledger_runs=len(closed),charged_ladder_flops=sum(r['charged_flops'] for r in closed),
+        largest_ladder_flops=max(r['charged_flops'] for r in closed),forecasts=records),indent=2)+'\n')
+    (W/'probe_plans.json').write_text(json.dumps(plans,indent=1)+'\n')
+    for r in records:
+        print(f"{r['label']:12s} d{r['depth']:2d}  {r['N']:12,d} N  {r['D']:15,d} tokens  {r['median']:.6f} [{r['p10']:.6f}, {r['p90']:.6f}]")
+if __name__=='__main__':main()

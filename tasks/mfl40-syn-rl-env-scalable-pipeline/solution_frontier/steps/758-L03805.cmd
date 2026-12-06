@@ -1,0 +1,1 @@
+pwd; ls -la /app/output; ls -lat /tmp/lab | head -90

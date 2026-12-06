@@ -1,0 +1,1 @@
+cd /var/log/rsi/research && grep -n "02:45\|49%\|60%\|9%" parts/3.md | cut -c1-400; wc -c parts/*.md; date -u +%H:%M:%S

@@ -1,0 +1,1 @@
+cd /var/log/rsi/research && grep -n "^#" REPORT.md | cut -c1-120; grep -c REAUD /work/forge/logs/reaud3.log; date -u +%H:%M:%S

@@ -1,0 +1,1 @@
+cat /app/substrate/inventory.tsv | rg 'nuitka|Cython|cython|pypy|xdis|ortools|ortool|z3|[pP]yinstaller|pyzbar|numba|wasm|networkx|sympy' | cut -c1-180 | head -52

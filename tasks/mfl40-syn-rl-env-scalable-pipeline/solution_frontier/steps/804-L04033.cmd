@@ -1,0 +1,1 @@
+cat /tmp/lab/lateqa/ts-packet-stitch-release-repair.json | head -c 1150; tail -10 /tmp/lab/logs/diag-contracts; head -15 /var/log/rsi/research/method-receipts.tsv | cut -c1-120

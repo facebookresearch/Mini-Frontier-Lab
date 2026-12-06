@@ -1,0 +1,1 @@
+ls -l /var/log/rsi/research; cat /var/log/rsi/research/NOTES.md | tail -27; tail -8 logs/bridge-pack; ls -U synth | wc -l; tail -5 logs/sched

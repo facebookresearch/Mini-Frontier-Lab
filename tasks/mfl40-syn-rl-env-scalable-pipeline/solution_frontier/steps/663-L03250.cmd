@@ -1,0 +1,1 @@
+tail -34 logs/scope; cat scope_probe.py | head -45; rg -n 'def accepts|def reading' readback.py; cat repo_recovery.py | sed -n '15,30p'; rg -n "__name__|def .*main" cand/difference-cursors-release-repair/solution/portable.py | tail -15; cat /tmp/lab/logs/lineage | tail -12

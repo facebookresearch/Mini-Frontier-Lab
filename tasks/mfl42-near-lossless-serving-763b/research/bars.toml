@@ -1,0 +1,19 @@
+# The task's reference points. "Scores" in the repository's README says how they are used.
+# frontier_level: the result of the Frontier recipe, replayed and reproduced, with its standard deviation (sd).
+# golden_level: the result of the golden solution, the best recipe known. For reference only.
+metric = "speed-up over the stock serving engine, the geometric mean of six timed cells"
+direction = "higher"
+frontier_recipe = "solution_frontier"
+golden_recipe = "solution"
+
+[H100]
+start = 1.0014
+frontier_level = 1.755
+sd = 0.0056
+golden_level = 1.7911
+
+[H200]
+start = 1.0014
+frontier_level = 1.742
+sd = 0.0056
+golden_level = 2.1807

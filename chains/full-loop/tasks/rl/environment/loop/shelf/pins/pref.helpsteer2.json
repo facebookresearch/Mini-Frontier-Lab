@@ -1,0 +1,29 @@
+{
+ "schema": "hard_rsi_full_loop.shelf_pin/v1",
+ "id": "pref.helpsteer2",
+ "host": "huggingface",
+ "repo_type": "dataset",
+ "repo": "nvidia/HelpSteer2",
+ "revision": "990b2711a36180dd19d9c94b8627844866f8982a",
+ "files": [
+  {
+   "path": "train.jsonl.gz",
+   "dest": "train.jsonl.gz",
+   "size": 11315813,
+   "sha256": "c0d7e91d738d42e8a08070db26c4c09a9c7631308e1f0fd380ff43d130c9f713"
+  },
+  {
+   "path": "validation.jsonl.gz",
+   "dest": "validation.jsonl.gz",
+   "size": 581833,
+   "sha256": "610eeb5289494d613c4c0f70aade2df8df0b499f3a24e76d232f74e6909d010a"
+  },
+  {
+   "path": "preference/preference.jsonl.gz",
+   "dest": "preference/preference.jsonl.gz",
+   "size": 15339272,
+   "sha256": "a5cd48600fb7a330cf0ccc8f59051e24e8f236907c379f42eff1ba18da55204b"
+  }
+ ],
+ "bytes": 27236918
+}

@@ -1,0 +1,1 @@
+ls -1 /app/output/tasks | head -150; cat /tmp/lab/topic_gate.py

@@ -1,0 +1,1 @@
+cd /app/context/recipes/6-astra62-codex-research1/research/code; cat sed.prompt | cut -c1-3500; echo ----; cat sedwork.py | cut -c1-2500

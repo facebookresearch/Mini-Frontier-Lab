@@ -1,0 +1,47 @@
+s01_c0022.sh	
+s02_c0023.sh	
+s03_c0024.sh	
+s04_c0045.sh	
+s05_c0162.sh	
+s06_c0275.sh	stage:7
+s07_c0276.sh	file:/app/work/data/hardfree_x5.jsonl
+s08_c0286.sh	
+s09_c0292.sh	
+s10_c0305.sh	file:/app/work/data/synq.jsonl file:/app/work/data/synq2.jsonl
+s11_c0315.sh	done:zo_butler_pf_hf_s61 done:zo_butler_nf_hf_s61 done:zo_butler_nf_free_s11 done:zo_pirate_pf_hf_s61 done:zo_pirate_nf_hf_s61 done:zo_pirate_nf_free_s11
+s12_c0317.sh	
+s13_c0322.sh	done:zo_science_teacher_nf_hf_s61 done:zo_science_teacher_nf_free_s11
+s14_c0324.sh	judged:zo_butler_nf_free_s11 judged:zo_butler_nf_hf_s61 judged:zo_science_teacher_nf_free_s11 judged:zo_science_teacher_nf_hf_s61 file:/app/work/data/butler_r3_dev.jsonl file:/app/work/data/butler_r3_syn.jsonl file:/app/work/data/science_teacher_r3_dev.jsonl file:/app/work/data/science_teacher_r3_syn.jsonl
+s15_c0325.sh	done:t_butler_r3 done:t_science_teacher_r3 file:/app/work/data/butler_r3_val.jsonl file:/app/work/data/science_teacher_r3_val.jsonl stage:6
+s16_c0328.sh	
+s17_c0336.sh	file:/app/work/data/cap_train_5555.jsonl
+s18_c0339.sh	
+s19_c0340.sh	done:zn_butler_free_s12 done:zn_butler_free_s13 done:zn_butler_hf_s62 done:zn_butler_hf_s63 done:zn_science_teacher_free_s12 done:zn_science_teacher_free_s13 done:zn_science_teacher_hf_s62 done:zn_science_teacher_hf_s63 done:zo_science_teacher_pf_hf_s61
+s20_c0359.sh	done:zo_butler_nf_hf_s61 done:zn_butler_hf_s62 done:zn_butler_hf_s63 done:zo_butler_nf_free_s11 done:zn_butler_free_s12 done:zn_butler_free_s13 done:zo_science_teacher_nf_hf_s61 done:zn_science_teacher_hf_s62 done:zn_science_teacher_hf_s63 done:zo_science_teacher_nf_free_s11 done:zn_science_teacher_free_s12 done:zn_science_teacher_free_s13
+s21_c0374.sh	
+s22_c0381.sh	
+s23_c0382.sh	
+s24_c0391.sh	
+s25_c0398.sh	
+s26_c0400.sh	judged:zo_butler_nf_free_s11 judged:zn_butler_free_s12 judged:zn_butler_free_s13 judged:zo_butler_nf_hf_s61 judged:zn_butler_hf_s62 judged:zn_butler_hf_s63 judged:zo_science_teacher_nf_free_s11 judged:zn_science_teacher_free_s12 judged:zn_science_teacher_free_s13 judged:zo_science_teacher_nf_hf_s61 judged:zn_science_teacher_hf_s62 judged:zn_science_teacher_hf_s63 done:zn_butler_synq_0 done:zn_butler_synq_1 done:zn_butler_synq_2 done:zn_butler_synq_3 done:zn_butler_synq2_0 done:zn_butler_synq2_1 done:zn_butler_synq2_2 done:zn_butler_synq2_3 done:zn_science_teacher_synq_0 done:zn_science_teacher_synq_1 done:zn_science_teacher_synq_2 done:zn_science_teacher_synq_3 done:zn_science_teacher_synq2_0 done:zn_science_teacher_synq2_1 done:zn_science_teacher_synq2_2 done:zn_science_teacher_synq2_3 done:zn_butler_capt done:zn_science_teacher_capt done:zt_but_pA done:zt_sci_pA
+s27_c0406.sh	done:zh_butler_hf done:zh_butler_free done:zh_science_teacher_hf done:zh_science_teacher_free
+s28_c0408.sh	
+s29_c0409.sh	
+s30_c0418.sh	
+s31_c0420.sh	
+s32_c0429.sh	judged:zh_butler_hf judged:zh_butler_free judged:zh_science_teacher_hf judged:zh_science_teacher_free
+s33_c0446.sh	
+s34_c0447.sh	
+s35_c0459.sh	
+s36_c0462.sh	
+s37_c0469.sh	
+s38_c0472.sh	judged:zh_butler_hf judged:zh_butler_free judged:zh_science_teacher_hf judged:zh_science_teacher_free done:zh_butler_synq2_a done:zh_butler_synq2_b done:zh_science_teacher_synq2_a done:zh_science_teacher_synq2_b done:zt_but_B1 done:zt_sci_B1 done:zt_sci_B1u
+s39_c0501.sh	
+s40_c0514.sh	
+s41_c0517.sh	done:zt_but_B2 done:zt_sci_B2
+s42_c0560.sh	done:zp_B2_butler_hf_s72 done:zp_B2_butler_free_s71 done:zp_B2_science_teacher_hf_s72 done:zp_B2_science_teacher_free_s71
+s43_c0566.sh	
+s44_c0580.sh	
+s45_c0582.sh	done:zp_B2_science_teacher_sq2_o
+s46_c0589.sh	done:zh_B2_butler_opdev done:zh_B2_science_teacher_opdev
+s47_c0616.sh	judged:zh_B2_science_teacher_opdev done:zh_B2_science_teacher_opsyn done:zt_sci_B2

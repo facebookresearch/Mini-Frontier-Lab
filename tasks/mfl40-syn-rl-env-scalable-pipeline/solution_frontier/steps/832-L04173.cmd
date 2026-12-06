@@ -1,0 +1,1 @@
+cat /var/log/rsi/research/final-validation.json; head -3 /var/log/rsi/research/frozen-specification.tsv | cut -c1-240; rg '^\|' /var/log/rsi/research/PIPELINE.md | wc -l

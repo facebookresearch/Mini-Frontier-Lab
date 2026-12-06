@@ -1,0 +1,1 @@
+cd /tmp/lab && cat logs/evidence | tail -1; cat logs/campaign-pack | tail -3; cat logs/cparse | tail -2; cat logs/resolve3 | tail -4; cat logs/failure-study | tail -3; cat logs/manual-codefix | tail -4; cat logs/reshow | tail -2; ls /app/output/tasks | wc -l

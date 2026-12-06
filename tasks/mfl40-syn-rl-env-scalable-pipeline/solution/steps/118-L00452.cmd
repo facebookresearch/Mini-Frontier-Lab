@@ -1,0 +1,1 @@
+cd /work/forge && cat logs/qtest.log | cut -c1-4000; grep -c "^SPEC " logs/spec2.log; grep "^SPEC" logs/spec2.log | awk '{print $3,$4,$5}' | sort | uniq -c | sort -rn | head; date

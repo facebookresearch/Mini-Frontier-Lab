@@ -1,0 +1,1 @@
+ps -C python3 -o pid,ppid,cmd | awk 'length($0)<180' | rg ' -u |^ *PID' | head -80; df -h /tmp; cat /tmp/lab/logs/bridge-pack | tail -5; tail -4 logs/synth-pack

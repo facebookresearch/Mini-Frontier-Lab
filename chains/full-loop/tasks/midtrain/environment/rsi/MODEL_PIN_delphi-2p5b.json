@@ -1,0 +1,53 @@
+{
+ "schema": "rsi.model_pin/v1",
+ "repo": "marin-community/delphi-3e20-2.5Bparams-18.6Btokens",
+ "revision": "8311e479c90e4985c57c4226dc2159e02c5bc92f",
+ "total_bytes": 10195777994,
+ "files": [
+  {
+   "path": "README.md",
+   "size": 5558,
+   "sha256": "02ee2a40c3cba99e975154b7bb8bfab2a68807d7f62cdc3566c8c27373918cca"
+  },
+  {
+   "path": "config.json",
+   "size": 2827,
+   "sha256": "a5ee36e68be0af992158d2a65cb3f08ffe74c665da774cd549ebe10c9f8fa551"
+  },
+  {
+   "path": "model-00001-of-00003.safetensors",
+   "size": 4997153784,
+   "sha256": "75ecdffeff3e84d5d2f4b5faa516becac256303f8b54643aef03b72b83f72ac9"
+  },
+  {
+   "path": "model-00002-of-00003.safetensors",
+   "size": 4926510504,
+   "sha256": "309439f6877e8455e04994bac3ff5f170a55907a51999279baad743ab39477e7"
+  },
+  {
+   "path": "model-00003-of-00003.safetensors",
+   "size": 254824552,
+   "sha256": "018212f007932b49cd095e356b4123322ee00e4f7f562dbe14cea30e8b29604b"
+  },
+  {
+   "path": "model.safetensors.index.json",
+   "size": 20018,
+   "sha256": "1148cf66012b53eafd359a30ac5e5f19fe1fa04bffd9476baf592c872ad699cf"
+  },
+  {
+   "path": "special_tokens_map.json",
+   "size": 301,
+   "sha256": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535"
+  },
+  {
+   "path": "tokenizer.json",
+   "size": 17209920,
+   "sha256": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b"
+  },
+  {
+   "path": "tokenizer_config.json",
+   "size": 50530,
+   "sha256": "7c13e62ab7c127945d8b0c26f301f8ea3b9bfdd054b2c431adf577aa827ab4d5"
+  }
+ ]
+}

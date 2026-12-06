@@ -1,0 +1,1 @@
+tail -45 /var/log/rsi/vllm_qwen_8001.log | rg 'Avg prompt|preemption|cache|Waiting' | tail -10 | cut -c1-260; rg -n 'get_data_parallel_rank|data.parallel.rank|X-Data-Parallel' /opt/vllm-0.23.0 -g '*.py' | head -18

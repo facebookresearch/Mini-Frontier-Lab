@@ -1,0 +1,1 @@
+ls portable | wc -l; ls extra | rg '^releng' | wc -l; head -50 synthc.py; cat /tmp/lab/synth/divert-gate-sync-phase/error | tail -8; ls -U /tmp/lab/qa | wc -l; cat /tmp/lab/scheduler.json

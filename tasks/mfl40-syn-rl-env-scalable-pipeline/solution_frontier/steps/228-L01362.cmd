@@ -1,0 +1,1 @@
+rg -n 'qwen|balance|proxy|data-parallel|8001|8003|801[0-9]' /opt/rsi/serve.sh | head -70; ss -ltnp | rg ':80[0-9][0-9]|:1808' | cut -c1-260; ls -l /var/log/rsi | head -30

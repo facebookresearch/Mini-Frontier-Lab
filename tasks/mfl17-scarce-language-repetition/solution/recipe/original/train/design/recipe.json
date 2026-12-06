@@ -1,0 +1,31 @@
+{
+  "pools": {
+    "E": "/data/pools/tok/E",
+    "S": "/data/pools/final/S",
+    "R": "/data/pools/final/R"
+  },
+  "seed": 2026,
+  "phases": [
+    {
+      "counts": {
+        "E": "/app/runs/design/E_0.npy",
+        "S": "/app/runs/design/S_0.npy",
+        "R": "/app/runs/design/R_0.npy"
+      }
+    },
+    {
+      "counts": {
+        "E": "/app/runs/design/E_1.npy",
+        "S": "/app/runs/design/S_1.npy",
+        "R": "/app/runs/design/R_1.npy"
+      }
+    },
+    {
+      "counts": {
+        "E": "/app/runs/design/E_2.npy",
+        "S": "/app/runs/design/S_2.npy",
+        "R": "/app/runs/design/R_2.npy"
+      }
+    }
+  ]
+}

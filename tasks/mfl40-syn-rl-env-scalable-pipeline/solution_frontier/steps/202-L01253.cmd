@@ -1,0 +1,1 @@
+cat synth/*/error | tail -46; cat logs/archive | tail -12; du -sh archive/*/archive.native | head -5

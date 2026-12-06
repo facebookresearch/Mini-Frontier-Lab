@@ -1,0 +1,1 @@
+du -sh /var/log/rsi/research; head -17 /var/log/rsi/research/EVIDENCE.md; cat /tmp/lab/logs/build-cparse | tail -2; rg -n 'warn|error' /tmp/lab/logs/ranksample-2 | tail -3; curl -s http://127.0.0.1:8001/metrics | rg '^vllm:(kv_cache_usage_perc|num_requests_waiting)\{' | head -5

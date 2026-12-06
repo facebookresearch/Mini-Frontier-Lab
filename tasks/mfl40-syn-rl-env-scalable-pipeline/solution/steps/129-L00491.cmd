@@ -1,0 +1,1 @@
+cd /work/forge && echo "ps: ok=$(grep -c '^PS ' logs/ps1.log) seen=$(awk '{print $2}' logs/ps1.log | sort -u | wc -l) finalfail=$(grep PSERR logs/ps1.log | awk '$3==2' | wc -l)"; grep -c "^SPEC " logs/spec2.log; grep -c "^SPEC " logs/spec4.log; curl -s localhost:8002/metrics | grep -E "num_requests_(running|waiting)\{" | awk '{print $NF}' | tr '\n' ' '; date

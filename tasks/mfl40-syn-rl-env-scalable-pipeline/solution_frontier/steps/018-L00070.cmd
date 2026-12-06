@@ -1,0 +1,1 @@
+date -u; ps -ef | rg 'ideas.py|python3 author.py' | cut -c1-170 | head -20; ls /tmp/lab/ideas | wc -l; head /tmp/lab/logs/{ideas,author}; curl -s http://127.0.0.1:8002/metrics | rg '^(vllm:num_requests|vllm:kv_cache_usage)' | head -6

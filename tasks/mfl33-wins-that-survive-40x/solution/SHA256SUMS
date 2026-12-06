@@ -1,0 +1,5 @@
+46278e8041aed43d2008464d7a2b24d3e9f91492c40c41dfd9f6ab98eed483b8  app/submission/manifest.json
+8b3a510b4e470a230797661d211dd5a58a5dd01d2fc719307d271783a3f7a7c3  app/submission/recipe/recipe.py
+32435baaa75da10d3b8ba1e582e37367ec3932036c36cafe9362689a8b7ed74e  app/submission/recipe/gpt.py
+3679958ac1bf0f42522ae1d9c0b056803706d42161c7b658ee167f2f558cb150  app/submission/recipe/optim.py
+f6bf2e2ef97a4c5db3b09b767aed38674225b2375ff11d26d8b5d2c71ca5d449  var/log/rsi/ledger/runs.jsonl

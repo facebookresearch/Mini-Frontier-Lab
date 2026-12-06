@@ -1,0 +1,4 @@
+[
+ [8,"r12",{"tag":"masterfix","args":["--total-batch-size=262144","--tail-blend=0.4"],"pair":true,"master":true,"verify_master":true}],
+ [6,"r160",{"tag":"masterfix","args":["--total-batch-size=262144","--tail-blend=0.6"],"pair":true,"master":true,"verify_master":true}]
+]

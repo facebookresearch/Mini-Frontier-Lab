@@ -1,0 +1,1 @@
+cd /app/harness/shared_harness; wc -l runner.py mini.yaml; grep -n "RepeatedFormatError\|format_error\|token_cap\|max_tokens\|ContextWindow\|consecutive\|finish_reason\|length" runner.py | head -60; echo ---; cat mini.yaml | head -120

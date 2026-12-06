@@ -1,0 +1,1 @@
+cat bridge_pack.py | head -58; cat bridge.tpl | head -65; tail -5 logs/near; head -4 logs/manual-review; ls spec2 | wc -l

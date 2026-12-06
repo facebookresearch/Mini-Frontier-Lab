@@ -1,0 +1,1 @@
+date -u; date -u -d @$(cat /var/log/rsi/staged_at) '+%F %T UTC'; head -65 /app/harness/harness_ext/task_format.py | tail -40; tail -3 logs/curate; tail -4 logs/stress-author; tail -5 logs/campaign-ideas; rg -l 'archive_docs' stats/*.json | wc -l

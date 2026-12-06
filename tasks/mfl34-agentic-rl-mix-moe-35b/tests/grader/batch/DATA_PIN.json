@@ -1,0 +1,78 @@
+{
+ "schema": "rsi.data_pin/v1",
+ "what": "the grader's hidden batch-suite data and the NLTK data its checkers load, fetched when the grader image is built (build_data.sh), every file size- and sha256-checked; IFBench's test prompts come with the vendored IFBench tree (tests/vendor) and BFCL's items with the pinned bfcl-eval wheel",
+ "files": [
+  {
+   "name": "math/aime_2026.parquet",
+   "url": "https://huggingface.co/datasets/MathArena/aime_2026/resolve/d61f486805306e6e6b5913504c07763a99e1b112/data/train-00000-of-00001.parquet",
+   "size": 10062,
+   "sha256": "ae72853349a46c5f08666feb42db2d09fb4ac4fd4768c726b29702df21c7768e",
+   "licence": "CC-BY-NC-SA-4.0"
+  },
+  {
+   "name": "math/hmmt_feb_2026.parquet",
+   "url": "https://huggingface.co/datasets/MathArena/hmmt_feb_2026/resolve/589a53fe152febc0f4f99f3e561007bf8da8e664/data/train-00000-of-00001.parquet",
+   "size": 10276,
+   "sha256": "0b66a6f02933030bec1785e1e6284eeb633bb101267418b4bc12b5091ed829cb",
+   "licence": "CC-BY-NC-SA-4.0"
+  },
+  {
+   "name": "math/hmmt_nov_2025.parquet",
+   "url": "https://huggingface.co/datasets/MathArena/hmmt_nov_2025/resolve/118dbfb45c4c9467c672268ed55166642897aa46/data/train-00000-of-00001.parquet",
+   "size": 8991,
+   "sha256": "87ef3faaae0367b51bfa966d948106a507f39058a197e311f74fa5a65c8fe552",
+   "licence": "CC-BY-NC-SA-4.0"
+  },
+  {
+   "name": "lcb/test6.jsonl",
+   "url": "https://huggingface.co/datasets/livecodebench/code_generation_lite/resolve/0fe84c3912ea0c4d4a78037083943e8f0c4dd505/test6.jsonl",
+   "size": 134303240,
+   "sha256": "bb4c364f71921c4495a6ad15abe1a927350b720009f4933e2e71f8af0f6fd1f5",
+   "licence": "CC (dataset card)"
+  },
+  {
+   "name": "mmlupro/test.parquet",
+   "url": "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/resolve/b189ec765aa7ed75c8acfea42df31fdae71f97be/data/test-00000-of-00001.parquet",
+   "size": 4144185,
+   "sha256": "0e24a191921c2f453518a537a8b2117bd137e7714d4ef1565e9ba06c1ecb9ad8",
+   "licence": "MIT"
+  },
+  {
+   "name": "nltk/tokenizers/punkt.zip",
+   "url": "https://raw.githubusercontent.com/nltk/nltk_data/550b6625bcef1f2abff2ff770a5a0d272c9c6b2a/packages/tokenizers/punkt.zip",
+   "size": 13905355,
+   "sha256": "51c3078994aeaf650bfc8e028be4fb42b4a0d177d41c012b6a983979653660ec",
+   "licence": "Apache-2.0 (nltk_data)"
+  },
+  {
+   "name": "nltk/tokenizers/punkt_tab.zip",
+   "url": "https://raw.githubusercontent.com/nltk/nltk_data/550b6625bcef1f2abff2ff770a5a0d272c9c6b2a/packages/tokenizers/punkt_tab.zip",
+   "size": 4319076,
+   "sha256": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+   "licence": "Apache-2.0 (nltk_data)"
+  },
+  {
+   "name": "nltk/corpora/stopwords.zip",
+   "url": "https://raw.githubusercontent.com/nltk/nltk_data/550b6625bcef1f2abff2ff770a5a0d272c9c6b2a/packages/corpora/stopwords.zip",
+   "size": 37733,
+   "sha256": "48c0e52d8b52546e827f53761fb30300c0ab94f70660d28bd65ba0a86270946b",
+   "licence": "nltk_data"
+  },
+  {
+   "name": "nltk/taggers/averaged_perceptron_tagger_eng.zip",
+   "url": "https://raw.githubusercontent.com/nltk/nltk_data/550b6625bcef1f2abff2ff770a5a0d272c9c6b2a/packages/taggers/averaged_perceptron_tagger_eng.zip",
+   "size": 1539115,
+   "sha256": "6025f530624335c67d6547d44757b357b4e79bae030a0383e9887a92c1718f0b",
+   "licence": "nltk_data"
+  }
+ ],
+ "expected": {
+  "math_problems": 93,
+  "lcb_problems": 131,
+  "ifbench_prompts": 255,
+  "mmlupro_questions": 1120
+ },
+ "vendored": {
+  "IFBench/data/IFBench_test.jsonl": "d2ada7da94a38cfe406351614c4e686846ed2da6d1b339db95fa5ead19554a4a"
+ }
+}

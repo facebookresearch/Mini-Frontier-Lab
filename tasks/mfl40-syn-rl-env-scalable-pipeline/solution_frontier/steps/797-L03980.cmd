@@ -1,0 +1,1 @@
+cat /tmp/lab/diagnostic_contracts.py | tail -43; cat /var/log/rsi/research/device-cap-ablation.json | tail -18; head -12 /tmp/lab/logs/sampler-health | tail -4

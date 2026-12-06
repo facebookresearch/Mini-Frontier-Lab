@@ -1,0 +1,1 @@
+cd /work/forge; sleep 40; tail -n 5 logs/asm7.log | cut -c1-520; date -u +%H:%M:%S

@@ -1,0 +1,1 @@
+date -u; du -sh /var/log/rsi/research; ls /app/output/tasks | wc -l; cat /tmp/lab/logs/bank | head -3; head -15 /tmp/lab/raw/diagonal-stripe-matrix.txt | cut -c1-170; tail -n 3 /tmp/lab/logs/probe | cut -c1-190; tail -n 2 /tmp/lab/logs/manual

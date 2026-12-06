@@ -1,0 +1,1 @@
+cd /app/context/recipes/6-astra62-codex-research1/research/code; sed -n 112,138p sedcompile.py | cut -c1-1200; echo ----; cat tapecheck.py | cut -c1-1500; echo ----; cat tape_capture.py | cut -c1-2500

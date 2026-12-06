@@ -1,0 +1,1 @@
+cat /tmp/lab/curate.py; cat /tmp/lab/logs/lineage-review | tail -4; rg -n 'analysis|scope|for' /tmp/lab/stress_pack.py | tail -9 | cut -c1-160; cat /tmp/lab/logs/wrapper-proof | tail -7

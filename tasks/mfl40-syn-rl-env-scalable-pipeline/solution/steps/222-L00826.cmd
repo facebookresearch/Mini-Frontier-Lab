@@ -1,0 +1,1 @@
+cd /work/forge && grep -n "'final'" assemble.py finalize.py unaud.py deliver.py stats.py | cut -c1-200

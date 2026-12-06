@@ -1,0 +1,1 @@
+cat portfix.py | head -85; cat build-jq/Dockerfile; cat pscompile.py | head -25; sed -n '165,275p' sqlcompile.py

@@ -1,0 +1,1 @@
+ls -la /opt/rsi /var/log/rsi; cat /app/substrate/README.md; ls -la /app/harness

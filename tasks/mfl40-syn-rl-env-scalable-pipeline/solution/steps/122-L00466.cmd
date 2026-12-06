@@ -1,0 +1,1 @@
+cd /work/forge && grep -c "^SPEC " logs/spec2.log; (time python3 assemble.py) 2>&1 | tail -12

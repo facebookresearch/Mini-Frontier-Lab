@@ -1,0 +1,1 @@
+date -u; ls -U /tmp/lab/learner/*/*/*/generalize.json 2>/dev/null | wc -l; ls -U /tmp/lab/learner/*/*/*/comparison.json 2>/dev/null | wc -l; tail -8 logs/learner; ls archive-guides/*/summary | wc -l; tail -4 logs/archive-docs; ls audit2 | wc -l; tail -4 logs/audit2; tail -5 logs/releng-mod; ls stress/*/*.py 2>/dev/null | wc -l

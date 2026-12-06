@@ -1,0 +1,1 @@
+ls -lat /var/log/rsi/research; tail -27 /var/log/rsi/research/NOTES.md

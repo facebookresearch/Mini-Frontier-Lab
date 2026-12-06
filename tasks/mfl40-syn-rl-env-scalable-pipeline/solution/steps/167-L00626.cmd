@@ -1,0 +1,2 @@
+cd /work/forge && N=$(grep -h "^SPEC " logs/specS2.log | head -3 | tail -1 | awk '{print $2}'); echo $N; cat ticket/$N.md; python3 -c "
+import json; j=json.load(open('/work/forge/eff/$N.json')); print({k:j[k] for k in ('lines','covered','mutants','killed')})"; cat logs/asm1.log

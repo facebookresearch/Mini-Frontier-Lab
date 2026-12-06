@@ -1,0 +1,1 @@
+docker ps --format '{{.Names}} {{.Image}} {{.Label "rsi.task"}}' | rg '^synthetic-rollout' | head -4; tail -5 logs/archive-docs; tail -3 logs/releng-mod; tail -5 logs/sched; ls /tmp/lab/legacy_parents | wc -l

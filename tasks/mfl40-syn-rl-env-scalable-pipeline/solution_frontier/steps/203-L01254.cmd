@@ -1,0 +1,1 @@
+cat /app/context/recipes/2-astra62-codex/forge/briefops | head -5; cat /app/context/recipes/2-astra62-codex/forge/native-briefs | head -3; cat manual/raw/openexr-scanline-table.txt | head -25

@@ -1,0 +1,1 @@
+tail -16 logs/wrapper-proof; find wrapper-proof -name '*.error' | head -6 | xargs -r -n1 head -c 350; ls -l cand/conditional-flush-pairs-field/environment/work; head -25 cand/conditional-flush-pairs-field/environment/work/semantics.py; ls -t logs/lineage-review*; ls -lt lineage-review | head -5; cat /var/log/rsi/research/METHOD-DETAILS.md | tail -13 | cut -c1-270

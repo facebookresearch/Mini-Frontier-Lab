@@ -1,0 +1,1 @@
+ps aux | grep "[f]inalize.py" | cut -c1-200

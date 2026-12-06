@@ -1,0 +1,13 @@
+{
+  "accepted_splits": {
+    "av_train": 3653,
+    "ar_train": 3652,
+    "dev": 933
+  },
+  "accepted_rows": 8238,
+  "accepted_sha256": "3e5cb344325d2bb00d517b18f736fe7172b381718b3c3f44101439c20b015c70",
+  "accepted_bytes": 99226619,
+  "malformed_line_numbers": [],
+  "target_documents": 9216,
+  "all_raw_and_partial_outputs_in_archive": true
+}

@@ -1,0 +1,1 @@
+cd /work/forge && grep SEDERR logs/sed1.log | sed -E 's/^SEDERR [^ ]+ [0-9] //' | cut -c1-60 | sed -E "s/\[.*//; s/[0-9]+//g" | sort | uniq -c | sort -rn | head -25

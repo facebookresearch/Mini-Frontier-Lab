@@ -1,0 +1,83 @@
+"""A prior loss surface from the supplied archive, conditioned on new endpoint and crossed-batch experiments.
+All covariance components below are in squared milli-bits/byte. N counts dense matrices and the output head.
+"""
+import math
+import numpy as np
+from control_predict import THETA_HAT, ENSEMBLE
+
+def family(k):
+    w=((64*k+127)//128)*128
+    tr=k*(12*w*w+12*(w//128))
+    return tr+32768*w, tr, (k+2)*32768*w
+FAMILY=np.array([family(k) for k in range(4,33)],float)
+def smooth_b(n,d):
+    h=np.minimum(d,(12*n)**.65*d**.35)
+    return 524288*(h/(12*110100912.0))**.383
+def stock_b(n,d):
+    x=smooth_b(n,d)
+    q=np.where(x<163840,65536,np.where(x<393216,131072,262144))
+    return np.maximum(65536,np.rint(x/q)*q)
+def dimensions(n):
+    idx=np.abs(np.log(n)[:,None]-np.log(FAMILY[None,:,0])).argmin(1)
+    return FAMILY[idx,1],FAMILY[idx,2],idx+4
+def curves(th,tr,emb,d):
+    E,a,al,b,be,lg,lq=np.asarray(th).T
+    u=np.exp(a)*((tr[:,None]+np.exp(lg)*emb[:,None])/1e8)**(-al)
+    v=np.exp(b)*(d[:,None]/1e9)**(-be)
+    return E+(u**np.exp(lq)+v**np.exp(lq))**np.exp(-lq)
+def geometry(X):
+    cols=np.asarray(X,float).T
+    n,d,b=cols[:3]
+    master=cols[3] if len(cols)>3 else np.zeros_like(n)
+    tr,emb,k=dimensions(n); bs=smooth_b(n,d); t=d/bs
+    en=curves(ENSEMBLE,tr,emb,d)
+    pt=curves(THETA_HAT[None,:],tr,emb,d).ravel()
+    med=.70*pt+.30*np.median(en,axis=1)
+    diff=(en-en.mean(1)[:,None])*(1000./math.sqrt(en.shape[1]-1))
+    lc=np.log(6*n*d/1e18); lr=np.log(d/n)
+    ln=np.log(n/1e8); ld=np.log(d/1e9); z=np.log(b/bs)
+    E,a,al,b0,be,lg,lq=THETA_HAT
+    u=np.exp(a)*((tr+np.exp(lg)*emb)/1e8)**(-al)
+    v=np.exp(b0)*(d/1e9)**(-be)
+    mix=v**np.exp(lq)/(u**np.exp(lq)+v**np.exp(lq))
+    sens=be*(pt-E)*mix
+    wd_dose=.0015*(d/b)*.67*np.sqrt(b/524288.)*(np.ceil(k/2)*128./768.)**-.5
+    mf=master[:,None]*np.stack((np.ones_like(n),np.tanh(np.log(wd_dose/5.)/1.4),
+                               np.tanh(np.log(n/8e7)/1.5),2*mix-1),axis=1)
+    return dict(prior=med,history=diff,lc=lc,lr=lr,ln=ln,ld=ld,z=z,t=t,b=b,bs=bs,k=k,sens=sens,mf=mf,
+                steps=d/b,mix=mix,n=n,d=d,tr=tr,emb=emb)
+
+def _gauss(a,b,l):
+    return ((a[:,None]-b[None,:])/l)**2
+def _features(g,steps_power):
+    z,t,ln,lr,mix=(g[k] for k in ('z','t','ln','lr','mix'))
+    # Contrast batch sizes at *the same N and D*. Local batch rounding is visible in z.
+    # A nearly constant slope and a slope that attenuates with the available steps
+    # are both allowed. Fit the mixture to paired batch measurements.
+    short=np.clip(1600/t,.035,4.)**steps_power
+    return np.stack((2.6*z,4.0*z*short,1.5*z*(2*mix-1),1.0*z**2,
+                     .75*z*np.clip(ln,-2.7,2.7),
+                     .9*short, .45*np.ones_like(z)),axis=1)
+def cov(g,h,spec):
+    hist,local,ratio,power,width=spec
+    K=hist**2*(g['history']@h['history'].T)
+    K+=_features(g,power)@_features(h,power).T
+    K+=(g['mf']*np.array([5.,3.,2.,2.])**2)@h['mf'].T
+    K+=local**2*np.exp(-.5*(_gauss(g['ln'],h['ln'],.78*width)+_gauss(g['ld'],h['ld'],.95*width)))
+    K+=ratio**2*np.exp(-.5*(_gauss(g['lc'],h['lc'],3.5*width)+_gauss(g['lr'],h['lr'],1.05*width)))
+    return K
+
+# Structural variations in how rapidly a ladder discrepancy can transfer in scale.
+SPECS=((.40,1.15,.75,.70,1.0),(.65,1.30,.90,1.10,1.25),(.22,1.00,.60,.45,.78))
+def factor(X,y,spec,noise=.65):
+    g=geometry(X)
+    K=cov(g,g,spec)+np.diag(np.broadcast_to(noise,len(y))**2)
+    alpha=np.linalg.solve(K,1000*(np.asarray(y)-g['prior']))
+    return g, K, alpha
+def conditional(X,Xt,y,spec,noise=.65):
+    g,K,alpha=factor(X,y,spec,noise)
+    h=geometry(Xt)
+    V=cov(h,g,spec)
+    med=h['prior']+V@alpha*.001
+    var=np.maximum(np.diag(cov(h,h,spec))-np.einsum('ij,ji->i',V,np.linalg.solve(K,V.T)),0)
+    return med,var

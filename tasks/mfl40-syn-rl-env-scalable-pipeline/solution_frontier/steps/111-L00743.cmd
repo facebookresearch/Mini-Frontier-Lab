@@ -1,0 +1,1 @@
+rg -n 'tag =|tree_hash' /app/harness/harness_ext/substrate_backend.py; cat /tmp/lab/prompts/ps | wc -c; cat /sys/fs/cgroup/memory.current; df -h /tmp

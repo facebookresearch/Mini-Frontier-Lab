@@ -1,0 +1,1 @@
+python3 -u ideas.py > logs/ideas 2>&1

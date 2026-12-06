@@ -1,0 +1,8 @@
+math-verify[antlr4_9_3]==0.9.0
+antlr4-python3-runtime==4.9.3
+reasoning-gym==0.1.25
+drawsvg==2.4.2
+langdetect==1.0.9
+immutabledict==4.3.1
+nltk==3.10.4
+verifiable-instructions @ git+https://github.com/abukharin-nv/verifiable-instructions.git@f46a5ac87b1400a4f8973039844b6be9b56e3faf

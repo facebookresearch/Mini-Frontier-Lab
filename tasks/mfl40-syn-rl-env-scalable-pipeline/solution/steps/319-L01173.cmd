@@ -1,0 +1,1 @@
+cd /work/forge; docker ps --format '{{.ID}} {{.Names}} {{.Image}} {{.RunningFor}}' 2>/dev/null | head -8; docker ps -q 2>/dev/null | wc -l; pgrep -af "sample" | cut -c1-160 | head -8; grep -n "README" copycode.sh | head -5; date -u +%H:%M:%S

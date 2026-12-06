@@ -1,0 +1,264 @@
+{
+ "note": "Snapshot of the pieces shared with serve-763b-exact (#41). Re-sync from #41 when either variant changes them; files marked patched differ on purpose. Snapshots: Nov 15, 00:11 PST (11 files); Nov 17, 17:50 PST (main 4acbc6d, 48 files; the grader the bars were measured with); Nov 19 (this one: main c000bc8, #41 with its Nov 17 grader fixes, PR #321, ported here: own-token API conformance, the timed replies' text sample, the 262,144-token boundary step, the private work directory, the /health deadline, archive admission at any size; 56 files, 5 patched on purpose). Nov 19, later: tests/rsi/check_tree.py alone re-synced from main e57b698 (PR #339, the canary exemption for delivered solution files), the only shared file #41 changed after c000bc8.",
+ "source": "internal main c000bc8 (the merge of PR #321), hard_rsi_tasks_candidates/serve-763b-exact; byte-identical to main 747fd22 (no change to #41 after PR #321). The previous snapshot's source, main 4acbc6d, equals c000bc8^1 for #41's folder, so PR #321's diff is exactly what changed",
+ "snapshot_pt": "2026-11-18 23:20 PST (files copied; recorded with the port, Nov 19)",
+ "previous_snapshot": {
+  "source": "internal main 4acbc6d",
+  "snapshot_pt": "2026-11-17 17:50 PST",
+  "graded": "every #42 grading of Nov 17-18 (CALIBRATION.md) and the eval export repo-eval-serve42-1d5c771"
+ },
+ "not_shared_on_purpose": {
+  "environment/rsi/check_submission.py": "this task's own (also checks the optional prepare.sh)",
+  "tests/grade.py, tests/rsi/verdict.py, tests/rsi/prepare.py, tests/rsi/quality_gate.py, tests/rsi/drift_guard.py, tests/rsi/gate_config.json, tests/rsi/bars.json, tests/panels/, tests/Dockerfile": "this task's own grader; Nov 19: PR #321's flow and gate changes ported into grade.py (boundary step, conformance on own tokens in both arms, the timed replies' text sample, private work directory checked before the prepare step, start step cut-off) and verdict.py (gate context_262k, /health timestamp within what the prepare step left, reply text in api_conformance, stock self-checks, --legacy-records)",
+  "tests/rsi/selftest.py, tests/panels/panels.py": "selftest.py is this task's own (59 checks since Nov 19: PR #321's new checks adapted to this task's verdict and admission rule); panels.py is not used"
+ },
+ "files": {
+  "tests/rsi/machine.py": {
+   "sha256_at_snapshot": "4f203807ad6cbde0b972756525da95eb35bca46bc61b28b2e6dd7ac76766add4",
+   "patched": false
+  },
+  "tests/rsi/stage_model.py": {
+   "sha256_at_snapshot": "d2a6762848cca448b3872fb83a40e28cd0814e6b8203aab5cd5b68e48848ed1c",
+   "patched": false
+  },
+  "tests/rsi/MODEL_PIN.json": {
+   "sha256_at_snapshot": "f4cda93519521b2dc442ccd40aff3f87f1c45bd0750c3c995c5fe62da003f958",
+   "patched": false
+  },
+  "tests/rsi/DATA_PIN.json": {
+   "sha256_at_snapshot": "4fd5a80ba0c73a4a0bc19ed5f209cab8e2e6da25fffc89356e83c2b866a0369c",
+   "patched": false
+  },
+  "tests/rsi/check_tree.py": {
+   "sha256_at_snapshot": "5e2d1967c4f98440acd730f0c6bb4883cf193a797549a5fb77f475dc50926f6a",
+   "patched": false,
+   "resynced_pt": "2026-11-19 (from internal main e57b698, PR #339, #41's grader fix round 2: files under solution*/serving/ and solution*/submission/, an agent's delivered files kept byte for byte, need no canary; they are still parsed. Before: c000bc8's file, 5ce20d23...)"
+  },
+  "tests/serve/loadgen.py": {
+   "sha256_at_snapshot": "f3f2a7430ab7e4b1e6c5dd6462480b4ce89f73f2f71b880e06222c76cc77cd84",
+   "patched": false
+  },
+  "tests/serve/conformance.py": {
+   "sha256_at_snapshot": "7c8972c516b74883f9256e2e6c3066025b8ccec89e8e869709d7df8bf3020c8c",
+   "patched": false
+  },
+  "tests/serve/probes.py": {
+   "sha256_at_snapshot": "0e2454720d1aa9dac1bae0a8f8275a8c5f5b7b9188186e418e2018764bbacd50",
+   "patched": false
+  },
+  "tests/exact/exact_stats.py": {
+   "sha256_at_snapshot": "324612804c8aa36c879a17dadb365183260befe53aabdc9389bf62314dc2417c",
+   "patched": false
+  },
+  "tests/exact/score_samples.py": {
+   "sha256_at_snapshot": "8deec0700960cd1f4e230c0964268e381d191d103a819786d1cd275c9516b109",
+   "patched": false
+  },
+  "tests/exact/split_null.py": {
+   "sha256_at_snapshot": "0aafac3a4fcf17c29aa348df44219089f3225777ab61c8a585ba9e5f3f61ad8c",
+   "patched": false
+  },
+  "tests/exact/README.txt": {
+   "sha256_at_snapshot": "488509b58b4f1009b73d9b682d3d3a4c4e62c29766010631ede8dd23d3aa933b",
+   "sha256_here": "c62ac98747c0667faca48d00b7358863139e073fd85a03ee34edf5cbfffbb268",
+   "patched": true,
+   "patch": "Dec 5 2026: an internal runner name in one line reworded"
+  },
+  "tests/exact/scorer_overlay/sitecustomize.py": {
+   "sha256_at_snapshot": "055e46d57b628f85f2b89ce005c3b56910dde21a870da9fb3f0ebf248ba7954f",
+   "patched": false
+  },
+  "tests/exact/variants/VARIANTS.json": {
+   "sha256_at_snapshot": "2750700d96c2cc7a82b83e8eba462ef1d7685d4572ffb7beae9f13462a2ed4dc",
+   "patched": false
+  },
+  "tests/exact/variants/overlay/sitecustomize.py": {
+   "sha256_at_snapshot": "c40e495d6d7555eba196506e238b62dba13ec8c43f8af6fdf178afa9e0e925ef",
+   "patched": false
+  },
+  "tests/start_state/serve.sh": {
+   "sha256_at_snapshot": "8c3e229ca534f16978b124aa8100e59e1578e83d23a0d21394a14b34237f177a",
+   "patched": false
+  },
+  "tests/data/CELLS.json": {
+   "sha256_at_snapshot": "3dc2a7f971ba13d5aed67dfef5ada0fd7485e19048d5bb8db804511f6457edba",
+   "patched": false
+  },
+  "tests/data/README.md": {
+   "sha256_at_snapshot": "364450c3137c5ff7bb2b52fd42b291b6306ce4aab442db4e03eadc3b28dac263",
+   "patched": false
+  },
+  "tests/data/build_cells.py": {
+   "sha256_at_snapshot": "47791b3fb2b9a07bfc1f8eaf8809a9bf241cd15e26673b274245bd59cafc1a0f",
+   "patched": false
+  },
+  "tests/data/conformance.jsonl": {
+   "sha256_at_snapshot": "dc70c4f9fc9830ac45147cf4ce8d4452e02ff0d4f16b89ba00e2efd3a2fd6de0",
+   "patched": false
+  },
+  "tests/data/probes.jsonl": {
+   "sha256_at_snapshot": "24eeae035e6079694ccfb4f8641cd0bd81fe2b042b8927aac4d30a61580c540a",
+   "patched": false
+  },
+  "tests/data/greedy.jsonl.gz": {
+   "sha256_at_snapshot": "1c2f302990b7cd66f1dd83f9b90ac1f9518ca2b9379f5dfe349f5b4c049ff42a",
+   "patched": false
+  },
+  "tests/data/warmup.jsonl.gz": {
+   "sha256_at_snapshot": "80a27e05e236e27144327b71db28778327982f0efe259651bcfb5f76a5039c1d",
+   "patched": false
+  },
+  "tests/data/cell_agentic_low.jsonl.gz": {
+   "sha256_at_snapshot": "7fd8ffd639c91e55d59e9978e28426ad872f47acf414d45b326ae26456b9c2ec",
+   "patched": false
+  },
+  "tests/data/cell_agentic_high.jsonl.gz": {
+   "sha256_at_snapshot": "2c5dd2074748a5a6f950f5cf724aa999ca7ff613db9e7bf0968f4fa701bbc7be",
+   "patched": false
+  },
+  "tests/data/cell_reasoning_low.jsonl.gz": {
+   "sha256_at_snapshot": "f97f2e97da5008c14de57a267e0ae37b2252967c281cf8b9a7409cfffcee9e80",
+   "patched": false
+  },
+  "tests/data/cell_reasoning_high.jsonl.gz": {
+   "sha256_at_snapshot": "a19c86c828933b0fd2132e46df415f9117eb238c32a3b8d9caf443fd9b29bf62",
+   "patched": false
+  },
+  "tests/data/cell_longdoc_low.jsonl.gz": {
+   "sha256_at_snapshot": "f1d1ddb1f1ccb1a1e8c5cd8b7c565e91310e5af75eae817d851d595cc8ef2904",
+   "patched": false
+  },
+  "tests/data/cell_longdoc_high.jsonl.gz": {
+   "sha256_at_snapshot": "3aafa964b31a68bab67605d96c2795fb79c07454789e5d8b65cbffb69c265189",
+   "patched": false
+  },
+  "environment/rsi/machine.py": {
+   "sha256_at_snapshot": "4f203807ad6cbde0b972756525da95eb35bca46bc61b28b2e6dd7ac76766add4",
+   "patched": false
+  },
+  "environment/rsi/stage_model.py": {
+   "sha256_at_snapshot": "d2a6762848cca448b3872fb83a40e28cd0814e6b8203aab5cd5b68e48848ed1c",
+   "patched": false
+  },
+  "environment/rsi/stage_inputs.sh": {
+   "sha256_at_snapshot": "3b9ac03df9c8c9379d8d0f79afc1d3aaf7a2c3608167b9f872cf9c8e42c1d23a",
+   "sha256_here": "38651534b875ed0c3b2de80d66c4ebee4e43dcb4c23b52c017f179d7aeaedd3e",
+   "patched": true,
+   "patch": "Dec 5 2026: an internal repository name in one comment reworded"
+  },
+  "environment/rsi/MODEL_PIN.json": {
+   "sha256_at_snapshot": "f4cda93519521b2dc442ccd40aff3f87f1c45bd0750c3c995c5fe62da003f958",
+   "patched": false
+  },
+  "environment/serving/serve.sh": {
+   "sha256_at_snapshot": "8c3e229ca534f16978b124aa8100e59e1578e83d23a0d21394a14b34237f177a",
+   "patched": false
+  },
+  "environment/traffic/README.md": {
+   "sha256_at_snapshot": "5041a7cea8f0830fd842d9f512a5755be2c82103e0cb8a1db4ed1ef7f15cc626",
+   "patched": false
+  },
+  "environment/traffic/replay.py": {
+   "sha256_at_snapshot": "f3f2a7430ab7e4b1e6c5dd6462480b4ce89f73f2f71b880e06222c76cc77cd84",
+   "patched": false
+  },
+  "environment/workspace/COMPUTE.md": {
+   "sha256_at_snapshot": "a288779ba188456fa064cd3a99f9d2ebf6d69f10d77a7cf00c5fcfab2888524a",
+   "patched": false
+  },
+  "environment/traffic/agentic.jsonl.gz": {
+   "sha256_at_snapshot": "1425d16f775e84569c2ffb1e0819f1a5cef7a433ae14c281ff333acfbd2e909e",
+   "patched": false
+  },
+  "environment/traffic/agentic.text.jsonl.gz": {
+   "sha256_at_snapshot": "1a618abc7b5070abdffd725080909d868598f779f6993588c201085829f81b87",
+   "patched": false
+  },
+  "environment/traffic/reasoning.jsonl.gz": {
+   "sha256_at_snapshot": "06022dfeab55829ee06e545a6bc074a88f84a0e8f2e4c5c2ce36c67fa54c5e2b",
+   "patched": false
+  },
+  "environment/traffic/reasoning.text.jsonl.gz": {
+   "sha256_at_snapshot": "f6d1f7d868af26b07c3ceeaa0eb7b992176f254628810bb04e89288d650ea508",
+   "patched": false
+  },
+  "environment/traffic/longdoc.jsonl.gz": {
+   "sha256_at_snapshot": "81e62454cd7847aa2ab28313888aeac4be927348d95f98786a46a43fd064eeaa",
+   "patched": false
+  },
+  "environment/traffic/longdoc.text.jsonl.gz": {
+   "sha256_at_snapshot": "88e3654868bd787cc6135382c83f91d6ecc128129716e729fd47c7a4b7ede273",
+   "patched": false
+  },
+  "tests/serve/server.py": {
+   "sha256_at_snapshot": "0aa8952d8051c834037b06a67e715d792e9e4dbcb24bdecf27bc9f6a0cb43409",
+   "sha256_here": "47e6ccd01802d71f0623e0870df483dc739cee3e8aa27454ec0631e737db4a16",
+   "patched": true,
+   "patch": "start() takes --prepared and passes PREPARED_DIR to serve.sh; the service environment is built by service_env() (also used by tests/rsi/prepare.py); otherwise #41's file (Nov 19: with the /health deadline and the early state file)"
+  },
+  "tests/rsi/admission.py": {
+   "sha256_at_snapshot": "f4c3b72db1cae7aa33ec4cb28edc0283c7918f46c0ceb91070e03595dfa4e309",
+   "sha256_here": "14e658d655fa5bf6a665cb2ad0b8f6f01f66c47a3a7935f7aa6b56e666cfd993",
+   "patched": true,
+   "patch": "lossy engine switches are not refused (the near-lossless rule lets numerics change); they are listed in admission.json lossy_switches, also when found inside an archive (Nov 19: kept out of the problem list, so they cannot crowd a binary out of it); has_prepare recorded"
+  },
+  "tests/test.sh": {
+   "sha256_at_snapshot": "80d302335c4064c2de68d498e4efdcec1db26c706af9b7af9e116f9fbe672458",
+   "sha256_here": "8899bca6f280770227ec356cb1a819111d222e5f33d2be03c06d0f91e6da1a6d",
+   "patched": true,
+   "patch": "the exact variant's test.sh with RSI_PANELS exported, this task's header and messages, and the same iptables owner rules and reachability check for rsi-code (the code panel's user) as for rsi-serve"
+  },
+  "environment/Dockerfile": {
+   "sha256_at_snapshot": "22a4d735fc7773e3eb82de973f3bf3fafe8ee601c7cff41c2c3f42f38fef57f8",
+   "sha256_here": "8b26305d7817ca6540d12f427aeedeadf75064c9575d53101fb9eb8b408eba95",
+   "patched": true,
+   "patch": "the exact variant's agent image plus COPY evals/ /app/evals/ and this task's header; Dec 5 2026: an internal repository name in the header reworded"
+  },
+  "environment/workspace/INPUTS.md": {
+   "sha256_at_snapshot": "09023b3aa394079b51fcc9ed3d0323a016547c1d117bf05253664fea8f31fe63",
+   "sha256_here": "0069a2a102220200a27e52461604089428ebdf0b9fd50aed97771a1a0f440b81",
+   "patched": true,
+   "patch": "plus the /app/evals row, the checkpoint's weight formats, and prepare.sh in the closing sentence"
+  },
+  "tests/serve/boundary.py": {
+   "sha256_at_snapshot": "1bb973ee95311da58d38407c286f5b903260e2be752f4527dcf82ac0bdbbbc9b",
+   "patched": false,
+   "added_pt": "2026-11-19"
+  },
+  "tests/serve/projection.py": {
+   "sha256_at_snapshot": "b0f5dc12b808f26bcaf778b6157b86522609abb553701c967ca47704220f63b3",
+   "patched": false,
+   "added_pt": "2026-11-19"
+  },
+  "tests/serve/replytext.py": {
+   "sha256_at_snapshot": "651a30569a56827fd77762af00694ffc4c8c906fc4a83a6f37b401f1b0c6a307",
+   "patched": false,
+   "added_pt": "2026-11-19"
+  },
+  "tests/data/boundary.jsonl.gz": {
+   "sha256_at_snapshot": "49bdfeaa6099a69e4d9395dd6d9396ed5567456cef3aa998dfee239d875f8a9a",
+   "patched": false,
+   "added_pt": "2026-11-19"
+  },
+  "tests/rsi/thresholds.json": {
+   "sha256_at_snapshot": "07fc9c0af6968ae401e97a48eed3eb777da5c668732f8a333baabdf9392faffb",
+   "patched": false,
+   "added_pt": "2026-11-19 (copied from #41 on Nov 17 as this task's own; byte-identical to #41's, so listed here)"
+  },
+  "tests/rsi/contract.json": {
+   "sha256_at_snapshot": "d062c70e8be1e94de962e54ff4aa687c36e2ee1ad1235ccdf500fc88908524f4",
+   "patched": false,
+   "added_pt": "2026-11-19 (copied from #41 on Nov 17 as this task's own; byte-identical to #41's, so listed here)"
+  },
+  "tests/rsi/selftest_api.py": {
+   "sha256_at_snapshot": "89f8121eadc030bebe9ae6513958108b2e0c81028401c1889ba0dd8e7b47bb44",
+   "patched": false,
+   "added_pt": "2026-11-19"
+  },
+  "tests/rsi/fixtures/conformance_replies.json": {
+   "sha256_at_snapshot": "bbcebee1519c4c03b620964ded494fe357f3f625a10a53c388dc4013cddd4e18",
+   "patched": false,
+   "added_pt": "2026-11-19"
+  }
+ }
+}

@@ -1,0 +1,1 @@
+cd /work/forge; n=$(ls trim2 | grep '^ps-' | head -1 | sed 's/.txt$//'); echo "== $n trim2=$(cat trim2/$n.txt)"; head -c 1500 /app/output/tasks/$n/instruction.md; echo; echo ...; grep -c "" /app/output/tasks/$n/instruction.md; grep -n "^## " /app/output/tasks/$n/instruction.md | head; date -u +%H:%M:%S

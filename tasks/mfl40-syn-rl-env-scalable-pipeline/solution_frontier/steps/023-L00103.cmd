@@ -1,0 +1,1 @@
+date -u; ls /tmp/lab/ideas | wc -l; ls /tmp/lab/raw | wc -l; cat /tmp/lab/logs/ideas | head -3; python3 -V; docker run --rm python:3.12-slim-bookworm python -c 'import sqlite3,sys; print(sqlite3.sqlite_version, sys.version)'

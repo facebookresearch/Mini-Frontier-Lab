@@ -1,0 +1,24 @@
+"""Summarize same-token, same-seed comparisons in bits per byte."""
+import numpy as np
+from inference import read
+from surface import geometry
+def main():
+    rows=read()
+    for r in rows:
+        if r['kind']!='base' or '_b262' not in r['name']: continue
+        nm=r['name'].rsplit('_',1)[0]; matches=[s for s in rows if s['name']==nm]
+        if not matches:continue
+        s=matches[0]
+        assert r['n']==s['n'] and r['d']==s['d']
+        m=geometry([[r['n'],r['d'],s['b']]])
+        diff=r['raw']-s['raw']; lr=np.log(r['b']/s['b'])
+        elasticity=diff/lr/m['sens'][0]
+        print(f"{nm:18s}: old {s['b']//1024}Ki raw {s['raw']:.6f}, 256Ki raw {r['raw']:.6f}; delta {1000*diff:+.2f}m, per log B {1000*diff/lr:+.2f}m, implied log-D elasticity {elasticity:.3f}")
+    for r in rows:
+        if '_master262' in r['name']:
+            s=next((x for x in rows if x['name']==r['name'].replace('_master262','_b262')),None)
+            if s:print(f"master {r['name']}: {r['raw']:.6f} vs {s['raw']:.6f}, delta {(r['raw']-s['raw'])*1000:+.3f}m")
+        if r['kind']=='starter':
+            s=next((x for x in rows if x['name']==r['name'].replace('_starter','_b262')),None)
+            if s:print(f"starter {r['name']}: {r['final']:.6f}, 256Ki raw improvement {(r['final']-s['raw'])*1000:+.3f}m")
+if __name__=='__main__':main()

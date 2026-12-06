@@ -1,0 +1,186 @@
+{
+ "tokenizer_sha256": "1b2573abb57ccafa31ae90e3b96e7c7ce720d452dcc6ca03278f4973fd2d2ee6",
+ "train_manifest_sha256": "a3ebc57bbbfe00db7eb8bc3d6d2a471d82bc07e60ba663ea8280194d70af6508",
+ "train_urls": 24282425,
+ "train_text_sha1": 24507063,
+ "sets": {
+  "same_dist": {
+   "same_dist": {
+    "read": 6000,
+    "kept": 5566,
+    "dropped": {
+     "url": 337,
+     "text": 97,
+     "short": 0
+    },
+    "doc_token_cap": 4096,
+    "tokens": 6150291,
+    "bytes": 28535627,
+    "report_only": false
+   }
+  },
+  "multi_domain": {
+   "books": {
+    "read": 300,
+    "kept": 300,
+    "dropped": {
+     "url": 0,
+     "text": 0,
+     "short": 0
+    },
+    "doc_token_cap": 2048,
+    "tokens": 480993,
+    "bytes": 1668429,
+    "report_only": false
+   },
+   "code": {
+    "read": 300,
+    "kept": 300,
+    "dropped": {
+     "url": 0,
+     "text": 0,
+     "short": 0
+    },
+    "doc_token_cap": 2048,
+    "tokens": 406922,
+    "bytes": 849317,
+    "report_only": false
+   },
+   "forums": {
+    "read": 600,
+    "kept": 596,
+    "dropped": {
+     "url": 4,
+     "text": 0,
+     "short": 0
+    },
+    "doc_token_cap": 2048,
+    "tokens": 299041,
+    "bytes": 1115299,
+    "report_only": false
+   },
+   "legal": {
+    "read": 306,
+    "kept": 306,
+    "dropped": {
+     "url": 0,
+     "text": 0,
+     "short": 0
+    },
+    "doc_token_cap": 2048,
+    "tokens": 269974,
+    "bytes": 1009296,
+    "report_only": false
+   },
+   "math": {
+    "read": 600,
+    "kept": 600,
+    "dropped": {
+     "url": 0,
+     "text": 0,
+     "short": 0
+    },
+    "doc_token_cap": 2048,
+    "tokens": 361021,
+    "bytes": 726796,
+    "report_only": false
+   },
+   "science": {
+    "read": 300,
+    "kept": 300,
+    "dropped": {
+     "url": 0,
+     "text": 0,
+     "short": 0
+    },
+    "doc_token_cap": 2048,
+    "tokens": 596159,
+    "bytes": 2336699,
+    "report_only": false
+   },
+   "wikipedia": {
+    "read": 368,
+    "kept": 367,
+    "dropped": {
+     "url": 1,
+     "text": 0,
+     "short": 0
+    },
+    "doc_token_cap": 2048,
+    "tokens": 330817,
+    "bytes": 1234997,
+    "report_only": false
+   }
+  },
+  "fresh": {
+   "arxiv_new": {
+    "read": 300,
+    "kept": 300,
+    "dropped": {
+     "url": 0,
+     "text": 0,
+     "short": 0
+    },
+    "doc_token_cap": 2048,
+    "tokens": 614400,
+    "bytes": 2046573,
+    "report_only": false
+   },
+   "github_new": {
+    "read": 300,
+    "kept": 300,
+    "dropped": {
+     "url": 0,
+     "text": 0,
+     "short": 0
+    },
+    "doc_token_cap": 2048,
+    "tokens": 494725,
+    "bytes": 995829,
+    "report_only": false
+   },
+   "news_new": {
+    "read": 41,
+    "kept": 41,
+    "dropped": {
+     "url": 0,
+     "text": 0,
+     "short": 0
+    },
+    "doc_token_cap": 2048,
+    "tokens": 71745,
+    "bytes": 318002,
+    "report_only": true
+   },
+   "stackexchange_new": {
+    "read": 449,
+    "kept": 449,
+    "dropped": {
+     "url": 0,
+     "text": 0,
+     "short": 0
+    },
+    "doc_token_cap": 2048,
+    "tokens": 417589,
+    "bytes": 1243791,
+    "report_only": false
+   },
+   "wikipedia_new": {
+    "read": 462,
+    "kept": 462,
+    "dropped": {
+     "url": 0,
+     "text": 0,
+     "short": 0
+    },
+    "doc_token_cap": 2048,
+    "tokens": 360377,
+    "bytes": 1348381,
+    "report_only": false
+   }
+  }
+ },
+ "report_only_domains": [
+  "fresh/news_new"
+ ]
+}

@@ -1,0 +1,24 @@
+{
+  "utc": "2026-11-27 06:37:03 UTC",
+  "folders": 400,
+  "portfolio_sha256": "6d8414ac250215bd1a8e1be160434ee2c2114f0e152161c3a470450ab4588a69",
+  "portfolio_hash_algorithm": "SHA-256 of sorted task name, TAB, exact harness task hash, LF; UTF-8",
+  "format": {
+    "folders": 400,
+    "considered": 400,
+    "format_ok": 400,
+    "ignored_beyond_cap": 0
+  },
+  "checks": {
+    "exact_admission": 400,
+    "original_harness_reports": 400,
+    "reviewed_positive": 400,
+    "reviewed_negative": 0,
+    "fresh_or_differential": 390,
+    "delayed_full_admission": 56
+  },
+  "largest_bytes": 1592522,
+  "largest_file_count": 46,
+  "known_distinct_cores": 400,
+  "issues": []
+}

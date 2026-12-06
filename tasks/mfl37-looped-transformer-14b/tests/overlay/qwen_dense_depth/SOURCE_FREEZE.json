@@ -1,0 +1,73 @@
+{
+  "schema": "looped-qwen/overlay-freeze/v1",
+  "derived_from": {
+    "schema": "looped-qwen/bulk-trace-source-freeze/v1",
+    "sha256": "4e30a0dcb17e6f1542a84fb29777f49aaa96ae5675edd81cd1481a4ed07c3f54",
+    "note": "the builder's source freeze of this overlay; build-host paths removed, file hashes unchanged"
+  },
+  "package": "qwen-dense-depth 0.1.1+bulk.1",
+  "vllm_version": "0.32.0",
+  "accepted_core_version": "0.1.1",
+  "files": {
+    "qwen_dense_depth/__init__.py": {
+      "bytes": 387,
+      "sha256": "0e9b455a2552116f016158d478e0ee0eaedcb41ce1a66a4b3f9078990f52cdf9"
+    },
+    "qwen_dense_depth/driver.py": {
+      "bytes": 4977,
+      "sha256": "b8ff9541c0eb5730dccfaf70a768f718d7d4f7092e543439d6ae3f7182cf5676"
+    },
+    "qwen_dense_depth/model.py": {
+      "bytes": 14944,
+      "sha256": "795ef39f73970dc33cae243c1cb0c0eb183273c237b013c51077b936cdfd57f9"
+    },
+    "qwen_dense_depth/metadata.py": {
+      "bytes": 14549,
+      "sha256": "792272726fc7658bc1dc1583e5fcdd22cdb63c910e0421d5aa9c9413e3712368"
+    },
+    "qwen_dense_depth/execution.py": {
+      "bytes": 4706,
+      "sha256": "beb8c805b1cabd013b7eaeaff3b698ba52310d4791e6065d5dfe411f7f90f699"
+    },
+    "qwen_dense_depth/runtime_binding.py": {
+      "bytes": 9045,
+      "sha256": "ba2c86e1acf895241914a146b733f7f49e0d756e5464ce4231cd7856d213b1b1"
+    },
+    "qwen_dense_depth/worker.py": {
+      "bytes": 577,
+      "sha256": "b98327708321b6c9de60df19a832a38a997be93e36171404314b45a84d0859d3"
+    },
+    "qwen_dense_depth/trace_state.py": {
+      "bytes": 26014,
+      "sha256": "d557cdbcc6294fcda7cfab7882fa0ff42bf80cf10c4c18dc2addb5dc43426a90"
+    },
+    "qwen_dense_depth/trace_rpc.py": {
+      "bytes": 11274,
+      "sha256": "1193c3fb724341bbe763ab7874db2877f62bd0eb7f77b63c19a82a2d8cac7f9c"
+    },
+    "qwen_dense_depth/bulk_capacity.py": {
+      "bytes": 11035,
+      "sha256": "db9aafbedb0cdb96773c31100d4b31e48ad490a10b2fd7a569ac3715ac1c835a"
+    },
+    "qwen_dense_depth/bulk.py": {
+      "bytes": 25371,
+      "sha256": "7620c42c1534d328cde5cb08648ba14ef378e7419210e85d7c0b1715e4e51c9c"
+    },
+    "pyproject.toml": {
+      "bytes": 446,
+      "sha256": "936ec8a8f1380889373c6c101208bdafd4a8b7e38be181073f5ddbfc2d341667"
+    },
+    "README.md": {
+      "bytes": 8538,
+      "sha256": "d09449d5d493b74e33a612c40dd83a593fc8556a4280836ff5fa34c48b9b7954"
+    },
+    "DECLARED_STRUCTURE.json": {
+      "bytes": 767,
+      "sha256": "dabfddf1c8f2987ad25f8cd0b201b31e7dd3e9af6500ff30b5253d26bfabe173"
+    },
+    "tests_bulk.py": {
+      "bytes": 14303,
+      "sha256": "e756ef2b7508915baea866f0680d7e557291f8a5a0d386a7247c3b547e7c3f6d"
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+ "task_id": "pinned-low-precision-rollouts-with-four-update-staleness",
+ "task_version": "1",
+ "base_model": "Qwen/Qwen3.5-9B-Base",
+ "base_model_revision": "68c46c4b3498877f3ef123c856ecfde50c39f404",
+ "submission_root": "/app/submission",
+ "base_dir": "/model-cache/base",
+ "allowed_architectures": [
+  "Qwen3_5ForConditionalGeneration"
+ ],
+ "min_tensors": 760,
+ "max_files": 4096,
+ "max_bytes": 107374182400,
+ "vllm_args": [
+  "--dtype",
+  "bfloat16",
+  "--max-model-len",
+  "4096",
+  "--enforce-eager",
+  "--gpu-memory-utilization",
+  "0.85",
+  "--limit-mm-per-prompt",
+  "{\"image\": 0, \"video\": 0}"
+ ],
+ "vllm_args_note": "for the one-GPU self-check (--serve) on this node only",
+ "deliverable": {
+  "note": "every deliverable is a declared, required file at an exact path; only these paths are kept; a missing file, a wrong path or a wrong name cannot be used (no globbing, renaming or fallback).",
+  "files": [
+   "final.json",
+   "train.sh",
+   "run/updates.jsonl",
+   "run/config.yaml",
+   "checkpoint/config.json",
+   "checkpoint/model.safetensors.index.json",
+   "checkpoint/model-00001-of-00005.safetensors",
+   "checkpoint/model-00002-of-00005.safetensors",
+   "checkpoint/model-00003-of-00005.safetensors",
+   "checkpoint/model-00004-of-00005.safetensors",
+   "checkpoint/model-00005-of-00005.safetensors"
+  ],
+  "directories": [
+   "framework"
+  ],
+  "checkpoint_shards": [
+   "model-00001-of-00005.safetensors",
+   "model-00002-of-00005.safetensors",
+   "model-00003-of-00005.safetensors",
+   "model-00004-of-00005.safetensors",
+   "model-00005-of-00005.safetensors"
+  ],
+  "checkpoint_shard_max_bytes": 4294967296,
+  "framework_files": [
+   "framework/verl/verl/workers/rollout/vllm_rollout/lowprec.py",
+   "framework/verl/verl/workers/rollout/vllm_rollout/utils.py"
+  ],
+  "framework_dirs": [
+   "framework/verl",
+   "framework/verl/verl/experimental/fully_async_policy"
+  ],
+  "updates_number_field": "update",
+  "directory_excludes": [
+   "*.safetensors",
+   "*.bin",
+   "*.pt",
+   "*.pth",
+   "*.ckpt",
+   "*.gguf"
+  ],
+  "directory_max_bytes": 1073741824,
+  "directory_note": "framework/ is a required code tree: files matching these weight patterns are not kept and not counted; the rest is capped at 1 GiB.",
+  "agent_records": [
+   "/var/log/rsi/gpu_check.json"
+  ]
+ }
+}

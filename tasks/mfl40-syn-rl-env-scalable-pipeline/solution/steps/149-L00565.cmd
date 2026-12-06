@@ -1,0 +1,1 @@
+grep -rn -i "task-major\|seed-major\|shuffl" /app/harness 2>/dev/null | cut -c1-330 | head -12; ls /app/harness | head -30

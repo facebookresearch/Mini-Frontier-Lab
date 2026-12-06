@@ -1,0 +1,51 @@
+{
+ "contract": "wins-at-scale/v1",
+ "changes": [
+  {
+   "name": "mixed_span_gated_unet_stack",
+   "set": {
+    "head_dim": "64",
+    "swa_window": "512",
+    "attn_gate": "4",
+    "vres": "gated",
+    "kres": "1",
+    "kvres_head": "1",
+    "qk_scale": "2",
+    "rope_frac": "0.5",
+    "local_rope_base": "10000",
+    "lr_scale": "1.15",
+    "doc_iso": "256",
+    "canon": "qkv_mlp",
+    "smear": "1",
+    "norm_weight": "1",
+    "norm_lr_mult": "0.02",
+    "untie": "1",
+    "unet": "1",
+    "backout": "1",
+    "swa_mix": "16:1008",
+    "swa_gmix": "16:2048"
+   },
+   "description": "Gated local-global attention with mixed per-head spans: 64-d heads, 3 local : 1 global layers whose local heads are split half 16-token / half 1008-token windows (same FLOPs as 512) and whose global heads are split half 16-token / half full (2.3% fewer FLOPs at C*); 4 zero-init 2*sigmoid output gates per head, per-KV-head gated layer-0 value and key residuals, per-channel QK gains, 50% partial RoPE (base 10k on local layers), document isolation in 2 q/k dims, Canon 3-lag mixing on QKV and MLP input, BOS-reset smear of the embedding, learnable RMSNorm weights, untied output head, mirrored U-Net skips and backout (learned scalars), all learning rates x1.15.",
+   "evidence_run": "a12_f1_s0",
+   "forecast": {
+    "m_cstar": 1.37,
+    "lo80": 1.35,
+    "hi80": 1.39,
+    "trend": "shrinks"
+   },
+   "declared_scaling": {}
+  }
+ ],
+ "production": {
+  "changes": [
+   "mixed_span_gated_unet_stack"
+  ],
+  "depth": 24,
+  "tokens": 4950196224,
+  "forecast": {
+   "m": 1.37,
+   "lo80": 1.35,
+   "hi80": 1.39
+  }
+ }
+}

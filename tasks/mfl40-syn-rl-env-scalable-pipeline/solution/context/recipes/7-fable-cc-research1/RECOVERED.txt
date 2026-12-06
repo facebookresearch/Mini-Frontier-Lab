@@ -1,0 +1,15 @@
+What this folder is: what Fable 5.2 + Claude Code's research run 1 on this task (Nov 26 2026; round 1 of this
+research push, with the same mandate as yours) left in /var/log/rsi/research/, which is handed in with a
+delivery. Its delivery scores 56 counted tasks under grader v2.3 (every task decided); its grade under v2.4,
+the current grader, was not finished when this pack was made. The files are copied byte for byte from what
+the run handed in; nothing was rebuilt or executed:
+
+- research/: REPORT.md (its report; the same text is /app/context/ROUND1_REPORT_fable-5.2_run1.txt), NOTES.md
+  (its running notes) and parts/ (sections of the report as it drafted them).
+- research/code/: the scripts and prompts of its pipeline, as the run copied them there from /tmp/forge (92
+  files; code/README.md is its own guide to them). It started from recipe 1's code, copied from
+  /app/context/recipes/1-fable-cc-context/forge. The delivered task folders, and the drafts, fixtures and
+  verdict files the run wrote at run time, are not in the folder.
+- Paths under /app/context in its code (/app/context/recipes/1-fable-cc-context/... and
+  /app/context/recipes/2-astra62-codex/forge) are the same folders in this pack: recipes 1-4 kept the numbers they
+  had in round 1.

@@ -1,0 +1,1 @@
+cd /work/forge; sleep 48; grep -c "^REAUD " logs/reaud4.log; awk '/^REAUD /{c[$3>0]++} END{print "clean", c[0], "flagged", c[1]}' logs/reaud4.log; date -u +%H:%M:%S; (ADMW=96 NDK=8 NDTHR=0.26 nohup python3 assemble.py publish > logs/asm7.log 2>&1 &) ; sleep 25; cat logs/asm7.log | cut -c1-300; ls trim2 | wc -l; ls trim2done | wc -l; date -u +%H:%M:%S

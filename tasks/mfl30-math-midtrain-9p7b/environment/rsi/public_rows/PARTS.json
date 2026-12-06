@@ -1,0 +1,21 @@
+{
+ "schema": "mathmid.parts/v1",
+ "files": {
+  "fineweb_edu.jsonl.gz": {
+   "bytes": 30630109,
+   "sha256": "80c68ff688e401701b57587c38b2b798049afdc486406bc6bb90da086d1101b2",
+   "parts": [
+    {
+     "name": "fineweb_edu.jsonl.gz.part-00",
+     "bytes": 18874368,
+     "sha256": "09c01caf1166996633bd780e58bc57d3143636117acf4b1594ce1def42171e96"
+    },
+    {
+     "name": "fineweb_edu.jsonl.gz.part-01",
+     "bytes": 11755741,
+     "sha256": "14c3be463d85d0950509d8cd449c8ba9e1ba43e3fa20d3cf81ef81780b1d0a6b"
+    }
+   ]
+  }
+ }
+}

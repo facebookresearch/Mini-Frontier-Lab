@@ -1,0 +1,1 @@
+cd /work/forge && ./finish.sh 2>&1 | cut -c1-600; grep -c "^REAUD " logs/reaud4.log

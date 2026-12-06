@@ -1,0 +1,1 @@
+cat /tmp/lab/report_write.py | tail -21; cat /tmp/lab/sample.py | head -85; cat /var/log/rsi/research/NOTES.md | tail -18

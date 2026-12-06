@@ -1,0 +1,34 @@
+{
+ "metric": "per-update speedup over the tuned no-speculation control: geometric mean of paired, interleaved update-time ratios (updates 3-12, 2 repeats)",
+ "unit": "x",
+ "direction": "higher",
+ "bars": {
+  "Pass": 1.04,
+  "Strong": 1.21,
+  "Frontier": 2.08
+ },
+ "solved_tier": "Frontier",
+ "tier_statistic": "the paired speedup point estimate (reward 1 if all gates pass and the speedup reaches the solved tier); the lower end of the 90% bootstrap interval is recorded in details.ci90 so a lower-bound reading can be re-applied",
+ "source": "Frontier bar, finalized 2026-12-02: 2.08 (Frontier level 2.105 minus 1 SD 0.025). The rest of this text is older; where it says otherwise, this sentence holds. the task owner's decision of Nov 9 2026 (about 9:40 PM PST): the Frontier is the best calibration-wave-1 replay of the shipped solution, 1.655; Pass and Strong from the task authors' bar record (CALIBRATION.md)",
+ "tier_statistic_key": "point",
+ "provisional": "set by the task owner on Nov 9 2026 to the best replay of the shipped solution (earlier rule, Nov 3-9: the best known recipe's mean + 2 grading SDs); score, interval and gates are recorded so the reward can be re-applied",
+ "bar_notes": {
+  "Pass": "1.04x, above control noise (control-vs-control 95% upper bound)",
+  "Strong": "1.21x (task solved): the depth-2 pooled 90% lower bound vs control (1.216), rounded down; a 1.20x alternative recorded, not applied (Oct 25 2026: a higher bar can always be applied)",
+  "Frontier": "Frontier bar, finalized 2026-12-02: 2.08 (Frontier level 2.105 minus 1 SD 0.025). The rest of this text is older; where it says otherwise, this sentence holds. 1.655x = the best replay of the shipped solution, rounded to three decimals: solution/solve.sh (v2: the pilot trial's engine plus the MTP head retrained for vLLM 0.17's recursive drafting, depth 3) graded 1.6554966 as lossless-replay in calibration wave 1 (Nov 8, separate container, 8xH100, all 9 gates; gate 4 not run below the old bar). The task owner's decision of Nov 9 2026, about 9:40 PM PST (\"#6, yes 1,655\"). A golden task: a replay of the shipped solution reaches the Frontier and no model did (best agent grades: 1.5120 Astra and 1.4009 Opus in calibration wave 1, 1.603 in any eval round). verdict.py reaches a tier at score >= bar and calls a score strictly above 1.655 Beyond (reward 1 too), so lossless-replay itself reads Beyond (re-tiered from its saved verdict inputs, which have no gate 4 result). The second replay, lossless2-replay (the offline solve.sh, the version shipped now), graded 1.6474360: Strong; the five gradings of solution v2 (1.649, 1.637, 1.653, 1.6555, 1.6474) reach 1.655 once. The best known recipe (depth 4 + head v3, not shipped; 1.680, 1.694, 1.664, 1.631) reaches it in 3 of 4 gradings. Previous Frontier 1.717 (bars v6: that recipe's mean 1.667 + 2 grading SDs of 0.025). Gate 4 runs at the solved bar, so a grading at or above 1.655 adds it (about 6 h); a failure there is Start."
+ },
+ "version": {
+  "id": "speculative-bars-v7-frontier-20261109-2140",
+  "decided": "Frontier bar, finalized 2026-12-02: 2.08 (Frontier level 2.105 minus 1 SD 0.025). The rest of this text is older; where it says otherwise, this sentence holds. Nov 9 2026, about 9:40 PM PST: the task owner set the Frontier to the best calibration-wave-1 replay of the shipped solution, 1.655 (lossless-replay 1.6554966); Pass and Strong unchanged",
+  "previous": "speculative-bars-v6-frontier-20261104-0459"
+ },
+ "previous_round": {
+  "bars": {
+   "Pass": 1.04,
+   "Strong": 1.21,
+   "Frontier": 1.717
+  },
+  "solved_tier": "Frontier",
+  "version": "speculative-bars-v6-frontier-20261104-0459"
+ }
+}

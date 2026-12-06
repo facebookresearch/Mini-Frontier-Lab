@@ -1,0 +1,11 @@
+{
+ "loop": "end-to-end-from-scratch",
+ "id": "pretrain",
+ "number": 1,
+ "count": 5,
+ "title": "Pretraining from scratch",
+ "source_task": "hard_rsi_tasks_candidates/pretrain-from-scratch-12h",
+ "gpus": 8,
+ "start_model_links": [],
+ "extra_cap_gb": 100
+}

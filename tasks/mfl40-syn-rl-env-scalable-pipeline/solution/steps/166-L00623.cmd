@@ -1,0 +1,1 @@
+cd /work/forge && sleep 60; cat logs/asm1.log; date; for f in specP1 specP2 specS2 specS3; do echo "$f SPEC=$(grep -c '^SPEC ' logs/$f.log) ERR=$(grep -c SPECERR logs/$f.log)"; done; grep -h "^SPEC " logs/specS2.log logs/specS3.log | awk '{h=$3; for(i=4;i<=NF;i++) h=h" "$i; c[h]++} END{for(x in c) print c[x], x}' | sort -rn | head

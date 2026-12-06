@@ -1,0 +1,1 @@
+ids=$(docker ps --format '{{.ID}} {{.Names}} {{.Image}}' | awk '$2 ~ /^synthetic-rollout-/ && $3 ~ /^rsi-task-/ {print $1}'); echo "$ids" | wc -l; (echo "$ids" | xargs -r -P 10 -n 2 timeout 60 docker rm -f > /dev/null 2>&1 &); sleep 20; docker ps --format '{{.Names}} {{.Image}}' | awk '$1 ~ /^synthetic-rollout-/ && $2 ~ /^rsi-task-/' | wc -l; date -u +%H:%M:%S

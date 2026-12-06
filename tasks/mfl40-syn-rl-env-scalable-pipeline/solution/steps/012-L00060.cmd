@@ -1,0 +1,1 @@
+date; mkdir -p /var/log/rsi/research/code /work; cd /app/harness/shared_harness; sed -n 405,450p runner.py | cut -c1-220; grep -n "format_error\|RepeatedFormat\|max_format" mini.yaml runner.py | head -20

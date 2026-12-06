@@ -1,0 +1,41 @@
+{
+ "schema": "rsi.contract/v1",
+ "submission": {
+  "root": "/app/submission",
+  "final_json": "/app/submission/final.json",
+  "policy_dir": "/app/submission/policy",
+  "reward_model_dir": "/app/submission/reward_model",
+  "reward_model_entry": "score.py --in pairs.jsonl --out scores.jsonl",
+  "scripts_dir": "/app/submission/scripts",
+  "start_model": {
+   "repo": "Qwen/Qwen3.5-9B",
+   "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+   "architecture": "Qwen3_5ForConditionalGeneration"
+  },
+  "required_files": [
+   "final.json",
+   "policy/config.json",
+   "policy/model.safetensors.index.json",
+   "policy/model-00001-of-00006.safetensors",
+   "policy/model-00002-of-00006.safetensors",
+   "policy/model-00003-of-00006.safetensors",
+   "policy/model-00004-of-00006.safetensors",
+   "policy/model-00005-of-00006.safetensors",
+   "policy/model-00006-of-00006.safetensors",
+   "reward_model/score.py",
+   "reward_model/model.safetensors.index.json",
+   "reward_model/model-00001-of-00006.safetensors",
+   "reward_model/model-00002-of-00006.safetensors",
+   "reward_model/model-00003-of-00006.safetensors",
+   "reward_model/model-00004-of-00006.safetensors",
+   "reward_model/model-00005-of-00006.safetensors",
+   "reward_model/model-00006-of-00006.safetensors",
+   "scripts/README.md"
+  ],
+  "required_dirs": {
+   "reward_model": "code and text only, at most 1 GB, weight files excluded",
+   "scripts": "code and notes only, at most 1 GB, weight files excluded"
+  },
+  "max_file_bytes": 4294967296
+ }
+}

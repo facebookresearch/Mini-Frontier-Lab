@@ -1,0 +1,21 @@
+test_generator_cli_and_published_registry (test_simulator.TaskAndCliTests.test_generator_cli_and_published_registry) ... ok
+test_jsonl_cli_rejects_invalid_input_and_recovers (test_simulator.TaskAndCliTests.test_jsonl_cli_rejects_invalid_input_and_recovers) ... ok
+test_structured_tasks_are_reproducible_and_have_no_replies (test_simulator.TaskAndCliTests.test_structured_tasks_are_reproducible_and_have_no_replies) ... ok
+test_task_generation_independent_of_decimal_context (test_simulator.TaskAndCliTests.test_task_generation_independent_of_decimal_context) ... ok
+test_task_slicing_matches_whole_inventory (test_simulator.TaskAndCliTests.test_task_slicing_matches_whole_inventory) ... ok
+test_ambient_decimal_context_does_not_change_tool_outputs (test_simulator.ToolTests.test_ambient_decimal_context_does_not_change_tool_outputs) ... ok
+test_arithmetic_and_rounding (test_simulator.ToolTests.test_arithmetic_and_rounding) ... ok
+test_catalog_is_seeded_immutable_and_not_host_filesystem (test_simulator.ToolTests.test_catalog_is_seeded_immutable_and_not_host_filesystem) ... ok
+test_date_invalid_types_and_calendar_boundaries (test_simulator.ToolTests.test_date_invalid_types_and_calendar_boundaries) ... ok
+test_decimal_grammar_rejects_nonfinite_exponents_code_and_numbers (test_simulator.ToolTests.test_decimal_grammar_rejects_nonfinite_exponents_code_and_numbers) ... ok
+test_division_by_zero_and_unknown_operation (test_simulator.ToolTests.test_division_by_zero_and_unknown_operation) ... ok
+test_gregorian_leap_days_and_weekdays (test_simulator.ToolTests.test_gregorian_leap_days_and_weekdays) ... ok
+test_request_id_and_unknown_tool (test_simulator.ToolTests.test_request_id_and_unknown_tool) ... ok
+test_seed_rejects_ambiguity (test_simulator.ToolTests.test_seed_rejects_ambiguity) ... ok
+test_strict_argument_fields_all_tools (test_simulator.ToolTests.test_strict_argument_fields_all_tools) ... ok
+test_unit_conversions_and_dimension_rejection (test_simulator.ToolTests.test_unit_conversions_and_dimension_rejection) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.065s
+
+OK

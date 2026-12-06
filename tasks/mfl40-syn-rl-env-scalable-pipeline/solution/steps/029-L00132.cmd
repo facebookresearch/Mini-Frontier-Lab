@@ -1,0 +1,2 @@
+cd /work/forge && mkdir -p adm/t1/tasks && cp -r cand/snmp-community-deferred adm/t1/tasks/ && (time bash /app/harness/check_tasks.sh adm/t1/tasks "" 4) 2>&1 | tail -8 | cut -c1-600; ls adm/t1/check_results; python3 -c "
+import json;r=json.load(open('/work/forge/adm/t1/check_results/results.json'));print(json.dumps(r)[:1500])"; grep -c "^SED " logs/sed1.log; grep -c SEDERR logs/sed1.log

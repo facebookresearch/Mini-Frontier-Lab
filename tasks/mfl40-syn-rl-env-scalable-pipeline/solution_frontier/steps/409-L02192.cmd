@@ -1,0 +1,1 @@
+cat /tmp/lab/synthc.py /tmp/lab/numeric_normalize.py

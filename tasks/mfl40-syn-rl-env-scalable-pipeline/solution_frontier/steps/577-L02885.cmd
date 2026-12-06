@@ -1,0 +1,1 @@
+du -sh /tmp/lab/checks /tmp/lab/studies /tmp/lab/cand /var/log/rsi/research; cat age-batches/*/run.log 2>/dev/null | tail -3

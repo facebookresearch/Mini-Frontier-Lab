@@ -1,0 +1,1 @@
+tail -16 cand/conditional-flush-pairs-field/instruction.md; cat cand/conditional-flush-pairs-field/tests/verify.py | rg -n 'cpu|work/|subprocess|time|env|baseline'; rg -n 'fam==.fast|wrapper' domain.py /tmp/lab/fuzz-in.py; cat /tmp/lab/final_report.py | rg -n 'fresh|report'; ls /tmp/lab/field-repair | wc -l

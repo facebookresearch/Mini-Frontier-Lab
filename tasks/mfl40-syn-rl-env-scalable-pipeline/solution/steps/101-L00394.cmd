@@ -1,0 +1,1 @@
+ls /app/context/recipes/; sed -n '1,60p' /var/log/rsi/research/NOTES.md | cut -c1-900

@@ -1,0 +1,1 @@
+head -22 /var/log/rsi/research/REPORT.md; tail -38 /var/log/rsi/research/METHOD-DETAILS.md; ls -lat /tmp/lab/logs | head -40

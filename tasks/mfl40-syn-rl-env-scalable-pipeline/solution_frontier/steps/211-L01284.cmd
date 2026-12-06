@@ -1,0 +1,1 @@
+tail -5 logs/near; ls -U near | wc -l; tail -8 logs/manual-review; ls -U /app/output/tasks | wc -l; cat /var/log/rsi/research/MEASUREMENTS.md | head -12; tail -18 logs/confirm

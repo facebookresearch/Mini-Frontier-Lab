@@ -1,0 +1,1 @@
+ls /app/context/recipes; ls /app/harness; cat /app/README.md | head -80

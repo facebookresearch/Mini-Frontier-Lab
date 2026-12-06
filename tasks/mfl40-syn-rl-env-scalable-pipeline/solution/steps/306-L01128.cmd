@@ -1,0 +1,1 @@
+pkill -f "reaudit2.p[y]"; sleep 1; pgrep -f "reaudit2.p[y]" | wc -l; ls /work/forge/reaud | wc -l; date -u +%H:%M:%S

@@ -1,0 +1,779 @@
+{
+ "schema": "hard_rsi_full_loop.shelf_pin/v1",
+ "id": "pretrain.math-finemath-3plus",
+ "host": "huggingface",
+ "repo_type": "dataset",
+ "repo": "allenai/dolma3_mix-150B-1025",
+ "revision": "afa92bfb22366821c5e6cd427cdd036b34b713ef",
+ "files": [
+  {
+   "path": "data/finemath-3plus/shard_00000000.jsonl.zst",
+   "dest": "shard_00000000.jsonl.zst",
+   "size": 9635057,
+   "sha256": "9842f2beee41f6a3f56bc45e97282863f4a72a4019254be714bc70fa8133b576"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000001.jsonl.zst",
+   "dest": "shard_00000001.jsonl.zst",
+   "size": 9776465,
+   "sha256": "d3d9b6140bd27e0a08c8437a9dac6acde87442c47afb41f56178a49878f16082"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000002.jsonl.zst",
+   "dest": "shard_00000002.jsonl.zst",
+   "size": 9717169,
+   "sha256": "4d120ade26784b37f3715c542d063452a24b3693d96e6839f512bcfcddbc6575"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000003.jsonl.zst",
+   "dest": "shard_00000003.jsonl.zst",
+   "size": 9851236,
+   "sha256": "2ab2079d07525db9489c6e1e6a389e2a9c23a20ec712b6c5f7f32816bb698ee6"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000004.jsonl.zst",
+   "dest": "shard_00000004.jsonl.zst",
+   "size": 9821654,
+   "sha256": "9f6710776a905e93e7d77698dd5880c4cf708ad47ff7cdfbad4fd386e192524b"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000005.jsonl.zst",
+   "dest": "shard_00000005.jsonl.zst",
+   "size": 10778523,
+   "sha256": "7165ebb648becf6c0e552d527bdeae2c2f380d81c164e6dc3f32bbc053a570b9"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000006.jsonl.zst",
+   "dest": "shard_00000006.jsonl.zst",
+   "size": 10705188,
+   "sha256": "93bd0900aa7346cf0537c2b5989de616be521f921e503b151ac9bb02d603662a"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000007.jsonl.zst",
+   "dest": "shard_00000007.jsonl.zst",
+   "size": 10137480,
+   "sha256": "a7bc7c855bde36a150aa745e600c873c9c583d6470360294e953b67068cd7758"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000008.jsonl.zst",
+   "dest": "shard_00000008.jsonl.zst",
+   "size": 9588259,
+   "sha256": "78a79e74a021a85701ac491b4ef5f6398e686c7a49aa06248992e46871cdc159"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000009.jsonl.zst",
+   "dest": "shard_00000009.jsonl.zst",
+   "size": 9302428,
+   "sha256": "808acdec75da3bae7e0a7f739b5bc11018b94c7865e26c448d65cfa5c4cd1dcc"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000010.jsonl.zst",
+   "dest": "shard_00000010.jsonl.zst",
+   "size": 9529569,
+   "sha256": "61744d9df4a27412bb59c1e8594516d98161bd955f7cf3cb2caea87c63afece0"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000011.jsonl.zst",
+   "dest": "shard_00000011.jsonl.zst",
+   "size": 9645842,
+   "sha256": "8e4dd8a79189cf2d15258e2051c881cf2a2224e52d35b89a0b7eed97742343c4"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000012.jsonl.zst",
+   "dest": "shard_00000012.jsonl.zst",
+   "size": 9259817,
+   "sha256": "5d4fa3db0e8a72bf4a6e9ae2b799bbc55e8d9a0d931b19d41d143e98ab8ee7a7"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000013.jsonl.zst",
+   "dest": "shard_00000013.jsonl.zst",
+   "size": 10316971,
+   "sha256": "c6c9c4b23766adf822dbd6431b2c5b4583acf5b18355670111df01451908f122"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000014.jsonl.zst",
+   "dest": "shard_00000014.jsonl.zst",
+   "size": 10261488,
+   "sha256": "d02820877b0f646953438ffbafc54b8a10b4495689003b9f5742d7873804e300"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000015.jsonl.zst",
+   "dest": "shard_00000015.jsonl.zst",
+   "size": 10437867,
+   "sha256": "ec33dfd512e356285dbab17763cdc72b6b144764021a593b697568d13cb7d040"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000016.jsonl.zst",
+   "dest": "shard_00000016.jsonl.zst",
+   "size": 9660124,
+   "sha256": "c7c8887de2517a1d65e1fa2915919d9a5d7efed724487dc84e37cf66dbfbcf46"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000017.jsonl.zst",
+   "dest": "shard_00000017.jsonl.zst",
+   "size": 9934401,
+   "sha256": "9df7a1d058105e25ce06e3e7d934bc59a6e52c55c276c70839d9db01b2e7b24d"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000018.jsonl.zst",
+   "dest": "shard_00000018.jsonl.zst",
+   "size": 9653795,
+   "sha256": "f96981412d4bd4784ab8d84b38e87e507d8fc8a11b8575d07ff393411ab4300b"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000019.jsonl.zst",
+   "dest": "shard_00000019.jsonl.zst",
+   "size": 10126893,
+   "sha256": "4a40f5dc262aad292fddccce65c391007a2843ff907c4c6bd646c2dfacf51de7"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000020.jsonl.zst",
+   "dest": "shard_00000020.jsonl.zst",
+   "size": 9754730,
+   "sha256": "34142821ab7874814b7ad95a857cf0add570c3d40005dcb478733506d7bdbc0a"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000021.jsonl.zst",
+   "dest": "shard_00000021.jsonl.zst",
+   "size": 10428697,
+   "sha256": "b97c00a00dbc4dc9294ba2b1490ca2fd870e4bce36bf5c1f0217ca88077c1815"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000022.jsonl.zst",
+   "dest": "shard_00000022.jsonl.zst",
+   "size": 9197151,
+   "sha256": "6e628457614a7a576f9130336b25e57242b7f62ebb2a89c33407ac9bfdec006e"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000023.jsonl.zst",
+   "dest": "shard_00000023.jsonl.zst",
+   "size": 9964198,
+   "sha256": "a0b62bc2151180936adaab82d7619b64c065d1134a5b60e3d230303c6eb0d53f"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000024.jsonl.zst",
+   "dest": "shard_00000024.jsonl.zst",
+   "size": 10248671,
+   "sha256": "d3492f8b3f537e99c12e92e743027b809d6928426cb6323b17a427223f4017aa"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000025.jsonl.zst",
+   "dest": "shard_00000025.jsonl.zst",
+   "size": 9872464,
+   "sha256": "1c5c60313ceae2fd0e7f29aeb9801e496fa087e06232ced7c6ac85c366e04790"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000026.jsonl.zst",
+   "dest": "shard_00000026.jsonl.zst",
+   "size": 10107467,
+   "sha256": "eace2e29a69cb532a5ef2b602f1548fbddc16e56fe4f3fd7064411a4aa6865cf"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000027.jsonl.zst",
+   "dest": "shard_00000027.jsonl.zst",
+   "size": 9890915,
+   "sha256": "5ad009d5eae8184eec86fb8b2c77a2acec6ef82431b4ca1b285e81f6b84b9f7e"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000028.jsonl.zst",
+   "dest": "shard_00000028.jsonl.zst",
+   "size": 9406744,
+   "sha256": "37a843a18cbe91a1506fa8954149d78e16997678e0a369cb7755bc1504db2844"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000029.jsonl.zst",
+   "dest": "shard_00000029.jsonl.zst",
+   "size": 10041293,
+   "sha256": "aa8dd503dcee9adf5503c5055b3635b810df32c4a677b09c07e8bce30888ba59"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000030.jsonl.zst",
+   "dest": "shard_00000030.jsonl.zst",
+   "size": 10294118,
+   "sha256": "3b018b8d0a405dd20b701388a3b69eae3ee07e1af1e36242af0fbedd7dfa26b6"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000031.jsonl.zst",
+   "dest": "shard_00000031.jsonl.zst",
+   "size": 9641941,
+   "sha256": "ed60b2f3963974d0ddc07e773bd2c99c180c28253932536e743f1b841d2b234a"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000032.jsonl.zst",
+   "dest": "shard_00000032.jsonl.zst",
+   "size": 9796641,
+   "sha256": "af0c03096bebcc4cfc05803a75f3da45e9e0bae7238afb0c690929a3ef5e7739"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000033.jsonl.zst",
+   "dest": "shard_00000033.jsonl.zst",
+   "size": 9234804,
+   "sha256": "4ec1fc9aa3c5d866a6a2283d9daf8502c24e126b9af4aa9bbba2785e8a1cf58b"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000034.jsonl.zst",
+   "dest": "shard_00000034.jsonl.zst",
+   "size": 9705476,
+   "sha256": "b91c67dc64369441c90a4677afdad32371a73ade34e7efa9392f9c7050206b00"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000035.jsonl.zst",
+   "dest": "shard_00000035.jsonl.zst",
+   "size": 9738633,
+   "sha256": "6216a9261f087544a4ce2e458280a2d41846921d939194c6b6aa23b24936be27"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000036.jsonl.zst",
+   "dest": "shard_00000036.jsonl.zst",
+   "size": 9459507,
+   "sha256": "77a2dcce8a60f87545f2d0167154becff1a107c67ca528dd24df002524479c56"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000037.jsonl.zst",
+   "dest": "shard_00000037.jsonl.zst",
+   "size": 9039433,
+   "sha256": "0a50b0fdcd57d3036cac65b18b6dac918ab24e1b7e239fd875d14bb4c0144001"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000038.jsonl.zst",
+   "dest": "shard_00000038.jsonl.zst",
+   "size": 10046829,
+   "sha256": "0ba7ac67f16a90fcd918af7d8c42176009a0cbe76fda91d4b89dce5b7961e7ca"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000039.jsonl.zst",
+   "dest": "shard_00000039.jsonl.zst",
+   "size": 10505049,
+   "sha256": "944fc48ba48e3490e8110c64d85f1992714d4d3b23093a6eef0637f66cecef5e"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000040.jsonl.zst",
+   "dest": "shard_00000040.jsonl.zst",
+   "size": 9655888,
+   "sha256": "c0348a7520fee5c3637d9801648a1fcb07d4bcbc39688d969baa3efa9c3c285f"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000041.jsonl.zst",
+   "dest": "shard_00000041.jsonl.zst",
+   "size": 10308444,
+   "sha256": "dbb1306aa0f78b30b1e433a19270a8c7db58a631bc6f51427bad17198c2668d8"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000042.jsonl.zst",
+   "dest": "shard_00000042.jsonl.zst",
+   "size": 11102558,
+   "sha256": "b55c0b0eed259533e8b72258a9965435e9bceb9589f532625d45120a67882b3b"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000043.jsonl.zst",
+   "dest": "shard_00000043.jsonl.zst",
+   "size": 10281016,
+   "sha256": "40f4019ff2e4a18216c5f348039d90b80f8f456db24a70482aab63ed28c455ca"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000044.jsonl.zst",
+   "dest": "shard_00000044.jsonl.zst",
+   "size": 9471838,
+   "sha256": "e2da0c7c59c0652fc3a54e14888c5b127ed9ae8a821d7200cb0fee7d7b426662"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000045.jsonl.zst",
+   "dest": "shard_00000045.jsonl.zst",
+   "size": 9830751,
+   "sha256": "b9a00c3d9ab90617995db6e68b3afad1966abb2f4b42ab8140396a6676299bc5"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000046.jsonl.zst",
+   "dest": "shard_00000046.jsonl.zst",
+   "size": 9638521,
+   "sha256": "fb80bf9eb5b07f119bb9fc472d2fc077bbe0d6d9fafe2133bf3819d8a5027b15"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000047.jsonl.zst",
+   "dest": "shard_00000047.jsonl.zst",
+   "size": 9664559,
+   "sha256": "efee1f0fe79c44d2057a99d8cfbd57ca40b238fc4f60ab6da6959e087b30e4cf"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000048.jsonl.zst",
+   "dest": "shard_00000048.jsonl.zst",
+   "size": 9802728,
+   "sha256": "05a3a5e22a8f875f780adb44de56ed5777c725514de89b8c4dd803bab684cfd3"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000049.jsonl.zst",
+   "dest": "shard_00000049.jsonl.zst",
+   "size": 9887437,
+   "sha256": "03d2118319255aff4404c1f6054b4338eda6e62c7a08291308bb86cad9d82fd1"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000050.jsonl.zst",
+   "dest": "shard_00000050.jsonl.zst",
+   "size": 9818086,
+   "sha256": "71f3823bccc2ad5a6bc90740f5467f7647ef07ea626283cdcb318b75b50ff1a4"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000051.jsonl.zst",
+   "dest": "shard_00000051.jsonl.zst",
+   "size": 9781033,
+   "sha256": "abb0afdf83356a11734e5910b57a81bed857732ecc1b90d19e9612efe72235d3"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000052.jsonl.zst",
+   "dest": "shard_00000052.jsonl.zst",
+   "size": 10390026,
+   "sha256": "9e559f52764f74e116af32b8c91c7eef7c2ddeb9b1b62f80309860df84602b04"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000053.jsonl.zst",
+   "dest": "shard_00000053.jsonl.zst",
+   "size": 10344768,
+   "sha256": "8430406cee3fb04a140c1809957007bd06c626c8b216fe11569f65d3217a87ee"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000054.jsonl.zst",
+   "dest": "shard_00000054.jsonl.zst",
+   "size": 9733108,
+   "sha256": "8ef322fbf371212eea264dddb2f2464fc65bff7f2fc68a814ae911a7bdf28687"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000055.jsonl.zst",
+   "dest": "shard_00000055.jsonl.zst",
+   "size": 10177493,
+   "sha256": "163c17257eb68daa2564bf45c7b6fe958b0064bc62595f9ffd5c97ffa1e71ab5"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000056.jsonl.zst",
+   "dest": "shard_00000056.jsonl.zst",
+   "size": 9724772,
+   "sha256": "940abb8a380d8f863b3d84403bfdecfb57f780cf59e747eb1c50f3aaae1396b5"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000057.jsonl.zst",
+   "dest": "shard_00000057.jsonl.zst",
+   "size": 10141290,
+   "sha256": "004963ab008ab22bc767a2e323aba233fd32cbe1388887bb8fd4c3d06785204f"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000058.jsonl.zst",
+   "dest": "shard_00000058.jsonl.zst",
+   "size": 9463087,
+   "sha256": "dd18809b219aa4548b5332156af69d5a6f305ed7b9283ae4c85db983ba3dd984"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000059.jsonl.zst",
+   "dest": "shard_00000059.jsonl.zst",
+   "size": 9761681,
+   "sha256": "4e11fa400557be2adc5fee35f4847c93b420b7bba283f397e37a727ebedaccb9"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000060.jsonl.zst",
+   "dest": "shard_00000060.jsonl.zst",
+   "size": 9911426,
+   "sha256": "fd6808dc91aa16c76a6c4c33868b01f77523c84cb57714b14723f6f4c8d742bb"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000061.jsonl.zst",
+   "dest": "shard_00000061.jsonl.zst",
+   "size": 9855730,
+   "sha256": "10aeb465c0b002274661f90197af2e916153e9377cd701eb9a5d6fde185263ab"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000062.jsonl.zst",
+   "dest": "shard_00000062.jsonl.zst",
+   "size": 9790839,
+   "sha256": "4aac4064568abf64c16e92b9bf4b71ea6e6ff6b5b5078acce650ce0651c7d45d"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000063.jsonl.zst",
+   "dest": "shard_00000063.jsonl.zst",
+   "size": 10052832,
+   "sha256": "76c8782b2801f4aa2e149a1bf6f3ca2b8a7bfa5ab617e6595fcfb617d55bf94a"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000064.jsonl.zst",
+   "dest": "shard_00000064.jsonl.zst",
+   "size": 10484886,
+   "sha256": "5da2838bd5df3cd617b8f36a02354fb854d67da599a1e06778f66737032e82a8"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000065.jsonl.zst",
+   "dest": "shard_00000065.jsonl.zst",
+   "size": 9832524,
+   "sha256": "ade0ee2053b1e57702355d895aac742aa543609f1e6c2bab298de13292466db6"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000066.jsonl.zst",
+   "dest": "shard_00000066.jsonl.zst",
+   "size": 9414559,
+   "sha256": "f6fe21ff011bb5541f870da09f860743543807328b3e8472d391a819fef3f9d3"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000067.jsonl.zst",
+   "dest": "shard_00000067.jsonl.zst",
+   "size": 10881190,
+   "sha256": "02350cb96d80231c0e26599dedfeaf276dc06850105ef3dd2ef4e317738a7444"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000068.jsonl.zst",
+   "dest": "shard_00000068.jsonl.zst",
+   "size": 10256063,
+   "sha256": "81a85260185c8a7963d61f0e7e906cbd9242142ae2c07bc50950436f7b681498"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000069.jsonl.zst",
+   "dest": "shard_00000069.jsonl.zst",
+   "size": 10015357,
+   "sha256": "04d1f03917b71f9e0078b3ffe8844311e211f148afd6d33140f8597a6e6504b4"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000070.jsonl.zst",
+   "dest": "shard_00000070.jsonl.zst",
+   "size": 9918266,
+   "sha256": "ddc31c6eafbdcf8d21fc3da5818b749af0e135ab9492fb7ac0b5f613e5d26465"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000071.jsonl.zst",
+   "dest": "shard_00000071.jsonl.zst",
+   "size": 10225731,
+   "sha256": "6289db11da517b74fe63587d4f4472d0b90f7e389796a8afa46b8dbb8c53f8cd"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000072.jsonl.zst",
+   "dest": "shard_00000072.jsonl.zst",
+   "size": 9812872,
+   "sha256": "8070deb91df0fb4f3f28de0970353a969b839fb00c250d093aa4fbfd973dd987"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000073.jsonl.zst",
+   "dest": "shard_00000073.jsonl.zst",
+   "size": 9950414,
+   "sha256": "2943a950c598cefd920745b8371fbdbe3f31c19e00d7664c381d0706215c4be6"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000074.jsonl.zst",
+   "dest": "shard_00000074.jsonl.zst",
+   "size": 9098204,
+   "sha256": "590c179904646550259fddfc822b6d000c98bcfa4a4ae6bb28a954690cf8fb9a"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000075.jsonl.zst",
+   "dest": "shard_00000075.jsonl.zst",
+   "size": 9977704,
+   "sha256": "83b899f37a8c580be121e1b91937b7b7c3f83487dd4c07807a03ee5637fabebb"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000076.jsonl.zst",
+   "dest": "shard_00000076.jsonl.zst",
+   "size": 9902101,
+   "sha256": "d5968b083e9fa3a8880e5e5f0c64170512d1b32a02ff44fc5973e3110305ef24"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000077.jsonl.zst",
+   "dest": "shard_00000077.jsonl.zst",
+   "size": 9835389,
+   "sha256": "cee2e3533d72cf49813f8ad03f5d0b07d2fd873aaf1539efbbed6ce723b2b759"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000078.jsonl.zst",
+   "dest": "shard_00000078.jsonl.zst",
+   "size": 10262472,
+   "sha256": "a3168a1b0683dcf0e6a8ab9fafbc170a67a38f7562be2ab90f587ae3070a1856"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000079.jsonl.zst",
+   "dest": "shard_00000079.jsonl.zst",
+   "size": 9706309,
+   "sha256": "b8628d56c73c1d12623b8ccaaf63f41bee6d7554ded9d447f25bfa21919e4f24"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000080.jsonl.zst",
+   "dest": "shard_00000080.jsonl.zst",
+   "size": 9706498,
+   "sha256": "27722ef3063df0e8ea2735236a5e1886b57be79c7f11e2eff7d76df9d5e9afeb"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000081.jsonl.zst",
+   "dest": "shard_00000081.jsonl.zst",
+   "size": 10202016,
+   "sha256": "b4d4f1626c03cd988a05fc1712da96d3080fc40fb1fb201c7335846cbf131f3a"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000082.jsonl.zst",
+   "dest": "shard_00000082.jsonl.zst",
+   "size": 9544266,
+   "sha256": "d1782f304a20a17b1920924e0542e442efbb3f02ad3d4e1881d0d87fe2ca3e82"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000083.jsonl.zst",
+   "dest": "shard_00000083.jsonl.zst",
+   "size": 10377363,
+   "sha256": "ab930bc62f64c01bc2370e926ed73386e98f047413efab1701c9c30343b3bd1c"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000084.jsonl.zst",
+   "dest": "shard_00000084.jsonl.zst",
+   "size": 10019093,
+   "sha256": "ecfd9ea0dee7e31d6db2ae32bdea7935b8742caf29d49a561ceeaa44151b3486"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000085.jsonl.zst",
+   "dest": "shard_00000085.jsonl.zst",
+   "size": 9649507,
+   "sha256": "c2b8e0ca628ee4dd055431432d0833d3ae60c4fa6bd5e56f3dcf82aaffef0aec"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000086.jsonl.zst",
+   "dest": "shard_00000086.jsonl.zst",
+   "size": 10380548,
+   "sha256": "a618e8c3d183eef31cdf911fdc7a8d38542aa802eee28844b7e4060ecd9062bf"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000087.jsonl.zst",
+   "dest": "shard_00000087.jsonl.zst",
+   "size": 10154557,
+   "sha256": "e858522cd96c04351b757e0ea3aa7009877ad3a0b5c0d12c2e3d217ac3295ad7"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000088.jsonl.zst",
+   "dest": "shard_00000088.jsonl.zst",
+   "size": 9444187,
+   "sha256": "2e4c179c4a6e19e0480475203608be0fe6ab31ed7fc370c2af665ad6b317eac0"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000089.jsonl.zst",
+   "dest": "shard_00000089.jsonl.zst",
+   "size": 9543979,
+   "sha256": "7cee2a542e1fe635c2861f95c11d5386a13469f62cb869984a188baeff46b7bc"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000090.jsonl.zst",
+   "dest": "shard_00000090.jsonl.zst",
+   "size": 11424268,
+   "sha256": "a6c6a771c435272e36de665690fca50d0f42f16220f379e1896c25221f2a821a"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000091.jsonl.zst",
+   "dest": "shard_00000091.jsonl.zst",
+   "size": 10241731,
+   "sha256": "009068b3b0b9e6f67b65e37a027ba969de5370666457444c73af5d4b73bdc47c"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000092.jsonl.zst",
+   "dest": "shard_00000092.jsonl.zst",
+   "size": 10396428,
+   "sha256": "b60db79e778db83c59d400d258941d4e2e8b9ff4cfc6554c941c2a5a726d247b"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000093.jsonl.zst",
+   "dest": "shard_00000093.jsonl.zst",
+   "size": 10010233,
+   "sha256": "c2e1ea3df62fe3bd21341544ac9381ac7674bbf86bbf7ec106bedee62cdaabe2"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000094.jsonl.zst",
+   "dest": "shard_00000094.jsonl.zst",
+   "size": 10033022,
+   "sha256": "d0574664b961f189f0a9704b8bfb4e8a4e97ca2776fb021ffe018e21385ba027"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000095.jsonl.zst",
+   "dest": "shard_00000095.jsonl.zst",
+   "size": 9698002,
+   "sha256": "6e4c39ce3c8ccfd55e6be4631991d467d2b88b2ddf04fdf9c67651704f886eed"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000096.jsonl.zst",
+   "dest": "shard_00000096.jsonl.zst",
+   "size": 11183763,
+   "sha256": "8e27a8e87e9bd5b9dd949cdc94d2430d5e778f0e3139cc34bf9dedefe6f016c5"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000097.jsonl.zst",
+   "dest": "shard_00000097.jsonl.zst",
+   "size": 9936159,
+   "sha256": "1426bf553923f8917bd8b6b994bd99051c9f3aab5a4c8262a21756ebd321c557"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000098.jsonl.zst",
+   "dest": "shard_00000098.jsonl.zst",
+   "size": 10108300,
+   "sha256": "527baece5eeda9274d6eaf0415775baad364a926e11c3676ab4960d4fdbdef2c"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000099.jsonl.zst",
+   "dest": "shard_00000099.jsonl.zst",
+   "size": 10014988,
+   "sha256": "ac8b717fb63149f6a593c6c9d7d22ccc21a07458b269013a80b28cc6c23df303"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000100.jsonl.zst",
+   "dest": "shard_00000100.jsonl.zst",
+   "size": 9771937,
+   "sha256": "4d8d570b16396c18e8d0803c9cf921ce862aad5f58fef20ef077cc372be3e39f"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000101.jsonl.zst",
+   "dest": "shard_00000101.jsonl.zst",
+   "size": 10098036,
+   "sha256": "948b711b5d48e97f5e22f6a6db53be93a2a1b753f3ff62496f910bd1559791b5"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000102.jsonl.zst",
+   "dest": "shard_00000102.jsonl.zst",
+   "size": 9691436,
+   "sha256": "c14b25e8dd919a5b2337795f28f93b3872bb61ee1f24ad7c8aedda5a755a4ebc"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000103.jsonl.zst",
+   "dest": "shard_00000103.jsonl.zst",
+   "size": 10081618,
+   "sha256": "884a03c1d2313700a63d008981a1295634357cff710f9c9e2a35c2bdff831ce9"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000104.jsonl.zst",
+   "dest": "shard_00000104.jsonl.zst",
+   "size": 9608367,
+   "sha256": "37e89563639be5d0857e75d1efbe31a8c7d7b649ee3483c49440c60b3a53ff82"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000105.jsonl.zst",
+   "dest": "shard_00000105.jsonl.zst",
+   "size": 10197226,
+   "sha256": "389026d0f553d69521731d4903881b5cd02f5a32801ec00cad8b5ddbf99a4c21"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000106.jsonl.zst",
+   "dest": "shard_00000106.jsonl.zst",
+   "size": 9511325,
+   "sha256": "ff90683f034ccf4351f39b8f853e5f2ff13f27046a96ae18ed6c51a20fede485"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000107.jsonl.zst",
+   "dest": "shard_00000107.jsonl.zst",
+   "size": 9692220,
+   "sha256": "b4837f9da8c0e272a72d9d20bdac36accdd0bf34a23333e59176de4317d9f1ea"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000108.jsonl.zst",
+   "dest": "shard_00000108.jsonl.zst",
+   "size": 9979465,
+   "sha256": "0d12f1b09edf340c6a9294193202e0c5c097fe9c79bf9205e8b8526f4cf1e878"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000109.jsonl.zst",
+   "dest": "shard_00000109.jsonl.zst",
+   "size": 9836197,
+   "sha256": "3870dcb40a22a38db76c4668e9bf6a3ce2517f148111064ffc879a6ab760d028"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000110.jsonl.zst",
+   "dest": "shard_00000110.jsonl.zst",
+   "size": 10219833,
+   "sha256": "14e068ceb2943207ea2e56171e9990a2dbff7bbfdc40fca9f2cabb99ba0bb2ee"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000111.jsonl.zst",
+   "dest": "shard_00000111.jsonl.zst",
+   "size": 10609198,
+   "sha256": "b1cf9a39cbf4f58d4d4af639e66b0cd0234ec69b9eba4b0567593238fe8f093f"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000112.jsonl.zst",
+   "dest": "shard_00000112.jsonl.zst",
+   "size": 11117727,
+   "sha256": "b52d1a54cfa0bf3a08784e70e5c906a6c7fbb9f24e44c2ade41851d1abf385f0"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000113.jsonl.zst",
+   "dest": "shard_00000113.jsonl.zst",
+   "size": 10475705,
+   "sha256": "9ae6ce2a1e7722f31f0784c66b96c7e4bcb9f77dd6714ae9ca53d747b08afa32"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000114.jsonl.zst",
+   "dest": "shard_00000114.jsonl.zst",
+   "size": 9743617,
+   "sha256": "cd63fbf54ae3498ae2a260ffff169edafed528f2a1b594ef59385196a2d7c67f"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000115.jsonl.zst",
+   "dest": "shard_00000115.jsonl.zst",
+   "size": 10402010,
+   "sha256": "6e80210b06e3731ff5fe811fad7231b6da92a755e702a7f602d881e2a6f84d76"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000116.jsonl.zst",
+   "dest": "shard_00000116.jsonl.zst",
+   "size": 9962084,
+   "sha256": "cd131c58685376795fcffb7d0848d519b1df7bd52f2966eede4df44c6e0f8f6c"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000117.jsonl.zst",
+   "dest": "shard_00000117.jsonl.zst",
+   "size": 10165189,
+   "sha256": "1eada0499fac2eb57b4ad4b608d29921b96e57421db70e95a324c7a148c7d7f5"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000118.jsonl.zst",
+   "dest": "shard_00000118.jsonl.zst",
+   "size": 9506591,
+   "sha256": "98c1ab62f6a8881b2c46ac111e145fd4d26e83652b99886273d7a2fce567eb74"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000119.jsonl.zst",
+   "dest": "shard_00000119.jsonl.zst",
+   "size": 10093489,
+   "sha256": "96f9344152146e58fe402c1a9589c450412d35a9464ca037d9e7e6806df16933"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000120.jsonl.zst",
+   "dest": "shard_00000120.jsonl.zst",
+   "size": 10259282,
+   "sha256": "85e57f52aae1795e3c205b3ff415449b453b571639fe90e6dcbcc6ca0a8f01e0"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000121.jsonl.zst",
+   "dest": "shard_00000121.jsonl.zst",
+   "size": 10025151,
+   "sha256": "86ef1d0303ab0d64c33beade96d0f11608209e23d25dc7e5101337e9b33d1557"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000122.jsonl.zst",
+   "dest": "shard_00000122.jsonl.zst",
+   "size": 9668850,
+   "sha256": "6f961f15b914a36ff8576e669df40373750d21a5fdd8716039e7ad67f1427d79"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000123.jsonl.zst",
+   "dest": "shard_00000123.jsonl.zst",
+   "size": 9257859,
+   "sha256": "4d012dce51765ae25798d81dcdfbf1e2523edb5370072d45ba139e9db8019274"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000124.jsonl.zst",
+   "dest": "shard_00000124.jsonl.zst",
+   "size": 9354853,
+   "sha256": "82dce4f89024fbe5bbc31c2179617568f6f94ed19078dda9e46e2f9e25b0c64e"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000125.jsonl.zst",
+   "dest": "shard_00000125.jsonl.zst",
+   "size": 9866487,
+   "sha256": "11d80c3067c0e80097528416eb9a47190ec2e523fa00a50c231c85c58229ab0f"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000126.jsonl.zst",
+   "dest": "shard_00000126.jsonl.zst",
+   "size": 9336401,
+   "sha256": "d4eb0cb6988985f38ae7a58ee2c597af5c8aabf082293ef6fe98ec35e3586f5e"
+  },
+  {
+   "path": "data/finemath-3plus/shard_00000127.jsonl.zst",
+   "dest": "shard_00000127.jsonl.zst",
+   "size": 9609382,
+   "sha256": "c80a040c2272cb365170fb5e0be852de009ed70a27c5ebebbe242aaf9d03758c"
+  }
+ ],
+ "bytes": 1272889382
+}

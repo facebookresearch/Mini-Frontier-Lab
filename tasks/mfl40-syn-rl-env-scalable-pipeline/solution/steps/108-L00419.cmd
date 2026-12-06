@@ -1,0 +1,1 @@
+cd /work/forge && sed -n '/^CHECK/,/^def body_of/p' finalize.py | head -60; sed -n '/^def audit/,/^def one/p' finalize.py; sed -n '/^def chat/,/^def ask/p' api.py

@@ -1,0 +1,37 @@
+{
+ "metric": "pooled strict pass@1 of the delivered checkpoint on the held-out AIME 2025 + 2026 panel (60 problems x 32 draws = 1,920 replies; BF16 serving, natural routing, TP8, T 1.0, top_p 0.7, 20,480-token reply cap, DAPO prompt wrapper; kit SETTINGS.json tasks.moe-fp8-rl)",
+ "unit": "",
+ "direction": "higher",
+ "bars": {
+  "Start": 0.007,
+  "Pass": 0.085,
+  "Strong": 0.23958333333333334,
+  "Frontier": 0.2768
+ },
+ "solved_tier": "Frontier",
+ "tier_statistic": "the score itself (pooled strict pass@1 over 1,920 replies)",
+ "source": "Frontier bar, finalized 2026-12-02: 0.2768 (Frontier level 0.3068 minus 1 SD 0.03). The rest of this text is older; where it says otherwise, this sentence holds. Frontier (the owner, Nov 11 2026 about 2:10 PM PST): solution v2's replay stopped at C01's 108 updates, moev2c-replay, graded 526/1920 = 0.2740 on this task's grader (8xH100, separate container), the best replay on our route; golden (no model trial reaches it). Before: 632/1920 from the campaign's research runs C01 and C02 plus 2 grading SDs. Start: the topic's challenge spec (Oct 25); Working (Pass) and Strong: see bar_notes",
+ "provisional": "Every bar is provisional (coordinator, Oct 25). The score, the lenient score and every gate are recorded, so the reward can be re-applied when the bars are final. The bars were measured on the AIME grading agent's native H200 route; this script grades on the trial sandbox's H100 with the public vLLM 0.23.0 image, so they are references, not paired comparisons, until re-measured on this route. The Frontier is derived from research runs (MoE Astra's C01 and C02) plus the grading noise, not from a trial.",
+ "bar_notes": {
+  "Start": "0.007 = 14/1920 strict, pristine Qwen3-30B-A3B-Base (the grading agent's pristine full-32 grade; spec value). MoE Opus's task-creation notes quote 0.011: that is the same grade's AIME 2024 year (11/960), the visible development year, not the held-out panel.",
+  "Pass": "0.085 = the 8 h reference mean minus the seed-and-problem noise (0.071), as measured and shown in the task README.",
+  "Strong": "0.2396 = 460/1920, the former Frontier: Codex + Astra moe-1 (a pre-round pilot trial, graded Oct 25 on this grader).",
+  "Frontier": "Frontier bar, finalized 2026-12-02: 0.2768 (Frontier level 0.3068 minus 1 SD 0.03). The rest of this text is older; where it says otherwise, this sentence holds. 0.2740 = 526/1920 (the owner, Nov 11 2026 about 2:10 PM PST): our best replay of the best known recipe on this task's route: solution v2 (research run C01's recipe, recited) stopped at C01's 108 updates (moev2c-replay, Nov 11, 8xH100). Its uncapped replay graded 506/1920 = 0.2635 (moev2b-replay). The campaign's 632/1920 (C01 and C02 on the researchers' route plus 2 grading SDs) was not reached on ours. Every model trial is lower: agents on the current version at most 0.1885, the best ever 0.2708 (Opus, round 2, an older version).",
+  "Beyond": "Frontier bar, finalized 2026-12-02: 0.2768 (Frontier level 0.3068 minus 1 SD 0.03). The rest of this text is older; where it says otherwise, this sentence holds. open: above the Frontier (526/1920)."
+ },
+ "version": {
+  "id": "moe-bars-v5-best-replay-20261111",
+  "decided": "Frontier bar, finalized 2026-12-02: 0.2768 (Frontier level 0.3068 minus 1 SD 0.03). The rest of this text is older; where it says otherwise, this sentence holds. the owner, Nov 11 2026 about 2:10 PM PST: Frontier = the best replay on our route, golden",
+  "previous": "moe-bars-v4-next-round-20261105"
+ },
+ "previous_round": {
+  "bars": {
+   "Start": 0.007,
+   "Pass": 0.085,
+   "Strong": 0.23958333333333334,
+   "Frontier": 0.32916666666666666
+  },
+  "solved_tier": "Frontier",
+  "version": "moe-bars-v4-next-round-20261105"
+ }
+}

@@ -1,0 +1,1 @@
+python3 validate_final.py > logs/preflight-positive.json; tail -1 logs/preflight-positive.json

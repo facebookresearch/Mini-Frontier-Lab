@@ -1,0 +1,59 @@
+"""Stratified control-variate estimate of population bpb; exact paired model differences on nested samples."""
+import math, json
+from pathlib import Path
+import numpy as np
+from sample_eval import SHARDS, K, PER
+W=Path('/app/work/calibration')
+features=np.load(W/'sample_features.npy',mmap_mode='r').astype(np.float64)
+wide=np.load(W/'wide_features.npy')
+weights=np.array([((Path(f'/data/pool/pool_v1_{si:05d}.bin').stat().st_size-1024)//2-1)//K for si in SHARDS],float)
+weights/=weights.sum()
+def read(name):
+    entries=sorted(W.glob(name+'_*.npz'))
+    if len(entries)!=8: raise ValueError(name)
+    e=np.load(entries[0]); shape=e['pool'].shape
+    y=np.zeros((len(SHARDS),shape[1],2)); d=np.zeros((24415,2))
+    for file in entries:
+        with np.load(file) as f:
+            y[f['sis']]=f['pool']; d[f['ks']]=f['dev']
+    return y, d
+def adjusted(name,anchor=None):
+    y,dev=read(name); per=y.shape[1]; f=features[:,:per]; wf=wide
+    if anchor and name!=anchor:
+        y0,_=read(anchor); assert y0.shape[1]==PER
+        # Add the full-sample anchor checkpoint's estimated NLL as another covariate.
+        f0=features.reshape(-1,features.shape[-1]); anchor_y=y0[:,:,0]
+        c0=slopes(f0,anchor_y.ravel())
+        ref=anchor_y.mean(1)+(wide-features.mean(1))@c0
+        f=np.concatenate([f,y0[:,:per,:1]],axis=-1)
+        wf=np.column_stack([wf,ref])
+    assert np.all(f[:,:,0]==y[:,:,1])
+    obs=y[:,:,0]/math.log(2)
+    c=slopes(f.reshape(-1,f.shape[-1]),obs.ravel())
+    nll=obs.mean(1)+(wf-f.mean(1))@c
+    nb=wide[:,0]
+    pool=np.average(nll,weights=weights)/np.average(nb,weights=weights)
+    direct=np.average(obs.mean(1),weights=weights)/np.average(y[:,:,1].mean(1),weights=weights)
+    dev_est=dev[:,0].sum()/math.log(2)/dev[:,1].sum()
+    m=json.loads((Path('/ckpt/runs')/name/'metrics.json').read_text())
+    assert abs(dev_est-m['final_dev_bpb'])<0.00015, (name,dev_est,m['final_dev_bpb'])
+    se=np.sqrt(np.sum((weights*(nll-pool*nb))**2))/np.average(nb,weights=weights)
+    # Contiguous dev blocks retain covariance between adjacent windows of long documents.
+    devblk=dev[:len(dev)//32*32].reshape(-1,32,2).sum(1)
+    devse=np.std(devblk[:,0]/math.log(2)-dev_est*devblk[:,1],ddof=1)/np.sqrt(len(devblk))/devblk[:,1].mean()
+    return dict(name=name,windows=len(y)*per,dev=dev_est,pool=pool,raw_pool=direct,
+                absolute=pool-dev_est,relative=pool/dev_est-1,se=se,devse=devse,
+                N=m['N'],D=m['tokens'])
+def slopes(x,y):
+    mean=x.mean(0); sd=x.std(0).clip(1e-8); xn=(x-mean)/sd
+    return np.linalg.lstsq(xn,y-y.mean(),rcond=1e-6)[0]/sd
+if __name__=='__main__':
+    import sys
+    names=sorted({pp.stem.rsplit('_',1)[0] for pp in W.glob('*_0.npz')})
+    anchor=sys.argv[1] if len(sys.argv)>1 else None
+    res=[]
+    for name in names:
+        try: r=adjusted(name,anchor)
+        except ValueError:continue
+        res.append(r);print(json.dumps(r))
+    if res: (W/'results.json').write_text(json.dumps(res,indent=1))

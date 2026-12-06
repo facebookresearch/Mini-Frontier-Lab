@@ -1,0 +1,10 @@
+# This task's reference points, in the one form every task of this repository uses.
+# A smoke task: its Frontier level is the right answer, and it has no SD.
+version = "smoke"
+metric = "1 when the answer is right, else 0"
+direction = "higher"
+
+[CPU]
+start = 0.0
+frontier_level = 1.0
+sd = 0.0

@@ -1,0 +1,1 @@
+python3 -u portfix.py > logs/portfix 2>&1

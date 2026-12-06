@@ -1,0 +1,1 @@
+sed -n '1,37p' blind.py; sed -n '1,92p' /tmp/lab/repair_fields.py | head -32; tail -n 8 logs/transfer

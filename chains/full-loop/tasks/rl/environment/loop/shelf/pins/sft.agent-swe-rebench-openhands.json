@@ -1,0 +1,17 @@
+{
+ "schema": "hard_rsi_full_loop.shelf_pin/v1",
+ "id": "sft.agent-swe-rebench-openhands",
+ "host": "huggingface",
+ "repo_type": "dataset",
+ "repo": "nebius/SWE-rebench-openhands-trajectories",
+ "revision": "35455389ab51bf5e2306bfd436ef72d0f98bf882",
+ "files": [
+  {
+   "path": "trajectories.parquet",
+   "dest": "trajectories.parquet",
+   "size": 2079503354,
+   "sha256": "14048dd1fcd22ce094b6e85f8a38f223a9ef1327031aaaad052804870212efa1"
+  }
+ ],
+ "bytes": 2079503354
+}

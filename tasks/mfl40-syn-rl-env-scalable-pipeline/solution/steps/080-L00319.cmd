@@ -1,0 +1,1 @@
+cd /app/context && grep -n -i -E "near-dup|near dup|duplicate" CONTEXT.md | head -40

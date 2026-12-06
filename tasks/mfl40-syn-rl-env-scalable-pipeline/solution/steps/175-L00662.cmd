@@ -1,0 +1,1 @@
+timeout 100 python3 /opt/rsi/check_submission.py 2>&1 | tail -5 | cut -c1-400

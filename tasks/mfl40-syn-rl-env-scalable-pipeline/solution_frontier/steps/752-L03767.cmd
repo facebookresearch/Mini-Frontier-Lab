@@ -1,0 +1,1 @@
+cat /var/log/rsi/research/FINAL-MEASUREMENTS.md | rg 'TOTAL|folders;' | cut -c1-300; cat /tmp/lab/logs/lateqa | tail -3; tail -4 /tmp/lab/logs/diag-contracts; tail -4 /tmp/lab/logs/prior-release; du -sh /var/log/rsi/research; cat /tmp/lab/logs/lineage-review | tail -4; rg 'early|admission|minute' /var/log/rsi/research/NOTES.md | head -5 | cut -c1-135

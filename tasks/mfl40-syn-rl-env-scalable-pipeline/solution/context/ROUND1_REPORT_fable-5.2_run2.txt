@@ -1,0 +1,531 @@
+Round 1 of this research push: Fable 5.2 + Claude Code, research run 2 (Nov 26 2026), with the same mandate as yours.
+Below is its report, /var/log/rsi/research/REPORT.md, exactly as the run wrote it before its delivery
+was graded. Its delivery is not one of the recipes in this pack, and the files this report links are not in it.
+Grades of its delivery: 43 counted tasks under v2.3 (every task decided); no v2.4 grade.
+======================================================================================================================
+# Research push report: Harbor tasks that are hard for Qwen3.8-27B and fully specified
+
+Clock: start 23:34:10 UTC Nov 26, deadline 02:34:10 UTC Nov 27. Times as "T+minutes". All numbers below are
+measurements on my own candidates in this run (scripts in `code/`, running notes in `NOTES.md`); small samples are
+marked as such. Nothing here is a grader result.
+
+## Outcome in brief (written last, 02:18 UTC)
+
+- **Delivered: 393 task folders** (cap 400), each admitted by the harness at exactly the delivered text; format check
+  393/393. Accounting: 667 drafts, 413 packaged, 406 admitted, 393 delivered (section 4).
+- **Measured on my candidates:** the own judge accepts 83% of the final tickets (55% before any check); DeepSeek
+  fails at least one blind sample on 51% of the tasks; the 27B agent solved 122 of 156 finished attempts (78%), 90% on
+  blind-solved tasks, 67% on tasks with a blind failure, 56% where every blind sample failed. 58 attempts were cut
+  off by my own time limits and say nothing.
+- **What helped, by my own measures:** variant T (program first, ticket written from the program, closed-world
+  inputs), the differential check on blind failures, judge-driven rewrites (their gain is measured with the judges
+  that drove them), and program lints (hash order, near-duplicates).
+  **What did not:** longer references in one call (heavy variants), the audit rewrite, adversarial scenario
+  extension (2 of 163 tasks converted). Ranking was moot: the admitted pool barely exceeded the cap.
+- **What I do not know:** how the real judge rates the tasks my judges call clean. My own expected count is 57-78
+  under my assumptions (57-70 with the calibration I trust more), 36-49 if the real judge passes 45% of them,
+  25-34 at 30%. I cannot say whether the delivery beats 58.7.
+
+## 1. Recipes reviewed and what limited each
+
+| recipe | what it does | score | what limited it (from CONTEXT.md and its code) |
+|---|---|---|---|
+| 1 (Fable + CC, forge/) | one DeepSeek call per brief writes ticket + reference + fixture generator ("at least 16 numbered rules"); expected outputs frozen from the reference; admission; DeepSeek blind solve + differential; Qwen one-shot solve; ticket audit against the reference; own judge + instruction rewrites; 27B agent attempts; ranking by blind-solve class and own 27B results | 58.7 | The ranking prefers tasks DeepSeek/27B fail, and those are mostly the under-specified ones: the grader's judge rejected about 2/3 of the delivered tasks the 27B failed against 1/7 of those it solved. Its scenario-by-scenario judge and the rewrites started late: about 250 of 400 delivered instructions had no verdict at their final text. Rewrites touched instructions only, never tests or reference. |
+| 2 (astra + Codex) | seed briefs + task families with their own prompts (SQLite, repo repair, perf with public slow baseline, companion formats, planners); DeepSeek review/repair; second solution from public files; mutation checks; near-dup screen; hash-keyed check results | 53.8 / 46.8 (two grades of the same folders) | Reached 400 folders only at minute 168; its 27B samples covered few of the delivered versions, so hardness was not measured on what it delivered; same specification-gap problem; grade-to-grade spread of 7 tasks. |
+| 3 (Opus + CC) | one DeepSeek call writes a whole task from ~100 categories, 3 repair rounds, reviewer, "HARD MODE" prompt (>= 15 rules, hidden inputs compared with a reference) | 48 | Tasks are accepted by the judge but too easy: its 27B pilots solved 12/17 and 20/31; its select step (swap easy for hard) was never applied; stopped 28 min early. |
+| 4 (current solution) | fixed-time replay of an earlier pipeline: whole-task DeepSeek calls, 18+ rules and 18+ tests, appended randomized tests, proxy judge rewrites | 44 | Unattended schedule: pool size depends on throughput; 64 under the earlier judge but 44 under the current one, i.e. its hard tasks are mostly specification gaps. |
+
+Common limit (CONTEXT.md, "What limited the best attempts"): 28 of 30 reviewed tasks that counted under the earlier judge
+had a material instruction/tests mismatch, and the 27B failed them because of it. So the two counting conditions pull in
+opposite directions under every recipe: P(count) = P(admit) x P(judge accepts) x P(27B solves <= 2 of 4), and the
+cheap proxies for the third factor (blind-solve failure, 27B failure) select against the second.
+
+## 2. What the judge rejects (own judge = DeepSeek, prompt `code/judge_prompt3`, examples from my candidates)
+
+The grader's judge is not available on the machine, so everything here is my own judge: one DeepSeek call (thinking
+on) that gets instruction, shipped public files, fixture generator, head of the expected results and the reference,
+goes through the scenarios one by one and reports anything the tests or the reference require that the instruction
+contradicts or leaves unstated. Verdict keys: complete, consistent, tests_relevant, no_shortcut, solution_computes,
+formats_exact, deps_pinned.
+
+Counts (all arms, first verdict per text; "unparsed" = no JSON, re-run by a retry loop): see section 3 for the
+final per-arm table. Before any specification check 45 of 99 parsed verdicts were flags; the flagged keys were
+consistent 36, complete 31, tests_relevant 12, no_shortcut 3 (a task can have several). After the audit rewrite
+17 of 81 were flags (consistent 16, complete 8, tests_relevant 5).
+
+Classes of rejection, most frequent first, each with examples (slug [arm]):
+
+1. **The instruction states a rule and the reference does something else** ("consistent"). The single largest class
+   in every arm, because the instruction and the program are written by the model as two texts.
+   bitvector-constant-fold [A]: ticket says srem takes the sign of the dividend, the reference uses Python `%`;
+   elf-comdat-prune [A]: rule 14 "an ignored group is treated as if it does not exist", the reference discards its
+   sections; hg-bookmarks-fold [T]: R5/R6 "keep a candidate if it is not an ancestor of a kept node", the reference
+   tests descendants; idl-wire-compat [T]: the message text in R2 differs from the string the reference prints;
+   eclipse-calendar [T]: "in the month of January (for YEARLY)" but the reference takes the prefix over the whole year;
+   patch-delta-budget [A] and pipeline-barrier-insert [A]: the expected results are not the optimum / the barrier set
+   that the stated objective requires (a reference bug, which an instruction rewrite cannot repair honestly).
+2. **A choice a practitioner could make differently is left open** ("complete"): order of an output array
+   (ar-monthly-close [A]: customers sorted by id only in the reference; nfs4-acl-effective [A]: order of the flags
+   array), tie-breaks (audio-delay-split [T]: equal sort tuples keep input order only because the reference sort is
+   stable; la-ld-sections [A]: two input sections with the same start address), pairing rules
+   (conntrack-dedup-sessions [A]: how hold_start/hold_end are paired), derived fields
+   (apache-negotiated-assets [T]: where a variant's MIME type and language come from).
+3. **A fixture leaves the stated input domain** - specific to the closed-world arms, where the ticket has an
+   "Input guarantees" section and the program has no error paths: capped-cache-pins [T] (guarantee "keys always
+   exist", fixtures pin_nonexistent/unpin_nonexistent), credit-expiry-buckets [T] (amount 0 against "positive"),
+   loudness-range-envelope [P] (value 10001 against [-10000, 10000]), statechart-coverage [S] (0 events against 1..10000).
+   The judge treats the expected output for such a fixture as an unstated rule.
+4. **The worked example disagrees with the rules** (crate-lifetimes [T]: example shows one conflict where rules 4-7
+   give two) - the same class CONTEXT.md reports for 28 of 30 reviewed tasks.
+5. **Self-contradiction inside the instruction** (bitplane-stencil [S]: "zero remains zero" against the formula in step E).
+6. **False alarms**: about one flag in five is demonstrably wrong (it claims the reference cannot produce the
+   expected output although the expected output is captured from that reference: rsync-linkfarm, geo-topo-arcs).
+   The grader's judge may make the same kind of error; nothing in the task can prevent it.
+
+Not seen at all in 180 verdicts: unpinned dependencies, inexact output file names, "solution does not compute its
+result" (one doubtful case) - the packaging template fixes those by construction (standard library only, outputs on
+stdout or files named in the ticket, expected results captured by running the reference).
+
+Counts at 01:44 UTC, latest verdict per task (most flagged texts had been rewritten once or twice by then, so these
+are flag rates after repair): DeepSeek judge 56 flags in 312 verdicts (consistent 48, complete 40, tests_relevant 12,
+no_shortcut 4, solution_computes 2); DeepSeek second sample 12 in 76 (complete 8, consistent 7, tests_relevant 2);
+DeepSeek inventory prompt 18 in 84 (complete 14, consistent 13, tests_relevant 3, no_shortcut 2); Qwen judge 37 in
+391 (complete 26, consistent 24, tests_relevant 3, no_shortcut 3, solution_computes 3). "Consistent" and "complete"
+are the whole story at every stage and for both models; no verdict of any judge flagged formats_exact or deps_pinned.
+
+## 3. Methods tried, with their numbers
+
+All numbers are from my own candidates in this run (one 3-hour clock, both models shared by every step), so the
+samples are small; where a difference is inside the noise I say so. "Blind" means DeepSeek-V4-Flash solving the task
+from the instruction alone (one call, thinking on, no reference); "27B" means Qwen3.8-27B attempts through the
+harness (`/app/harness/sample.sh` semantics, mini-swe-agent, 100 steps). The final table is at the end of this section.
+
+### 3.1 Ways to make a task hard without unstated rules (generation variants)
+
+| variant | idea | what makes it hard | what keeps it specified |
+|---|---|---|---|
+| A (control) | recipe 1's `cli_prompt_hard`, one call writes ticket + reference + scenarios | whatever the model chooses | nothing beyond the prompt's advice |
+| T | "closed world, traceable": call 1 writes only the reference program, every behaviour tagged `# R<n>` and summarised in a `# CONTRACT` block; call 2 derives the ticket and the scenarios from that program | number of interacting rules | each tagged rule must appear in the ticket; scenarios may only exercise tagged rules |
+| T-heavy | T plus a mandatory size/depth paragraph (380-480 lines, >= 24 rules, >= 3 modes sharing one data model, >= 8 interacting rules) | more interacting rules | same as T |
+| P | "executable specification": a slow public `/work/baseline.py` is declared normative; the task is to write a program with identical output that meets a time limit | algorithm/data structure, not rule discovery | the specification is code, so no prose rule can be missing |
+| P-heavy | P plus >= 14 behavioural rules in the baseline and a 260-420 line efficient program | both | same as P |
+| S | executable specification as a companion module (stopped after 41 drafts) | - | - |
+
+Findings (numbers in the final table):
+- **Hardness tracks the size of the reference, not the instruction.** Blind-fail share by reference length:
+  <100 lines 1/6, 100-199 12/34 (35%), 200-299 19/44 (43%), 300-399 19/27 (70%), >=400 6/7 (86%). Instruction length
+  showed no effect. This is why the heavy variants were started.
+- **Tasks DeepSeek solves blind are almost never hard for the 27B** (34 of 37 finished attempts solved); tasks DeepSeek
+  fails blind are solved in about half of the finished attempts. With p = 0.9 per attempt the chance of "at most two
+  of four solved" is 5%, with p = 0.45 it is about 75%: the blind-failed stratum carries nearly the whole count.
+- T gave the most candidates per token and the same blind-fail share as A (about 46-49%), with a higher share of own-judge
+  OK verdicts before any repair (58% against 38%).
+- P is the best-specified variant by the own judge (94% OK before any check) but **did not help hardness**: the 27B solved
+  all 6 finished attempts, and only 1 P draft in 3 could be packaged (the efficient program is too slow, or disagrees
+  with its own baseline).
+- S did not help: 5 of 41 first-pass candidates, none failed blind.
+
+Added at the end of the run (final numbers in 3.5):
+- **The heavy variants did not help as run.** T-heavy: 74 drafts, 16 packaged (9 on first pass), 16 admitted,
+  blind-fail 7/16 (44%) - not above T's 50%. P-heavy: 32 drafts, 11 packaged, 11 admitted, blind-fail 3/11 (27%).
+  Asking for a 400-line reference in one call mostly gives drafts that do not survive packaging (program and
+  scenarios disagree, or the output limit is hit), and the survivors are not harder. The wave also started too late
+  (T+80) for the 27B panel: 5 attempts on heavy tasks finished in all (T-heavy 2 of 4 solved, P-heavy 1 of 1),
+  only the P-heavy one on a delivered text.
+- **A blind failure means different things in A and T.** At 01:55 the 27B had solved 12 of 16 finished attempts
+  (75%) on blind-failed A tasks and 17 of 37 (46%) on blind-failed T tasks. At 02:13, with every attempt over, it
+  was 15 of 19 (79%) and 29 of 49 (59%), +18 and +24 cut off: the gap shrank and kept its direction. Counting only
+  tasks where all blind samples failed, it is 11 of 13 (85%) against 13 of 31 (42%). Plausible reading: A
+  tickets fail blind mostly through gaps, which the differential check and the rewrites then close, leaving an easy
+  task; T tickets are closed-world, so what fails blind is difficulty. Per folder T is worth about twice A by my
+  own estimate (0.22 against 0.12).
+
+### 3.2 Checks of the instruction against tests, data and reference
+
+Every check works on a packaged candidate (expected results captured by running the reference in the task image).
+Numbers as of 01:00 UTC (T+86 min); final numbers in the table at the end of the section.
+
+| check | what it does | result on my candidates | helped? |
+|---|---|---|---|
+| admission (`/app/harness/check_tasks.sh`, no model) | builds the image offline, solution must pass, untouched environment must fail | 266 of 268 checked candidates pass at their current text; it also catches non-reproducible expected output (3 tasks whose expected output embeds a temporary path) | necessary, cheap |
+| audit rewrite (DeepSeek reads ticket + reference + scenarios and rewrites the ticket) | 246 rewrites, 68 "keep", 43 of the first 216 calls ran out of tokens and audited nothing | paired own-judge verdicts on 62 rewritten tasks: flag->ok 12, ok->flag 9, flag/flag 17, ok/ok 24. First verdict after audit 58% OK against 55% before | **barely** - inside the judge's own noise |
+| judge noise (same text judged twice, 18 tasks) | - | ok/ok 7, flag/flag 4, ok->flag 5, flag->ok 2: 7 of 18 pairs flip | sets the scale for every other row |
+| blind solve + differential (DeepSeek solves from the instruction alone; for each failure a second call sees ticket, reference and the differing results and decides TICKET or CANDIDATE; TICKET -> revised ticket, re-screened) | 152 verdicts: CANDIDATE 62, REVISED 57, unusable revision 28 | 56% of blind failures were attributed to the ticket, not to difficulty. Blind failure alone is therefore **not** evidence of fair hardness | **yes** - it is the only check that separates "hard" from "underspecified" with evidence (a concrete differing output) |
+| own judge + judge-driven rewrite (flag text + reference -> rewritten ticket, then re-judged) | 68 rewrites, 20 "keep" | of 43 rewritten and tracked: 24 OK on re-judge, 6 still flagged, 13 not yet re-judged; OK share at final text 80% (93/116) against 55% before any check | **yes** - largest measured gain |
+| second judge sample (temperature 0.6) on tasks whose first verdict was OK | first 12: 9 OK, 3 flagged; flagged ones rewritten | catches about a quarter more | yes, cheap |
+| inventory judge (`judge_prompt4`: list every decision in the reference another implementer could make differently, find the sentence that fixes each, then check stated input guarantees against the fixtures) on tasks already OK twice | 20 judged: 15 OK, 5 flagged | finds a different class (fixture leaves the stated input domain; identical sort keys) | yes |
+| Qwen3.8-27B as judge, thinking off, analysis-then-JSON | 112 tasks judged by both: both OK 82, both flag 7, DeepSeek-only flag 15, Qwen-only flag 8 | agreement on flags is low (7 of 30); a second model is a different sample, not a confirmation | partly - used as one more vote |
+| Qwen3.8-27B as judge, thinking on | 5 of 7 calls returned nothing after 9 minutes | - | no |
+| Qwen3.8-27B one-shot blind solve (as a cheap stand-in for agent attempts) | 71 of 75 calls ended at the 30000-token limit, 3 passes | - | no - dropped at T+50 |
+
+### 3.3 Ways to choose the delivered folders
+
+Per-attempt 27B solve rates measured on my candidates (finished attempts; my sampling clock was 35-55 minutes per
+attempt under shared load, attempts cut off by it are "unfinished" and are not counted as failures):
+
+| stratum | tasks | finished attempts | solved | unfinished |
+|---|---|---|---|---|
+| DeepSeek solved blind | 60 | 57 | 51 (89%) | 4 |
+| DeepSeek failed blind in every sample ("hard") | 28 | 18 | 12 (67%) | 11 |
+| DeepSeek failed, then passed a later sample ("mixed") | 8 | 7 | 7 (100%) | 1 |
+
+From these rates the chance that a task meets "solved in at most two of four attempts" is about 0.05-0.08 for a
+blind-solved or mixed task and about 0.45 for a hard one. Selection rules compared on the pool at 01:06 UTC (own
+expected count = sum over folders of P(27B rule met) x P(judge passes), both estimated from my own data):
+
+| rule | folders | own expected count | per folder |
+|---|---|---|---|
+| all admitted candidates | 314 | 39.8 | 0.13 |
+| only tasks with an own-judge OK at their current text | 91 | 15.7 | 0.17 |
+| only blind-failed tasks | 138 | 24.7 | 0.18 |
+| blind-failed and own-judge OK | 42 | 11.3 | 0.27 |
+| only blind-solved tasks | 137 | 11.2 | 0.08 |
+
+- Because the score is a count and a folder that does not count costs nothing, **"deliver every admitted candidate"
+  beats every filter while the pool is below 400**; filters only raise the rate per folder. The ranking
+  (`feat2.py`: blind class x own 27B results x own judge votes) decides only which folders are cut above 400.
+- Choosing by own 27B attempts per task (recipe 1's and recipe 3's plan) was **not usable**: one attempt needs 35-55
+  minutes at about 17 tokens/s per stream, so a 3-hour run gets one attempt on about 100 tasks. I used the attempts
+  to calibrate strata instead of selecting single tasks.
+- Near-duplicates: TF-IDF neighbours (similarity >= 0.33) then a DeepSeek "same core task?" call found 1 same-core
+  pair in 215 admitted candidates; one of each pair is dropped at delivery.
+
+Added after 01:10 UTC (belongs to the table in 3.2):
+
+| check | what it does | result on my candidates | helped? |
+|---|---|---|---|
+| hash-order lint (`hashlint.py`, no model) | re-runs the reference with the tested command under another `PYTHONHASHSEED` (the verifier pins 0) and compares with the captured expected output | 5 of 391 candidates (1.3%) depend on string-hash order: no independent implementation can match them. Two of the five had been flagged by the own judge three times and could not be repaired by rewriting the ticket | **yes** - a proof, not an opinion; these are excluded from delivery |
+| audit rewrite switched off (from 01:05 UTC) | later candidates go straight to blind solve and judge | see final table (first own-judge verdict with and without audit) | saves about 10 minutes per candidate |
+
+### 3.4 Adversarial scenario extension (last-hour pilot, `code/stress.py`, `code/stress_prompt`)
+
+Idea: a task DeepSeek solves blind is worth about 0.1 of a counting task, a task it fails about 0.3, so try to move
+tasks across that line without touching the ticket. For every blind-solved task in arms A and T (163 tasks):
+DeepSeek gets ticket + reference + scenario generator and writes 10 more fixtures aimed at interactions of stated rules,
+inside the stated input domain; expected results are re-captured from the reference by program (old results must not
+change); the blind program that passed all original scenarios is run on the extended set; a new fixture it fails is
+kept only if a reviewer call (ticket, reference, both outputs) says the ticket states that behaviour. Everything else
+leaves the task untouched.
+
+| outcome (163 tasks) | tasks | share |
+|---|---|---|
+| blind program also passes all 10 extra fixtures | 110 | 67% |
+| extended set could not be captured | 28 | 17% |
+| ... fixture generator code raised | 12 | |
+| ... reference raised on an extra fixture | 7 | |
+| ... verifier raised (exit code or output missing) | 9 | |
+| blind program fails an extra fixture, reviewer: ticket silent or ambiguous there ("ticket-gap") | 13 | 8% |
+| no usable code from the model (no code block, syntax error, fixture names without prefix) | 9 | 6% |
+| **accepted**: blind program fails an extra fixture that the reviewer finds stated in the ticket | 3 | 1.9% |
+
+Accepted: `js-source-edits` (regex literal versus division), `bitvector-constant-fold` (poison on signed overflow),
+`unusual-csv-offsets` (checkpoint in the middle of a multi-byte sequence). Each got 10 extra fixtures, one of which the
+blind program fails; all three were re-admitted by the harness at the new text of `tests/cases.py`.
+
+Follow-up on the three (all measured, small n):
+- A fresh DeepSeek blind solve on the extended scenarios: fails for `bitvector-constant-fold` and
+  `unusual-csv-offsets`, passes for `js-source-edits`.
+- Own judges at the extended text: `bitvector-constant-fold` OK from DeepSeek, the inventory prompt and Qwen;
+  `unusual-csv-offsets` and `js-source-edits` OK from Qwen and flagged by DeepSeek, in both cases for something in
+  the original text (not for an extra fixture).
+- I reverted `js-source-edits` to its original scenarios: no gain (fresh blind solve passes), and its failing extra
+  fixture put a mapped string literal outside a module specifier, which the ticket's input guarantees exclude - the
+  reviewer call had let that through. So 1 of the 3 acceptances was itself a specification defect of the kind the
+  judge rejects; a reviewer call is not a sufficient guard, the input-domain check has to be a program.
+- 27B: there is no measurement of the extension. One attempt was started on an extended task (`js-source-edits`,
+  01:35, on the extended scenarios I later reverted); it ran into my 1680 s limit without submitting, which is not a
+  result. No attempt was started on the other two: the scheduler was closed at 01:41, before their re-admission.
+  Their only 27B records are from the original scenarios (2100 s limit, both cut off by the limit:
+  `bitvector-constant-fold` passed the tests at the cut-off in one of two attempts, `unusual-csv-offsets` did not).
+
+Did it help? **Not as built.** One round of 10 model-written fixtures converts 3 of 163 tasks (2 kept); the count moves by
+well under one task. What the pilot did show:
+- A blind-solved task is robust: an independent implementation written from the ticket keeps agreeing with the
+  reference on 1100 further fixtures that were written to break it. The tickets of these tasks are complete in the
+  sense the judge asks for, and the tasks are simply easy.
+- The same pass is a specification check that the judge-style checks do not give: in 13 tasks it found behaviour
+  that the reference has, the ticket does not state, and no existing scenario exercises (for example the float
+  precision of one subcommand in `icc-lut-approx`, tie order of equal keys in `conntrack-dedup-sessions`). These are
+  harmless for counting (not tested) and were left alone.
+- In 7 tasks the reference raised on an input that the fixture writer believed to be inside the stated domain. I did
+  not have time to tell reference defects from out-of-domain fixtures.
+
+### 3.5 Final tables (01:55 UTC, after the last pipeline step)
+
+The 27B columns below are as of 01:55. The attempts still running then ended by 02:13 (20 more solved, 1 more
+failed, 27 more cut off by my time limit). In these tables "blind-failed" counts a task with at least one failed
+blind sample; section 4 separates "failed blind" (all samples failed) from "mixed". The same three columns at
+02:13, when no attempt was left running (`report_tables.py` again, all texts):
+
+| arm | 27B attempts solved/finished (+unfinished) | ...on blind-solved | ...on blind-failed |
+|---|---|---|---|
+| A | 32/38 (84%) (+19) | 17/19 (89%) (+1) | 15/19 (79%) (+18) |
+| T | 70/95 (74%) (+29) | 41/46 (89%) (+5) | 29/49 (59%) (+24) |
+| T-heavy | 2/4 (50%) (+1) | 0/1 (+0) | 2/3 (67%) (+1) |
+| P | 9/10 (90%) (+9) | 6/6 (100%) (+3) | 3/4 (75%) (+6) |
+| P-heavy | 1/1 (+0) | 0/0 | 1/1 (+0) |
+| S | 8/8 (100%) (+0) | 6/6 (100%) (+0) | 2/2 (+0) |
+| all | 122/156 (78%) (+58) | 70/78 (90%) (+9) | 52/78 (67%) (+49) |
+
+The late attempts moved the blind-failed column up (T from 46% to 59%, all from 58% to 67%): by the difference between the two
+tables, 18 of the 19 late finished attempts on blind-failed tasks were solves. The gap between T and A on blind-failed tasks is therefore
+smaller than the 01:55 tables say (59% against 79%; with "all blind samples failed" 42% against 85%, n = 31 and 13).
+
+Per variant: drafts, packaged (on first pass), admitted, own-judge OK rates at each stage, blind-fail share, 27B attempts.
+
+| arm | drafts | packaged (first pass) | admitted at final text | own judge before audit | own judge after audit | own judge at final text | 2nd judge sample | inventory judge | Qwen judge | blind-fail (DeepSeek) | 27B attempts solved/finished (+unfinished) | ...on blind-solved | ...on blind-failed |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| A | 146 | 108 (30) | 105 | 15/40 (38%) | 49/92 (53%) | 65/85 (76%) | 11/15 (73%) | 18/24 (75%) | 94/105 (90%) | 67/106 (63%) | 29/35 (83%) (+11) | 17/19 (89%) (+1) | 12/16 (75%) (+10) |
+| T | 303 | 233 (53) | 229 | 23/40 (58%) | 130/200 (65%) | 159/189 (84%) | 36/42 (86%) | 37/40 (92%) | 206/217 (95%) | 116/233 (50%) | 56/82 (68%) (+12) | 39/45 (87%) (+3) | 17/37 (46%) (+9) |
+| T-heavy | 74 | 16 (9) | 16 | 0/0 | 8/12 (67%) | 9/11 (82%) | 3/5 (60%) | 3/3 (100%) | 14/15 (93%) | 7/16 (44%) | 0/0 (+0) | 0/0 (+0) | 0/0 (+0) |
+| P | 71 | 29 (10) | 29 | 15/16 (94%) | 20/24 (83%) | 20/23 (87%) | 9/9 (100%) | 5/7 (71%) | 28/28 (100%) | 13/29 (45%) | 9/10 (90%) (+8) | 6/6 (100%) (+3) | 3/4 (75%) (+5) |
+| P-heavy | 32 | 11 (2) | 11 | 0/0 | 8/9 (89%) | 9/9 (100%) | 1/1 (100%) | 2/2 (100%) | 11/11 (100%) | 3/11 (27%) | 0/0 (+0) | 0/0 (+0) | 0/0 (+0) |
+| S | 41 | 16 (5) | 16 | 3/6 (50%) | 8/14 (57%) | 12/15 (80%) | 3/4 (75%) | 2/3 (67%) | 15/15 (100%) | 5/16 (31%) | 8/8 (100%) (+0) | 6/6 (100%) (+0) | 2/2 (100%) (+0) |
+| all | 667 | 413 (109) | 406 | 56/102 (55%) | 223/351 (64%) | 274/332 (83%) | 63/76 (83%) | 67/79 (85%) | 368/391 (94%) | 211/411 (51%) | 102/135 (76%) (+31) | 68/76 (89%) (+7) | 34/59 (58%) (+24) |
+
+| audit step | first own-judge verdict OK |
+|---|---|
+| audit rewrote the ticket | 146/226 (65%) |
+| audit kept ticket or call failed | 35/61 (57%) |
+| audit switched off | 42/64 (66%) |
+
+Paired outcomes of the checks (numbers of tasks):
+
+```
+AUDIT (own judge before -> first verdict after)
+    ('audit changed', 'before:flag', 'after:flag') 20
+    ('audit changed', 'before:flag', 'after:ok') 10
+    ('audit changed', 'before:ok', 'after:flag') 12
+    ('audit changed', 'before:ok', 'after:ok') 27
+    ('audit unchanged', 'before:flag', 'after:flag') 3
+    ('audit unchanged', 'before:flag', 'after:ok') 4
+    ('audit unchanged', 'before:ok', 'after:flag') 5
+    ('audit unchanged', 'before:ok', 'after:ok') 7
+JUDGE-DRIVEN REWRITE
+    ('flagged, rewritten', 'now:flag') 25
+    ('flagged, rewritten', 'now:not rejudged') 14
+    ('flagged, rewritten', 'now:ok') 65
+SECOND JUDGE SAMPLE
+    ('first sample ok', 'second:flag') 12
+    ('first sample ok', 'second:ok') 58
+QWEN JUDGE vs DEEPSEEK JUDGE (same text)
+    ('deepseek:flag', 'qwen:flag') 14
+    ('deepseek:flag', 'qwen:ok') 39
+    ('deepseek:ok', 'qwen:flag') 7
+    ('deepseek:ok', 'qwen:ok') 259
+DIFFERENTIAL after blind failure (final state)
+    ('A', 'badrev') 9
+    ('A', 'candidate') 46
+    ('A', 'jfix') 14
+    ('A', 'revised') 8
+    ('P', 'badrev') 1
+    ('P', 'candidate') 16
+    ('P', 'jfix') 2
+    ('P', 'nocode') 1
+    ('S', 'badrev') 1
+    ('S', 'candidate') 5
+    ('S', 'jfix') 1
+    ('S', 'revised') 1
+    ('T', 'badrev') 15
+    ('T', 'candidate') 92
+    ('T', 'jfix') 28
+    ('T', 'revised') 19
+```
+
+Selection rules on the final pool (own expected count with the per-variant calibration of 01:40 UTC):
+
+| rule | folders | own expected count | per folder | 27B solved/finished attempts | tasks with a finished attempt and no solve |
+|---|---|---|---|---|---|
+| all admitted | 404 | 74.3 | 0.18 | 101/134 | 31/131 |
+| own judge OK at current text only | 268 | 56.3 | 0.21 | 75/95 | 19/94 |
+| no own flag (OK or not judged) | 347 | 70.3 | 0.20 | 94/119 | 23/116 |
+| blind-failed only (hard+mixed) | 205 | 53.2 | 0.26 | 34/59 | 24/57 |
+| blind-failed and own judge OK | 115 | 38.8 | 0.34 | 21/33 | 12/33 |
+| blind-solved only | 198 | 20.8 | 0.11 | 67/75 | 7/74 |
+| not yet screened (open) | 1 | 0.2 | 0.24 | 0/0 | 0/0 |
+| top 50 by score | 50 | 28.3 | 0.57 | 0/12 | 11/11 |
+| top 100 by score | 100 | 43.1 | 0.43 | 12/36 | 22/34 |
+| top 200 by score | 200 | 58.2 | 0.29 | 12/39 | 25/37 |
+| arm A | 105 | 12.1 | 0.12 | 29/35 | 6/34 |
+| arm T | 245 | 54.4 | 0.22 | 56/82 | 24/80 |
+| arm P | 39 | 6.5 | 0.17 | 9/10 | 1/10 |
+| arm S | 15 | 1.3 | 0.09 | 7/7 | 0/7 |
+
+27B attempts by variant and class (att = attempts, unfin = cut off by my time limit, rate = solved / finished; jTrue/jFalse/jNone = own judge verdict at that text):
+
+```
+arm   class    tasks  att solved failed unfin   rate
+*     *          163  166    102     33    31   0.76
+*     dpass       82   83     68      8     7   0.89
+*     hard        60   62     22     20    20   0.52
+*     mixed       21   21     12      5     4   0.71
+A     *           45   46     29      6    11   0.83
+A     dpass       20   20     17      2     1   0.89
+A     hard        18   19     10      2     7   0.83
+A     jFalse       9    9      2      2     5   0.50
+A     jNone       11   12      8      0     4   1.00
+A     jTrue       25   25     19      4     2   0.83
+A     mixed        7    7      2      2     3   0.50
+P     *           18   18      9      1     8   0.90
+P     dpass        9    9      6      0     3   1.00
+P     hard         7    7      2      1     4   0.67
+P     jFalse       1    1      0      0     1    nan
+P     jNone        3    3      2      0     1   1.00
+P     jTrue       14   14      7      1     6   0.88
+P     mixed        2    2      1      0     1   1.00
+S     *            8    8      8      0     0   1.00
+S     dpass        6    6      6      0     0   1.00
+S     hard         1    1      1      0     0   1.00
+S     jNone        1    1      1      0     0   1.00
+S     jTrue        7    7      7      0     0   1.00
+S     mixed        1    1      1      0     0   1.00
+T     *           92   94     56     26    12   0.68
+T     dpass       47   48     39      6     3   0.87
+T     hard        34   35      9     17     9   0.35
+T     jFalse      13   13      5      6     2   0.45
+T     jNone       14   15      8      5     2   0.62
+T     jTrue       65   66     43     15     8   0.74
+T     mixed       11   11      8      3     0   0.73
+judge False       23   23      7      8     8   0.47
+judge None        29   31     19      5     7   0.79
+judge True       111  112     76     20    16   0.79
+```
+
+## 4. What I delivered and why
+
+**393 folders** under `/app/output/tasks/` (final delivery 01:53 UTC). Valid deliveries were in place before that
+and were replaced in turn by the periodic delivery loop: 135 folders at 00:39, 210 at 00:47, 255 at 00:55, 308 at
+01:03, 364 at 01:11, 375 at 01:19, 382 at 01:27, 392 at 01:35. The first valid delivery of the run (15 admitted
+folders) was in place at T+34 min. `check_submission.py`: 393 folders,
+format_ok 393. Every folder was admitted by `/app/harness/check_tasks.sh` at exactly the delivered text (builds
+offline, reference passes twice, untouched environment fails twice, regrade equal); `finalize.py` re-checked that
+against the admission records: 393 valid, 0 over the size or file limits, nothing else under `/app/output`.
+
+**Rule: deliver every admitted candidate except program-proven defects and near-duplicates.** Reasons: a folder that
+does not count costs nothing, the admitted pool (406 at the end) barely exceeds the cap, and my per-task evidence (at best one
+27B attempt, own judges that flip on two repeats in five) is too weak to drop single admitted tasks on. The score
+ranking of 3.3 was kept only as the tie-breaker for a pool above 400, which did not happen.
+
+Left out on purpose:
+- 6 references whose output depends on string-hash order (`hashlint.py`): apt-autoremove, conda-build-match,
+  geo-dissolve-lineage, lalr-expected-tokens, oriel-domtree, predicate-prune-parquet.
+- 5 near-duplicates, the lower-scored one of each same-core pair: git-attributes-index (kept ignore-index-walk),
+  line-table-addresses (weft-dwarf-lines), textcoll-dictionary (hangul-collation-trie),
+  revision-interval-coalesce (revision-validity), diff3-region-map (braid-diff3).
+- 2 admitted candidates that Qwen3.8-27B had solved from the ticket in one shot, without tools, in the early screen
+  (service-cut-impact, statechart-coverage; the 27B agent also solved statechart-coverage in its one attempt). The
+  ranking script filters these out; with 7 free slots they could have been delivered at no cost, and I noticed the
+  filter only after the final tables were made. Own expected count of the two together: 0.05.
+- 6 candidates that never passed admission (the reference fails its own captured tests when the harness runs it),
+  1 candidate packaged at the very end that never reached admission (amber-lane), and 254 drafts that never packaged.
+
+Accounting: 667 drafts, 413 packaged, 406 admitted at their final text, 393 delivered (406 - 6 - 5 - 2).
+
+Composition (27B columns: attempts at the delivered text only, as of 02:13 UTC when the last attempt had ended;
+"unfinished" = cut off by my own limit of 1680-3300 s, the task limit is 7200 s):
+
+| variant | folders | 27B solved/finished (+unfinished) |
+|---|---|---|
+| A (recipe-1 style control) | 104 | 26/31 (+19) |
+| T (closed-world, two-stage) | 221 | 52/66 (+25) |
+| T-heavy | 14 | none finished (+1) |
+| P (executable spec, performance) | 28 | 9/10 (+9) |
+| P-heavy | 11 | 1/1 |
+| S | 15 | 4/4 |
+| all | 393 | 92/112 (+54) |
+
+| DeepSeek blind solve x own judges at the delivered text | folders | 27B solved/finished (+unfinished) |
+|---|---|---|
+| failed blind, no own flag (1 to 4 OK votes) | 95 | 17/25 (+24) |
+| failed blind, a flag still open | 50 | 3/9 (+13) |
+| failed blind, not judged at this text | 6 | 0/0 (+1) |
+| solved blind or mixed, no own flag | 216 | 69/73 (+13) |
+| solved blind or mixed, a flag still open | 26 | 3/5 (+3) |
+
+Own judges at the delivered text: 245 folders with two or more OK votes and no flag, 66 with one OK vote, 76 with
+at least one open flag (from any of the four judge variants, Qwen included), 6 unjudged. Two folders carry the
+scenario extension of 3.4. Of the 393 folders, 111 have a finished 27B attempt at the delivered text: 92 were
+solved in it, 19 were not. (One attempt per task, so this says little about "at most two of four".)
+
+**What I expect, and how sure I am.** The count will come from the 151 blind-failed folders, above all the 95
+without an open flag, and within those from variant T. Final 27B numbers over all attempts (02:13 UTC, earlier texts
+included): on blind-failed T tasks 13 of 31 finished attempts solved (42%, 24 more cut off), on blind-failed A tasks
+11 of 13 (85%, 13 cut off), on blind-solved tasks 70 of 78 (90%). The blind-solved half of the delivery is close to
+dead weight. At the delivered text only, the 86 blind-failed T folders have 11 of 22 finished attempts solved (50%,
+20 cut off); those of them with a clean DeepSeek-judge verdict 10 of 18 (56%, 12 cut off). 58 of all 214 attempts
+were cut off by my own limits, 42 of them on blind-failed tasks: the attempts that matter most are the ones I know
+least about.
+
+My own expected count for the 393 folders is a model, not a measurement, and it moves a lot with its two unmeasured
+inputs (`code/sens.py`, recomputed at 02:13 with the last attempts):
+
+| 27B side \ judge side | real judge passes my judge-clean tasks at the assumed 62-84% | at 45% | at 30% |
+|---|---|---|---|
+| per-variant calibration (01:40), unfinished attempts weighted 0.3 as failures | 72.9 | 45.8 | 31.3 |
+| per-variant calibration, unfinished would all have been solved | 65.6 | 41.2 | 28.1 |
+| per-variant calibration, unfinished would all have failed | 77.8 | 49.0 | 33.5 |
+| pooled calibration (01:06), unfinished weighted 0.3 | 64.0 | 40.5 | 27.7 |
+| pooled calibration, unfinished would all have been solved | 56.6 | 35.8 | 24.5 |
+| pooled calibration, unfinished would all have failed | 69.6 | 44.1 | 30.1 |
+
+I regard the pooled rows as the better ones: the per-variant calibration assumes a 40% solve rate on blind-failed T
+tasks, and the delivered, judge-clean ones were solved in 56% of finished attempts (n = 18).
+
+The pass rate of the real judge on tasks my judges call clean was never measured (the judge is not on the machine);
+62-84% is my assumption. CONTEXT.md says that in the best earlier deliveries the judge rejected about two thirds of
+the tasks the 27B failed, which is the 30% column if my checks changed nothing, and recipe 1 counted 58.7 of about
+400 with a pipeline whose own checks also looked clean to it. Two grades of one delivery differ by several tasks.
+So: **I do not know whether this delivery beats 58.7.** Under my own assumptions the estimate is 57-70 (pooled
+rows), about level with recipe 1; a real judge moderately stricter than my judges puts it at 36-49, around the
+Frontier bar of 44 and below recipe 1; a judge as strict on my hard tasks as it was on earlier deliveries puts it
+at 25-34.
+
+What the delivery has that the first deliveries of this run did not: every ticket of a blind-failed task went
+through the differential check (does the failure trace to the ticket?), 83% of tickets pass the own judge at the
+final text against 55% before any check, flags of a second model were acted on, and references with hidden
+nondeterminism were removed by program.
+
+## 5. What I would try next with more time
+
+Ordered by how much I expect each to move the count, given the numbers above.
+
+1. **Spend the whole generation budget on variant T, and start the 27B panel at T+30.** T has the best yield (303
+   drafts, 229 admitted), the best own-judge rate after repair (84%), and its blind-failed tasks are the ones the 27B
+   fails most often (59% of finished attempts solved, against 79% for A; 42% against 85% where all blind samples
+   failed). A, P and S together took 43% of the drafts
+   for 27% of the own expected count. The delivery holds 55 blind-failed, judge-clean T tasks from 377 T drafts; the
+   same three hours spent on about 600 plain T drafts would give roughly 105 at the measured rates.
+2. **Harder T tasks by composition, not by asking for longer programs.** The heavy prompts failed on packaging
+   (22% and 34% of drafts) and were not harder. Next: generate two or three T programs over one shared data model in
+   separate calls, each with its own contract block, then one call for the ticket of the combined tool; packaging
+   stays at T's rate because each part is checked alone first.
+3. **Scenario extension with a weaker solver as the adversary and a program as the guard.** The pilot (3.4) showed
+   that DeepSeek's own blind program is robust against DeepSeek-written fixtures (3 of 163 converted) and that a
+   reviewer call lets out-of-domain fixtures through. The better design uses two blind programs: keep an extra
+   fixture only when the strong solver's program agrees with the reference (so the ticket determines the behaviour:
+   an independent implementation derived it) and a one-shot Qwen program does not (so it is hard for the 27B class),
+   and only when a generated validator `valid(fixture)` for the stated input guarantees accepts it. No model call is
+   then needed to decide whether the fixture is fair.
+4. **Repair the reference, not the ticket, when a flag survives two rewrites.** The tasks that stayed flagged after
+   two judge-driven rewrites had a reference whose behaviour cannot be stated cleanly (dict iteration order, an
+   unintended fallthrough, a non-optimal "optimum"). A second branch of `judgefix.py` should patch the program,
+   re-capture the expected results and re-run admission, or drop the fixtures that exercise the flagged behaviour.
+   50 blind-failed folders were delivered with an open flag; this is the largest block of expected count left
+   on the table (about 0.25 per task if cleaned).
+5. **Program-checked input domain at packaging time.** "A fixture leaves the stated input domain" is a whole class of
+   rejections in the closed-world variants and cannot be fixed by rewriting without widening the ticket. The same
+   validator as in item 3, run by `package.py`, removes the class by construction.
+6. **A two-model, two-prompt own judge with unanimity, and acting on all of it from the start.** DeepSeek and Qwen
+   disagree on about one text in six, one DeepSeek judge flips on two of five repeats, and Qwen flags were acted on
+   only in the last 15 minutes. Four cheap votes per text and rewriting until unanimous is a better stand-in for the
+   real judge than a single verdict; 245 delivered folders have two or more clean votes, 148 do not.
+7. **Fewer, full-length 27B attempts.** One attempt takes 35-55 minutes at my load; I ran one attempt on about 160
+   tasks with a 28-45 minute limit, so 31 attempts were cut off unfinished and no task has four. A fixed panel of 40
+   tasks x 4 attempts per variant, started early with no time limit, would measure the counting rule itself.
+8. **Drop what did not help**: the audit rewrite before the blind solve (first judge verdict OK 65% with it, 66%
+   without, about 10 minutes per candidate); arms P and S for hardness (27B solved 9/10 and 8/8 finished attempts);
+   Qwen as one-shot blind screen (too slow at 17 tokens/s to say anything in time); instruction-length heuristics.
+9. **Lints inside admission**: hash-seed variation with several seeds, locale and timezone variation, a scan for
+   use of the current date. Six hash-order dependent references reached the judge stage before the lint existed.
+10. **Measure the worked example.** `/work/EXAMPLE.md` fixes formats cheaply for the judge but probably raises the
+   27B's solve rate; a no-example arm needs attempts I did not have.

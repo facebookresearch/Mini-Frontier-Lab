@@ -1,0 +1,1 @@
+tail -5 cand/conditional-flush-pairs-field/instruction.md; rg -n 'fast|BUDGET|ANSWER|def job' cand/conditional-flush-pairs-field/tests/verify.py | head -17; ls cand/conditional-flush-pairs-field/environment/work; sed -n '1,38p' domain.py; cat cand/causal-trace-inference-via-dynamic-programming-field/instruction.md | tail -5; ls /tmp/lab/fuzz-in.py

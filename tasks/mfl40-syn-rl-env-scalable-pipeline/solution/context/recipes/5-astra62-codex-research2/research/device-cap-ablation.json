@@ -1,0 +1,103 @@
+{
+  "utc": "2026-11-27 06:37:38 UTC",
+  "eligible": 1077,
+  "policies": {
+    "24": {
+      "n": 400,
+      "devices": 24,
+      "signatures": 24,
+      "changed_slots": 37,
+      "new_families": {
+        "compile": 2,
+        "field-sql": 5,
+        "field-compile": 9,
+        "ps": 2,
+        "field-fast": 8,
+        "field-opt": 4,
+        "sqlvm": 1,
+        "campaign": 6
+      },
+      "qwen": {
+        "S": 1,
+        "F": 0,
+        "O": 105,
+        "U": 64
+      },
+      "replacement_qwen": {
+        "S": 0,
+        "F": 0,
+        "O": 0,
+        "U": 0
+      }
+    },
+    "40": {
+      "n": 400,
+      "devices": 40,
+      "signatures": 38,
+      "changed_slots": 21,
+      "new_families": {
+        "compile": 2,
+        "field-sql": 5,
+        "field-compile": 6,
+        "ps": 2,
+        "field-fast": 3,
+        "field-opt": 2,
+        "sqlvm": 1
+      },
+      "qwen": {
+        "S": 1,
+        "F": 0,
+        "O": 105,
+        "U": 66
+      },
+      "replacement_qwen": {
+        "S": 0,
+        "F": 0,
+        "O": 0,
+        "U": 0
+      }
+    },
+    "56": {
+      "n": 400,
+      "devices": 56,
+      "signatures": 48,
+      "changed_slots": 5,
+      "new_families": {
+        "compile": 2,
+        "field-sql": 2,
+        "field-compile": 1
+      },
+      "qwen": {
+        "S": 1,
+        "F": 0,
+        "O": 106,
+        "U": 69
+      },
+      "replacement_qwen": {
+        "S": 0,
+        "F": 0,
+        "O": 0,
+        "U": 0
+      }
+    },
+    "400": {
+      "n": 400,
+      "devices": 61,
+      "signatures": 49,
+      "changed_slots": 0,
+      "new_families": {},
+      "qwen": {
+        "S": 1,
+        "F": 0,
+        "O": 106,
+        "U": 70
+      },
+      "replacement_qwen": {
+        "S": 0,
+        "F": 0,
+        "O": 0,
+        "U": 0
+      }
+    }
+  }
+}

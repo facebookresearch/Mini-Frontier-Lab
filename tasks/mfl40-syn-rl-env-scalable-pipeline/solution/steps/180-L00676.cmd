@@ -1,0 +1,1 @@
+cd /app/harness && grep -n -i -E "grader|workers|18 ?h|budget|deadline" runner.py sample.sh check_tasks.sh 2>/dev/null | cut -c1-260 | head -60

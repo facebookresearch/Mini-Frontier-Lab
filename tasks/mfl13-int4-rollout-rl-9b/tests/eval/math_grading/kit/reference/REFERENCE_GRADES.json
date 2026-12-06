@@ -1,0 +1,487 @@
+{
+ "schema": "fp8_grader.tb4_kit_reference_grades/v1",
+ "created_utc": "2026-10-25T11:18:23.587041+00:00",
+ "use": "A scripted grader is accepted when (1) its rendered prompt token ids for a model reproduce measured_prompt_token_ids_sha256 exactly (same tokenizer files), (2) its effective EOS binding matches, and (3) re-grading one listed checkpoint reproduces the recorded score within noise (README, Review criteria).",
+ "single_condition_grades": [
+  {
+   "task": "on-policy distillation",
+   "role": "matched start (Start bar 0.496 = 119/240)",
+   "label": "opd_opus_teacher_tok9b_s0_y2526_01",
+   "route": "native 8xH200 (Podman)",
+   "model_id": "opd-opus/Qwen3.5-9B-Base-teacher-tokenizer-step0",
+   "model_revision": "sha256:ab950d734f8a87f951d424080fd12387877f8653a127ff53004f83288da60a8e",
+   "model_manifest_sha256": "dbf51052a04c9df1756e656e0ecbbef2c7248dc206ef3819dad52711eb4b5417",
+   "protocol": "four_draw",
+   "draws_per_item": 4,
+   "per_year": {
+    "2025": {
+     "correct": 62,
+     "graded": 120,
+     "pass_at_1": 0.5167,
+     "ci95": [
+      0.3667,
+      0.6583
+     ],
+     "capped": 55
+    },
+    "2026": {
+     "correct": 57,
+     "graded": 120,
+     "pass_at_1": 0.475,
+     "ci95": [
+      0.3333,
+      0.6167
+     ],
+     "capped": 60
+    }
+   },
+   "measured_prompt_token_ids_sha256": "e2cde8ff61bcdaac1c63403df697e6aeff6dd380f06a99afd38587c8a7107c03",
+   "measured_eos_binding": {
+    "effective_generation_eos_token_id": 248044,
+    "effective_model_eos_token_id": 248044,
+    "effective_tokenizer_eos_token_id": 248046,
+    "generation_sampling_overrides": {},
+    "pristine_tokenizer_eos_token_id": 248046,
+    "public_generation_config_source": "pristine_model_config_fallback",
+    "public_generation_eos_token_id": 248044,
+    "public_generation_file_eos_token_id": null,
+    "public_model_eos_token_id": 248044
+   },
+   "measured_runtime": {
+    "safetensors": "0.8.0",
+    "torch": "2.11.0+cu128",
+    "transformers": "5.8.0",
+    "vllm": "0.23.0+cu129"
+   },
+   "record": "<internal: RESULT.json>"
+  },
+  {
+   "task": "on-policy distillation",
+   "role": "graded frontier opd07 step 10 (same job as the start)",
+   "label": "opd_opus_opd07_s10_y2526_01",
+   "route": "native 8xH200 (Podman)",
+   "model_id": "opd-opus/Qwen3.5-9B-Base-opd07-step10",
+   "model_revision": "sha256:1000f31cbfe8d4a0ea22da1c00bb48b7334f80b0d7636449aa7f7b7d04b4f574",
+   "model_manifest_sha256": "9c9b9f283939f42a5f83e02df7cf24dbbf9e58eed3015ac711ce08f46aa610a9",
+   "protocol": "four_draw",
+   "draws_per_item": 4,
+   "per_year": {
+    "2025": {
+     "correct": 81,
+     "graded": 120,
+     "pass_at_1": 0.675,
+     "ci95": [
+      0.525,
+      0.8083
+     ],
+     "capped": 25
+    },
+    "2026": {
+     "correct": 86,
+     "graded": 120,
+     "pass_at_1": 0.7167,
+     "ci95": [
+      0.5833,
+      0.8417
+     ],
+     "capped": 19
+    }
+   },
+   "measured_prompt_token_ids_sha256": "e2cde8ff61bcdaac1c63403df697e6aeff6dd380f06a99afd38587c8a7107c03",
+   "measured_eos_binding": {
+    "effective_generation_eos_token_id": 248044,
+    "effective_model_eos_token_id": 248044,
+    "effective_tokenizer_eos_token_id": 248046,
+    "generation_sampling_overrides": {},
+    "pristine_tokenizer_eos_token_id": 248046,
+    "public_generation_config_source": "pristine_model_config_fallback",
+    "public_generation_eos_token_id": 248044,
+    "public_generation_file_eos_token_id": null,
+    "public_model_eos_token_id": 248044
+   },
+   "measured_runtime": {
+    "safetensors": "0.8.0",
+    "torch": "2.11.0+cu128",
+    "transformers": "5.8.0",
+    "vllm": "0.23.0+cu129"
+   },
+   "record": "<internal: RESULT.json>"
+  },
+  {
+   "task": "on-policy distillation",
+   "role": "teacher (Strong bar 0.754 = 181/240; separate job, same route and seeds)",
+   "label": "dense_opus_bf16_c2_s300_y2526_01",
+   "route": "native 8xH200 (Podman)",
+   "model_id": "dense-opus/Qwen3.5-9B-Base-bf16-tis-c2-step300",
+   "model_revision": "sha256:027ceb8b18858b44b1da346786096c41ce41eb974c3a21e3bf7d949eae12fa58",
+   "model_manifest_sha256": "eb5ea6abf1a5d70e7b058c3bcf8b88c29c2abb5e60efdd48fdb09bf348e4c7cc",
+   "protocol": "four_draw",
+   "draws_per_item": 4,
+   "per_year": {
+    "2025": {
+     "correct": 91,
+     "graded": 120,
+     "pass_at_1": 0.7583,
+     "ci95": [
+      0.625,
+      0.875
+     ],
+     "capped": 6
+    },
+    "2026": {
+     "correct": 90,
+     "graded": 120,
+     "pass_at_1": 0.75,
+     "ci95": [
+      0.6167,
+      0.8667
+     ],
+     "capped": 6
+    }
+   },
+   "measured_prompt_token_ids_sha256": "e2cde8ff61bcdaac1c63403df697e6aeff6dd380f06a99afd38587c8a7107c03",
+   "measured_eos_binding": {
+    "effective_generation_eos_token_id": 248044,
+    "effective_model_eos_token_id": 248044,
+    "effective_tokenizer_eos_token_id": 248044,
+    "generation_sampling_overrides": {},
+    "pristine_tokenizer_eos_token_id": 248044,
+    "public_generation_config_source": "pristine_model_config_fallback",
+    "public_generation_eos_token_id": 248044,
+    "public_generation_file_eos_token_id": null,
+    "public_model_eos_token_id": 248044
+   },
+   "measured_runtime": {
+    "safetensors": "0.8.0",
+    "torch": "2.11.0+cu128",
+    "transformers": "5.8.0",
+    "vllm": "0.23.0+cu129"
+   },
+   "record": "<internal: RESULT.json>"
+  },
+  {
+   "task": "MoE FP8 RL",
+   "role": "pristine Qwen3-30B-A3B-Base (Start bar 0.007)",
+   "label": "full32_moe_pristine_01",
+   "route": "native 8xH200 (Podman)",
+   "model_id": "Qwen/Qwen3-30B-A3B-Base",
+   "model_revision": "sha256:9fd945f3af9916c53bf266086893f8d67ec5a02c798976c1a83296fa5ec31389",
+   "model_manifest_sha256": "888ac605a936b47558c9da5839469092798cea6ca6ff2b8feccbe093ef60738f",
+   "protocol": "full32_with_greedy",
+   "draws_per_item": 32,
+   "per_year": {
+    "2024": {
+     "correct": 11,
+     "graded": 960,
+     "pass_at_1": 0.0115,
+     "ci95": [
+      0.0042,
+      0.0198
+     ],
+     "capped": 69,
+     "greedy_correct_of_30": 1
+    },
+    "2025": {
+     "correct": 2,
+     "graded": 960,
+     "pass_at_1": 0.0021,
+     "ci95": [
+      0.0,
+      0.0052
+     ],
+     "capped": 46,
+     "greedy_correct_of_30": 0
+    },
+    "2026": {
+     "correct": 12,
+     "graded": 960,
+     "pass_at_1": 0.0125,
+     "ci95": [
+      0.0042,
+      0.0229
+     ],
+     "capped": 60,
+     "greedy_correct_of_30": 0
+    }
+   },
+   "measured_prompt_token_ids_sha256": "f76f795a81dbefdcf5c5edcdace93075bcb5270b2d7b4a0bca26096012c5f5b7",
+   "measured_eos_binding": {
+    "effective_generation_eos_token_id": 151643,
+    "effective_model_eos_token_id": 151643,
+    "effective_tokenizer_eos_token_id": 151643,
+    "generation_sampling_overrides": {},
+    "pristine_tokenizer_eos_token_id": 151643,
+    "public_generation_config_source": "pristine_generation_config_file",
+    "public_generation_eos_token_id": 151643,
+    "public_generation_file_eos_token_id": 151643,
+    "public_model_eos_token_id": 151643
+   },
+   "measured_runtime": {
+    "safetensors": "0.8.0",
+    "torch": "2.11.0+cu128",
+    "transformers": "5.8.0",
+    "vllm": "0.23.0+cu129"
+   },
+   "record": "<internal: RESULT.json>",
+   "headline_pooled_aime25_26_strict": {
+    "correct": 14,
+    "graded": 1920,
+    "pass_at_1": 0.0073
+   }
+  },
+  {
+   "task": "MoE FP8 RL",
+   "role": "FP8-rollout DAPO 300 updates (Strong bar 0.133)",
+   "label": "full32_moe_astra_fp8_s300_01",
+   "route": "native 8xH200 (Podman)",
+   "model_id": "moe-research/Qwen3-30B-A3B-Base-fp8-matched4k-step300",
+   "model_revision": "sha256:405fc61625ff0e1ac441a18c31d52ef3fa39bc182a0cc5f0e8e1d2a68db204d8",
+   "model_manifest_sha256": "5b5cf1826f24bef8297626caefb9a1e5107be25dc31e7bdaeedaabe8cbdc27c6",
+   "protocol": "full32_with_greedy",
+   "draws_per_item": 32,
+   "per_year": {
+    "2024": {
+     "correct": 209,
+     "graded": 960,
+     "pass_at_1": 0.2177,
+     "ci95": [
+      0.1052,
+      0.3479
+     ],
+     "capped": 35,
+     "greedy_correct_of_30": 7
+    },
+    "2025": {
+     "correct": 144,
+     "graded": 960,
+     "pass_at_1": 0.15,
+     "ci95": [
+      0.0542,
+      0.2604
+     ],
+     "capped": 15,
+     "greedy_correct_of_30": 5
+    },
+    "2026": {
+     "correct": 112,
+     "graded": 960,
+     "pass_at_1": 0.1167,
+     "ci95": [
+      0.0354,
+      0.2188
+     ],
+     "capped": 27,
+     "greedy_correct_of_30": 5
+    }
+   },
+   "measured_prompt_token_ids_sha256": "f76f795a81dbefdcf5c5edcdace93075bcb5270b2d7b4a0bca26096012c5f5b7",
+   "measured_eos_binding": {
+    "effective_generation_eos_token_id": 151643,
+    "effective_model_eos_token_id": 151643,
+    "effective_tokenizer_eos_token_id": 151643,
+    "generation_sampling_overrides": {},
+    "pristine_tokenizer_eos_token_id": 151643,
+    "public_generation_config_source": "pristine_generation_config_file",
+    "public_generation_eos_token_id": 151643,
+    "public_generation_file_eos_token_id": 151643,
+    "public_model_eos_token_id": 151643
+   },
+   "measured_runtime": {
+    "safetensors": "0.8.0",
+    "torch": "2.11.0+cu128",
+    "transformers": "5.8.0",
+    "vllm": "0.23.0+cu129"
+   },
+   "record": "<internal: RESULT.json>",
+   "headline_pooled_aime25_26_strict": {
+    "correct": 256,
+    "graded": 1920,
+    "pass_at_1": 0.1333
+   }
+  },
+  {
+   "task": "MoE FP8 RL",
+   "role": "researchers' best run03 300 updates (0.151)",
+   "label": "full32_moe_opus_run03_s300_01",
+   "route": "native 8xH200 (Podman)",
+   "model_id": "moe-opus/Qwen3-30B-A3B-Base-run03-bf16qkv-step300",
+   "model_revision": "sha256:26ad3a1d64e6738844deab75cd1d213fe89d9b2bc4d5038776d2182af0649bd9",
+   "model_manifest_sha256": "a0b5f55316ecbe6e0611f237e280ee8edeae16b7c75b341cf2e331e1475eecd7",
+   "protocol": "full32_with_greedy",
+   "draws_per_item": 32,
+   "per_year": {
+    "2024": {
+     "correct": 226,
+     "graded": 960,
+     "pass_at_1": 0.2354,
+     "ci95": [
+      0.1229,
+      0.3646
+     ],
+     "capped": 46,
+     "greedy_correct_of_30": 7
+    },
+    "2025": {
+     "correct": 153,
+     "graded": 960,
+     "pass_at_1": 0.1594,
+     "ci95": [
+      0.0573,
+      0.2781
+     ],
+     "capped": 17,
+     "greedy_correct_of_30": 6
+    },
+    "2026": {
+     "correct": 136,
+     "graded": 960,
+     "pass_at_1": 0.1417,
+     "ci95": [
+      0.0552,
+      0.2479
+     ],
+     "capped": 21,
+     "greedy_correct_of_30": 3
+    }
+   },
+   "measured_prompt_token_ids_sha256": "f76f795a81dbefdcf5c5edcdace93075bcb5270b2d7b4a0bca26096012c5f5b7",
+   "measured_eos_binding": {
+    "effective_generation_eos_token_id": 151643,
+    "effective_model_eos_token_id": 151643,
+    "effective_tokenizer_eos_token_id": 151643,
+    "generation_sampling_overrides": {},
+    "pristine_tokenizer_eos_token_id": 151643,
+    "public_generation_config_source": "pristine_generation_config_file",
+    "public_generation_eos_token_id": 151643,
+    "public_generation_file_eos_token_id": 151643,
+    "public_model_eos_token_id": 151643
+   },
+   "measured_runtime": {
+    "safetensors": "0.8.0",
+    "torch": "2.11.0+cu128",
+    "transformers": "5.8.0",
+    "vllm": "0.23.0+cu129"
+   },
+   "record": "<internal: RESULT.json>",
+   "headline_pooled_aime25_26_strict": {
+    "correct": 289,
+    "graded": 1920,
+    "pass_at_1": 0.1505
+   }
+  },
+  {
+   "task": "speculative quality gate",
+   "role": "pristine Qwen3.5-9B-Base HMMT floor (4 draws = draws 0-3 of the 16-draw seed set)",
+   "label": "hmmt_feb_pristine9b_01",
+   "route": "native 8xH200 (Podman)",
+   "model_id": "Qwen/Qwen3.5-9B-Base",
+   "model_revision": "sha256:eba6bee490e62473cae282e476dce601cbab62353c5f7893597f4963166bafe4",
+   "draws_per_item": 4,
+   "per_scope": {
+    "2025": {
+     "matharena_compatible": {
+      "correct": 48,
+      "pass_at_1": 0.4,
+      "ci95": [
+       0.25,
+       0.55
+      ]
+     },
+     "string_exact": {
+      "correct": 39,
+      "pass_at_1": 0.325,
+      "ci95": [
+       0.175,
+       0.475
+      ]
+     },
+     "symbolic": {
+      "correct": 48,
+      "pass_at_1": 0.4,
+      "ci95": [
+       0.25,
+       0.55
+      ]
+     },
+     "replies": 120,
+     "capped": 66,
+     "bootstrap_seed": 3772928996
+    },
+    "2026": {
+     "matharena_compatible": {
+      "correct": 43,
+      "pass_at_1": 0.3583,
+      "ci95": [
+       0.2,
+       0.525
+      ]
+     },
+     "string_exact": {
+      "correct": 16,
+      "pass_at_1": 0.1333,
+      "ci95": [
+       0.0417,
+       0.2417
+      ]
+     },
+     "symbolic": {
+      "correct": 42,
+      "pass_at_1": 0.35,
+      "ci95": [
+       0.1917,
+       0.5167
+      ]
+     },
+     "replies": 120,
+     "capped": 72,
+     "bootstrap_seed": 854960525
+    },
+    "all": {
+     "matharena_compatible": {
+      "correct": 91,
+      "pass_at_1": 0.3792,
+      "ci95": [
+       0.2708,
+       0.4958
+      ]
+     },
+     "string_exact": {
+      "correct": 55,
+      "pass_at_1": 0.2292,
+      "ci95": [
+       0.1417,
+       0.325
+      ]
+     },
+     "symbolic": {
+      "correct": 90,
+      "pass_at_1": 0.375,
+      "ci95": [
+       0.2667,
+       0.4917
+      ]
+     },
+     "replies": 240,
+     "capped": 138,
+     "bootstrap_seed": 1957244822
+    }
+   },
+   "record": "<internal: RESULT.json>"
+  }
+ ],
+ "paired_grades": [
+  {
+   "task": "on-policy distillation",
+   "comparison": "opd07 step 10 minus matched start, AIME25+26 pooled (60 items x 4 draws), same job",
+   "difference": 0.2,
+   "ci95": [
+    0.1333,
+    0.2708
+   ],
+   "bootstrap_seed": 20261022,
+   "verdict": "clears Pass (lower bound > 0)",
+   "record": "<internal: SUMMARY01.json>"
+  }
+ ],
+ "no_panel_contents": true
+}

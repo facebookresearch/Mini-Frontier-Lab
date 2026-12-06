@@ -1,0 +1,1 @@
+for d in /tmp/lab/cand/*; do echo "$(basename "$d") $(wc -l < "$d/solution/solve.sh") $(head -1 "$d/instruction.md" | cut -c1-65)"; done | head -25; ls /tmp/lab/studies/*/out/run | head -18; cat /tmp/lab/cand/revision-validity/instruction.md | head -13; cat /tmp/lab/studies/*/sample.log | tail -4

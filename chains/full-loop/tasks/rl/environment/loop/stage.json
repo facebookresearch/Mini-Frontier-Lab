@@ -1,0 +1,13 @@
+{
+ "loop": "end-to-end-from-scratch",
+ "id": "rl",
+ "number": 4,
+ "count": 5,
+ "title": "RL (math and agentic)",
+ "source_task": "hard_rsi_tasks_candidates/pinned-low-precision-rollouts-rl-9b",
+ "gpus": 8,
+ "start_model_links": [
+  "/model-cache/base"
+ ],
+ "extra_cap_gb": 100
+}

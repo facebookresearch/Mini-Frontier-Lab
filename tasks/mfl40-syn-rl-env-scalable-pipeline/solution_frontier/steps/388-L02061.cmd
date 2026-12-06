@@ -1,0 +1,1 @@
+cat /tmp/lab/logs/raft-fix; tail -2 /tmp/lab/logs/demo-fix; ls -1 /tmp/lab/campaign | head -3; cat /tmp/lab/logs/campaign-auth | tail -2; cat /tmp/lab/logs/releng-mod | tail -2; cat /tmp/lab/logs/release-review2 | tail -2; cat /tmp/lab/logs/microcohort | tail -3; ps -C python3 -o pid,cmd | rg 'manual_review.py|manual_codefix.py' | head -3

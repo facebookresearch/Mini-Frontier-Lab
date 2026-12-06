@@ -1,0 +1,1 @@
+head -30 /tmp/lab/research_measures.py; cat /var/log/rsi/research/trajectory-depths.json | head -38

@@ -1,0 +1,1 @@
+cat blind.py | head -118; cat transfer_study.py | head -47; cat /tmp/lab/field_profiles.py | tail -21

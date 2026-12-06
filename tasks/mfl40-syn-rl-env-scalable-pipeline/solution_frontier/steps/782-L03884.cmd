@@ -1,0 +1,1 @@
+ls -l /tmp/lab/diag*; cat /tmp/lab/lateqa/schematic-nets-release-repair.json | head -c 900; head -32 /tmp/lab/validate_final.py; rg -n 'Working|Frontier|Starting|hardware|H100|H200' /var/log/rsi/research/NOTES.md | head -6

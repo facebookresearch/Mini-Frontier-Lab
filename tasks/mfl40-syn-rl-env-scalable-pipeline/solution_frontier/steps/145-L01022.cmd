@@ -1,0 +1,1 @@
+ps -eo pid,ppid,lstart,cmd --sort=start_time | rg '/tmp/lab|python3? [a-zA-Z_]+\.py' | rg -v 'docker|bash -c|rg ' | tail -85

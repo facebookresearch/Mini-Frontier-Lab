@@ -1,0 +1,5 @@
+[
+ [26,"c0.31",{"tag":"stress","args":["--total-batch-size=524288","--tail-fraction=0"]}],
+ [12,"r6",{"starter":true}],
+ [6,"r160",{"starter":true}]
+]

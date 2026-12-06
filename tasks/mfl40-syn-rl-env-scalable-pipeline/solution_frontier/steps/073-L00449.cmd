@@ -1,0 +1,1 @@
+cat /app/context/recipes/1-fable-cc-context/forge/capture.py; cat /app/context/recipes/1-fable-cc-context/forge/cli_prompt | head -3; cat /tmp/lab/err/overlap-span-intersection.txt | tail -12; cat /tmp/lab/err/contone-mask-union-overlap-scan.txt | tail -7; ls /tmp/lab/extra | wc -l; date -u

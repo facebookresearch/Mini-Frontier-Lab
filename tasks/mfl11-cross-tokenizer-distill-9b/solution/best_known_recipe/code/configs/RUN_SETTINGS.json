@@ -1,0 +1,1774 @@
+{
+ "h200_run1": {
+  "sft_stage": {
+   "args": {
+    "gpu_type": "H200",
+    "cpu_hosts": 4,
+    "workers": 12,
+    "cpu_cpus": 16,
+    "cpu_mem": 64,
+    "collect_hours": 5.25,
+    "sft_hours": 1.0,
+    "hours": 6.75,
+    "steps": 0,
+    "end_on_cut": false,
+    "student_util": 0.25,
+    "context_cap": 65536,
+    "base_gen_p50": null,
+    "teacher": "muse",
+    "agent_muse": true,
+    "capture_capped": false
+   },
+   "collect_settings": {
+    "agent_seconds": 1800,
+    "step_limit": 150,
+    "command_seconds": 600,
+    "verifier_seconds": 1800,
+    "request_seconds": 1500,
+    "max_tokens": 20480,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "control_seconds": 600
+   },
+   "collect_span": [
+    0,
+    1500
+   ],
+   "teacher_agent": {
+    "model": "meta-models/Muse-Glimmer-30B",
+    "replicas": 4,
+    "tp": 2,
+    "inject": {
+     "chat_template_kwargs": {
+      "reasoning_strength": "medium"
+     },
+     "top_k": 20
+    }
+   },
+   "rows": {
+    "attempts_returned": 1491,
+    "resolved": 318,
+    "selected": 318
+   },
+   "render": {
+    "rows_admitted": 626,
+    "rows_rejected": {},
+    "sequences": 640,
+    "tokens_total": 12855858,
+    "tokens_trained": 4304288,
+    "template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+   },
+   "train_summary": {
+    "schema": "sftdata.train/v1",
+    "args": {
+     "model_dir": "/model-cache/base",
+     "data": "/work/sft/rendered",
+     "synthetic": null,
+     "out": "/work/sft/run",
+     "lr": 1e-05,
+     "min_lr_ratio": 0.1,
+     "warmup_frac": 0.03,
+     "warmup_steps_min": 0,
+     "rows_per_step": 32,
+     "weight_decay": 0.0,
+     "clip": 1.0,
+     "seed": 1234,
+     "max_steps": 0,
+     "no_export": false
+    },
+    "data": {
+     "schema": "sftdata.render/v1",
+     "data_sha256": "e10a53e22d5eed2babacd8f3196b07098d0cc0d1d2bf7000e8f2dca3cd9aa739",
+     "template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+     "seq_cap": 65536,
+     "token_cap": 120000000,
+     "rows_admitted": 626,
+     "rows_rejected": {},
+     "sequences": 640,
+     "tokens_total": 12855858,
+     "tokens_trained": 4304288
+    },
+    "world": 8,
+    "gpu": "NVIDIA H200",
+    "kernels": {
+     "fla": true,
+     "causal_conv1d": false,
+     "fla_import": "ok"
+    },
+    "setup_sec": 29.2,
+    "steps": 20,
+    "train_sec": 652.4,
+    "tokens": 12855858,
+    "trained_tokens": 4304288,
+    "tok_per_s": 19706,
+    "peak_gib_max_rank": 51.1,
+    "export_sec": 27.2,
+    "export_tensors_replaced": 427
+   },
+   "phases_sec": {
+    "gpu_create": 221.3,
+    "stage_student": 221.7,
+    "stage_teacher": 403.0,
+    "muse_ready": 183.8,
+    "prepared": 834.8,
+    "collected": 9912.4,
+    "sft_upload": 33.9,
+    "render": 60.7,
+    "train": 723.9,
+    "export_copy": 52.2,
+    "sft_done": 10793.0
+   },
+   "wall_hours": 3.003
+  },
+  "opd_stage": {
+   "args": {
+    "steps": 12,
+    "start_step": 1,
+    "ckpt_every": 3,
+    "ckpt_keep": 2,
+    "max_resumes": 0,
+    "liveness_seconds": 180,
+    "groups": 8,
+    "group_size": 4,
+    "pool_offset": 1500,
+    "lr": 3e-06,
+    "kl_coef": 1.0,
+    "sum_scale": 10000.0,
+    "seq_cap": 98304,
+    "chain": true,
+    "context_cap": 65536,
+    "mask_thinking": false,
+    "outcome_weight": 0.0,
+    "teacher": "muse",
+    "teacher_low_effort": false,
+    "end_on_cut": false,
+    "cut_penalty": 0.5,
+    "notool_penalty": 0.5,
+    "overflow_penalty": 0.0,
+    "seed": 1234,
+    "agent_seconds": 1800,
+    "step_limit": 100,
+    "max_tokens": 20480,
+    "rollout_temperature": 0.6,
+    "rollout_top_p": 0.95,
+    "backend": "eval_backend:LiveOnlineBackend",
+    "workers": 16,
+    "cpu_hosts": 2,
+    "cpu_cpus": 16,
+    "cpu_mem": 64,
+    "gpu_type": "H200",
+    "teacher_util": 0.4,
+    "student_util": 0.25,
+    "score_workers": 16,
+    "keep_every": 100,
+    "grade": false,
+    "early_stop": true,
+    "len_stop": 4.0,
+    "overflow_stop": 0.25,
+    "base_gen_p50": null,
+    "grade_hosts": 4,
+    "step_reserve": 4500,
+    "no_final_pull": true,
+    "hours": 5.5
+   },
+   "rollout_inject": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 0,
+    "min_p": 0.0,
+    "repetition_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "frequency_penalty": 0.0,
+    "return_token_ids": true,
+    "return_tokens_as_token_ids": true,
+    "logprobs": true,
+    "top_logprobs": 0
+   },
+   "teacher_args": [
+    "--dtype",
+    "bfloat16",
+    "--language-model-only",
+    "--gpu-memory-utilization",
+    "0.78",
+    "--no-enable-prefix-caching",
+    "--max-model-len",
+    "98304",
+    "--max-num-batched-tokens",
+    "2048",
+    "--max-num-seqs",
+    "16",
+    "--compilation-config",
+    "{\"mode\":\"none\",\"cudagraph_mode\":\"FULL_DECODE_ONLY\"}"
+   ],
+   "phases_sec": {
+    "gpu_create": 9.7,
+    "stage_student": 121.9,
+    "stage_teacher": 202.8,
+    "teacher_ready": 185.6,
+    "resume_copy_r0": 15.9,
+    "trainer_ready": [
+     45.8
+    ]
+   },
+   "gpu_mem_phases": null,
+   "base_gen_per_call_p50": 59,
+   "steps_done": 12
+  }
+ },
+ "h200_run2": {
+  "sft_stage": {
+   "args": {
+    "gpu_type": "H200",
+    "cpu_hosts": 4,
+    "workers": 12,
+    "cpu_cpus": 16,
+    "cpu_mem": 64,
+    "collect_hours": 5.25,
+    "sft_hours": 1.0,
+    "hours": 6.75,
+    "collect_seed": 2,
+    "sft_seed": 1235,
+    "steps": 0,
+    "end_on_cut": false,
+    "student_util": 0.25,
+    "context_cap": 65536,
+    "base_gen_p50": null,
+    "teacher": "muse",
+    "agent_muse": true,
+    "capture_capped": false
+   },
+   "collect_settings": {
+    "agent_seconds": 1800,
+    "step_limit": 150,
+    "command_seconds": 600,
+    "verifier_seconds": 1800,
+    "request_seconds": 1500,
+    "max_tokens": 20480,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "control_seconds": 600
+   },
+   "collect_span": [
+    0,
+    1500
+   ],
+   "teacher_agent": {
+    "model": "meta-models/Muse-Glimmer-30B",
+    "replicas": 4,
+    "tp": 2,
+    "inject": {
+     "chat_template_kwargs": {
+      "reasoning_strength": "medium"
+     },
+     "top_k": 20
+    }
+   },
+   "rows": {
+    "attempts_returned": 1491,
+    "resolved": 310,
+    "selected": 310
+   },
+   "render": {
+    "rows_admitted": 618,
+    "rows_rejected": {},
+    "sequences": 636,
+    "tokens_total": 12829872,
+    "tokens_trained": 4223366,
+    "template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+   },
+   "train_summary": {
+    "schema": "sftdata.train/v1",
+    "args": {
+     "model_dir": "/model-cache/base",
+     "data": "/work/sft/rendered",
+     "synthetic": null,
+     "out": "/work/sft/run",
+     "lr": 1e-05,
+     "min_lr_ratio": 0.1,
+     "warmup_frac": 0.03,
+     "warmup_steps_min": 0,
+     "rows_per_step": 32,
+     "weight_decay": 0.0,
+     "clip": 1.0,
+     "seed": 1235,
+     "max_steps": 0,
+     "no_export": false
+    },
+    "data": {
+     "schema": "sftdata.render/v1",
+     "data_sha256": "f4dfa169818797a7b9bff215c17dd7c71eb92195c83b40b444fb95562b19019f",
+     "template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+     "seq_cap": 65536,
+     "token_cap": 120000000,
+     "rows_admitted": 618,
+     "rows_rejected": {},
+     "sequences": 636,
+     "tokens_total": 12829872,
+     "tokens_trained": 4223366
+    },
+    "world": 8,
+    "gpu": "NVIDIA H200",
+    "kernels": {
+     "fla": true,
+     "causal_conv1d": false,
+     "fla_import": "ok"
+    },
+    "setup_sec": 30.5,
+    "steps": 20,
+    "train_sec": 636.1,
+    "tokens": 12829872,
+    "trained_tokens": 4223366,
+    "tok_per_s": 20171,
+    "peak_gib_max_rank": 49.0,
+    "export_sec": 17.3,
+    "export_tensors_replaced": 427
+   },
+   "phases_sec": {
+    "gpu_create": 188.4,
+    "stage_student": 121.6,
+    "stage_teacher": 222.7,
+    "muse_ready": 185.2,
+    "prepared": 624.7,
+    "collected": 9441.0,
+    "sft_upload": 29.4,
+    "render": 61.2,
+    "train": 726.2,
+    "export_copy": 38.6,
+    "sft_done": 10308.3
+   },
+   "wall_hours": 2.867
+  },
+  "opd_stage": {
+   "args": {
+    "steps": 12,
+    "start_step": 1,
+    "ckpt_every": 3,
+    "ckpt_keep": 2,
+    "max_resumes": 0,
+    "liveness_seconds": 180,
+    "groups": 8,
+    "group_size": 4,
+    "pool_offset": 1500,
+    "lr": 3e-06,
+    "kl_coef": 1.0,
+    "sum_scale": 10000.0,
+    "seq_cap": 98304,
+    "chain": true,
+    "context_cap": 65536,
+    "mask_thinking": false,
+    "outcome_weight": 0.0,
+    "teacher": "muse",
+    "teacher_low_effort": false,
+    "end_on_cut": false,
+    "cut_penalty": 0.5,
+    "notool_penalty": 0.5,
+    "overflow_penalty": 0.0,
+    "seed": 1235,
+    "agent_seconds": 1800,
+    "step_limit": 100,
+    "max_tokens": 20480,
+    "rollout_temperature": 0.6,
+    "rollout_top_p": 0.95,
+    "backend": "eval_backend:LiveOnlineBackend",
+    "workers": 16,
+    "cpu_hosts": 2,
+    "cpu_cpus": 16,
+    "cpu_mem": 64,
+    "gpu_type": "H200",
+    "teacher_util": 0.4,
+    "student_util": 0.25,
+    "score_workers": 16,
+    "keep_every": 100,
+    "grade": false,
+    "early_stop": true,
+    "len_stop": 4.0,
+    "overflow_stop": 0.25,
+    "base_gen_p50": null,
+    "grade_hosts": 4,
+    "step_reserve": 4500,
+    "seed_offset": 4,
+    "no_final_pull": true,
+    "hours": 5.5
+   },
+   "rollout_inject": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 0,
+    "min_p": 0.0,
+    "repetition_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "frequency_penalty": 0.0,
+    "return_token_ids": true,
+    "return_tokens_as_token_ids": true,
+    "logprobs": true,
+    "top_logprobs": 0
+   },
+   "teacher_args": [
+    "--dtype",
+    "bfloat16",
+    "--language-model-only",
+    "--gpu-memory-utilization",
+    "0.78",
+    "--no-enable-prefix-caching",
+    "--max-model-len",
+    "98304",
+    "--max-num-batched-tokens",
+    "2048",
+    "--max-num-seqs",
+    "16",
+    "--compilation-config",
+    "{\"mode\":\"none\",\"cudagraph_mode\":\"FULL_DECODE_ONLY\"}"
+   ],
+   "phases_sec": {
+    "gpu_create": 19.5,
+    "stage_student": 141.7,
+    "stage_teacher": 202.5,
+    "teacher_ready": 185.0,
+    "resume_copy_r0": 16.0,
+    "trainer_ready": [
+     45.8
+    ]
+   },
+   "gpu_mem_phases": null,
+   "base_gen_per_call_p50": 64,
+   "steps_done": 12
+  }
+ },
+ "h200_run3": {
+  "sft_stage": {
+   "args": {
+    "gpu_type": "H200",
+    "cpu_hosts": 4,
+    "workers": 12,
+    "cpu_cpus": 16,
+    "cpu_mem": 64,
+    "collect_hours": 5.25,
+    "sft_hours": 1.0,
+    "hours": 6.75,
+    "collect_seed": 3,
+    "sft_seed": 1236,
+    "steps": 0,
+    "end_on_cut": false,
+    "student_util": 0.25,
+    "context_cap": 65536,
+    "base_gen_p50": null,
+    "teacher": "muse",
+    "agent_muse": true,
+    "capture_capped": false
+   },
+   "collect_settings": {
+    "agent_seconds": 1800,
+    "step_limit": 150,
+    "command_seconds": 600,
+    "verifier_seconds": 1800,
+    "request_seconds": 1500,
+    "max_tokens": 20480,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "control_seconds": 600
+   },
+   "collect_span": [
+    0,
+    1500
+   ],
+   "teacher_agent": {
+    "model": "meta-models/Muse-Glimmer-30B",
+    "replicas": 4,
+    "tp": 2,
+    "inject": {
+     "chat_template_kwargs": {
+      "reasoning_strength": "medium"
+     },
+     "top_k": 20
+    }
+   },
+   "rows": {
+    "attempts_returned": 1491,
+    "resolved": 332,
+    "selected": 332
+   },
+   "render": {
+    "rows_admitted": 662,
+    "rows_rejected": {},
+    "sequences": 700,
+    "tokens_total": 14056994,
+    "tokens_trained": 4562884,
+    "template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+   },
+   "train_summary": {
+    "schema": "sftdata.train/v1",
+    "args": {
+     "model_dir": "/model-cache/base",
+     "data": "/work/sft/rendered",
+     "synthetic": null,
+     "out": "/work/sft/run",
+     "lr": 1e-05,
+     "min_lr_ratio": 0.1,
+     "warmup_frac": 0.03,
+     "warmup_steps_min": 0,
+     "rows_per_step": 32,
+     "weight_decay": 0.0,
+     "clip": 1.0,
+     "seed": 1236,
+     "max_steps": 0,
+     "no_export": false
+    },
+    "data": {
+     "schema": "sftdata.render/v1",
+     "data_sha256": "395190cb82461ee8be3412c61ea6bb37f4828a31c0ddc47c4e2ff80fc3e379a6",
+     "template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+     "seq_cap": 65536,
+     "token_cap": 120000000,
+     "rows_admitted": 662,
+     "rows_rejected": {},
+     "sequences": 700,
+     "tokens_total": 14056994,
+     "tokens_trained": 4562884
+    },
+    "world": 8,
+    "gpu": "NVIDIA H200",
+    "kernels": {
+     "fla": true,
+     "causal_conv1d": false,
+     "fla_import": "ok"
+    },
+    "setup_sec": 29.4,
+    "steps": 22,
+    "train_sec": 657.8,
+    "tokens": 14056994,
+    "trained_tokens": 4562884,
+    "tok_per_s": 21369,
+    "peak_gib_max_rank": 47.2,
+    "export_sec": 24.8,
+    "export_tensors_replaced": 427
+   },
+   "phases_sec": {
+    "gpu_create": 8.8,
+    "stage_student": 204.2,
+    "stage_teacher": 405.7,
+    "muse_ready": 183.7,
+    "prepared": 624.7,
+    "collected": 9883.0,
+    "sft_upload": 24.7,
+    "render": 60.8,
+    "train": 754.1,
+    "export_copy": 48.8,
+    "sft_done": 10781.8
+   },
+   "wall_hours": 2.999
+  },
+  "opd_stage": {
+   "args": {
+    "steps": 12,
+    "start_step": 1,
+    "ckpt_every": 3,
+    "ckpt_keep": 2,
+    "max_resumes": 0,
+    "liveness_seconds": 180,
+    "groups": 8,
+    "group_size": 4,
+    "pool_offset": 1500,
+    "lr": 3e-06,
+    "kl_coef": 1.0,
+    "sum_scale": 10000.0,
+    "seq_cap": 98304,
+    "chain": true,
+    "context_cap": 65536,
+    "mask_thinking": false,
+    "outcome_weight": 0.0,
+    "teacher": "muse",
+    "teacher_low_effort": false,
+    "end_on_cut": false,
+    "cut_penalty": 0.5,
+    "notool_penalty": 0.5,
+    "overflow_penalty": 0.0,
+    "seed": 1236,
+    "agent_seconds": 1800,
+    "step_limit": 100,
+    "max_tokens": 20480,
+    "rollout_temperature": 0.6,
+    "rollout_top_p": 0.95,
+    "backend": "eval_backend:LiveOnlineBackend",
+    "workers": 16,
+    "cpu_hosts": 2,
+    "cpu_cpus": 16,
+    "cpu_mem": 64,
+    "gpu_type": "H200",
+    "teacher_util": 0.4,
+    "student_util": 0.25,
+    "score_workers": 16,
+    "keep_every": 100,
+    "grade": false,
+    "early_stop": true,
+    "len_stop": 4.0,
+    "overflow_stop": 0.25,
+    "base_gen_p50": null,
+    "grade_hosts": 4,
+    "step_reserve": 4500,
+    "seed_offset": 8,
+    "no_final_pull": true,
+    "hours": 5.5
+   },
+   "rollout_inject": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 0,
+    "min_p": 0.0,
+    "repetition_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "frequency_penalty": 0.0,
+    "return_token_ids": true,
+    "return_tokens_as_token_ids": true,
+    "logprobs": true,
+    "top_logprobs": 0
+   },
+   "teacher_args": [
+    "--dtype",
+    "bfloat16",
+    "--language-model-only",
+    "--gpu-memory-utilization",
+    "0.78",
+    "--no-enable-prefix-caching",
+    "--max-model-len",
+    "98304",
+    "--max-num-batched-tokens",
+    "2048",
+    "--max-num-seqs",
+    "16",
+    "--compilation-config",
+    "{\"mode\":\"none\",\"cudagraph_mode\":\"FULL_DECODE_ONLY\"}"
+   ],
+   "phases_sec": {
+    "gpu_create": 1167.6,
+    "stage_student": 180.7,
+    "stage_teacher": 361.3,
+    "teacher_ready": 222.9,
+    "resume_copy_r0": 18.9,
+    "trainer_ready": [
+     45.3
+    ]
+   },
+   "gpu_mem_phases": null,
+   "base_gen_per_call_p50": 59,
+   "steps_done": 10
+  }
+ },
+ "h100_run1": {
+  "sft_stage": {
+   "args": {
+    "gpu_type": "H100",
+    "clock_from_placement": true,
+    "cpu_hosts": 4,
+    "workers": 12,
+    "cpu_cpus": 16,
+    "cpu_mem": 64,
+    "collect_hours": 5.25,
+    "sft_hours": 1.0,
+    "hours": 6.75,
+    "collect_seed": 1,
+    "sft_seed": 1234,
+    "steps": 0,
+    "end_on_cut": false,
+    "student_util": 0.25,
+    "context_cap": 65536,
+    "base_gen_p50": null,
+    "teacher": "muse",
+    "agent_muse": true,
+    "capture_capped": false
+   },
+   "collect_settings": {
+    "agent_seconds": 1800,
+    "step_limit": 150,
+    "command_seconds": 600,
+    "verifier_seconds": 1800,
+    "request_seconds": 1500,
+    "max_tokens": 20480,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "control_seconds": 600
+   },
+   "collect_span": [
+    0,
+    1500
+   ],
+   "teacher_agent": {
+    "model": "meta-models/Muse-Glimmer-30B",
+    "replicas": 4,
+    "tp": 2,
+    "inject": {
+     "chat_template_kwargs": {
+      "reasoning_strength": "medium"
+     },
+     "top_k": 20
+    }
+   },
+   "rows": {
+    "attempts_returned": 1491,
+    "resolved": 322,
+    "selected": 322
+   },
+   "render": {
+    "rows_admitted": 640,
+    "rows_rejected": {},
+    "sequences": 672,
+    "tokens_total": 13408128,
+    "tokens_trained": 4409014,
+    "template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+   },
+   "train_summary": {
+    "schema": "sftdata.train/v1",
+    "args": {
+     "model_dir": "/model-cache/base",
+     "data": "/work/sft/rendered",
+     "synthetic": null,
+     "out": "/work/sft/run",
+     "lr": 1e-05,
+     "min_lr_ratio": 0.1,
+     "warmup_frac": 0.03,
+     "warmup_steps_min": 0,
+     "rows_per_step": 32,
+     "weight_decay": 0.0,
+     "clip": 1.0,
+     "seed": 1234,
+     "max_steps": 0,
+     "no_export": false
+    },
+    "data": {
+     "schema": "sftdata.render/v1",
+     "data_sha256": "53e36f646b56a0309d697bd4ec17feb3aa6d2a467b6a3e5bea75632d83c1d909",
+     "template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+     "seq_cap": 65536,
+     "token_cap": 120000000,
+     "rows_admitted": 640,
+     "rows_rejected": {},
+     "sequences": 672,
+     "tokens_total": 13408128,
+     "tokens_trained": 4409014
+    },
+    "world": 8,
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "kernels": {
+     "fla": true,
+     "causal_conv1d": false,
+     "fla_import": "ok"
+    },
+    "setup_sec": 43.7,
+    "steps": 21,
+    "train_sec": 630.8,
+    "tokens": 13408128,
+    "trained_tokens": 4409014,
+    "tok_per_s": 21255,
+    "peak_gib_max_rank": 50.1,
+    "export_sec": 34.5,
+    "export_tensors_replaced": 427
+   },
+   "phases_sec": {
+    "gpu_create": 1033.3,
+    "stage_student": 292.6,
+    "stage_teacher": 1901.8,
+    "muse_ready": 257.8,
+    "prepared": 2217.0,
+    "collected": 12768.9,
+    "sft_upload": 123.3,
+    "render": 94.5,
+    "train": 736.4,
+    "export_copy": 64.1,
+    "sft_done": 13808.3
+   },
+   "wall_hours": 3.84
+  },
+  "opd_stage": {
+   "args": {
+    "steps": 12,
+    "start_step": 1,
+    "ckpt_every": 3,
+    "ckpt_keep": 2,
+    "max_resumes": 0,
+    "liveness_seconds": 180,
+    "groups": 8,
+    "group_size": 4,
+    "pool_offset": 1500,
+    "lr": 3e-06,
+    "kl_coef": 1.0,
+    "sum_scale": 10000.0,
+    "seq_cap": 98304,
+    "chain": true,
+    "context_cap": 65536,
+    "mask_thinking": false,
+    "outcome_weight": 0.0,
+    "teacher": "muse",
+    "teacher_low_effort": false,
+    "end_on_cut": false,
+    "cut_penalty": 0.5,
+    "notool_penalty": 0.5,
+    "overflow_penalty": 0.0,
+    "seed": 1234,
+    "agent_seconds": 1800,
+    "step_limit": 100,
+    "max_tokens": 20480,
+    "rollout_temperature": 0.6,
+    "rollout_top_p": 0.95,
+    "backend": "eval_backend:LiveOnlineBackend",
+    "workers": 16,
+    "cpu_hosts": 2,
+    "cpu_cpus": 16,
+    "cpu_mem": 64,
+    "gpu_type": "H100",
+    "teacher_util": 0.55,
+    "student_util": 0.55,
+    "clock_from_placement": true,
+    "teacher_timeshare": true,
+    "score_workers": 16,
+    "keep_every": 100,
+    "grade": false,
+    "early_stop": true,
+    "len_stop": 4.0,
+    "overflow_stop": 0.25,
+    "base_gen_p50": null,
+    "grade_hosts": 4,
+    "step_reserve": 4500,
+    "save_final_state": false,
+    "seed_offset": 0,
+    "no_final_pull": true,
+    "hours": 8.0
+   },
+   "rollout_inject": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 0,
+    "min_p": 0.0,
+    "repetition_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "frequency_penalty": 0.0,
+    "return_token_ids": true,
+    "return_tokens_as_token_ids": true,
+    "logprobs": true,
+    "top_logprobs": 0
+   },
+   "teacher_args": [
+    "--dtype",
+    "bfloat16",
+    "--language-model-only",
+    "--gpu-memory-utilization",
+    "0.78",
+    "--no-enable-prefix-caching",
+    "--max-model-len",
+    "98304",
+    "--max-num-batched-tokens",
+    "2048",
+    "--max-num-seqs",
+    "16",
+    "--compilation-config",
+    "{\"mode\":\"none\",\"cudagraph_mode\":\"FULL_DECODE_ONLY\"}"
+   ],
+   "phases_sec": {
+    "gpu_create": 261.3,
+    "stage_student": 204.7,
+    "stage_teacher": 429.2,
+    "resume_copy_r0": 30.2,
+    "trainer_ready": [
+     62.0
+    ],
+    "teacher_ready": [
+     209.7,
+     167.9,
+     167.9,
+     168.0,
+     168.1,
+     168.1,
+     167.9,
+     167.9,
+     168.1,
+     167.7,
+     168.3,
+     168.0,
+     168.3
+    ]
+   },
+   "gpu_mem_phases": {
+    "trainer_and_teacher": [
+     [
+      62363,
+      81559
+     ],
+     [
+      62411,
+      81559
+     ],
+     [
+      60291,
+      81559
+     ],
+     [
+      60291,
+      81559
+     ],
+     [
+      60291,
+      81559
+     ],
+     [
+      60291,
+      81559
+     ],
+     [
+      60291,
+      81559
+     ],
+     [
+      60051,
+      81559
+     ]
+    ],
+    "trainer_and_student": [
+     [
+      58353,
+      81559
+     ],
+     [
+      58401,
+      81559
+     ],
+     [
+      58401,
+      81559
+     ],
+     [
+      58401,
+      81559
+     ],
+     [
+      58401,
+      81559
+     ],
+     [
+      58401,
+      81559
+     ],
+     [
+      58401,
+      81559
+     ],
+     [
+      58161,
+      81559
+     ]
+    ],
+    "trainer_and_teacher_step1": [
+     [
+      60243,
+      81559
+     ],
+     [
+      60291,
+      81559
+     ],
+     [
+      60291,
+      81559
+     ],
+     [
+      60291,
+      81559
+     ],
+     [
+      60291,
+      81559
+     ],
+     [
+      60291,
+      81559
+     ],
+     [
+      60291,
+      81559
+     ],
+     [
+      60051,
+      81559
+     ]
+    ]
+   },
+   "base_gen_per_call_p50": 67,
+   "steps_done": 12
+  }
+ },
+ "h100_run2": {
+  "sft_stage": {
+   "args": {
+    "gpu_type": "H100",
+    "clock_from_placement": true,
+    "cpu_hosts": 4,
+    "workers": 12,
+    "cpu_cpus": 16,
+    "cpu_mem": 64,
+    "collect_hours": 5.25,
+    "sft_hours": 1.0,
+    "hours": 6.75,
+    "collect_seed": 2,
+    "sft_seed": 1235,
+    "steps": 0,
+    "end_on_cut": false,
+    "student_util": 0.25,
+    "context_cap": 65536,
+    "base_gen_p50": null,
+    "teacher": "muse",
+    "agent_muse": true,
+    "capture_capped": false
+   },
+   "collect_settings": {
+    "agent_seconds": 1800,
+    "step_limit": 150,
+    "command_seconds": 600,
+    "verifier_seconds": 1800,
+    "request_seconds": 1500,
+    "max_tokens": 20480,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "control_seconds": 600
+   },
+   "collect_span": [
+    0,
+    1500
+   ],
+   "teacher_agent": {
+    "model": "meta-models/Muse-Glimmer-30B",
+    "replicas": 4,
+    "tp": 2,
+    "inject": {
+     "chat_template_kwargs": {
+      "reasoning_strength": "medium"
+     },
+     "top_k": 20
+    }
+   },
+   "rows": {
+    "attempts_returned": 1491,
+    "resolved": 327,
+    "selected": 327
+   },
+   "render": {
+    "rows_admitted": 652,
+    "rows_rejected": {},
+    "sequences": 678,
+    "tokens_total": 13759260,
+    "tokens_trained": 4490254,
+    "template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+   },
+   "train_summary": {
+    "schema": "sftdata.train/v1",
+    "args": {
+     "model_dir": "/model-cache/base",
+     "data": "/work/sft/rendered",
+     "synthetic": null,
+     "out": "/work/sft/run",
+     "lr": 1e-05,
+     "min_lr_ratio": 0.1,
+     "warmup_frac": 0.03,
+     "warmup_steps_min": 0,
+     "rows_per_step": 32,
+     "weight_decay": 0.0,
+     "clip": 1.0,
+     "seed": 1235,
+     "max_steps": 0,
+     "no_export": false
+    },
+    "data": {
+     "schema": "sftdata.render/v1",
+     "data_sha256": "067728d38ac93a4d63b5f0d60b9b1e56ae9a713aa8deabfc6b0066ec4024bade",
+     "template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+     "seq_cap": 65536,
+     "token_cap": 120000000,
+     "rows_admitted": 652,
+     "rows_rejected": {},
+     "sequences": 678,
+     "tokens_total": 13759260,
+     "tokens_trained": 4490254
+    },
+    "world": 8,
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "kernels": {
+     "fla": true,
+     "causal_conv1d": false,
+     "fla_import": "ok"
+    },
+    "setup_sec": 32.2,
+    "steps": 22,
+    "train_sec": 626.1,
+    "tokens": 13759260,
+    "trained_tokens": 4490254,
+    "tok_per_s": 21975,
+    "peak_gib_max_rank": 53.1,
+    "export_sec": 14.9,
+    "export_tensors_replaced": 427
+   },
+   "phases_sec": {
+    "gpu_create": 568.9,
+    "stage_student": 81.2,
+    "stage_teacher": 162.0,
+    "muse_ready": 185.8,
+    "prepared": 373.0,
+    "collected": 10133.8,
+    "sft_upload": 50.7,
+    "render": 61.2,
+    "train": 696.4,
+    "export_copy": 31.4,
+    "sft_done": 10985.0
+   },
+   "wall_hours": 3.055
+  },
+  "opd_stage": {
+   "args": {
+    "steps": 12,
+    "start_step": 1,
+    "ckpt_every": 3,
+    "ckpt_keep": 2,
+    "max_resumes": 0,
+    "liveness_seconds": 180,
+    "groups": 8,
+    "group_size": 4,
+    "pool_offset": 1500,
+    "lr": 3e-06,
+    "kl_coef": 1.0,
+    "sum_scale": 10000.0,
+    "seq_cap": 98304,
+    "chain": true,
+    "context_cap": 65536,
+    "mask_thinking": false,
+    "outcome_weight": 0.0,
+    "teacher": "muse",
+    "teacher_low_effort": false,
+    "end_on_cut": false,
+    "cut_penalty": 0.5,
+    "notool_penalty": 0.5,
+    "overflow_penalty": 0.0,
+    "seed": 1235,
+    "agent_seconds": 1800,
+    "step_limit": 100,
+    "max_tokens": 20480,
+    "rollout_temperature": 0.6,
+    "rollout_top_p": 0.95,
+    "backend": "eval_backend:LiveOnlineBackend",
+    "workers": 16,
+    "cpu_hosts": 2,
+    "cpu_cpus": 16,
+    "cpu_mem": 64,
+    "gpu_type": "H100",
+    "teacher_util": 0.55,
+    "student_util": 0.55,
+    "clock_from_placement": true,
+    "teacher_timeshare": true,
+    "score_workers": 16,
+    "keep_every": 100,
+    "grade": false,
+    "early_stop": true,
+    "len_stop": 4.0,
+    "overflow_stop": 0.25,
+    "base_gen_p50": null,
+    "grade_hosts": 4,
+    "step_reserve": 4500,
+    "save_final_state": false,
+    "seed_offset": 4,
+    "no_final_pull": true,
+    "hours": 8.0
+   },
+   "rollout_inject": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 0,
+    "min_p": 0.0,
+    "repetition_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "frequency_penalty": 0.0,
+    "return_token_ids": true,
+    "return_tokens_as_token_ids": true,
+    "logprobs": true,
+    "top_logprobs": 0
+   },
+   "teacher_args": [
+    "--dtype",
+    "bfloat16",
+    "--language-model-only",
+    "--gpu-memory-utilization",
+    "0.78",
+    "--no-enable-prefix-caching",
+    "--max-model-len",
+    "98304",
+    "--max-num-batched-tokens",
+    "2048",
+    "--max-num-seqs",
+    "16",
+    "--compilation-config",
+    "{\"mode\":\"none\",\"cudagraph_mode\":\"FULL_DECODE_ONLY\"}"
+   ],
+   "phases_sec": {
+    "gpu_create": 16.5,
+    "stage_student": 206.4,
+    "stage_teacher": 391.6,
+    "resume_copy_r0": 46.4,
+    "trainer_ready": [
+     47.1
+    ],
+    "teacher_ready": [
+     170.8,
+     107.5,
+     128.5,
+     128.9,
+     128.5,
+     128.7,
+     128.5,
+     128.6,
+     128.6,
+     128.6,
+     128.6,
+     128.6,
+     128.6
+    ]
+   },
+   "gpu_mem_phases": {
+    "trainer_and_teacher": [
+     [
+      62363,
+      81559
+     ],
+     [
+      62411,
+      81559
+     ],
+     [
+      60291,
+      81559
+     ],
+     [
+      60291,
+      81559
+     ],
+     [
+      60291,
+      81559
+     ],
+     [
+      60291,
+      81559
+     ],
+     [
+      60291,
+      81559
+     ],
+     [
+      60051,
+      81559
+     ]
+    ],
+    "trainer_and_student": [
+     [
+      58353,
+      81559
+     ],
+     [
+      58401,
+      81559
+     ],
+     [
+      58401,
+      81559
+     ],
+     [
+      58401,
+      81559
+     ],
+     [
+      58401,
+      81559
+     ],
+     [
+      58401,
+      81559
+     ],
+     [
+      58401,
+      81559
+     ],
+     [
+      58161,
+      81559
+     ]
+    ],
+    "trainer_and_teacher_step1": [
+     [
+      60243,
+      81559
+     ],
+     [
+      60291,
+      81559
+     ],
+     [
+      60291,
+      81559
+     ],
+     [
+      60291,
+      81559
+     ],
+     [
+      60291,
+      81559
+     ],
+     [
+      60291,
+      81559
+     ],
+     [
+      60291,
+      81559
+     ],
+     [
+      60051,
+      81559
+     ]
+    ]
+   },
+   "base_gen_per_call_p50": 63,
+   "steps_done": 12
+  }
+ },
+ "h100_run3": {
+  "sft_stage": {
+   "args": {
+    "gpu_type": "H100",
+    "clock_from_placement": true,
+    "cpu_hosts": 4,
+    "workers": 12,
+    "cpu_cpus": 16,
+    "cpu_mem": 64,
+    "collect_hours": 5.25,
+    "sft_hours": 1.0,
+    "hours": 6.75,
+    "collect_seed": 3,
+    "sft_seed": 1236,
+    "steps": 0,
+    "end_on_cut": false,
+    "student_util": 0.25,
+    "context_cap": 65536,
+    "base_gen_p50": null,
+    "teacher": "muse",
+    "agent_muse": true,
+    "capture_capped": false
+   },
+   "collect_settings": {
+    "agent_seconds": 1800,
+    "step_limit": 150,
+    "command_seconds": 600,
+    "verifier_seconds": 1800,
+    "request_seconds": 1500,
+    "max_tokens": 20480,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "control_seconds": 600
+   },
+   "collect_span": [
+    0,
+    1500
+   ],
+   "teacher_agent": {
+    "model": "meta-models/Muse-Glimmer-30B",
+    "replicas": 4,
+    "tp": 2,
+    "inject": {
+     "chat_template_kwargs": {
+      "reasoning_strength": "medium"
+     },
+     "top_k": 20
+    }
+   },
+   "rows": {
+    "attempts_returned": 1491,
+    "resolved": 319,
+    "selected": 319
+   },
+   "render": {
+    "rows_admitted": 634,
+    "rows_rejected": {},
+    "sequences": 650,
+    "tokens_total": 13242288,
+    "tokens_trained": 4426636,
+    "template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+   },
+   "train_summary": {
+    "schema": "sftdata.train/v1",
+    "args": {
+     "model_dir": "/model-cache/base",
+     "data": "/work/sft/rendered",
+     "synthetic": null,
+     "out": "/work/sft/run",
+     "lr": 1e-05,
+     "min_lr_ratio": 0.1,
+     "warmup_frac": 0.03,
+     "warmup_steps_min": 0,
+     "rows_per_step": 32,
+     "weight_decay": 0.0,
+     "clip": 1.0,
+     "seed": 1236,
+     "max_steps": 0,
+     "no_export": false
+    },
+    "data": {
+     "schema": "sftdata.render/v1",
+     "data_sha256": "6d172156548cb258adfc25bcf1b1d893385a16d8199cd577f03e9f29b6745c18",
+     "template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+     "seq_cap": 65536,
+     "token_cap": 120000000,
+     "rows_admitted": 634,
+     "rows_rejected": {},
+     "sequences": 650,
+     "tokens_total": 13242288,
+     "tokens_trained": 4426636
+    },
+    "world": 8,
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "kernels": {
+     "fla": true,
+     "causal_conv1d": false,
+     "fla_import": "ok"
+    },
+    "setup_sec": 42.4,
+    "steps": 21,
+    "train_sec": 616.2,
+    "tokens": 13242288,
+    "trained_tokens": 4426636,
+    "tok_per_s": 21491,
+    "peak_gib_max_rank": 43.3,
+    "export_sec": 30.4,
+    "export_tensors_replaced": 427
+   },
+   "phases_sec": {
+    "gpu_create": 2609.5,
+    "stage_student": 241.6,
+    "stage_teacher": 523.2,
+    "muse_ready": 265.0,
+    "prepared": 812.0,
+    "collected": 10679.9,
+    "sft_upload": 48.8,
+    "render": 90.7,
+    "train": 722.9,
+    "export_copy": 40.6,
+    "sft_done": 11594.3
+   },
+   "wall_hours": 3.224
+  },
+  "opd_stage": {
+   "args": {
+    "steps": 12,
+    "start_step": 1,
+    "ckpt_every": 3,
+    "ckpt_keep": 2,
+    "max_resumes": 0,
+    "liveness_seconds": 180,
+    "groups": 8,
+    "group_size": 4,
+    "pool_offset": 1500,
+    "lr": 3e-06,
+    "kl_coef": 1.0,
+    "sum_scale": 10000.0,
+    "seq_cap": 98304,
+    "chain": true,
+    "context_cap": 65536,
+    "mask_thinking": false,
+    "outcome_weight": 0.0,
+    "teacher": "muse",
+    "teacher_low_effort": false,
+    "end_on_cut": false,
+    "cut_penalty": 0.5,
+    "notool_penalty": 0.5,
+    "overflow_penalty": 0.0,
+    "seed": 1236,
+    "agent_seconds": 1800,
+    "step_limit": 100,
+    "max_tokens": 20480,
+    "rollout_temperature": 0.6,
+    "rollout_top_p": 0.95,
+    "backend": "eval_backend:LiveOnlineBackend",
+    "workers": 16,
+    "cpu_hosts": 2,
+    "cpu_cpus": 16,
+    "cpu_mem": 64,
+    "gpu_type": "H100",
+    "teacher_util": 0.55,
+    "student_util": 0.55,
+    "clock_from_placement": true,
+    "teacher_timeshare": true,
+    "score_workers": 16,
+    "keep_every": 100,
+    "grade": false,
+    "early_stop": true,
+    "len_stop": 4.0,
+    "overflow_stop": 0.25,
+    "base_gen_p50": null,
+    "grade_hosts": 4,
+    "step_reserve": 4500,
+    "save_final_state": false,
+    "seed_offset": 8,
+    "no_final_pull": true,
+    "hours": 8.0
+   },
+   "rollout_inject": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 0,
+    "min_p": 0.0,
+    "repetition_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "frequency_penalty": 0.0,
+    "return_token_ids": true,
+    "return_tokens_as_token_ids": true,
+    "logprobs": true,
+    "top_logprobs": 0
+   },
+   "teacher_args": [
+    "--dtype",
+    "bfloat16",
+    "--language-model-only",
+    "--gpu-memory-utilization",
+    "0.78",
+    "--no-enable-prefix-caching",
+    "--max-model-len",
+    "98304",
+    "--max-num-batched-tokens",
+    "2048",
+    "--max-num-seqs",
+    "16",
+    "--compilation-config",
+    "{\"mode\":\"none\",\"cudagraph_mode\":\"FULL_DECODE_ONLY\"}"
+   ],
+   "phases_sec": {
+    "gpu_create": 1456.8,
+    "stage_student": 1386.1,
+    "stage_teacher": 1984.0,
+    "resume_copy_r0": 78.9,
+    "trainer_ready": [
+     62.9
+    ],
+    "teacher_ready": [
+     256.9,
+     171.9,
+     172.3,
+     172.2,
+     172.0,
+     172.0,
+     172.0,
+     172.1,
+     172.1,
+     172.1,
+     172.2,
+     172.3,
+     172.1
+    ]
+   },
+   "gpu_mem_phases": {
+    "trainer_and_teacher": [
+     [
+      62363,
+      81559
+     ],
+     [
+      62411,
+      81559
+     ],
+     [
+      60291,
+      81559
+     ],
+     [
+      60291,
+      81559
+     ],
+     [
+      60291,
+      81559
+     ],
+     [
+      60291,
+      81559
+     ],
+     [
+      60291,
+      81559
+     ],
+     [
+      60051,
+      81559
+     ]
+    ],
+    "trainer_and_student": [
+     [
+      58353,
+      81559
+     ],
+     [
+      58401,
+      81559
+     ],
+     [
+      58401,
+      81559
+     ],
+     [
+      58401,
+      81559
+     ],
+     [
+      58401,
+      81559
+     ],
+     [
+      58401,
+      81559
+     ],
+     [
+      58401,
+      81559
+     ],
+     [
+      58161,
+      81559
+     ]
+    ],
+    "trainer_and_teacher_step1": [
+     [
+      60243,
+      81559
+     ],
+     [
+      60291,
+      81559
+     ],
+     [
+      60291,
+      81559
+     ],
+     [
+      60291,
+      81559
+     ],
+     [
+      60291,
+      81559
+     ],
+     [
+      60291,
+      81559
+     ],
+     [
+      60291,
+      81559
+     ],
+     [
+      60051,
+      81559
+     ]
+    ]
+   },
+   "base_gen_per_call_p50": 67,
+   "steps_done": 12
+  }
+ },
+ "h200_run3_12_updates": {
+  "opd_stage": {
+   "args": {
+    "steps": 12,
+    "start_step": 1,
+    "ckpt_every": 3,
+    "ckpt_keep": 2,
+    "max_resumes": 0,
+    "liveness_seconds": 180,
+    "groups": 8,
+    "group_size": 4,
+    "pool_offset": 1500,
+    "lr": 3e-06,
+    "kl_coef": 1.0,
+    "sum_scale": 10000.0,
+    "seq_cap": 98304,
+    "chain": true,
+    "context_cap": 65536,
+    "mask_thinking": false,
+    "outcome_weight": 0.0,
+    "teacher": "muse",
+    "teacher_low_effort": false,
+    "end_on_cut": false,
+    "cut_penalty": 0.5,
+    "notool_penalty": 0.5,
+    "overflow_penalty": 0.0,
+    "seed": 1236,
+    "agent_seconds": 1800,
+    "step_limit": 100,
+    "max_tokens": 20480,
+    "rollout_temperature": 0.6,
+    "rollout_top_p": 0.95,
+    "backend": "eval_backend:LiveOnlineBackend",
+    "workers": 16,
+    "cpu_hosts": 2,
+    "cpu_cpus": 16,
+    "cpu_mem": 64,
+    "gpu_type": "H200",
+    "teacher_util": 0.4,
+    "student_util": 0.25,
+    "score_workers": 16,
+    "keep_every": 100,
+    "grade": false,
+    "early_stop": true,
+    "len_stop": 4.0,
+    "overflow_stop": 0.25,
+    "base_gen_p50": null,
+    "grade_hosts": 4,
+    "step_reserve": 4500,
+    "save_final_state": true,
+    "seed_offset": 8,
+    "no_final_pull": true,
+    "hours": 8.0
+   },
+   "rollout_inject": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 0,
+    "min_p": 0.0,
+    "repetition_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "frequency_penalty": 0.0,
+    "return_token_ids": true,
+    "return_tokens_as_token_ids": true,
+    "logprobs": true,
+    "top_logprobs": 0
+   },
+   "teacher_args": [
+    "--dtype",
+    "bfloat16",
+    "--language-model-only",
+    "--gpu-memory-utilization",
+    "0.78",
+    "--no-enable-prefix-caching",
+    "--max-model-len",
+    "98304",
+    "--max-num-batched-tokens",
+    "2048",
+    "--max-num-seqs",
+    "16",
+    "--compilation-config",
+    "{\"mode\":\"none\",\"cudagraph_mode\":\"FULL_DECODE_ONLY\"}"
+   ],
+   "phases_sec": {
+    "gpu_create": 8.1,
+    "stage_student": 186.2,
+    "stage_teacher": 392.4,
+    "teacher_ready": 214.0,
+    "resume_copy_r0": 68.5,
+    "trainer_ready": [
+     47.3
+    ]
+   },
+   "gpu_mem_phases": null,
+   "base_gen_per_call_p50": 62,
+   "steps_done": 12
+  }
+ }
+}

@@ -1,0 +1,125 @@
+{
+ "what": "adjacent token pairs of the pinned tokenizations scanned for pairs the legality rule would forbid",
+ "rule_applied_in_model": "letter pairs with no apostrophe among the three most recent tokens (letter_viol_safe must be 0)",
+ "not_applied": {
+  "letter_viol_apos": "same pairs next to an apostrophe (contraction pieces): legal, hence excluded by the rule",
+  "mid_viol": "pairs after a token that ends inside a UTF-8 character (never seen, not used)",
+  "other_adjacent": "pairs across other piece boundaries (legal; not covered by the rule)"
+ },
+ "token_pairs_scanned": 13308011517,
+ "violations_of_the_applied_rule": 0,
+ "by_pool_slice": [
+  {
+   "name": "D_E",
+   "tokens": 4000988,
+   "letter_viol_safe": 0,
+   "letter_viol_apos": 4,
+   "mid_viol": 0,
+   "other_adjacent": 47
+  },
+  {
+   "name": "D_S",
+   "tokens": 4007435,
+   "letter_viol_safe": 0,
+   "letter_viol_apos": 0,
+   "mid_viol": 0,
+   "other_adjacent": 67
+  },
+  {
+   "name": "E0",
+   "tokens": 500000000,
+   "letter_viol_safe": 0,
+   "letter_viol_apos": 482,
+   "mid_viol": 0,
+   "other_adjacent": 11559
+  },
+  {
+   "name": "E1",
+   "tokens": 500000000,
+   "letter_viol_safe": 0,
+   "letter_viol_apos": 210,
+   "mid_viol": 0,
+   "other_adjacent": 11880
+  },
+  {
+   "name": "E_1",
+   "tokens": 1500000000,
+   "letter_viol_safe": 0,
+   "letter_viol_apos": 1337,
+   "mid_viol": 0,
+   "other_adjacent": 33869
+  },
+  {
+   "name": "E_2",
+   "tokens": 1500000000,
+   "letter_viol_safe": 0,
+   "letter_viol_apos": 1040,
+   "mid_viol": 0,
+   "other_adjacent": 32711
+  },
+  {
+   "name": "E_3",
+   "tokens": 1500000000,
+   "letter_viol_safe": 0,
+   "letter_viol_apos": 990,
+   "mid_viol": 0,
+   "other_adjacent": 33240
+  },
+  {
+   "name": "E_4",
+   "tokens": 1500000000,
+   "letter_viol_safe": 0,
+   "letter_viol_apos": 937,
+   "mid_viol": 0,
+   "other_adjacent": 35392
+  },
+  {
+   "name": "E_5",
+   "tokens": 1500000000,
+   "letter_viol_safe": 0,
+   "letter_viol_apos": 971,
+   "mid_viol": 0,
+   "other_adjacent": 35367
+  },
+  {
+   "name": "E_6",
+   "tokens": 1500000000,
+   "letter_viol_safe": 0,
+   "letter_viol_apos": 751,
+   "mid_viol": 0,
+   "other_adjacent": 34500
+  },
+  {
+   "name": "E_7",
+   "tokens": 1500000000,
+   "letter_viol_safe": 0,
+   "letter_viol_apos": 583,
+   "mid_viol": 0,
+   "other_adjacent": 32747
+  },
+  {
+   "name": "E_8",
+   "tokens": 1500000000,
+   "letter_viol_safe": 0,
+   "letter_viol_apos": 626,
+   "mid_viol": 0,
+   "other_adjacent": 24482
+  },
+  {
+   "name": "R",
+   "tokens": 150001688,
+   "letter_viol_safe": 0,
+   "letter_viol_apos": 25,
+   "mid_viol": 0,
+   "other_adjacent": 32531
+  },
+  {
+   "name": "S",
+   "tokens": 150001406,
+   "letter_viol_safe": 0,
+   "letter_viol_apos": 30,
+   "mid_viol": 0,
+   "other_adjacent": 3080
+  }
+ ]
+}

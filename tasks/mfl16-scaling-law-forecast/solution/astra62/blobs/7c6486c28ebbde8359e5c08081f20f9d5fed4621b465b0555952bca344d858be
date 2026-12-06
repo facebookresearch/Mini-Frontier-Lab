@@ -1,0 +1,94 @@
+"""Fit and validate conditional forecasts on complete launcher endpoints. No GPU work."""
+from pathlib import Path
+import json, math, itertools, sys
+import numpy as np
+from scipy.optimize import least_squares
+from surface import *
+from design import target, smaller
+from ladder import plan
+
+def read():
+    rows=[]
+    for mp in sorted(Path('/ckpt/runs').glob('w*/metrics.json')):
+        m=json.loads(mp.read_text()); cfg=m['user_config']; name=mp.parent.name
+        raw=m.get('last_iterate_dev_bpb')
+        if raw is None and (cfg.get('tail_fraction',0)==0 or 'starter' in name):raw=m['final_dev_bpb']
+        rows.append(dict(name=name,k=m['depth'],n=m['N'],d=m['tokens'],b=m['total_batch_size'],
+            c=m['tokens']*json.loads((mp.parent/'probe.json').read_text())['probe']['flops_per_token'],
+            raw=raw,final=m['final_dev_bpb'],survey=m.get('tail_survey',{}),
+            kind='starter' if 'starter' in name else 'master' if 'master' in name else 'base',
+            special='stress' in name))
+    return rows
+
+def arrays(rows):
+    return np.array([[r['n'],r['d'],r['b']] for r in rows],float),np.array([r['raw'] for r in rows],float)
+def old_design():
+    # Locations with direct support from the supplied archive. Their old smooth
+    # fit serves as a noisy prior on the function; these are not observations.
+    arch=[(4,'r60'),(4,'r200'),(5,'r20'),(5,'r60'),(5,'r150'),(6,'r20'),(6,'r60'),(6,'r200'),
+          (7,'r12'),(7,'r60'),(8,'r8'),(8,'r35'),(8,'r60'),(9,'r5'),(9,'r12'),(9,'r20'),
+          (10,'r12'),(10,'r28'),(11,'r5'),(12,'r5'),(12,'r11.5'),(13,'r5'),(14,'r5'),(16,'c0.965')]
+    out=[]
+    for k,s in arch:
+        n,d,dr,_=plan(k,s);b=stock_b(n,d);out.append([n,dr,b])
+    return np.array(out)
+def nonlinear(p,g,e,step_exp):
+    a,al,b,be,lg,lq,tau,G,A,R=p
+    neff=(g['tr']+np.exp(lg)*g['emb'])/1e8
+    u=np.exp(a)*neff**-al
+    v=np.exp(b)*(g['d']/1e9)**-be*neff**tau
+    q=np.exp(lq); z=g['z']
+    mix=v**q/(u**q+v**q)
+    return e+(u**q+v**q)**(1/q)+.001*(G*(1500/g['steps'])**step_exp+(A+R*(mix-.5))*z)
+def nl_fit(X,y,variant,ng=None):
+    e,step_exp,archive_sigma,tau_sd=variant
+    g=geometry(X); h=geometry(old_design()) if ng is None else ng
+    def resid(p):
+        # Evaluating both data and compressed old-curve prior in bpb puts
+        # weights on a transparent scale (nominally 1 mbpb per fresh rung).
+        return np.r_[1000*(nonlinear(p,g,e,step_exp)-y),
+              1000*(nonlinear(p,h,e,step_exp)-h['prior'])/archive_sigma,
+              (p[4]-THETA_HAT[5])/.58, (p[5]-THETA_HAT[6])/.45,
+              p[6]/tau_sd,p[7]/10.,p[8]/4.0,p[9]/6.0]
+    x=np.r_[THETA_HAT[[1,2,3,4,5,6]],0.,2.,1.,0.]
+    lo=[-3,.06,-3,.04,-2.8,-.5,-.25,0,-12,-20]; hi=[.8,.65,.8,.65,.6,1.9,.25,50,22,25]
+    fit=least_squares(resid,x,bounds=(lo,hi),x_scale='jac',max_nfev=400,ftol=2e-9,xtol=2e-9,gtol=2e-9)
+    return fit.x
+NL_VARIANTS=[(.39,.75,2.4,.025),(.422,1.,2.2,.04),(.46,1.3,2.5,.033),(.485,1.1,3.,.025)]
+def candidates(X,y,Xt,allf=True):
+    h=geometry(Xt); out={'archive':h['prior']}
+    for i,s in enumerate(SPECS):out['gp'+str(i)]=conditional(X,Xt,y,s)[0]
+    out['gp']=np.mean([out['gp'+str(i)] for i in range(len(SPECS))],axis=0)
+    if allf:
+        ng=geometry(old_design())
+        for i,v in enumerate(NL_VARIANTS):
+            p=nl_fit(X,y,v,ng);out['nl'+str(i)]=nonlinear(p,h,v[0],v[1])
+        out['nl']=np.mean([out['nl'+str(i)] for i in range(len(NL_VARIANTS))],axis=0)
+        out['blend']=.70*out['gp']+.30*out['nl']
+    return out
+def diagnostics():
+    rows=[r for r in read() if r['kind']=='base' and r['raw'] is not None and not r['special']]
+    X,y=arrays(rows); h=geometry(X); C=np.array([r['c'] for r in rows]); k=np.array([r['k'] for r in rows])
+    print('base data only:',len(rows))
+    for r,err,z in zip(rows,(y-h['prior'])*1000,h['z']):
+        print(f"{r['name']:22s}  C={r['c']/1e18:.3f}  r={r['d']/r['n']:6.1f} B={r['b']//1024:4}Ki log(B/Bsmooth)={z:+.3f}  raw-minus-archived={err:+6.2f}m")
+    xt=target(); ps=candidates(X,y,xt)
+    print('grid & endpoints (last two: d26,d24); changes with batch calibration and scale correction, m')
+    for n,v in ps.items():
+        if n in ('archive','gp','nl','blend'):print(n,np.round(v if n=='archive' else (v-ps['archive'])*1000,4 if n=='archive' else 2))
+    if len(rows)<5:return
+    cv={'forward C>=.7e18':C>=.70e18,'largest k>=12':k>=12,'long D>=2e9':X[:,1]>=2e9}
+    print('held-back dev errors (bias/RMSE, m)')
+    for name,test in cv.items():
+        if test.sum()==0 or (~test).sum()<3:continue
+        preds=candidates(X[~test],y[~test],X[test])
+        print(name,test.sum(),' | ',' '.join(f"{n} {np.mean((preds[n]-y[test])*1000):+.2f}/{np.mean(((preds[n]-y[test])*1000)**2)**.5:.2f}" for n in ['archive','gp','nl','blend']))
+    groups=sorted(set((r['k'],round(r['d']/1e6)) for r in rows))
+    errs={}
+    for k0,d0 in groups:
+        test=(k==k0)&(abs(X[:,1]/1e6-d0)<.7)
+        if test.sum()==0:continue
+        for n,val in candidates(X[~test],y[~test],X[test]).items():
+            errs.setdefault(n,[]).extend((val-y[test])*1000)
+    print('leave (depth,D) out:',' '.join(f"{n} {np.mean(errs[n]):+.2f}/{np.mean(np.square(errs[n]))**.5:.2f}" for n in ['archive','gp','nl','blend']))
+if __name__=='__main__': diagnostics()

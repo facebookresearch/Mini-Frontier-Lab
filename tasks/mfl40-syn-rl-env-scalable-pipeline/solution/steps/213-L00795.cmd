@@ -1,0 +1,1 @@
+cd /work/forge/adm/b1796006840541 && ls | head; ls tasks | wc -l; find . -maxdepth 3 -name "*.json" | head -5; find . -name "result.json" | wc -l; date -u +%H:%M:%S

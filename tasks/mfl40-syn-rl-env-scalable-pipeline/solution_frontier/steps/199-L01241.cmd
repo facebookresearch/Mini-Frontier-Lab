@@ -1,0 +1,1 @@
+date -u; tail -7 logs/archive; tail -8 logs/bridge-pack; ls -U synth | wc -l; rg -l 'error' synth/*/error | wc -l; tail -6 logs/releng-ideas; ls extra | rg '^releng' | wc -l

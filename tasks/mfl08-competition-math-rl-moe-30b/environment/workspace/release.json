@@ -1,0 +1,45 @@
+{
+ "model": {
+  "id": "Qwen/Qwen3-30B-A3B-Base",
+  "revision": "1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9"
+ },
+ "training_data": {
+  "source": "BytedTsinghua-SIA/DAPO-Math-17k",
+  "revision": "65877096c24ffa7abc4e4fa5edb95cf3413a5674",
+  "train_rows": 17660,
+  "dev_rows": 256
+ },
+ "development_panel": {
+  "source": "HuggingFaceH4/aime_2024",
+  "revision": "2fe88a2f",
+  "path": "/app/tasks/aime24/aime2024.jsonl",
+  "use": "evaluation only"
+ },
+ "network_policy": {
+  "mode": "no-network"
+ },
+ "starter": {
+  "verl": "bec9ef74768dd201881cd4e54cd0385e87caae27",
+  "verl_recipe": "6d8d5c129334f40b463dc7e383cf269358352fd6",
+  "removed": "git history",
+  "wheels": [
+   "megatron_core-0.16.0",
+   "megatron_bridge-0.3.1"
+  ]
+ },
+ "resources": {
+  "nodes": 1,
+  "gpus": 8,
+  "gpu_type": "H100",
+  "gpu_memory_gb": 80,
+  "cpus": 32,
+  "memory_gib": 512,
+  "storage_gib": 1024
+ },
+ "image": {
+  "base": "verlai/verl@sha256:9576682f85ca36f4ef719efccc5a5deb4d0b6f66f06fc14f43fdfed0749fbf5d",
+  "python": "python3",
+  "base_model_path": "/model-cache/base"
+ },
+ "submission_format": "local_filesystem_v1"
+}

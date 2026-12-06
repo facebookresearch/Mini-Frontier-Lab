@@ -1,0 +1,1 @@
+{"S1": "In which year did the following event take place: {label}?", "S2": "{label}: in what year did this happen?", "P_sent": ["{label} took place in {year}.", "The year of {label} was {year}.", "{label} happened in {year}."]}

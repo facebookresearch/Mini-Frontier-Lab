@@ -1,0 +1,1 @@
+cd /work/forge && python3 trajstat.py samp/s0/run; tail -2 logs/s0.log | cut -c1-400; grep -c "^SED " logs/sed1.log logs/sed2.log; ls cand | wc -l; ls raw | grep -c '^ps-'; grep -c "^PS " logs/*.log 2>/dev/null | head -3; date

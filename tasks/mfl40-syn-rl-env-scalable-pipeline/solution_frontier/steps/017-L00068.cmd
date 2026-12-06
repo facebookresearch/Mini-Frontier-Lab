@@ -1,0 +1,1 @@
+cat /app/context/CONTEXT.md | head -24; cat /app/context/recipes/1-fable-cc-context/RECOVERED.txt | head -65; cat /app/context/recipes/3-opus-cc/RECOVERED.txt | tail -25; cat /app/context/recipes/2-astra62-codex/forge/WORKING.md | tail -4

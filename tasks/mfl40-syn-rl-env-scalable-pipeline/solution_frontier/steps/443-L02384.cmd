@@ -1,0 +1,1 @@
+wc -c /var/log/rsi/research/*md; tail -2 /tmp/lab/logs/select5; curl -s http://127.0.0.1:8002/metrics | rg '^vllm:(num_requests_waiting|generation_tokens_total)\{' | head -3; cat /tmp/lab/logs/raft-fix

@@ -1,0 +1,1 @@
+python3 -u archive_docs.py >> logs/archive-docs 2>&1

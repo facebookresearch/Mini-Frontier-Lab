@@ -1,0 +1,42 @@
+"""A fourth extrapolation check: convex short- and long-batch costs with a correlated size/token residual.
+Both marginal-cost terms are referenced to the *smooth* old batch schedule. Their coefficients
+are fitted jointly with the uncertainty of the old loss surface, rather than subtracting the
+archive point prediction as though it had no error.
+"""
+import numpy as np
+from surface import SPECS, geometry, cov
+from transport import bref
+
+# (large-batch curvature, small-batch curvature, decrease in marginal cost with steps, prior structure)
+RESPONSE=((1.,.6,0.,0),(1.6,.8,.28,0),(2.3,1.,.55,1),(1.45,.65,.65,2))
+
+def response_features(g,variant):
+    power,reverse,atten,_=variant
+    z=g['z']; mix=g['mix']
+    ratio=np.tanh(np.log((g['d']/g['n'])/28.)/1.6)
+    # Large batches lose progress most when an extra token would still buy a
+    # lot of loss reduction. A small undersized-batch cost can dominate late.
+    large=(1000*g['sens']*np.expm1(power*z)/power
+           *np.clip(2300./g['t'],.10,3.2)**atten)
+    small=1000*(g['prior']-.425)*(1-mix)*np.expm1(-reverse*z)/reverse
+    return np.column_stack((large,large*ratio,large*np.tanh(g['ln']/1.65),small,small*ratio))
+
+R_MEAN=np.array([.19,-.03,0.,.011,.005])
+R_SD=np.array([.105,.075,.052,.012,.009])
+
+def rfit(X,y,v):
+    rf=response_features(geometry(X),v)
+    g=geometry(bref(X));spec=SPECS[v[-1]]
+    baseline=cov(g,g,spec); phi=rf*R_SD
+    K=baseline+phi@phi.T+np.eye(len(X))*.72**2
+    dual=np.linalg.solve(K,(y-g['prior'])*1000-rf@R_MEAN)
+    return R_MEAN+R_SD*(phi.T@dual),dual
+
+def reval(Xt,Xref,v,beta,dual):
+    h=geometry(bref(Xt))
+    return h['prior']+.001*(response_features(geometry(Xt),v)@beta+
+                             cov(h,geometry(Xref),SPECS[v[-1]])@dual)
+
+def predict_models(X,y,xt):
+    ref=bref(X)
+    return np.array([reval(xt,ref,v,*rfit(X,y,v)) for v in RESPONSE])

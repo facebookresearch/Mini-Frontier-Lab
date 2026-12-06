@@ -1,0 +1,1 @@
+cat /tmp/lab/logs/near | tail -4; ls /tmp/lab/near | wc -l; cat /tmp/lab/logs/resolve3 | tail -4; cat /tmp/lab/logs/demo-fix | tail -6; rg -n -i 'beam|satellite|radio|scanner' /tmp/lab/prompts/synth | head -3

@@ -1,0 +1,101 @@
+{
+ "train": "/corpus/corpus01/stream/train_tokens.u16",
+ "rows_scanned": 7324219,
+ "scan_s": 54.473514556884766,
+ "window": 20,
+ "max_contain": 0.2,
+ "candidate_windows": 10393136,
+ "domains": {
+  "fresh/arxiv_new": {
+   "docs": 300,
+   "kept": 300,
+   "dropped": 0,
+   "contain_mean": 0.0004882298268855429,
+   "contain_p90": 0.001048139463826613
+  },
+  "fresh/github_new": {
+   "docs": 300,
+   "kept": 300,
+   "dropped": 0,
+   "contain_mean": 0.0016319869523881102,
+   "contain_p90": 0.0025191039636936925
+  },
+  "fresh/news_new": {
+   "docs": 41,
+   "kept": 41,
+   "dropped": 0,
+   "contain_mean": 0.00013269209971096017,
+   "contain_p90": 0.0
+  },
+  "fresh/stackexchange_new": {
+   "docs": 449,
+   "kept": 449,
+   "dropped": 0,
+   "contain_mean": 0.0012879982202512348,
+   "contain_p90": 0.001153935902820836
+  },
+  "fresh/wikipedia_new": {
+   "docs": 462,
+   "kept": 462,
+   "dropped": 0,
+   "contain_mean": 0.0004483339752806009,
+   "contain_p90": 0.0
+  },
+  "multi_domain/books": {
+   "docs": 300,
+   "kept": 298,
+   "dropped": 2,
+   "contain_mean": 0.005158756347208033,
+   "contain_p90": 0.0006432800775866475
+  },
+  "multi_domain/code": {
+   "docs": 300,
+   "kept": 299,
+   "dropped": 1,
+   "contain_mean": 0.010206814782893914,
+   "contain_p90": 0.03625645244761755
+  },
+  "multi_domain/forums": {
+   "docs": 596,
+   "kept": 591,
+   "dropped": 5,
+   "contain_mean": 0.007471234830493546,
+   "contain_p90": 0.0013181088004167933
+  },
+  "multi_domain/legal": {
+   "docs": 306,
+   "kept": 306,
+   "dropped": 0,
+   "contain_mean": 0.00010541425137868881,
+   "contain_p90": 0.0
+  },
+  "multi_domain/math": {
+   "docs": 600,
+   "kept": 600,
+   "dropped": 0,
+   "contain_mean": 0.0003889524210726614,
+   "contain_p90": 0.0
+  },
+  "multi_domain/science": {
+   "docs": 300,
+   "kept": 297,
+   "dropped": 3,
+   "contain_mean": 0.03945282969079283,
+   "contain_p90": 0.10453648915187377
+  },
+  "multi_domain/wikipedia": {
+   "docs": 367,
+   "kept": 343,
+   "dropped": 24,
+   "contain_mean": 0.03227755631280333,
+   "contain_p90": 0.08647873865265178
+  },
+  "same_dist/same_dist": {
+   "docs": 5566,
+   "kept": 5007,
+   "dropped": 559,
+   "contain_mean": 0.07121778416719281,
+   "contain_p90": 0.20184819169017987
+  }
+ }
+}

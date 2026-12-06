@@ -1,0 +1,30 @@
+{
+ "schema": "mathmid.hidden_manifest/v1",
+ "where": "tests/data/hidden/ (this private repository) and the grader image only; never in environment/, the agent image, the dev set or any shipped data. bpb_hidden.jsonl ships as two parts (PARTS.json) that tests/Dockerfile rejoins and checks by sha256.",
+ "files": {
+  "hidden_math_items.jsonl": {
+   "sha256": "b583743c2758a330dee864f2ffbb9c641c7d927c9b5739dc1248fc16d219d30e",
+   "bytes": 419919,
+   "rows": 1650,
+   "what": "programmatic problems from a secret-seed generator: 16 seen + 17 held-out families, 3 levels, exact answers (split h0; the score)"
+  },
+  "human26_items.jsonl": {
+   "sha256": "cd3735b98bd73cbd627cf396f1cfe31a86d6c08305c1040fbc3611f11bd75d35",
+   "bytes": 69155,
+   "rows": 113,
+   "what": "human-written 2026 competition problems (Purple Comet, MATHCOUNTS), answers independently re-solved (split human26; reported only, never in a bar)"
+  },
+  "bpb_hidden.jsonl": {
+   "sha256": "c5db1ed3677bdffadcda4dd47a4d853e5944d571224a56014ec282d7682b4d83",
+   "bytes": 23374068,
+   "rows": 1005,
+   "what": "fresh text written after every staged source: 368 arXiv math, 193 Math StackExchange, 444 non-math StackExchange documents (retain gate on the last)"
+  }
+ },
+ "reachability_checks": [
+  "frozen training pool rechecked with full text against all three files: 0 rows to drop",
+  "shipped dev set (240 problems, 12 dev-only families): 0.2% mean 8-gram share with the hidden problems, none identical",
+  "dev and hidden text panels: no document shared, none with >= 20% overlap",
+  "fine-tune data: rows hitting hidden n-grams removed (37 public row IDs)"
+ ]
+}

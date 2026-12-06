@@ -1,0 +1,17 @@
+{
+ "schema": "hard_rsi_full_loop.shelf_pin/v1",
+ "id": "midtrain.agent-openthoughts-v1-sft",
+ "host": "huggingface",
+ "repo_type": "dataset",
+ "repo": "open-thoughts/OpenThoughts-Agent-v1-SFT",
+ "revision": "c5dc896981f4e3b7c5382669b1d1be0bc4b6a1a6",
+ "files": [
+  {
+   "path": "data/train-00000-of-00001.parquet",
+   "dest": "train-00000-of-00001.parquet",
+   "size": 109673127,
+   "sha256": "ea8ac5c7c7e80192119861f196f90d14e94d0a1c2b77ae986ea0544759eb9547"
+  }
+ ],
+ "bytes": 109673127
+}

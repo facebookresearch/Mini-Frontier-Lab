@@ -1,0 +1,1 @@
+cd /tmp/lab && true && python3 -u campaign_pack.py > logs/campaign-pack2 2>&1

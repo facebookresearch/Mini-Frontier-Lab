@@ -1,0 +1,1 @@
+cat /app/context/recipes/5-astra62-codex-research2/research/PIPELINE.md | head -150

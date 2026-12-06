@@ -1,0 +1,1 @@
+cd /work/forge; sed -n 106,140p assemble.py | cut -c1-420; date -u +%H:%M:%S

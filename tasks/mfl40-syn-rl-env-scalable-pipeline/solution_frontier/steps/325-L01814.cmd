@@ -1,0 +1,1 @@
+cd /tmp/lab && cat legacy_write/legacy-*/*method 2>/dev/null | sort | uniq -c | head; ls learner/polynomial-remap/*/*; ls manual; sed -n '62,110p' split_legacy.py; sed -n '1,110p' archive_lane.py

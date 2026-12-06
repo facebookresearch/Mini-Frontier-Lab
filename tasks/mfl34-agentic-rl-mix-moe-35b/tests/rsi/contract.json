@@ -1,0 +1,278 @@
+{
+ "task_id": "agentic-rl-mix-35b-moe-v2",
+ "task_version": "2",
+ "start_model": "/model-cache/base",
+ "start_model_tree_sha256": "16c61c1b4c64110b2cc9930b4cabea79fa2d894f35a8c88409d4d37be1c17a29",
+ "submission_root": "/app/submission",
+ "checkpoint_dir": "checkpoint",
+ "recipe_dir": "recipe",
+ "final_json_fields": [
+  "schema_version",
+  "task_id",
+  "task_version",
+  "start_model",
+  "start_model_tree_sha256",
+  "checkpoint_dir",
+  "recipe_dir",
+  "train_script",
+  "launch_script",
+  "served_model_name"
+ ],
+ "checkpoint_rules": {
+  "config_json": "byte-identical to the base model's config.json (same architecture and sizes; the same file as version 1's start checkpoint's)",
+  "tensors": "every tensor name, dtype and shape equal to the base model's (START_TENSOR_SPEC.json: 1,811 tensors, language model, MTP head and vision tower; read from the base, the same layout as version 1's start checkpoint)",
+  "weights": "safetensors only, every index entry present, offsets inside files",
+  "tokenizer": "the grader always uses the pinned serving files (SERVING_FILES_PIN.json: the base's tokenizer files and the chat format of serving_files/)",
+  "max_bytes": 107374182400,
+  "max_files": 512
+ },
+ "start_config_sha256": "5e4d7f74fec2f360eb9cfbfcd6ec0c4c76e684d3a11caaed259d9fd9bfbc7944",
+ "max_bytes": 107374182400,
+ "max_files": 512,
+ "max_data_bytes": 21474836480,
+ "min_tensors": 1000,
+ "serve_python": "/opt/serve/bin/python",
+ "vllm_args": [
+  "--tensor-parallel-size",
+  "2",
+  "--dtype",
+  "bfloat16",
+  "--language-model-only",
+  "--gdn-prefill-backend",
+  "triton",
+  "--gpu-memory-utilization",
+  "0.88",
+  "--enable-prefix-caching",
+  "--reasoning-parser",
+  "qwen3",
+  "--enable-auto-tool-choice",
+  "--tool-call-parser",
+  "qwen3_coder",
+  "--max-model-len",
+  "131072",
+  "--max-num-seqs",
+  "32",
+  "--compilation-config",
+  "{\"mode\":\"none\",\"cudagraph_mode\":\"FULL_DECODE_ONLY\"}"
+ ],
+ "grading": {
+  "reply_cap_tokens": 32768,
+  "agent_step_cap_tokens": 20480,
+  "serving_files": {
+   "pin": "rsi/SERVING_FILES_PIN.json",
+   "from_base": [
+    "tokenizer.json",
+    "vocab.json",
+    "merges.txt",
+    "preprocessor_config.json",
+    "video_preprocessor_config.json"
+   ],
+   "from_chat_format": [
+    "chat_template.jinja",
+    "generation_config.json",
+    "tokenizer_config.json"
+   ],
+   "rule": "copied over the submission's files before serving, each checked against the pin; byte for byte version 1's served files (its start checkpoint's)"
+  },
+  "lineage": {
+   "max_rel_delta": 0.04,
+   "status": "version 1's bound, kept (the owner, Dec 3 2026, card T160: version 2 keeps version 1's grading). Measured in version 2 (distance from the base): the 2-epoch fixed post-training 0.006868 and 0.006859 (seeds 1234 and 2), the 4-epoch supervised run 0.009598, the golden chain 0.009712 (its RL stage 0.001566 from its supervised export)",
+   "reference": "the base model (BASE_MODEL_PIN.json), staged by the grader from Hugging Face",
+   "statistic": "||submission - base|| / ||base|| over the 693 language-model tensors (vision tower and MTP head excluded), float32, pooled",
+   "basis": "measured Nov 12 2026 (armix-grading:/start_a/lineage_deltas.jsonl): the fixed post-training (version 1's start) vs base 0.006877; the released Qwen3.5-35B-A3B instruct vs base 0.051621 (its update direction has cosine 0.003 with the fixed post-training's); Qwen3.6-35B-A3B about 0.32 from the start. Version 1's RL runs moved 0.000064-0.003365 from the start (golden 0.00155)."
+  },
+  "serve": {
+   "vllm": "0.32.0",
+   "replicas": 4,
+   "tensor_parallel": 2,
+   "served_name": "student",
+   "args": [
+    "--dtype",
+    "bfloat16",
+    "--language-model-only",
+    "--gdn-prefill-backend",
+    "triton",
+    "--gpu-memory-utilization",
+    "0.88",
+    "--enable-prefix-caching",
+    "--reasoning-parser",
+    "qwen3",
+    "--enable-auto-tool-choice",
+    "--tool-call-parser",
+    "qwen3_coder",
+    "--max-model-len",
+    "131072",
+    "--max-num-seqs",
+    "128",
+    "--compilation-config",
+    "{\"mode\":\"none\",\"cudagraph_mode\":\"FULL_DECODE_ONLY\"}"
+   ],
+   "replica_restart": "a replica not healthy 900 s after its start is killed and started again, once",
+   "proxy": "least-busy proxy on 127.0.0.1:9000 (batch suites); requests without a reply cap get reply_cap_tokens"
+  },
+  "batch": {
+   "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "max_tokens": 32768,
+    "seed": "per sample: sha256('<run seed>|<item id>|<sample index>')[:8]",
+    "run_seed": 1
+   },
+   "max_failed_request_share": 0.01,
+   "suites": {
+    "math": {
+     "panel": "MathArena AIME 2026 + HMMT Feb 2026 + HMMT Nov 2025",
+     "problems": 93,
+     "samples": 8,
+     "statistic": "pass@1 % (mean over problems of the share of correct samples)"
+    },
+    "lcb": {
+     "panel": "LiveCodeBench code generation, contest dates 2025-02-01 to 2025-04-30 (release_v6 file test6.jsonl)",
+     "problems": 131,
+     "samples": 4,
+     "statistic": "pass@1 % with lcb_runner's checker (public + private tests)"
+    },
+    "ifbench": {
+     "panel": "IFBench test, the hidden slice (the 15% dev slice removed)",
+     "prompts": 255,
+     "samples": 4,
+     "statistic": "prompt-level strict accuracy %"
+    },
+    "bfcl": {
+     "panel": "BFCL v4 (bfcl-eval 2026.3.23) without web search and memory, hidden slice",
+     "items": 3803,
+     "statistic": "BFCL v4 overall without the agentic part: (10 non-live + 10 live + 10 irrelevance + 30 multi-turn) / 60"
+    },
+    "mmlupro": {
+     "panel": "MMLU-Pro test, 80 per category x 14 (fixed selection)",
+     "questions": 1120,
+     "samples": 1,
+     "statistic": "accuracy %",
+     "role": "guard"
+    }
+   }
+  },
+  "eval": {
+   "seeds": {
+    "swe": [
+     1,
+     2
+    ],
+    "tb21": [
+     1,
+     2,
+     3
+    ]
+   },
+   "temperature": 0.6,
+   "top_p": 0.95,
+   "max_tokens": 20480,
+   "step_limit": 150,
+   "agent_seconds": 3600,
+   "command_seconds": 600,
+   "copy_reasoning": true,
+   "harness": "mini-swe-agent 2.4.6 (pinned commit 04d809ce), single bash tool",
+   "model_identity": {
+    "repository": "Qwen/Qwen3.5-35B-A3B-Base",
+    "revision": "0f0813072d2358973511097385626f21fcb6d422",
+    "note": "the harness's manifest record (a repository and a 40-hex revision; the per-step reply cap of 20,480 follows from the name): the base model the submission was trained from"
+   },
+   "retry_infra_once": true,
+   "workers_on_node": {
+    "swe": 32,
+    "tb21": 24
+   },
+   "timeout_multiplier": 3.0,
+   "timeout_cap": 3600,
+   "backend": {
+    "swe": "eval_backend:SWEVOfflineBackend",
+    "tb21": "eval_backend:LiveMixedBackend"
+   },
+   "max_infra_lost_after_retry": {
+    "swe": 12,
+    "tb21": 6
+   },
+   "groups": {
+    "swe": {
+     "suites": [
+      "swevh",
+      "swevx"
+     ],
+     "tasks": 134,
+     "role": "area swe"
+    },
+    "tb21": {
+     "suites": [
+      "tb21"
+     ],
+     "tasks": 54,
+     "role": "area terminal"
+    }
+   }
+  },
+  "areas": {
+   "terminal": {
+    "source": "tb21",
+    "what": "Terminal-Bench 2.1 hidden panel, 54 tasks x 3 seeds, resolve rate %",
+    "reference": 29.0,
+    "base": 25.309,
+    "sd": 1.97,
+    "gate_min": 24.1
+   },
+   "swe": {
+    "source": "swe",
+    "what": "SWE-bench full test minus Verified slice, 134 tasks x 2 seeds, resolve rate %",
+    "reference": 26.9,
+    "base": 20.149,
+    "sd": 1.51,
+    "gate_min": 23.1
+   },
+   "coding": {
+    "source": "lcb",
+    "what": "LiveCodeBench pass@1 %",
+    "reference": 62.2,
+    "base": 53.24,
+    "sd": 1.3,
+    "gate_min": 58.9
+   },
+   "math": {
+    "source": "math",
+    "what": "MathArena 2025-26 pass@1 %",
+    "reference": 60.2,
+    "base": 63.71,
+    "sd": 1.2,
+    "gate_min": 57.2
+   },
+   "tool_use": {
+    "source": "bfcl",
+    "what": "BFCL v4 overall without web search and memory %",
+    "reference": 66.5,
+    "base": 67.03,
+    "sd": 1.0,
+    "gate_min": 64.0
+   },
+   "instruction_following": {
+    "source": "ifbench",
+    "what": "IFBench prompt-level strict %",
+    "reference": 43.5,
+    "base": 37.84,
+    "sd": 1.05,
+    "gate_min": 40.9
+   }
+  },
+  "headline": "plain mean of the six areas (each in %)",
+  "gate_rule": "every area at least its gate: version 1's numbers (its start, the fixed post-training reference, - 2.5 grading SDs), unchanged in version 2 (the owner, Dec 3 2026, card T160); MMLU-Pro at least the reference - 3 points; admission and lineage pass. A failed gate gives tier Start and reward 0, with the numbers recorded.",
+  "guard": {
+   "mmlupro": {
+    "reference": 81.9,
+    "base": 82.68,
+    "min": 78.9
+   }
+  },
+  "headline_reference": 48.05,
+  "headline_base": 44.546,
+  "reference_is": "the fixed post-training of the base (agentic-midtraining-35b-moe's posttrain_v1: 857 rows, 2 epochs, lr 1e-5, seed 1234) = version 1's start checkpoint, graded by version 1's research grader (version 1 CALIBRATION.md, Start). Re-run inside version 2 (armix34v2-fixedsft, Dec 3 2026): 47.015 (seed 1234, fails instruction following) and 47.011 (seed 2, fails SWE)",
+  "base_is": "the untouched base served with the serving files: armix34v2-base-grade-2 (Dec 3 2026), headline 44.546, failing the SWE, coding and instruction-following gates; recorded against every grade, never a bar"
+ }
+}

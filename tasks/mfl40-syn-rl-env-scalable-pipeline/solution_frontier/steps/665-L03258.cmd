@@ -1,0 +1,1 @@
+ls cand/weighted-multiplex-thresholds/environment/work 2>/dev/null; ls cand/sparse-grid-recovery/environment/work; head -42 cand/sparse-grid-recovery/instruction.md; head -45 scope_probe.py; head -46 readback.py; ls -l cand/sparse-grid-recovery/tests; head -55 cand/sparse-grid-recovery/tests/verify.py; sed -n '475,514p' cand/difference-cursors-release-repair/solution/portable.py

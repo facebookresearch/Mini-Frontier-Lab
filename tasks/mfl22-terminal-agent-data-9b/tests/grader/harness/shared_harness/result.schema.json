@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Synthetic shared rollout result v1",
+  "type": "object",
+  "required": ["attempt_id", "category", "resolved", "cleanup"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "harness_version": {"type": "string"},
+    "attempt_id": {"type": "string"},
+    "task_id": {"type": "string"},
+    "task_sha256": {"type": ["string", "null"]},
+    "seed": {"type": "integer", "minimum": 0},
+    "model": {
+      "type": "object",
+      "required": ["repository", "revision", "pin_sha256", "served_model"],
+      "properties": {
+        "repository": {"type": "string"},
+        "revision": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "pin_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "served_model": {"type": "string"}
+      }
+    },
+    "category": {"enum": ["resolved", "unresolved", "model_failure", "infrastructure_failure", "invalid_task", "cleanup_failure", "worker_failure"]},
+    "reward": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+    "resolved": {"type": "boolean"},
+    "agent_exit": {"type": ["string", "null"]},
+    "planned_denominator_contribution": {"const": 1},
+    "cleanup": {
+      "type": "object",
+      "required": ["confirmed"],
+      "properties": {"confirmed": {"type": "boolean"}, "seconds": {"type": "number", "minimum": 0}}
+    },
+    "timings": {"type": "object", "additionalProperties": {"type": "number", "minimum": 0}}
+  },
+  "allOf": [{
+    "if": {"properties": {"category": {"not": {"const": "worker_failure"}}}},
+    "then": {"required": ["schema_version", "harness_version", "task_id", "task_sha256", "seed", "model", "reward", "agent_exit", "timings", "planned_denominator_contribution"]}
+  }]
+}

@@ -1,0 +1,1 @@
+cd /work/forge && python3 trajstat.py samp/s0/run; curl -s http://127.0.0.1:8002/metrics | grep -E "^vllm:(num_requests_running|num_requests_waiting)\{" | cut -c1-120; ps aux | grep -E "[p]slane|[s]edlane" | wc -l; ls err | grep -c '^ps-'; grep -c "^SED " logs/sed1.log logs/sed2.log

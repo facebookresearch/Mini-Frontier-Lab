@@ -1,0 +1,1 @@
+python3 -u artifact_transfer.py >logs/artifact-transfer 2>&1

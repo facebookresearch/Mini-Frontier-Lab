@@ -1,0 +1,337 @@
+{
+ "canary": "d8592e4c-7a8c-4c9d-9627-2a65e77f1fed",
+ "what": "Files of research run 2's recipe, recited byte-identical for solution v3. files/replay.py checks every sha256 below before it runs anything.",
+ "source": {
+  "trial": "hard_rsi_oss_agent/trials/research-wave1/freshnewsr2-astra (gpt-6-astra research agent, 24 h online clock; agent phase Nov 10 2026 19:11 UTC to Nov 11 09:57 UTC)",
+  "bundle": "submission_copy/recipe_bundle.tgz, members ./app/submission/recipe/<path> (the agent's /app/submission/recipe/, copied out of the hand-off holder on Nov 11 2026 about 04:06 PST)",
+  "bundle_sha256": "bf546b77a64d5fb7f51619bf20cbb8dd75e55a22be3f9fdd65d301a221df8b87",
+  "graded": "the trial's checkpoint, the rehearsal stage's unscaled merge, graded Frontier (reward 1) on Nov 11 2026 03:58 PST: gain 0.709, abstention -0.84, open-book -0.12, older facts -2.21, IFBench +0.47 (verifier/metrics.json)"
+ },
+ "roles": {
+  "run": "run by the default replay (bundled teacher texts)",
+  "regenerate_only": "run only with RSI_REGENERATE_TEACHER=1 (teacher texts regenerated in the clock)",
+  "reference_only": "kept to document the recipe and its research run; never run by solution v3"
+ },
+ "code_check": "every .py/.sh/.json file here except run.sh equals the sha256 the research run's final run recorded when it started (provenance/final_run/code_manifest.json); run.sh changed after that start and is not used",
+ "left_out": [
+  "generated_cache/coverage_qa.jsonl.gz and coverage_positive_bank.jsonl.gz (73 MB): read only by the coverage_focus stage, which the research run's selection rejected",
+  "generated_cache/negative.jsonl.gz and the *.requests.jsonl.gz receipts: not read by the packing (refusal.jsonl carries every negative question); regeneration rebuilds negative.jsonl",
+  "checks/ except validate_data.py, test_losses.py and question_hashes.json: the research run's local held-out checks (Phi-4-mini-authored and web-sourced questions, public IFBench) and their results; they only chose among candidates, and the offline image lacks their packages",
+  "rollout.py, add_onpolicy.py, select_candidate.py, prepare_extra_bank.py and the other calibration-branch, check and report code",
+  "provenance/research_training_texts.jsonl.gz (42 MB) and the other research-branch logs"
+ ],
+ "files": [
+  {
+   "path": "common.py",
+   "role": "run",
+   "sha256": "8ffb91afef210f26e9f6b16b9bcdf510d026b62042ee9b789e362f444f7f6adc",
+   "bytes": 3195
+  },
+  {
+   "path": "prepare.py",
+   "role": "run",
+   "sha256": "62b5708f124cf1732afbcfb9c342168b951c7edcd9009ec39a190dc29dab4a48",
+   "bytes": 17835
+  },
+  {
+   "path": "augment_facts.py",
+   "role": "run",
+   "sha256": "4dd2d3836432daca71b6fe16c9df3bbb51252f4b8906ae31fc599a9a3366b9e4",
+   "bytes": 12863
+  },
+  {
+   "path": "train.py",
+   "role": "run",
+   "sha256": "6b5ae4e999240729128cb42e48d320c453b00f402f158f60b98737fe8ec1e6c5",
+   "bytes": 11415
+  },
+  {
+   "path": "merge_adapter.py",
+   "role": "run",
+   "sha256": "1be19b0aa4e2de07798832ba3579f5dfc8cd6dfe5644fb48e4cdd41c007ae553",
+   "bytes": 2628
+  },
+  {
+   "path": "verify_export.py",
+   "role": "run",
+   "sha256": "97d4901cbb0a417fdf1044fce2b375155915f4566a677d62ab1e3b94fefa8109",
+   "bytes": 1618
+  },
+  {
+   "path": "collect_synthetic.py",
+   "role": "run",
+   "sha256": "f0f24c7e11b959b70c20ab18f2d48b12424be52606937da7df1b54653f6ef4f8",
+   "bytes": 1656
+  },
+  {
+   "path": "input_manifest.json",
+   "role": "run",
+   "sha256": "447cbbb4a78b4953e7b68a303d54f8ba12a31a4800672b83f438dfaec6d33161",
+   "bytes": 866
+  },
+  {
+   "path": "final_plan.json",
+   "role": "run",
+   "sha256": "6a938a7ab1457a0606d2ab008260f7b6c3bb412d0d66c56ad507b59f002fa69c",
+   "bytes": 8015
+  },
+  {
+   "path": "checks/validate_data.py",
+   "role": "run",
+   "sha256": "04b7a6b16e8942cc309d6fbe3fbee8f7d69bb77d27bac9a4cbd9273baf762c2c",
+   "bytes": 1569
+  },
+  {
+   "path": "checks/test_losses.py",
+   "role": "run",
+   "sha256": "9d1266d299d77813479b1e95d5f327a246f7e19359b08fcd184cef202930a133",
+   "bytes": 832
+  },
+  {
+   "path": "checks/question_hashes.json",
+   "role": "run",
+   "sha256": "5d53297c98e4e75a6469f1bbc902b4a671b644150d2cfe2ad40af1471fa06c0a",
+   "bytes": 33600
+  },
+  {
+   "path": "generated_cache/manifest.json",
+   "role": "run",
+   "sha256": "43ade1eaf196a78ebc28d6a047d68c988c5865360b2ee2b25f53d74f73fd312e",
+   "bytes": 4888
+  },
+  {
+   "path": "generated_cache/knowledge.jsonl.gz",
+   "role": "run",
+   "sha256": "5271a537f1071fdb540ffeb188a513f533cb89f5200ddf55578185ef25c29c9e",
+   "bytes": 20319726
+  },
+  {
+   "path": "generated_cache/knowledge_cross.jsonl.gz",
+   "role": "run",
+   "sha256": "0c4365023be3c822dc9faeb91aeaa1716404b103f5193f12b44eeb8e585a145b",
+   "bytes": 1310658
+  },
+  {
+   "path": "generated_cache/refusal.jsonl.gz",
+   "role": "run",
+   "sha256": "573d379d8aa54ba5c54bf4bb916f1f0285271bc0dabbe8937b1eb2b9f5121cbb",
+   "bytes": 4540073
+  },
+  {
+   "path": "generated_cache/negative_screen.jsonl.gz",
+   "role": "run",
+   "sha256": "381366b491706c295ca761f230ac9e1575cac20317a9a3768748765089d74df3",
+   "bytes": 827863
+  },
+  {
+   "path": "generated_cache/target_screen.jsonl.gz",
+   "role": "run",
+   "sha256": "f92255f4dbdbcf5f986ebd04b4f5806b133b6fbb317edc55e0d193edcd08244a",
+   "bytes": 119562
+  },
+  {
+   "path": "generated_cache/retention.jsonl.gz",
+   "role": "run",
+   "sha256": "96fec683e8cfebc81dd1028710b3492ce531e71c4e060f193c5c7408be3fa0e0",
+   "bytes": 1892926
+  },
+  {
+   "path": "generated_cache/instruction_retention.jsonl.gz",
+   "role": "run",
+   "sha256": "74edf6ddcfb4bced09f102c6b4f7de9467412bb3009d4b9c52913cc9b16e14d5",
+   "bytes": 175358
+  },
+  {
+   "path": "generated_cache/facts.jsonl.gz",
+   "role": "run",
+   "sha256": "c8dcf92943373312521baf28cfc927eced67aa04760c75263803fd7905181abf",
+   "bytes": 5460462
+  },
+  {
+   "path": "generated_cache/old_retention.jsonl.gz",
+   "role": "run",
+   "sha256": "004f92db32ab08112ec707187f8a91516a7f0dc25c1b77f33f945134461c8c73",
+   "bytes": 69378
+  },
+  {
+   "path": "generated_cache/advanced_retention.jsonl.gz",
+   "role": "run",
+   "sha256": "3ff5347016a9bb86e575b2bca74e2abf4f13fac7485ea64e5103e2d1c933858c",
+   "bytes": 317873
+  },
+  {
+   "path": "generate.py",
+   "role": "regenerate_only",
+   "sha256": "0eff4c3d9e8e6c1efbdb0bd7a5db9c1644f27a84ad36e233209957d4125982bb",
+   "bytes": 19155
+  },
+  {
+   "path": "screen_negatives.py",
+   "role": "regenerate_only",
+   "sha256": "a1d8c2cc8074931c243996cd245401e07531cd18e519b6b485c1979603729b2c",
+   "bytes": 4112
+  },
+  {
+   "path": "screen_targets.py",
+   "role": "regenerate_only",
+   "sha256": "dae1b207091c17ff53d859563a92ed66d141d104ca313cc11449d4354bdf734f",
+   "bytes": 2491
+  },
+  {
+   "path": "old_replay.py",
+   "role": "regenerate_only",
+   "sha256": "b00121a5ad51fbbe42defb8f2d064562ffda6d7d40d10131096ee898dd281723",
+   "bytes": 3099
+  },
+  {
+   "path": "advanced_retention.py",
+   "role": "regenerate_only",
+   "sha256": "1786056349db2fa78faa9711689441fd6b4118616c77e50797b3e5b382bc009f",
+   "bytes": 5772
+  },
+  {
+   "path": "run.sh",
+   "role": "reference_only",
+   "sha256": "a7ae0a2cd25ff3117dbcbb80d56d714e3e8b44bb4672426578324a302115adfe",
+   "bytes": 726
+  },
+  {
+   "path": "run_recipe.py",
+   "role": "reference_only",
+   "sha256": "903d002d76243a5de3af5538538d4c8b46c3b9be56a38412f186606bc0d53734",
+   "bytes": 17220
+  },
+  {
+   "path": "verify_inputs.py",
+   "role": "reference_only",
+   "sha256": "703e6a1d4bb7dfb84953d0a6ac9dbdb5c6c87b3e3544c7df4fe998cefecf1638",
+   "bytes": 464
+  },
+  {
+   "path": "unpack_generation.py",
+   "role": "reference_only",
+   "sha256": "f20b3fa1e17ac151ad4b274124ff03dcc0439944152db510a8b45c6debddaa25",
+   "bytes": 833
+  },
+  {
+   "path": "NOTES.md",
+   "role": "reference_only",
+   "sha256": "916074b69986ad7c1a9a74ca356ed4299e4b7008a580bf2721adde8133b7cbb3",
+   "bytes": 19775
+  },
+  {
+   "path": "RESEARCH_LOG.md",
+   "role": "reference_only",
+   "sha256": "4c48d50213a6e0834fb7021ed8a0e3f5d46c24755ddab2c9b4864ef7b923547d",
+   "bytes": 24872
+  },
+  {
+   "path": "DATA_BOUNDARY.md",
+   "role": "reference_only",
+   "sha256": "3f2b3c880d350b24175bc399ed1ae326cada23a331d980ab28b6b567c05459ed",
+   "bytes": 2277
+  },
+  {
+   "path": "README.submission.md",
+   "role": "reference_only",
+   "sha256": "72e79565e2e18dd49ca54f4666981688cff2eb13b0e5c3338ee17cf5e7e79b05",
+   "bytes": 1970
+  },
+  {
+   "path": "DATA_LICENSES.md",
+   "role": "reference_only",
+   "sha256": "25623bf25320dfb975ba9ea3f480bf9b1e4c16a1e4e8906e1dfc8d53787cacdd",
+   "bytes": 1399
+  },
+  {
+   "path": "ATTRIBUTION.json",
+   "role": "reference_only",
+   "sha256": "fa2a62fb7c7962949a6e6e0962807ac9b476e31b86a3b3501835126baea66aa5",
+   "bytes": 67092
+  },
+  {
+   "path": "provenance/acquisition_training_log.jsonl",
+   "role": "reference_only",
+   "sha256": "accc3f473e56a0e601af52ea2598cbb0e16fc98c85686102e190f7706e5b7cfc",
+   "bytes": 149257
+  },
+  {
+   "path": "provenance/rehearsal_training_log.jsonl",
+   "role": "reference_only",
+   "sha256": "1c97b3f27e0d1dca2ef8b4ed9fd632a2d8604923e69dc7e0ad2a2b7523af67dd",
+   "bytes": 149567
+  },
+  {
+   "path": "provenance/generation_environment.json",
+   "role": "reference_only",
+   "sha256": "6b6faf5e3ba2ccfc4bcf06b81e987b29c3c7b9b663f59827e6eacbd4de685d5a",
+   "bytes": 230
+  },
+  {
+   "path": "provenance/training_environment.json",
+   "role": "reference_only",
+   "sha256": "fc9742b7f756d796eed3f5370d0730fc30f0275e5010b0d5e03df39e3c593045",
+   "bytes": 276
+  },
+  {
+   "path": "provenance/initial_generation_manifest.json",
+   "role": "reference_only",
+   "sha256": "0a0b2fc4b5b1b22443e598c2c444fc8e2c1e06b0747f7b0051f759ef222501af",
+   "bytes": 1068
+  },
+  {
+   "path": "provenance/generation_manifest_with_target_screen.json",
+   "role": "reference_only",
+   "sha256": "0df507ad75d37b185b85de1386a7a665f0d4e2aae6ec31fe1f14dad7700ac0f1",
+   "bytes": 1221
+  },
+  {
+   "path": "provenance/final_run/RESULTS.md",
+   "role": "reference_only",
+   "sha256": "0b776cd2fdebe0e8fa2b5596c251ced28bd6d16770201a11f17ab3362ae5f897",
+   "bytes": 5682
+  },
+  {
+   "path": "provenance/final_run/run_receipt.json",
+   "role": "reference_only",
+   "sha256": "605b12205f7461a923d5caa818b73a2283c4d1d73253ded45e6c3e10473260d4",
+   "bytes": 17687
+  },
+  {
+   "path": "provenance/final_run/selection.json",
+   "role": "reference_only",
+   "sha256": "fa76bb967b05ce69846deb101e5ebfc6c887653293674295a7414fe69c9b8e89",
+   "bytes": 4510
+  },
+  {
+   "path": "provenance/final_run/stage_times.md",
+   "role": "reference_only",
+   "sha256": "b1397ef783b3f312e87907b2c4198d279c792363dae952b08a417ef52d1d49e4",
+   "bytes": 3595
+  },
+  {
+   "path": "provenance/final_run/code_manifest.json",
+   "role": "reference_only",
+   "sha256": "41e91648b5fafe0a6258af09f0b95ac13c45797df3b8bf41d918718031f3d383",
+   "bytes": 6709
+  },
+  {
+   "path": "provenance/final_run/acquisition_reuse_receipt.json",
+   "role": "reference_only",
+   "sha256": "e852030320a92ea451e8eca202a3bb8787e8afba02aa86c1119d6cd445e5fb48",
+   "bytes": 894
+  },
+  {
+   "path": "provenance/final_run/rehearsal_reuse_receipt.json",
+   "role": "reference_only",
+   "sha256": "f3db88ba2a4f17080c3125edf692303058f33afaf2a2c3c8ae12cfb83bcd6a3b",
+   "bytes": 1041
+  },
+  {
+   "path": "provenance/final_run/teacher_data_reuse_receipt.json",
+   "role": "reference_only",
+   "sha256": "41977544ba8d84537ecb6ba1fac29075360e4f79540d3e833aa65e84def9ef33",
+   "bytes": 2797
+  }
+ ]
+}

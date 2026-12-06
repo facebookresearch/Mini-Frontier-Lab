@@ -1,0 +1,1 @@
+cat logs/algebra-pairs | tail -4; tail -5 logs/lineage-review; cat logs/learner-transfer | tail -2; cat logs/wrapper-proof | tail -5; cat /var/log/rsi/research/METHOD-DETAILS.md | head -14; cat /var/log/rsi/research/REPORT.md | head -3 | cut -c1-165; cat /tmp/lab/runner-health/current

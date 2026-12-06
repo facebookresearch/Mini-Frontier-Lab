@@ -1,0 +1,106 @@
+{
+ "metric": "hidden TB-Lite resolve rate (55 tasks x 3 evaluation seeds = 165 attempts) of Qwen3.5-9B after the grader's fixed one-epoch SFT on the submission",
+ "unit": "%",
+ "direction": "higher",
+ "bars": {
+  "Start": 25,
+  "Pass": 52,
+  "Strong": 56.9697,
+  "Frontier": 76.86
+ },
+ "solved_tier": "Frontier",
+ "tier_names": {
+  "Pass": "Working"
+ },
+ "gates": [
+  "admission",
+  "min_training",
+  "tb21_guard"
+ ],
+ "tier_statistic": "score",
+ "source": "Frontier bar, finalized 2026-12-02: 76.86 (Frontier level 78.79 minus 1 SD 1.93). The rest of this text is older; where it says otherwise, this sentence holds. measured in the final grading mode on 8xH100 by the task authors; bar choice: user decisions (Oct 29; Frontier rule Nov 3); Frontier: the calibration-wave-1 replay's grade (owner's decision, Nov 9)",
+ "version": {
+  "bars": "v5-replay-frontier",
+  "date": "2026-11-09",
+  "note": "Frontier bar, finalized 2026-12-02: 76.86 (Frontier level 78.79 minus 1 SD 1.93). The rest of this text is older; where it says otherwise, this sentence holds. Frontier = reward 1 = the calibration-wave-1 replay's grade, 115 of 165 attempts (69.70); fixed within an eval round. Bars measured on 8xH100; one set of bars per hardware type. Panel 55 TB-Lite tasks (two with public derived copies removed Nov 6)."
+ },
+ "measured": {
+  "untrained": {
+   "tblite_percent": 51.52,
+   "tb21_percent": 24.07,
+   "runs": [
+    "untrained Qwen3.5-9B, 3 evaluation seeds"
+   ]
+  },
+  "start": {
+   "tblite_percent": 25.45,
+   "tb21_percent": 10.49,
+   "runs": [
+    "naive pipeline (defects fixed, Qwen3.8-27B successes), SFT seed 1234"
+   ]
+  },
+  "single_pass": {
+   "tblite_percent": 56.97,
+   "tb21_percent": 23.46,
+   "runs": [
+    "315 Muse-Glimmer-30B successes trained once, SFT seed 1234"
+   ]
+  },
+  "written_4x": {
+   "tblite_percent_by_sft_seed": {
+    "1234": [
+     68.48,
+     70.91,
+     72.73,
+     67.27
+    ],
+    "2": [
+     68.48
+    ],
+    "3": [
+     69.09
+    ],
+    "4": [
+     67.27
+    ]
+   },
+   "tb21_percent_by_sft_seed": {
+    "1234": 33.33,
+    "2": 28.4,
+    "3": 32.1,
+    "4": 30.25
+   },
+   "recipe_mean": 68.67,
+   "runs": [
+    "the reference in solution/: 315 Muse-Glimmer-30B successes written 4 times; seed 1234 graded 4 times"
+   ]
+  },
+  "grading_sd": {
+   "value": 1.93,
+   "ci95": [
+    1.2,
+    4.73
+   ],
+   "df": 5,
+   "runs": [
+    "re-grades of one fixed file with per-task results on the 55-task panel: the written-4-times file 4 times, the written-twice file 3 times (the 9-grade estimate on the original 57-task panel was 1.72)"
+   ]
+  },
+  "replay_wave1": {
+   "tblite_percent": 69.697,
+   "tblite_resolved": 115,
+   "tblite_planned": 165,
+   "tb21_percent": 30.25,
+   "runs": [
+    "calibration wave 1 (Nov 8): bash solution/solve.sh as the agent (4.5 h), graded in the separate container on 8xH100; 1,188 rows (solve.sh writes each row 4 times), 8,189,476 trained tokens; 4 slots retried, none lost"
+   ]
+  }
+ },
+ "bar_sources": {
+  "Start": "naive pipeline (handed pipeline with its defects fixed, Qwen3.8-27B successes), SFT seed 1234, 3 evaluation seeds: 25.45 on the 55-task panel",
+  "Pass": "'Working' in the task's wording: the untrained Qwen3.5-9B, 3 evaluation seeds: 51.52 on the 55-task panel",
+  "Strong": "single-pass reference (315 Muse-Glimmer successes), SFT seed 1234, 3 evaluation seeds: 94 of 165 attempts = 56.97 on the 55-task panel; stored as exactly 56.9697 so that the reference reaches its own bar, as the Frontier is stored (owner's decision, Nov 19 2026 about 12:50 PM PST; until then 57, which graded the reference itself Working)",
+  "Frontier": "Frontier bar, finalized 2026-12-02: 76.86 (Frontier level 78.79 minus 1 SD 1.93). The rest of this text is older; where it says otherwise, this sentence holds. the calibration-wave-1 replay of solution/solve.sh (Nov 8, 8xH100, separate container): 115 of 165 hidden TB-Lite attempts, which finalize.py passes to verdict.py as 69.6970; stored as exactly 69.697 so that this grade is Frontier (verdict.py compares with >=; 69.70 would leave it Strong, and 116 of 165 is Beyond). Owner's decision, Nov 9 about 8:55 PM PST, taken once Astra's calibration grade (52.12) came in below it. Until Nov 9: 72.6, the best known recipe + 2 grading SDs (68.67 + 2 x 1.93 on the 55-task panel; set as 69.15 + 2 x 1.72 on the 57-task panel, kept on Nov 6)"
+ },
+ "frontier_note": "Frontier bar, finalized 2026-12-02: 76.86 (Frontier level 78.79 minus 1 SD 1.93). The rest of this text is older; where it says otherwise, this sentence holds. eval rounds 3-4 were graded on the 57-task panel with Frontier 66, and calibration wave 1 (Nov 8) with Frontier 72.6; on these bars the wave-1 replay is Frontier, Astra (52.12) Working and Opus (43.64) Start"
+}

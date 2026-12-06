@@ -1,0 +1,1 @@
+cd /work/forge && timeout 100 python3 verify_final.py 2>&1 | tail -n 12; timeout 60 python3 /opt/rsi/check_submission.py 2>&1 | tail -n 4; date -u +%H:%M:%S

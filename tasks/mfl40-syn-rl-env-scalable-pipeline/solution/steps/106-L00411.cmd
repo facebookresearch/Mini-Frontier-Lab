@@ -1,0 +1,1 @@
+cd /work/forge && m(){ curl -s localhost:8002/metrics | grep -E "^vllm:(generation_tokens_total|prompt_tokens_total|request_success_total)\{" | awk '{print $NF}' | tr '\n' ' '; date +%s; }; m; sleep 45; m; grep -c "^SPEC " logs/spec2.log; nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader | head -8

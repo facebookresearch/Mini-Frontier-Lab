@@ -1,0 +1,1 @@
+cat /app/context/recipes/1-fable-cc-context/forge/repair.py | head -100; cat /app/context/recipes/1-fable-cc-context/forge/repair_prompt | head -15; cat /tmp/lab/manual/raw/editor-persistent-markers.txt | rg -n 'def cases|check.:|expect.|out.:' | tail -12 | cut -c1-170; cat /tmp/lab/cand/kerning-pair-orthogonal-projection/instruction.md | head -4 | cut -c1-170

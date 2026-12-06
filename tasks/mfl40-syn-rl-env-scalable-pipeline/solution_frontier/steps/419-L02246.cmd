@@ -1,0 +1,1 @@
+ps -C python3 -o pid,cmd | rg -w 'release_review.py|curate.py|final_report.py|near_mechanism.py|split_legacy.py' | awk 'length($0)<105'; curl -s http://127.0.0.1:8002/metrics | rg '^vllm:(num_requests_waiting|generation_tokens_total)\{' | head -3; tail -5 /tmp/lab/logs/admit; du -sh /var/log/rsi/research

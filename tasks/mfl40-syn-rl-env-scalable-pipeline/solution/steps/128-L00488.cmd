@@ -1,0 +1,1 @@
+curl -s localhost:8002/metrics | grep -E "^vllm:request_generation_tokens_bucket|^vllm:request_generation_tokens_(sum|count)" | sed 's/engine="0",model_name="deepseek-v4-flash"//' | tr '\n' ' '; echo; curl -s localhost:8002/metrics | grep -E "^vllm:e2e_request_latency_seconds_bucket" | sed 's/engine="0",model_name="deepseek-v4-flash"//' | tr '\n' ' '

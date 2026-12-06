@@ -1,0 +1,62 @@
+"""Select informative held-back ladder rungs by reduction of grid predictive variance per measured FLOP."""
+import numpy as np, json, math
+from ladder import plan, jobs
+from surface import *
+def smaller(n,d):
+    x=smooth_b(n,d)*.60
+    q=65536 if x<205000 else 131072
+    return max(65536,round(x/q)*q)
+def point(dep,sub,small=False):
+    n,d,_,ft=plan(dep,sub); b=smaller(n,d) if small else int(stock_b(n,d)); dr=round(d/b)*b
+    return [n,dr,b],ft*dr/1e18
+def target():
+    X=[]
+    for c in [1e19,2e19,3e19,5e19]:
+        ratios=[5,20,60,200] if c!=5e19 else [9,14]
+        for r in ratios:
+            n0=(c/(6*r))**.5; d=n0*r;k=int(np.argmin(abs(np.log(FAMILY[:,0]/n0))))+4 if c!=5e19 else {9:26,14:24}[r]
+            n=family(k)[0]; d=d if c!=5e19 else plan(k,'c49.995')[1]
+            b=smaller(n,d)
+            X.append([n,round(d/b)*b,b])
+    return np.array(X)
+def suggestions():
+    init=[]
+    for k,s,f in jobs('first')+jobs('study'):
+        x,_=point(k,s)
+        if f.get('args'):
+            b=262144; x[1]=round(x[1]/b)*b; x[2]=b
+        init.append(x)
+    grid=target()
+    candidates=[]
+    for k in range(4,21):
+        for r in (4,6,9,12,18,25,36,55,85,125,200,320,500):
+            s='r'+str(r); x,c=point(k,s,True)
+            if .07<c<.981 and x[1]>1.7e8 and x[1]/x[2]>950:
+                candidates.append((k,s,x,c))
+        x,c=point(k,'c0.975',True)
+        if x[1]/x[0]>1.4:
+            candidates.append((k,'c0.975',x,c))
+    points=np.array(init+grid.tolist()+[k[2] for k in candidates])
+    g=geometry(points); K=sum(cov(g,g,s) for s in SPECS)/len(SPECS)
+    ni=len(init); nt=len(grid); T=np.arange(ni,ni+nt); A=np.arange(ni+nt,len(points))
+    def cond(i):
+        nonlocal K
+        v=K[:,i].copy()
+        K-=np.outer(v,v)/(K[i,i]+.7**2)
+    for i in range(ni):cond(i)
+    cost=np.array([c[-1] for c in candidates]); available=np.ones(len(A),bool); total=0
+    print('initial mean grid SD of dev curve, m:',np.mean(np.diag(K)[T]**.5))
+    for _ in range(16):
+        var=np.diag(K); reduction=K[T][:,A]**2/(var[A]+.7**2)
+        # prediction utility approximates reduction of absolute error; include the big allocation twice.
+        gain=np.average(reduction/(var[T,None]+2.)**.5,axis=0,weights=[1]*12+[2,2])
+        j=np.argmax(np.where(available,gain/(cost+.10)**.60,-1.)); ix=A[j]
+        if not available[j]:break
+        available[j]=False
+        k,sub,x,c=candidates[j]
+        n,d,b=x
+        print(f'd{k:2d} {sub:8s} {n/1e6:6.1f}M {d/1e9:5.2f}B B={b//1024}Ki  C={c:.3f}e18 gain={gain[j]:.3f}  cum={total+c:.3f}e18')
+        cond(ix);total+=c
+        if total>8.:break
+    print('conditional SD',np.round(np.diag(K)[T]**.5,2))
+if __name__=='__main__':suggestions()

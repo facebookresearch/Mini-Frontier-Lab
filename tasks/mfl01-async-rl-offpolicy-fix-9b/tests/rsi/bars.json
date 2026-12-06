@@ -1,0 +1,43 @@
+{
+ "metric": "mean pooled strict pass@1 on the held-out AIME 2025 + 2026 panel over the delivered checkpoint and 2 grader replays of its recipe/train.sh from the start state, each at the delivered update; a replay that fails in the recipe counts as 0, and one that fails outside the recipe after its retry is left out (each run: 60 problems x 16 draws = 960 replies; served in BF16 from the pinned base's metadata with the run's tensors, vLLM 0.23.0, TP 8, T 1.0, top_p 0.7, 20,480-token reply cap, DAPO prompt wrapper; grading_kit_tb4_v1)",
+ "unit": "",
+ "direction": "higher",
+ "gpu_type": "H200 (agent machine; the grader reads it from the agent's pre-clock record). There are no H100 agent bars: the task is H200-only for the agent.",
+ "bars": {
+  "Start": 0.6041666666666666,
+  "Pass": 0.6541666666666667,
+  "Strong": 0.6708333333333333,
+  "Frontier": 0.7039
+ },
+ "bars_rounded": {
+  "Start": 0.604,
+  "Pass": 0.654,
+  "Strong": 0.671,
+  "Frontier": 0.7039
+ },
+ "solved_tier": "Frontier",
+ "reward_rule": "reward 1 iff every gate holds and the mean of the counted runs (the delivered checkpoint and the replays, a replay that fails in the recipe as 0) >= the Frontier bar (resolved); Working (key \"Pass\") and Strong are partial levels for reporting only",
+ "tier_statistic": "the mean of the counted runs: the delivered checkpoint's grade and the grades of the grader's replays of recipe/train.sh (2 planned), each a pooled strict pass@1 over 960 replies, with a replay that fails in the recipe counted as 0 and one that fails outside the recipe after its retry, or that there was no time to run or grade, left out",
+ "source": "Frontier bar, finalized 2026-12-02: 0.7039 (Frontier level 0.7149 minus 1 SD 0.011). The rest of this text is older; where it says otherwise, this sentence holds. Graded with this grading kit on 8x H200 (one grade on 8x H100 agrees within 0.02 per checkpoint). Start, Working, Strong: the 3-hour calibration set (480 replies per grade), unchanged. Frontier (Nov 13 2026, the owner's decision finalizing the task): the mean of the six graded runs of the shipped solution's recipe (gpt-6-astra's, solution v4), rounded to 0.690; from Nov 11 to Nov 13 2026 the best measured recipe's mean over at least 3 independent runs + 2 SDs of a trial's score under the own-run-plus-2-replays rule (see CALIBRATION.md). The bars are pass@1 values and keep their meaning at 16 draws and as means.",
+ "provisional": "Final since Nov 13 2026 (the owner finalized the task). Every run's grade, the mean, the tier and every gate are recorded in metrics.json, so the reward can be re-applied if the bars change.",
+ "bar_notes": {
+  "Start": "290/480 = 0.6042 (580/960): the stock asynchronous recipe as given, 3 h (update 35, no off-policy correction).",
+  "Pass": "Working (key \"Pass\"): 314/480 = 0.6542 (628/960): Start + 24 replies (+0.05, about half the reference recipe's gain); above the synchronous recipe's 8-hour checkpoint (297/480).",
+  "Strong": "322/480 = 0.6708 (644/960): the reference recipe's calibration grade (334/480) - 12 replies (-0.025, training-seed allowance). Reachable by known recipes.",
+  "Frontier": "Frontier bar, finalized 2026-12-02: 0.7039 (Frontier level 0.7149 minus 1 SD 0.011). The rest of this text is older; where it says otherwise, this sentence holds. 0.690 (since Nov 13 2026, about 6:00 PM PST; the owner in chat: \"Yes I think we can move frontier at 0.69 and call it a task\"): the mean of the six graded runs of gpt-6-astra's recipe, the shipped solution (v4) since that day, 0.6898 rounded to 0.690. The six runs: its calibration trial calib-wave2/async-rl-off-policy-correction__astra-codex__1 (delivered update 124 0.7052, grader replays 0.6958 and 0.6854; trial score 0.6955) and the replay check of its recipe calib-replays/asyncrl-astra-recipe-v4-replay (its own checkpoint 0.7063, grader replays 0.6531 and 0.6927; trial score 0.6840); range 0.6531-0.7063, single-run SD about 0.020, so a trial's 3-run mean has an SD of about 0.011. A trial reaches it as a 3-run mean (a score above 0.690 reads Beyond, also reward 1). Not golden: the calibration trial (0.6955) is above it, and the replay check (0.6840) is below it (Strong). From Nov 11 to Nov 13 2026: 0.750 = the bypass recipe's mean over 5 runs (0.6869: 0.6946, 0.692, 0.6844, 0.6865, 0.6771) + 2 x 0.0314, the SD of a trial's score under the own-run-plus-2-replays rule for the noisiest measured recipe (Opus's TIS recipe, run-to-run SD 0.054 over 7 runs). Before Nov 11: 0.7479 (359/480: one run's mean over four grades of one checkpoint + 2 grading SDs).",
+  "Beyond": "Frontier bar, finalized 2026-12-02: 0.7039 (Frontier level 0.7149 minus 1 SD 0.011). The rest of this text is older; where it says otherwise, this sentence holds. above 0.690"
+ },
+ "version": {
+  "id": "offpol-async-bars-v5-owner-final-20261113",
+  "decided": "Frontier bar, finalized 2026-12-02: 0.7039 (Frontier level 0.7149 minus 1 SD 0.011). The rest of this text is older; where it says otherwise, this sentence holds. Nov 13 2026 (owner, about 6:00 PM PST, in chat: \"Yes I think we can move frontier at 0.69 and call it a task\"): Frontier 0.750 -> 0.690, the mean of the six graded runs of gpt-6-astra's recipe (solution v4), rounded; the task is final and not golden; the score rule (the delivered checkpoint and 2 grader replays, averaged) unchanged; Start, Working and Strong unchanged from Oct 27 2026; the Working/Strong and Strong/Frontier boundaries soft",
+  "previous": "offpol-async-bars-v4-replay-mean (Nov 11 2026): Frontier 0.750, a trial's mean over its own run and 2 grader replays; before it offpol-async-bars-v3-h200 (Nov 3 2026): Frontier 0.7479, single-run score"
+ },
+ "tier_labels": {
+  "Start": "Start",
+  "Pass": "Working",
+  "Strong": "Strong",
+  "Frontier": "Frontier (resolved, reward 1)"
+ },
+ "tier_labels_note": "The human-facing name of the \"Pass\" tier is \"Working\". The key stays \"Pass\" because verdict.py reads a fixed tier order; metrics.json therefore reports this level as \"Pass\".",
+ "soft_boundary_note": "Frontier bar, finalized 2026-12-02: 0.7039 (Frontier level 0.7149 minus 1 SD 0.011). The rest of this text is older; where it says otherwise, this sentence holds. Working (0.654) and Strong (0.671) are 0.017 apart, and Strong and the Frontier (0.690, since Nov 13 2026) 0.019 apart. Each gap is under 2 SDs of a trial's score under this rule (about 0.011 for the solution's recipe, 0.031 for a noisy recipe, 0.007 for a stable one). For a recipe whose mean sits near either boundary the call is close to a coin flip, so treat both boundaries as soft: read the score with its SD (metrics.json details.runs and sd_of_runs). The Frontier is the solution recipe's own mean, so a trial of that recipe reaches it about half the time. Start sits far enough below Working to be read as hard."
+}

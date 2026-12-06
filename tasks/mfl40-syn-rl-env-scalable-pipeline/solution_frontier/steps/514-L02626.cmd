@@ -1,0 +1,1 @@
+ls -lah /app/context/recipes/; head -n 12 /var/log/rsi/research/NOTES.md; tail -n 7 /tmp/lab/logs/long-plan

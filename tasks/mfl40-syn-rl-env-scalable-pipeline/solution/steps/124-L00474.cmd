@@ -1,0 +1,1 @@
+cd /work/forge && grep -c "^SPEC " logs/spec2.log; grep "^SPEC" logs/spec2.log | awk '{print $3,$4,$5}' | sed 's/JSONDecodeError.*/JSONERR/' | sort | uniq -c | sort -rn | head -12; python3 trajstat.py samp/s1/run | grep -v "{}" | cut -c1-150; python3 trajstat.py samp/s0/run | tail -2 | cut -c1-150; grep -c "^PS " logs/ps1.log; date

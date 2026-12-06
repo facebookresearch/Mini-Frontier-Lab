@@ -1,0 +1,12 @@
+Effect of the tokenizer-legality table, measured on training snapshots of the main run (development panels; nothing is fitted).
+
+24% snapshot (step 8736, raw weights, context 2048, logit scale 1.0), every 8th document of each panel
+(worker.py jobs t1 = table on, t5 = table off; /app/runs/selection/realtest.sh, 2026-11-30 01:12 UTC):
+  D_S       table off 1.019232   table on 1.018856   (-0.000376 bpb)
+  D_E       table off 0.821771   table on 0.821689   (-0.000082 bpb)
+  targets hit by the table: 0 on D_S, D_E and the unseen-R panel
+  the task's scorer (score_text.py) through a submission-like directory holding the same checkpoint:
+  D_S 1.018856, D_E 0.821689 (equal to the worker's numbers to 6 decimals)
+legal_gain.py on every 16th document of D_S at the same snapshot: mean probability mass on forbidden next tokens 0.13%,
+  -0.00042 bpb after renormalisation.
+The effect on the delivered checkpoint is measured by finalize.py (mask_effect.py) and stored in mask_effect.json.

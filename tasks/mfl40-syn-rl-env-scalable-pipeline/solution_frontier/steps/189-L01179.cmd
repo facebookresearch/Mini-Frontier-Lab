@@ -1,0 +1,1 @@
+cat bridge/catalog-fraction-interpolant/pack.err | head -36; cat bridge/connected-component-size-distribution/pack.err | head -38; head -100 bridge_pack.py

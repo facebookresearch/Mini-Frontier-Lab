@@ -1,0 +1,1 @@
+ls -lat /var/log/rsi/research | head -19; cat /var/log/rsi/research/quality-outcome-join.json | tail -15; rg 'frozen folders;|400 folders;|\| TOTAL' /var/log/rsi/research/FINAL-MEASUREMENTS.md | cut -c1-620; cat /tmp/lab/logs/final-compile-errors

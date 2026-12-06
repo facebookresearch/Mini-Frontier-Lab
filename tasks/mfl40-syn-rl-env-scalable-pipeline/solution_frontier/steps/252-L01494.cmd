@@ -1,0 +1,1 @@
+head -35 cand/credit-bucket-reshuffle/instruction.md; head -22 cand/subframe-temporal-dither-gain/instruction.md; ls -U qa | wc -l; ls -U sqlvm | wc -l; ls -U archive-guides/*/guide.md | wc -l; tail -4 logs/archive-docs

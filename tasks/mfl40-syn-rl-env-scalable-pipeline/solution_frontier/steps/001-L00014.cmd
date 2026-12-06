@@ -1,0 +1,1 @@
+pwd; ls -la /app; rg --files /app/context | sort | head -300

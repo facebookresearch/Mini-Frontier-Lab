@@ -1,0 +1,52 @@
+"""Publication-sized static illustration of which regimes were measured and which remain predictions."""
+import csv, json
+from pathlib import Path
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+from matplotlib.ticker import FuncFormatter
+import numpy as np
+from inference import read
+from candidate_rule import family_n
+W=Path('/app/work')
+def plot():
+    catalog={r['name']:r for r in read()}
+    records=list(csv.DictReader((W/'locked_forecasts.csv').open()))
+    grid=[r for r in records if r['label']!='big'];big=next(r for r in records if r['label']=='big')
+    fig,(g,h)=plt.subplots(1,2,figsize=(11,4.5),layout='constrained',gridspec_kw={'width_ratios':[1.25,1.]})
+    for mode,color,mk in [('batch/control','#7b858c','o'),('selected recipe','#08706b','o')]:
+        rs=[r for r in catalog.values() if r['kind']=='base' and r['raw'] is not None and not r['special']
+            and ('f_base' in r['name'])==(mode=='selected recipe')]
+        g.scatter([r['n']/1e6 for r in rs],[r['d']/1e9 for r in rs],s=28,alpha=.85,marker=mk,
+                  c=color,label=mode,edgecolors='white',linewidths=.45)
+    g.scatter([float(r['N'])/1e6 for r in grid],[float(r['D'])/1e9 for r in grid],
+              marker='D',facecolors='none',edgecolors='#364f86',s=36,label='grid forecasts')
+    g.scatter(float(big['N'])/1e6,float(big['D'])/1e9,marker='*',c='#cf682b',s=150,
+              label='big-run forecast',zorder=5)
+    ns=np.array([family_n(k) for k in range(4,27)])
+    fs=[]
+    for k,n in zip(range(4,27),ns):
+        w=((k+1)//2)*128
+        wins=sum(2048 if i%4==3 or i==k-1 else 512 for i in range(k))
+        fs.append(6*(n+24*(2047/2048))+12*w*wins)
+    g.plot(ns/1e6,1e18/np.array(fs)/1e9,'--',c='#60666a',lw=1,label='ladder FLOP ceiling')
+    g.set(xscale='log',yscale='log',xlim=(9,1250),ylim=(.13,45),
+          xlabel='Model size (millions of counted parameters)',ylabel='Training tokens (billions)',
+          title='Where loss was measured')
+    for axis,ticks in [(g.xaxis,[10,30,100,300,1000]),(g.yaxis,[.2,.5,1,2,5,10,20,40])]:
+        axis.set_ticks(ticks);axis.set_major_formatter(FuncFormatter(lambda x,pos:f'{x:g}'))
+    g.legend(fontsize=8,loc='lower right',framealpha=.95,ncol=1)
+    for phase,color,mark in [('anchors','#08706b','o'),('frontier','#364f86','D')]:
+        pp=json.loads((W/f'blind_{phase}.json').read_text())['predictions']
+        x=[];y=[]
+        for tag,v in pp.items():
+            r=catalog[tag];x.append(r['c']/1e18);y.append(1e3*(v['raw']['blend']+v['tail']-r['final']))
+        h.scatter(x,y,marker=mark,color=color,label=phase,s=33,alpha=.85,edgecolors='white',linewidths=.45)
+    h.axhline(0,color='#343c40',lw=1);h.set(xlabel='Measured training FLOPs (×10¹⁸)',
+          ylabel='Frozen prediction − measured dev (milli-bits/byte)',title='Predictions made before each ladder stage')
+    h.legend(fontsize=8)
+    for ax in (g,h):
+        ax.grid(True,which='major',alpha=.19);ax.set_axisbelow(True)
+        ax.spines[['right','top']].set_visible(False)
+    fig.savefig(W/'forecast_ladder.png',dpi=170);plt.close(fig)
+if __name__=='__main__':plot()

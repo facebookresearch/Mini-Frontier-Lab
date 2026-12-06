@@ -1,0 +1,1 @@
+cd /work/forge && grep -h "^SPECERR" logs/specP1.log logs/specS2.log | cut -c1-200 | sort | uniq -c | sort -rn | head -8; echo; grep -h "^SPEC " logs/specS2.log logs/specS3.log | awk '{ $2=""; print }' | sort | uniq -c | sort -rn | head; echo; grep -h "^SPEC " logs/specP2.log | awk '{ $2=""; print }' | sort | uniq -c | sort -rn | head

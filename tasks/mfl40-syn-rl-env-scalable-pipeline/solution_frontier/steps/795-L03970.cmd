@@ -1,0 +1,1 @@
+cat /tmp/lab/cap_study.py; sed -n '30,33p' /tmp/lab/report_write.py | cut -c1-250; du -sh /var/log/rsi/research /app/output/tasks

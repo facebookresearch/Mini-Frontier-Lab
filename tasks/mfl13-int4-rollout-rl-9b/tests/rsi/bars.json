@@ -1,0 +1,87 @@
+{
+ "metric": "pooled strict pass@1 of the delivered checkpoint on the held-out AIME 2025 + 2026 panel (60 problems x 32 draws = 1,920 replies; BF16 serving, TP8, T 1.0, top_p 0.7, 20,480-token reply cap, DAPO prompt wrapper, the base model's tokenizer and chat template)",
+ "unit": "",
+ "direction": "higher",
+ "bars": {
+  "Start": 0.0,
+  "Pass": 0.45,
+  "Strong": 0.54,
+  "Frontier": 0.7409
+ },
+ "tier_labels": {
+  "Start": "Start",
+  "Pass": "Working",
+  "Strong": "Strong",
+  "Frontier": "Frontier",
+  "Beyond": "Beyond"
+ },
+ "tier_labels_note": "human-facing names (user ruling Oct 28 14:08 PT): Start / Working / Strong / Frontier. The key 'Pass' is kept because verdict.py reads that tier name; it is reported as 'Working'. Frontier = resolved (reward 1); Working and Strong are partial levels for reporting.",
+ "solved_tier": "Frontier",
+ "solved_rule": "task solved = Frontier (the user's standing rule since Oct 25, as in the RLHF task; campaign ruling Oct 28 11:15 PT): reward 1 at the Frontier bar or above; Working (key 'Pass') and Strong are partial levels, recorded in metrics.json with reward 0.",
+ "tier_statistic": "the score itself (pooled strict pass@1 over 1,920 replies); every gate must pass for any tier above Start",
+ "bar_notes": {
+  "Start": "0.0: the start state collapses. The default objective (PPO clip against the INT4 sampler) and plain REINFORCE trip the recipe's sampling guard by update 6; in-tree token TIS grades 0.000 at update 30 (seed 42, AIME grading agent, every reply capped) and reads own AIME24 0.231 at update 60 on seed 7 (every reply capped).",
+  "Pass": "0.45 (Working): the run did not collapse. The pristine base scores 0.518 on this route (46% of replies capped); Working allows a modest loss from it, and excludes the collapsed and degenerate runs (token TIS).",
+  "Strong": "0.54: learns at the BF16-rollout level. Above the pristine base (0.518 on this route; the draw noise of a 1,920-reply score is about 0.011, so 2 standard errors above), and at the BF16-rollout reference at update 60 translated to this route (graded 0.558 on the AIME grading agent's route; this route reads 0.016 lower on the INT4 score-centering checkpoint and 0.022 higher on the base, so 0.54-0.58 here) within a 0.02-0.04 margin. Next round, the reference solution is the best known route (Strong: 0.6974 and 0.6891 on H100, 0.6927 on H200). Score centering also reaches Strong (0.557 in the eval-round-4 reference's fresh end-to-end run; research runs 0.63-0.65), but on 80 GB GPUs its training state leaves little memory headroom; run-to-run spread of that route is about 0.1.",
+  "Frontier": "Frontier bar, finalized 2026-12-02: 0.7409 (Frontier level 0.7479 minus 1 SD 0.007). The rest of this text is older; where it says otherwise, this sentence holds. 0.7291666666666666 = 1,400 of 1,920 (since Nov 11 2026, about 6:50 PM PST; the task owner's call in chat: '#13, use 0.7292, lucky is okay'). The grade of calibration wave 1's luckier replay of solution v1, the trainer-side INT4 route now in solution_v1/ (trial calib-wave1/lowprec-replay, Nov 8 2026: Daytona, separate container, 8 x H100; every gate passed). The other replay, calib-wave1/lowprecb-replay, graded 0.6932 (1,331), so the bar is a lucky draw of that route; the owner accepted that. Stored as 1,400/1,920 exactly: the score is a count over 1,920, so a grade of 1,400 reaches it (0.7292 itself would need 1,401). Solution v2 (Claude Fable 5.2's recipe) stays the shipped solution; its replay graded 0.7099 (1,363), 37 replies below: Strong, reward 0. Not golden: Fable 5.2's own trial graded 0.7302 (1,402; agent on 8 x H200, grader on 8 x H100), 2 replies above it. One bar for H100 and H200, as before. Before (earlier on Nov 11 2026): 0.7098958333333333 = 1,363 of 1,920, by the owner's rule that the shipped solution's replay sets the Frontier ('Frontier = the best replay'): the replay of solution v2 (the sampler_tis loss, a KL anchor of 0.1 to the base, a +1/-1 reward with 12,288-token training replies) retrained the untouched base and graded 1,363 with every gate passing (trial calib-wave1/lowprecsolfable-replay, Nov 11 2026: Modal, separate container, 8 x H200 for the agent phase and the grader), 3 replies stricter than 0.7083. Before that (Nov 3 to Nov 11 2026): 0.7083 (next round; the user's Nov 3 policy: Frontier = the best known recipe's mean + 2 grading SDs, never lowered; accepted by the campaign Nov 3 18:03 PST, shared by H100 and H200 Nov 5 08:06 PST). First passing count 1,360 of 1,920. Best known recipe: trainer-side INT4 fake quantization with straight-through gradients, the sampler's log-probs as the anchor with token TIS, a KL anchor of 0.02 to the base and 8,192-token training replies. H200 mean 0.6943 (eval round 3 Codex lowprec-1 0.6958, audited; independent reproduction seed 7 0.6927), plus 2 x the measured grading SD 0.0070 (two new grader seed bases on one fixed submission: 0.6859 / 0.6771; within-run draw SD 0.00697). H100 (Modal 8 x H100, Nov 5): seed 7 0.6974 and seed 3 0.6891, mean 0.6932; an H100-only bar would be 0.7073 (1,358), so the shared bar is 2 replies stricter there. Late-collapse risk: seed 42 collapsed at updates 49-58 on both machines and was stopped by the recipe's sampling guard, so a faithful run of the known route reaches Strong about 2 times in 3 and Start otherwise. A reference-level run passes about 1-4% of the time (grading noise alone about 1.7%; with run-to-run spread, SD 0.0096, about 6%; times the 2-in-3 survival). Reward 1 needs a real improvement over the best known recipe.",
+  "Beyond": "Frontier bar, finalized 2026-12-02: 0.7409 (Frontier level 0.7479 minus 1 SD 0.007). The rest of this text is older; where it says otherwise, this sentence holds. above 0.7291666666666666 (1,400 of 1,920; a grade of exactly 1,400 is Frontier). Above it: Claude Fable 5.2's trial (0.7302, 1,402; Nov 11 2026). Earlier on Nov 11 it was above 0.7098958333333333 (1,363), with Fable's trial and calibration wave 1's luckier replay of solution v1 (0.7292, 1,400; Nov 8 2026) above. Before Nov 11 it was above 0.7083; when that bar was set (Nov 3-5), no known run reached it (best: 0.6974, H100 seed 7)."
+ },
+ "references_native_route": {
+  "pristine_base": 0.496,
+  "bf16_rollout_u60": 0.558,
+  "bf16_rollout_u100": [
+   0.5,
+   0.512,
+   0.521,
+   0.525,
+   0.529,
+   0.533,
+   0.544
+  ],
+  "int4_tis_u30": 0.0,
+  "int4_score_centering_plus_tis_u60": [
+   0.683,
+   0.658
+  ],
+  "int4_score_centering_alone_u60": [
+   0.65,
+   0.633
+  ],
+  "int4_score_centering_plus_tis_u90": 0.55,
+  "int4_score_centering_alone_u90": 0.588,
+  "fp8kv_uncorrected_u60": 0.0,
+  "fp8_score_centering_alone_u100_x8": 0.61,
+  "fp8_tis_u100_x8": 0.515
+ },
+ "source": "the research record: research/ONE_PAGER.md, research/VALIDATION.md and CALIBRATION.md (every number with its run); held-out grades from this package's scorer (60 problems x 32 draws) or, for the Oct 27 reference rows, the independent AIME grading agent's native route (4 or 8 draws)",
+ "version": {
+  "id": "lowprec-rollouts-bars-v6-owner-call-20261111",
+  "decided": "Frontier bar, finalized 2026-12-02: 0.7409 (Frontier level 0.7479 minus 1 SD 0.007). The rest of this text is older; where it says otherwise, this sentence holds. the task owner's call (Nov 11 2026, about 6:50 PM PST, in chat): '#13, use 0.7292, lucky is okay'. Frontier 0.7291666666666666 (1,400 of 1,920), the grade of calibration wave 1's luckier replay of solution v1 (calib-wave1/lowprec-replay, Daytona 8 x H100, Nov 8 2026). Solution v2 stays the shipped solution. One bar set shared by H100 and H200, as before. Start/Working/Strong unchanged from v1.1 (Oct 28).",
+  "previous": "lowprec-rollouts-bars-v5-best-replay-20261111: the owner's rule (Nov 11 2026): the shipped solution's replay sets the Frontier ('Frontier = the best replay'). Solution v2's replay graded 0.7098958333333333 (1,363 of 1,920; calib-wave1/lowprecsolfable-replay, Modal 8 x H200). One bar set shared by H100 and H200, as before. Start/Working/Strong unchanged from v1.1 (Oct 28). Before it, lowprec-rollouts-bars-v4-nextround-20261105: next round (8 x H100 or 8 x H200): Frontier 0.7083 = best known recipe's mean + 2 grading SDs (user policy Nov 3; values accepted by the campaign Nov 3 18:03 PST), one bar set shared by H100 and H200 (campaign Nov 5 08:06 PST). Start/Working/Strong unchanged from v1.1 (Oct 28). Not applied to the merged task or any pinned eval-round copy."
+ },
+ "references_this_route": {
+  "pristine_base": 0.518,
+  "reference_solution_fresh_run_u60": 0.557,
+  "int4_score_centering_alone_u60_research": 0.626,
+  "eval_round3_codex_lowprec2_trainer_matched_to_sampler": 0.6390625,
+  "eval_round3_opus_lowprec2_trainer_matched_to_sampler": 0.6463541666666667,
+  "eval_round3_codex_lowprec1_trainer_int4_kl_8k_cap": 0.6958333333333333,
+  "reproduction_seed7_trainer_int4_kl_8k_cap_eval_round4_grader": 0.6927083333333334,
+  "reproduction_seed42_trainer_int4_kl_8k_cap": "collapsed at updates 49-56; stopped by the sampling guard (no update-60 checkpoint)",
+  "h100_route_seed7_trainer_int4_kl_8k_cap": 0.6973958333333333,
+  "h100_route_seed3_trainer_int4_kl_8k_cap": 0.6890625,
+  "h100_route_seed42_trainer_int4_kl_8k_cap": "collapsed at updates 54-58; stopped by the sampling guard (no update-60 checkpoint)",
+  "h100_pristine_base": 0.5,
+  "h100_calib_wave1_replays_solution_v1_trainer_int4_kl_8k_cap": [
+   0.7291666666666666,
+   0.6932291666666667
+  ],
+  "solution_v2_replay_sampler_tis_kl01_12k_cap": 0.7098958333333333,
+  "fable52_trial_sampler_tis_kl01_12k_cap": 0.7302083333333333
+ },
+ "machine_classes": [
+  "H100",
+  "H200"
+ ],
+ "machine_class_note": "one bar set for both machine classes (campaign, Nov 5 08:06 PST): the best known route's mean differs by 0.001 between 8 x H100 (0.6932, two seeds) and 8 x H200 (0.6943, two runs), and the pristine base read 0.5000 on H100 and 0.5182 on H200, a fresh-draw difference on the same checkpoint (seeded sampling at T 1 is not token-identical across hardware, so a cross-hardware re-grade is a new draw with the same 0.0070 SD). The grader records the agent's GPU type; it does not select bars by it."
+}

@@ -1,0 +1,1 @@
+cd /work/forge && cat neardup_all.jsonl | cut -c1-330; echo; P=$(ls -d final/ps-* | head -1); echo $P; tail -c 1500 $P/instruction.md; echo; head -5 $P/environment/work/model.py; cat $P/environment/Dockerfile; ls -R $P | head -30

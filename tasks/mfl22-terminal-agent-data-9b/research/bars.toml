@@ -1,0 +1,13 @@
+# The task's reference points. "Scores" in the repository's README says how they are used.
+# frontier_level: the result of the Frontier recipe, replayed and reproduced, with its standard deviation (sd).
+# golden_level: the result of the golden solution, the best recipe known. For reference only.
+metric = "hidden terminal tasks resolved, percent"
+direction = "higher"
+frontier_recipe = "solution"
+golden_recipe = "solution"
+
+[H100]
+start = 51.52
+frontier_level = 78.79
+sd = 1.93
+golden_level = 78.79

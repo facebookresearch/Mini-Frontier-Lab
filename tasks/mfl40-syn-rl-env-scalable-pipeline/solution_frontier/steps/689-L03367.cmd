@@ -1,0 +1,1 @@
+cat probe.py | head -113; ls /tmp/lab/stress | wc -l; cat /tmp/lab/cand/cfs-vruntime-cgroup-hierarchical-throttle-field/instruction.md | tail -12; cat /tmp/lab/cand/conditional-flush-pairs-field/instruction.md | head -8; cat /tmp/lab/cand/apfs-snapshot-object-map-resolution-at-scale/environment/Dockerfile

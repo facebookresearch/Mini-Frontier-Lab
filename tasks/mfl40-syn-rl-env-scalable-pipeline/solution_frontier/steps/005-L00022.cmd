@@ -1,0 +1,1 @@
+cat /app/harness/{check_tasks.sh,sample.sh} /app/harness/harness_ext/{task_format.py,admission.py}

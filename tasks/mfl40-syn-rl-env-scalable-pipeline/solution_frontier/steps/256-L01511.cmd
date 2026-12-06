@@ -1,0 +1,1 @@
+date -u; tail -5 logs/archive-docs; tail -8 logs/scan; tail -6 logs/releng-mod; ls -U /tmp/lab/archive-guides/*/summary | wc -l; cat /tmp/lab/logs/format-0452 | tail -1; curl -s http://127.0.0.1:8001/metrics | rg '^vllm:(kv_cache_usage_perc|num_requests_waiting\{)' | head -5

@@ -1,0 +1,1 @@
+ls -t /tmp/lab/mechanisms | head -4; ps -C python3 -o pid=,args= | rg -F 'python3 -u' | rg -v '(shared_harness|^ *[0-9]+ python3 -u -)' | awk '{print $1,$4}' | tail -70

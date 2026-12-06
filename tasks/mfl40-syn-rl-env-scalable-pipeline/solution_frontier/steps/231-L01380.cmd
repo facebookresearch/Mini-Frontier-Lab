@@ -1,0 +1,1 @@
+cat /tmp/lab/spec2/openexr-scanline-table.json 2>/dev/null | head -c 740; ls /tmp/lab/legacy_parents | wc -l; tail -6 logs/archive; ls /tmp/lab/near | wc -l; rg 'same": true' /tmp/lab/near | head -3 | cut -c1-440; tail -7 logs/releng-mod

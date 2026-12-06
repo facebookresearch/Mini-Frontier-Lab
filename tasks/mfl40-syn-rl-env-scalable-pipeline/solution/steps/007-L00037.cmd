@@ -1,0 +1,1 @@
+nvidia-smi --query-gpu=name,memory.used,memory.total --format=csv,noheader; bash /opt/rsi/serve.sh help 2>&1 | head -40; bash /opt/rsi/serve.sh status 2>&1 | head -20; nproc; free -g | head -2; df -h /app /var/lib/docker 2>/dev/null | head; docker images | head -20

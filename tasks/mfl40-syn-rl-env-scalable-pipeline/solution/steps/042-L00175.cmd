@@ -1,0 +1,1 @@
+cd /opt/harness-venv/lib/python3*/site-packages/minisweagent && sed -n 88,112p agents/default.py | cut -c1-200

@@ -1,0 +1,131 @@
+05:19:16 keys ['ema_18928', 'ema_20748', 'ema_22568', 'ema_24388', 'ema_25844', 'ema_27300', 'ema_28756', 'ema_29848', 'ema_30940', 'ema_32032', 'ema_33124', 'ema_34216', 'ema_35308', 'A']; search stops at 05:35:00 UTC
+05:19:33 workers ready: [0, 1, 2, 3, 4, 5, 6, 7] in 18s
+05:20:58 evaluated 24 candidates in 85s (28.3s per wave)
+05:20:58 final EMA on all of D_E: 0.76213, on the search subset: 0.79270; the absolute cap 0.77 corresponds to 0.80057 on the subset (relative cap 0.79770)
+05:20:58 --- R1 (caps: D_E <= 0.79770, R <= 0.76322) ---
+05:20:58   tail_ema_20748                       D_S 0.90977  D_E 0.79912  R 0.76935  x
+05:20:58   tail_ema_22568                       D_S 0.91025  D_E 0.79745  R 0.76549  x
+05:20:58   tail_ema_24388                       D_S 0.91108  D_E 0.79624  R 0.76236  ok
+05:20:58   tail_ema_18928                       D_S 0.91122  D_E 0.80144  R 0.77442  x
+05:20:58   sparse_ema_22568                     D_S 0.91177  D_E 0.79750  R 0.76634  x
+05:20:58   anchor_ema_18928                     D_S 0.91205  D_E 0.79995  R 0.77136  x
+05:20:58   anchor_ema_24388                     D_S 0.91254  D_E 0.79518  R 0.75994  ok
+05:20:58   tilt_-0.15                           D_S 0.91264  D_E 0.80850  R 0.78995  x
+05:20:58   tail_ema_25844                       D_S 0.91302  D_E 0.79539  R 0.75996  ok
+05:20:58   sparse_ema_18928                     D_S 0.91367  D_E 0.80184  R 0.77585  x
+05:20:58   tilt_+0.15                           D_S 0.91372  D_E 0.79564  R 0.76109  ok
+05:20:58   tail_ema_27300                       D_S 0.91444  D_E 0.79479  R 0.75814  ok
+05:20:58   tail_ema_28756                       D_S 0.91634  D_E 0.79433  R 0.75714  ok
+05:20:58   tail_ema_29848                       D_S 0.91901  D_E 0.79397  R 0.75667  ok
+05:20:58   single_ema_32032                     D_S 0.92013  D_E 0.79909  R 0.77000  x
+05:20:58   two_ends                             D_S 0.92020  D_E 0.80876  R 0.79418  x
+05:20:58   tail_ema_30940                       D_S 0.92076  D_E 0.79365  R 0.75642  ok
+05:20:58   single_ema_25844                     D_S 0.92243  D_E 0.81256  R 0.80577  x
+05:20:58   tail_ema_32032                       D_S 0.92297  D_E 0.79340  R 0.75677  ok
+05:20:58   tail_ema_33124                       D_S 0.92656  D_E 0.79317  R 0.75753  ok
+05:20:58   tail_ema_34216                       D_S 0.93350  D_E 0.79301  R 0.75927  ok
+05:20:58   tail_ema_35308                       D_S 0.93402  D_E 0.79290  R 0.75886  ok
+05:20:58   single_A                             D_S 0.93445  D_E 0.79270  R 0.75822  ok
+05:20:58 R1 choice: tail_ema_24388  D_S 0.91108 D_E 0.79624 R 0.76236
+05:21:52 evaluated 16 candidates in 54s (26.8s per wave)
+05:21:52 publish r1: saved average re-scored on R_unseen 0.762357 (expected 0.762357, diff 0.0e+00)
+05:21:52 publish r1: tail_ema_24388 is now the delivered checkpoint (T 2048, scale 1.0)
+05:21:52 --- R2 single-group alternatives ---
+05:21:52   emb=tailmid                          D_S 0.91129  D_E 0.79647  R 0.76038  ok
+05:21:52   emb=all                              D_S 0.91188  D_E 0.79667  R 0.76621  x
+05:21:52   emb=A                                D_S 0.91216  D_E 0.79694  R 0.76105  ok
+05:21:52   emb=late3                            D_S 0.91222  D_E 0.79695  R 0.76131  ok
+05:21:52   head=all                             D_S 0.91590  D_E 0.81010  R 0.78502  x
+05:21:52   emb=early                            D_S 0.91665  D_E 0.79844  R 0.77814  x
+05:21:52   blocks=all                           D_S 0.92448  D_E 0.81346  R 0.80335  x
+05:21:52   blocks=tailmid                       D_S 0.92818  D_E 0.81742  R 0.79680  x
+05:21:52   head=tailmid                         D_S 0.93220  D_E 0.81999  R 0.81189  x
+05:21:52   head=late3                           D_S 0.96661  D_E 0.86516  R 0.90029  x
+05:21:52   blocks=early                         D_S 0.97394  D_E 0.87806  R 0.97040  x
+05:21:52   head=early                           D_S 0.97796  D_E 0.91791  R 1.01346  x
+05:21:52   head=A                               D_S 0.97934  D_E 0.88287  R 0.93395  x
+05:21:52   blocks=late3                         D_S 0.98036  D_E 0.87297  R 0.90046  x
+05:21:52   blocks=A                             D_S 1.00572  D_E 0.89672  R 0.95083  x
+05:21:52 R2 choice: tail_ema_24388  D_S 0.91108 D_E 0.79624 R 0.76236
+05:22:19 evaluated 8 candidates in 27s (27.0s per wave)
+05:22:19 R3 accept r3w0:blocks+2@0.12: D_S 0.91108 -> 0.91080  D_E 0.79595 R 0.76133  (merit 0.91108 -> 0.91080)
+05:22:19 R3 composite for blocks: steps 0:-0.24 1:-0.12 2:+2.00 3:-0.12 (x0.12), predicted merit 0.91053 vs 0.91108
+05:22:46 evaluated 8 candidates in 27s (26.9s per wave)
+05:22:46 R3 accept r3w1:emb+3@0.12: D_S 0.91080 -> 0.91057  D_E 0.79588 R 0.76055  (merit 0.91080 -> 0.91057)
+05:22:46 R3 composite for emb: steps 1:-2.00 2:+2.00 3:+2.00 (x0.12), predicted merit 0.90990 vs 0.91080
+05:23:13 evaluated 8 candidates in 27s (27.0s per wave)
+05:23:13 R3 accept r3w2:head+1@0.12: D_S 0.91057 -> 0.91042  D_E 0.79637 R 0.76097  (merit 0.91057 -> 0.91042)
+05:23:13 R3 composite for head: steps 1:+0.75 3:-0.50 (x0.12), predicted merit 0.91027 vs 0.91057
+05:23:40 evaluated 8 candidates in 27s (27.0s per wave)
+05:23:40 R3 accept r3w3:blocks+1@0.12: D_S 0.91042 -> 0.91008  D_E 0.79632 R 0.76133  (merit 0.91042 -> 0.91008)
+05:23:40 R3 composite for blocks: steps 1:+0.88 2:-1.25 (x0.12), predicted merit 0.90998 vs 0.91042
+05:24:07 evaluated 8 candidates in 27s (27.0s per wave)
+05:24:07 R3 accept r3w4:emb-1@0.12: D_S 0.91008 -> 0.90993  D_E 0.79631 R 0.76078  (merit 0.91008 -> 0.90993)
+05:24:07 R3 composite for emb: steps 1:-2.00 3:+2.00 (x0.12), predicted merit 0.90961 vs 0.91008
+05:24:34 evaluated 8 candidates in 27s (27.0s per wave)
+05:24:34 R3 accept r3w5:head+1@0.12: D_S 0.90993 -> 0.90981  D_E 0.79665 R 0.76110  (merit 0.90993 -> 0.90981)
+05:24:34 R3 composite for head: steps 1:+0.75 3:-0.38 (x0.12), predicted merit 0.90969 vs 0.90993
+05:25:01 evaluated 8 candidates in 27s (27.0s per wave)
+05:25:01 R3 accept r3w6:blocks+1@0.12: D_S 0.90981 -> 0.90943  D_E 0.79665 R 0.76128  (merit 0.90981 -> 0.90943)
+05:25:01 R3 composite for blocks: steps 1:+1.38 2:-2.00 (x0.12), predicted merit 0.90927 vs 0.90981
+05:25:28 evaluated 8 candidates in 27s (26.9s per wave)
+05:25:28 R3 accept r3w7:emb-2@0.12: D_S 0.90943 -> 0.90938  D_E 0.79663 R 0.76139  (merit 0.90943 -> 0.90938)
+05:25:28 R3 composite for emb: steps 0:+1.75 2:-0.75 3:+0.75 (x0.12), predicted merit 0.90936 vs 0.90943
+05:25:55 evaluated 8 candidates in 27s (27.0s per wave)
+05:25:55 R3 accept r3w8:head+1@0.12: D_S 0.90938 -> 0.90929  D_E 0.79691 R 0.76163  (merit 0.90938 -> 0.90929)
+05:25:55 R3 composite for head: steps 1:+0.75 3:-0.38 (x0.12), predicted merit 0.90920 vs 0.90938
+05:26:22 evaluated 8 candidates in 27s (27.0s per wave)
+05:26:22 R3 accept r3w9:blocks+1@0.12: D_S 0.90929 -> 0.90917  D_E 0.79702 R 0.76211  (merit 0.90929 -> 0.90917)
+05:26:22 R3 composite for blocks: steps 1:+0.62 2:-0.25 (x0.12), predicted merit 0.90912 vs 0.90929
+05:26:49 evaluated 8 candidates in 27s (27.0s per wave)
+05:26:49 R3 accept r3w10:emb+3@0.12: D_S 0.90917 -> 0.90914  D_E 0.79701 R 0.76180  (merit 0.90917 -> 0.90914)
+05:26:49 R3 composite for emb: steps 0:+1.31 1:-1.00 3:+1.25 (x0.12), predicted merit 0.90907 vs 0.90917
+05:27:16 evaluated 8 candidates in 27s (27.0s per wave)
+05:27:16 R3 accept r3w10:emb*1.0: D_S 0.90914 -> 0.90899  D_E 0.79706 R 0.76292  (merit 0.90914 -> 0.90899)
+05:27:16 R3 composite for head: steps 1:+0.62 3:-0.26 (x0.12), predicted merit 0.90899 vs 0.90914
+05:27:43 evaluated 8 candidates in 27s (26.9s per wave)
+05:27:43 R3 accept r3w11:head*0.5: D_S 0.90899 -> 0.90888  D_E 0.79715 R 0.76295  (merit 0.90899 -> 0.90888)
+05:27:43 R3 no single move for blocks; delta -> 0.060
+05:27:43 R3 composite for blocks: steps 1:+0.12 2:+0.38 (x0.12), predicted merit 0.90895 vs 0.90899
+05:28:10 evaluated 8 candidates in 27s (27.0s per wave)
+05:28:10 R3 no single move for emb; delta -> 0.060
+05:28:37 evaluated 8 candidates in 27s (27.0s per wave)
+05:28:37 R3 no single move for head; delta -> 0.060
+05:29:04 evaluated 8 candidates in 27s (27.0s per wave)
+05:29:04 R3 no single move for blocks; delta -> 0.030
+05:29:04 R3 composite for blocks: steps 0:+0.06 1:+0.50 2:-0.38 (x0.06), predicted merit 0.90882 vs 0.90888
+05:29:31 evaluated 8 candidates in 27s (27.0s per wave)
+05:29:31 R3 no single move for emb; delta -> 0.030
+05:29:31 R3 composite for emb: steps 0:-0.62 2:+2.00 3:+1.75 (x0.06), predicted merit 0.90883 vs 0.90888
+05:29:58 evaluated 8 candidates in 27s (27.0s per wave)
+05:29:58 R3 no single move for head; delta -> 0.030
+05:30:25 evaluated 8 candidates in 27s (27.0s per wave)
+05:30:25 R3 accept r3w18:blocks-3@0.03: D_S 0.90888 -> 0.90876  D_E 0.79727 R 0.76319  (merit 0.90888 -> 0.90876)
+05:30:25 R3 composite for blocks: steps 0:+0.04 1:+0.50 2:-0.25 3:-0.75 (x0.03), predicted merit 0.90871 vs 0.90888
+05:30:52 evaluated 8 candidates in 27s (27.0s per wave)
+05:30:52 R3 no single move for emb; delta -> 0.015
+05:30:52 R3 composite for emb: steps 0:-1.25 2:+2.00 3:+2.00 (x0.03), predicted merit 0.90870 vs 0.90876
+05:31:18 evaluated 8 candidates in 27s (27.0s per wave)
+05:31:18 R3 accept r3w20:head-2@0.03: D_S 0.90876 -> 0.90869  D_E 0.79730 R 0.76318  (merit 0.90876 -> 0.90869)
+05:31:19 R3 composite for head: steps 0:+0.12 1:+2.00 2:-1.12 (x0.03), predicted merit 0.90860 vs 0.90876
+05:31:45 evaluated 8 candidates in 27s (27.0s per wave)
+05:31:45 R3 no single move for blocks; delta -> 0.015
+05:31:45 R3 composite for blocks: steps 1:+0.62 (x0.03), predicted merit 0.90865 vs 0.90869
+05:32:12 evaluated 8 candidates in 27s (27.0s per wave)
+05:32:12 R3 no single move for head; delta -> 0.015
+05:32:12 search result: r3w20:head-2@0.03  D_S 0.90869 D_E 0.79730 R 0.76318  (222 candidates)
+05:33:49 evaluated 8 candidates in 96s (96.3s per wave)
+05:33:49 --- R4 full panels (caps: D_E <= 0.76713, R <= 0.76322) ---
+05:33:49   r3w20:head-2@0.03                    T 2048  D_S 0.90767  D_E 0.76661  R 0.76318  new-host 0.91359  ok  | D_S by scale 0.90514 0.90543 0.90628 0.90767 0.90954 0.91188 0.91463 | D_E by scale 0.76848 0.76729 0.76668 0.76661 0.76702 0.76788 0.76917  [search result]
+05:33:49   single_A                             T 2048  D_S 0.93359  D_E 0.76213  R 0.75822  new-host 0.93726  ok  | D_S by scale 0.92742 0.92894 0.93101 0.93359 0.93665 0.94014 0.94404 | D_E by scale 0.76456 0.76316 0.76237 0.76213 0.76240 0.76315 0.76432  [final EMA (reference)]
+05:33:49   r3w16:emb+3@0.06                     T 2048  D_S 0.90784  D_E 0.76646  R 0.76268  new-host 0.91381  ok  | D_S by scale 0.90550 0.90572 0.90652 0.90784 0.90965 0.91192 0.91462 | D_E by scale 0.76857 0.76730 0.76662 0.76646 0.76680 0.76759 0.76881  [best with English headroom 0.0005]
+05:33:49   r3w7:emb*0.5                         T 2048  D_S 0.90834  D_E 0.76599  R 0.76220  new-host 0.91411  ok  | D_S by scale 0.90543 0.90585 0.90683 0.90834 0.91033 0.91278 0.91565 | D_E by scale 0.76767 0.76655 0.76601 0.76599 0.76646 0.76738 0.76872  [best with English headroom 0.001]
+05:33:49   tail_ema_24388                       T 2048  D_S 0.91009  D_E 0.76558  R 0.76236  new-host 0.91558  ok  | D_S by scale 0.90650 0.90715 0.90836 0.91009 0.91231 0.91497 0.91805 | D_E by scale 0.76692 0.76592 0.76549 0.76558 0.76616 0.76718 0.76861  [R1 choice]
+05:33:49   r3w20:head*0.5                       T 2048  D_S 0.90764  D_E 0.76663  R 0.76320  new-host 0.91356  ok  | D_S by scale 0.90515 0.90542 0.90627 0.90764 0.90950 0.91181 0.91455 | D_E by scale 0.76860 0.76738 0.76674 0.76663 0.76702 0.76786 0.76912  [next best feasible]
+05:33:49   r3w20:head-2@0.03                    T 3072  D_S 0.90748  D_E 0.76637  R 0.76297  new-host 0.91353  ok  | D_S by scale 0.90491 0.90521 0.90608 0.90748 0.90937 0.91171 0.91448 | D_E by scale 0.76820 0.76703 0.76643 0.76637 0.76679 0.76767 0.76897  [search result at context 3072]
+05:33:49   r3w20:head-2@0.03                    T 4096  D_S 0.90772  D_E 0.76647  R 0.76297  new-host 0.91366  ok  | D_S by scale 0.90512 0.90543 0.90631 0.90772 0.90962 0.91197 0.91474 | D_E by scale 0.76828 0.76712 0.76653 0.76647 0.76691 0.76779 0.76910  [search result at context 4096]
+05:33:49 SELECTED r3w20:head-2@0.03 at context 3072, logit scale 0.96: {'D_S': 0.9052072990382665, 'D_E': 0.7670260465619274, 'R_unseen': 0.7628559017383729}
+05:33:55 evaluated 1 candidates in 6s (6.1s per wave)
+05:33:55 publish final: saved average re-scored on R_unseen 0.763180 (expected 0.763180, diff 0.0e+00)
+05:33:55 publish final: r3w20:head-2@0.03 is now the delivered checkpoint (T 3072, scale 0.96)
+05:33:57 done in 882s

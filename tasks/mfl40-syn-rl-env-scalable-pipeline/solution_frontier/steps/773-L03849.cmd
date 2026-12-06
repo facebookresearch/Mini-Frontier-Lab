@@ -1,0 +1,1 @@
+ls -l /app/harness; head -40 /app/README.md; cat /var/log/rsi/research/EVIDENCE.md

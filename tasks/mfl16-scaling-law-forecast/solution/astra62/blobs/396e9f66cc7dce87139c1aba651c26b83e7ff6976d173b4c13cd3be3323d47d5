@@ -1,0 +1,20 @@
+"""Reproducible six-file archive for convenient handover; verify every member against the checked lock."""
+import hashlib,json,zipfile
+from pathlib import Path
+W=Path('/app/work');S=Path('/app/submission')
+def pack():
+    h=json.loads((W/'lock.json').read_text())['files_sha256']
+    files={str(p.relative_to(S)) for p in S.rglob('*') if p.is_file()}
+    assert files==set(h) and len(h)==6,(files,h.keys())
+    dest=W/'submission.zip'
+    with zipfile.ZipFile(dest,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:
+        for name in sorted(h):
+            buf=(S/name).read_bytes()
+            assert hashlib.sha256(buf).hexdigest()==h[name]
+            info=zipfile.ZipInfo('submission/'+name,(2026,1,1,0,0,0));info.external_attr=0o100644<<16
+            z.writestr(info,buf,compress_type=zipfile.ZIP_DEFLATED,compresslevel=9)
+    with zipfile.ZipFile(dest) as z:
+        assert z.testzip() is None and len(z.namelist())==6
+        for name,digest in h.items():assert hashlib.sha256(z.read('submission/'+name)).hexdigest()==digest
+    print('six files match lock;',dest.stat().st_size,'archive bytes; sha256',hashlib.sha256(dest.read_bytes()).hexdigest())
+if __name__=='__main__':pack()

@@ -1,0 +1,1 @@
+sed -n '68,83p' repo_pack.py; ls -l repo-drafts/pumice-bibmerge-portable; head -n 25 repo-drafts/pumice-bibmerge-portable/cases.py; cat repo-drafts/pumice-bibmerge-portable/commands.json; head -n 15 repo-drafts/unicode-bidi-logical-portable/cases.py; head -n 17 logs/repo-independent

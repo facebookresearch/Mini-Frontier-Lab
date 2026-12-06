@@ -1,0 +1,1 @@
+sed -n '88,125p' /tmp/lab/manual/package.py; cat /tmp/lab/manual/capture.py | head -90; cat /tmp/lab/revise.py | head -28; cat /tmp/lab/carddump.py

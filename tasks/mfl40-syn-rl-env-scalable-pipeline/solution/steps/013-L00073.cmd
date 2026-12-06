@@ -1,0 +1,1 @@
+cd /app/context/recipes/6-astra62-codex-research1/research; ls; wc -l code/sedcompile.py code/psbackend.py code/psruntime.frag code/sedwork.py code/pswork.py code/printps*.py code/pack.py code/packx.py code/live.py code/api.py 2>/dev/null; ls code | tr '\n' ' ' | cut -c1-3000

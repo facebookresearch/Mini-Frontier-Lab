@@ -1,0 +1,1 @@
+ps -C python3 -o pid,etime,args | rg ' (microcohort|curate|resolve_v2|failure_study|evidence_ledger|audit_v2|extra_author)\.py'

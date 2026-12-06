@@ -1,0 +1,1 @@
+cd /work/forge && ls *.py *.prompt *_prompt* *.frag *.txt 2>/dev/null | tr '\n' ' '; echo; ls effsrc img/press 2>/dev/null | tr '\n' ' '; echo; du -sh /var/log/rsi/research; cat /var/log/rsi/research/code/README.md | head -30

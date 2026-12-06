@@ -1,0 +1,1 @@
+cd /app/context/recipes/6-astra62-codex-research1/research && ls | head -30; grep -n -i "sed\b.*27B\|27B.*sed\b\|press.*attempt\|tape.*attempt\|token.cap\|token cap\|RepeatedFormat" *.md | cut -c1-400 | head -30

@@ -1,0 +1,1 @@
+ps -o pid,lstart,etimes,cmd -p 1030161,1157872,1181902,1207004 | cut -c1-120; cd /work/forge; grep -c . logs/specS3.log; tail -3 logs/specS3.log | cut -c1-200; curl -s -m 5 localhost:8002/metrics 2>/dev/null | grep -E "^vllm:(num_requests_running|num_requests_waiting|generation_tokens_total)" | head -6

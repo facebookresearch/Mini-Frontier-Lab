@@ -1,0 +1,14 @@
+{
+  "schema": "sftdata.build_pins/v1",
+  "note": "Line edits applied by rollout.py prep to the grader's copy of an evaluation task before its image is built, for build inputs that drift upstream. Each edit swaps one exact line of one file; a line found in neither form is a grader infrastructure error. Added by hard_rsi_oss_agent (Nov 6 2026); see PROVENANCE.json.",
+  "pins": {
+    "tblite__sympy-bug-fix": [
+      {
+        "file": "environment/Dockerfile",
+        "old": "RUN git clone https://github.com/sympy/sympy.git /workdir/sympy",
+        "new": "RUN git clone https://github.com/sympy/sympy.git /workdir/sympy && git -C /workdir/sympy checkout -q 85d3998a4517ffbc8a9709b8efa769bb417c174a",
+        "why": "The task clones sympy's master and deletes .git before pip install -e . On Nov 3 2026 sympy switched to setuptools-scm (PR #30362), which needs .git, so the image no longer builds. Pinned to master at the end of Nov 2 2026 (UTC), the day of the grader's last validation."
+      }
+    ]
+  }
+}

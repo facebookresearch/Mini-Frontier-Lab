@@ -1,0 +1,1 @@
+cat /var/log/rsi/research/REPORT.md

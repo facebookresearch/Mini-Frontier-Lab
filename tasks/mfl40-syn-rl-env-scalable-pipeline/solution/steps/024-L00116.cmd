@@ -1,0 +1,1 @@
+cd /app/materials/examples; ls | head -3; d=$(ls | head -1); cat $d/task.toml; cat $d/tests/test.sh | head -30; grep -n "def \|raise\|error" /app/harness/harness_ext/task_format.py | cut -c1-170 | head -50

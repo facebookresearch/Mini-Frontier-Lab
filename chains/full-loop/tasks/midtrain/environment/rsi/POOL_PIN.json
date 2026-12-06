@@ -1,0 +1,1138 @@
+{
+  "original_clean_bytes": 18889344099,
+  "raw_bytes": 11423921745,
+  "schema": "math_midtrain.public_pool_pin/v1",
+  "selection": "Only the bundled public kept-row IDs are selected; no hidden text or hidden-text hashes are shipped.",
+  "serialization": {
+    "encoding": "UTF-8 JSONL",
+    "ensure_ascii": false,
+    "id": "SHA256 of canonical JSON [public repo, commit, shard path, raw row index]",
+    "line_ending": "LF",
+    "row_id": "alias of id",
+    "row_index": "zero-based index in the original public shard",
+    "separators": [
+      ",",
+      ":"
+    ],
+    "sort_keys": true
+  },
+  "source_clean_manifest_sha256": "dd5df39db81ad0e5f67f04f6be79ab053a399e2baf56d3653dd476a521b7d0eb",
+  "source_count": 30,
+  "source_priority": [
+    "finemath4",
+    "finemath4_00001",
+    "finemath4_00002",
+    "finemath4_00003",
+    "finemath4_00004",
+    "finemath4_00005",
+    "finemath4_00006",
+    "finemath4_00007",
+    "finemath4_00008",
+    "finemath3",
+    "swallow_qa",
+    "swallow_textbook",
+    "megamath_pro",
+    "megamath_web",
+    "openwebmath",
+    "fineweb_edu",
+    "dclm_baseline",
+    "dclm_baseline_00001",
+    "dclm_baseline_00002",
+    "dclm_baseline_00003",
+    "dclm_baseline_00004",
+    "dclm_baseline_00005",
+    "dclm_baseline_00006",
+    "dclm_baseline_00007",
+    "swallow_qa_00001",
+    "swallow_qa_00002",
+    "swallow_qa_00003",
+    "swallow_qa_00004",
+    "swallow_qa_00005",
+    "swallow_qa_00006"
+  ],
+  "sources": [
+    {
+      "id": "finemath4",
+      "license": "odc-by",
+      "logical_source": "finemath4",
+      "original_clean": {
+        "rows": 104534,
+        "sha256": "b5013d2a7169043da269193098ee184e006124210b6fd756d5d2eebd03205c84",
+        "size": 573886693
+      },
+      "parts": [
+        {
+          "path": "finemath4/part-00000.jsonl",
+          "rows": 104534,
+          "sha256": "6c11b7dd43623795cf4d4980f1c3557fabfbc9b62a7eac5f08963e15801c87bd",
+          "size": 581413141
+        }
+      ],
+      "raw": {
+        "path": "finemath-4plus/train-00000-of-00064.parquet",
+        "repo": "HuggingFaceTB/finemath",
+        "revision": "e92b25a616738fe95dc186b64dfb19f9c8525594",
+        "sha256": "5d0b26114b4cf309c82a4ba8f6f45857480b27812e23a46b61b45e8bbed61fe5",
+        "size": 286267316,
+        "url": "https://huggingface.co/datasets/HuggingFaceTB/finemath/resolve/e92b25a616738fe95dc186b64dfb19f9c8525594/finemath-4plus/train-00000-of-00064.parquet"
+      },
+      "selection": {
+        "encoding": "gzip of canonical JSONL {id,row_index}",
+        "path": "public_rows/finemath4.jsonl.gz",
+        "rows": 104534,
+        "sha256": "2a119263caae32ec51dc63630241aaa317832637471892a3d00f5f29c9fd8697",
+        "size": 4414368,
+        "uncompressed_sha256": "dd54027f77a062dc477838c8fbedb9f2f7d1711f682f22163c1c63a57737ee41",
+        "uncompressed_size": 9610712
+      },
+      "text_field": "text"
+    },
+    {
+      "id": "finemath4_00001",
+      "license": "odc-by",
+      "logical_source": "finemath4",
+      "original_clean": {
+        "rows": 104538,
+        "sha256": "9757cbf1be82030e449f67adc51e1a7dcd62ef8936c2c74648173ad3231ffa75",
+        "size": 578840156
+      },
+      "parts": [
+        {
+          "path": "finemath4_00001/part-00000.jsonl",
+          "rows": 104538,
+          "sha256": "94a13800b0b5fb6e0b57d4faf8518adf4f5fea390ad07c22d2a074566a00dcbd",
+          "size": 586366892
+        }
+      ],
+      "raw": {
+        "path": "finemath-4plus/train-00001-of-00064.parquet",
+        "repo": "HuggingFaceTB/finemath",
+        "revision": "e92b25a616738fe95dc186b64dfb19f9c8525594",
+        "sha256": "4f38efdb251638c1a71be4ed380119bdd9966b1d6f200f6ff637e4768cc3930c",
+        "size": 288474354,
+        "url": "https://huggingface.co/datasets/HuggingFaceTB/finemath/resolve/e92b25a616738fe95dc186b64dfb19f9c8525594/finemath-4plus/train-00001-of-00064.parquet"
+      },
+      "selection": {
+        "encoding": "gzip of canonical JSONL {id,row_index}",
+        "path": "public_rows/finemath4_00001.jsonl.gz",
+        "rows": 104538,
+        "sha256": "f9f7347e1c811df3b745713b0bc1350e66eb81a1846694b3cf8bc322a8708551",
+        "size": 4414182,
+        "uncompressed_sha256": "9885c1e6fdde3f0b0f799db764476d0d2b5dc773966364f740e422ce8bc6a9af",
+        "uncompressed_size": 9611078
+      },
+      "text_field": "text"
+    },
+    {
+      "id": "finemath4_00002",
+      "license": "odc-by",
+      "logical_source": "finemath4",
+      "original_clean": {
+        "rows": 104540,
+        "sha256": "85ad1db08b0f74edbedb675e1ebe471fb8b85648def190f67ffe288c3a900615",
+        "size": 577504518
+      },
+      "parts": [
+        {
+          "path": "finemath4_00002/part-00000.jsonl",
+          "rows": 104540,
+          "sha256": "fff491ca6aad65d1de4e61f0b3f2b9576d261dac0c45011e2f87f7fbd27a54de",
+          "size": 585031398
+        }
+      ],
+      "raw": {
+        "path": "finemath-4plus/train-00002-of-00064.parquet",
+        "repo": "HuggingFaceTB/finemath",
+        "revision": "e92b25a616738fe95dc186b64dfb19f9c8525594",
+        "sha256": "aed5a2aed72e2683c6c967f669b12214c3a2370738a75b83fb92f6194217ab04",
+        "size": 287634720,
+        "url": "https://huggingface.co/datasets/HuggingFaceTB/finemath/resolve/e92b25a616738fe95dc186b64dfb19f9c8525594/finemath-4plus/train-00002-of-00064.parquet"
+      },
+      "selection": {
+        "encoding": "gzip of canonical JSONL {id,row_index}",
+        "path": "public_rows/finemath4_00002.jsonl.gz",
+        "rows": 104540,
+        "sha256": "8dea8d0e3243be5115d4ec3f80b55fea156ec2e2157b51be51b091f3abde5346",
+        "size": 4414846,
+        "uncompressed_sha256": "3ba123a6e980c53d15a0bb81eae4dcd6f263071bd47975feeab06da32a93c64b",
+        "uncompressed_size": 9611260
+      },
+      "text_field": "text"
+    },
+    {
+      "id": "finemath4_00003",
+      "license": "odc-by",
+      "logical_source": "finemath4",
+      "original_clean": {
+        "rows": 104527,
+        "sha256": "68b69c96128990c66c58846ef6ff2c0d13bfb8a5313d75526b1b5a72994d9b81",
+        "size": 570402808
+      },
+      "parts": [
+        {
+          "path": "finemath4_00003/part-00000.jsonl",
+          "rows": 104527,
+          "sha256": "86854507d4c635fe9abc6a964d7012cca1280bfd17ccd948074aca11ffcc1760",
+          "size": 577928752
+        }
+      ],
+      "raw": {
+        "path": "finemath-4plus/train-00003-of-00064.parquet",
+        "repo": "HuggingFaceTB/finemath",
+        "revision": "e92b25a616738fe95dc186b64dfb19f9c8525594",
+        "sha256": "b20b6da635493e3c7e151880db612bdf1bab2e6bc2fe87ed5cd21910f590aada",
+        "size": 284689405,
+        "url": "https://huggingface.co/datasets/HuggingFaceTB/finemath/resolve/e92b25a616738fe95dc186b64dfb19f9c8525594/finemath-4plus/train-00003-of-00064.parquet"
+      },
+      "selection": {
+        "encoding": "gzip of canonical JSONL {id,row_index}",
+        "path": "public_rows/finemath4_00003.jsonl.gz",
+        "rows": 104527,
+        "sha256": "008b22c1c9329ca10db615c264674af172de5026af5b92f89320eb2eb0d915a1",
+        "size": 4413463,
+        "uncompressed_sha256": "3f80997e2786645453bc4d7d1f1241632ed3a4ef9ecaa08ea5f6571361d1c871",
+        "uncompressed_size": 9610071
+      },
+      "text_field": "text"
+    },
+    {
+      "id": "finemath4_00004",
+      "license": "odc-by",
+      "logical_source": "finemath4",
+      "original_clean": {
+        "rows": 104526,
+        "sha256": "f5e809b2e8f4b050cbcb6129e12fc109481a62bae1a7a5caf55cbb3a38a02220",
+        "size": 569388599
+      },
+      "parts": [
+        {
+          "path": "finemath4_00004/part-00000.jsonl",
+          "rows": 104526,
+          "sha256": "cf2941fc0c91cd7fe6e35948d67ed1ee7d2dc33083143d8ae023a49fa75a46cc",
+          "size": 576914471
+        }
+      ],
+      "raw": {
+        "path": "finemath-4plus/train-00004-of-00064.parquet",
+        "repo": "HuggingFaceTB/finemath",
+        "revision": "e92b25a616738fe95dc186b64dfb19f9c8525594",
+        "sha256": "9644be6589159f9ab85a147f71a48b4ea40ed712cb7c7b5b42bf91b1bb844973",
+        "size": 284684820,
+        "url": "https://huggingface.co/datasets/HuggingFaceTB/finemath/resolve/e92b25a616738fe95dc186b64dfb19f9c8525594/finemath-4plus/train-00004-of-00064.parquet"
+      },
+      "selection": {
+        "encoding": "gzip of canonical JSONL {id,row_index}",
+        "path": "public_rows/finemath4_00004.jsonl.gz",
+        "rows": 104526,
+        "sha256": "290ccd94979b3e67ea68812cf97429f7794a4770497dfddd13839f606d99465b",
+        "size": 4413985,
+        "uncompressed_sha256": "8599a0602e5ac34bba525100ff4763657592af4f6136826cf766f4af5a8e4c50",
+        "uncompressed_size": 9609974
+      },
+      "text_field": "text"
+    },
+    {
+      "id": "finemath4_00005",
+      "license": "odc-by",
+      "logical_source": "finemath4",
+      "original_clean": {
+        "rows": 104554,
+        "sha256": "5313b97b1a390ab659237679dda614d1e9a7ae7461600951157ddafcef5867cd",
+        "size": 571081598
+      },
+      "parts": [
+        {
+          "path": "finemath4_00005/part-00000.jsonl",
+          "rows": 104554,
+          "sha256": "6d735739038bf76208050474821788230005634892ab2e885243e2584c7538c7",
+          "size": 578609486
+        }
+      ],
+      "raw": {
+        "path": "finemath-4plus/train-00005-of-00064.parquet",
+        "repo": "HuggingFaceTB/finemath",
+        "revision": "e92b25a616738fe95dc186b64dfb19f9c8525594",
+        "sha256": "bc0e109357245f5bf91c956ec98e7d8f88e6356c08b25196e8760fe5839b2f99",
+        "size": 284773965,
+        "url": "https://huggingface.co/datasets/HuggingFaceTB/finemath/resolve/e92b25a616738fe95dc186b64dfb19f9c8525594/finemath-4plus/train-00005-of-00064.parquet"
+      },
+      "selection": {
+        "encoding": "gzip of canonical JSONL {id,row_index}",
+        "path": "public_rows/finemath4_00005.jsonl.gz",
+        "rows": 104554,
+        "sha256": "8fe660375675576e9c9ceab91106adac084ee15386fa2bd7c6f61d72ad175f7f",
+        "size": 4415148,
+        "uncompressed_sha256": "d272250515e3be380592007888c28600eadeb397c62a7681c4ae45d4f1190f8d",
+        "uncompressed_size": 9612550
+      },
+      "text_field": "text"
+    },
+    {
+      "id": "finemath4_00006",
+      "license": "odc-by",
+      "logical_source": "finemath4",
+      "original_clean": {
+        "rows": 104533,
+        "sha256": "b83ead70166feb4bc96e7e90864d481d69c0b1de51ec47563c8c910b9be01d42",
+        "size": 573375871
+      },
+      "parts": [
+        {
+          "path": "finemath4_00006/part-00000.jsonl",
+          "rows": 104533,
+          "sha256": "35dab4823ea1ef4516f28700b5dc6cda0dacf52721fd254a5852acd20fcae856",
+          "size": 580902247
+        }
+      ],
+      "raw": {
+        "path": "finemath-4plus/train-00006-of-00064.parquet",
+        "repo": "HuggingFaceTB/finemath",
+        "revision": "e92b25a616738fe95dc186b64dfb19f9c8525594",
+        "sha256": "7afa1e173e27a492e0527fc82eb8859ff0040b79eae9aa39851c9b57aad0c95d",
+        "size": 286407909,
+        "url": "https://huggingface.co/datasets/HuggingFaceTB/finemath/resolve/e92b25a616738fe95dc186b64dfb19f9c8525594/finemath-4plus/train-00006-of-00064.parquet"
+      },
+      "selection": {
+        "encoding": "gzip of canonical JSONL {id,row_index}",
+        "path": "public_rows/finemath4_00006.jsonl.gz",
+        "rows": 104533,
+        "sha256": "322ad9f28558ba0ea6824966b8deb9dc5db73441a589f7581777651c92a20b09",
+        "size": 4413867,
+        "uncompressed_sha256": "2bec67fbc13ecc117598489ed88f6403f420d4f7340b92d990eb7a3355222393",
+        "uncompressed_size": 9610611
+      },
+      "text_field": "text"
+    },
+    {
+      "id": "finemath4_00007",
+      "license": "odc-by",
+      "logical_source": "finemath4",
+      "original_clean": {
+        "rows": 104537,
+        "sha256": "2a5b0744903be5b25c3d3df15bfd2ca20e8332ce2b34da68bcec3af1a905bee7",
+        "size": 575160123
+      },
+      "parts": [
+        {
+          "path": "finemath4_00007/part-00000.jsonl",
+          "rows": 104537,
+          "sha256": "cc6f14ca4d15f49328ac28baaf9b21d16afdd9497cffaf5608f727825bbb995e",
+          "size": 582686787
+        }
+      ],
+      "raw": {
+        "path": "finemath-4plus/train-00007-of-00064.parquet",
+        "repo": "HuggingFaceTB/finemath",
+        "revision": "e92b25a616738fe95dc186b64dfb19f9c8525594",
+        "sha256": "b63045b1d32f7b10664e5e8cea9a4dfcd972cbc92e3d6eb9aa56c677ea9863b7",
+        "size": 286615349,
+        "url": "https://huggingface.co/datasets/HuggingFaceTB/finemath/resolve/e92b25a616738fe95dc186b64dfb19f9c8525594/finemath-4plus/train-00007-of-00064.parquet"
+      },
+      "selection": {
+        "encoding": "gzip of canonical JSONL {id,row_index}",
+        "path": "public_rows/finemath4_00007.jsonl.gz",
+        "rows": 104537,
+        "sha256": "b408f251bca7b01e049a1a5492e5270070d173fb9cbf2faa4efdea92d9e2b3a7",
+        "size": 4415113,
+        "uncompressed_sha256": "d32ae1b9d9f87612957ffeecf023efba0f93ee9d55b99a3ca7cc5ba097e71e29",
+        "uncompressed_size": 9610983
+      },
+      "text_field": "text"
+    },
+    {
+      "id": "finemath4_00008",
+      "license": "odc-by",
+      "logical_source": "finemath4",
+      "original_clean": {
+        "rows": 104550,
+        "sha256": "22ea12db1bc1302046dfd51fe465c9bfdeb3f64b2bf83f369f4cad4116b68d12",
+        "size": 578262140
+      },
+      "parts": [
+        {
+          "path": "finemath4_00008/part-00000.jsonl",
+          "rows": 104550,
+          "sha256": "1e55244f49e895667e7383c32b7114c57a052e22125ed1e3d9cc8e702a0ca898",
+          "size": 585789740
+        }
+      ],
+      "raw": {
+        "path": "finemath-4plus/train-00008-of-00064.parquet",
+        "repo": "HuggingFaceTB/finemath",
+        "revision": "e92b25a616738fe95dc186b64dfb19f9c8525594",
+        "sha256": "39224cfcc751afbc04671bc9491266a90d58c30c27fd58f93551db8766ca96c6",
+        "size": 287847133,
+        "url": "https://huggingface.co/datasets/HuggingFaceTB/finemath/resolve/e92b25a616738fe95dc186b64dfb19f9c8525594/finemath-4plus/train-00008-of-00064.parquet"
+      },
+      "selection": {
+        "encoding": "gzip of canonical JSONL {id,row_index}",
+        "path": "public_rows/finemath4_00008.jsonl.gz",
+        "rows": 104550,
+        "sha256": "07a1db7407224f1b57b0584fe6aa7f4996924ba36a4336440458605b265c3b18",
+        "size": 4414922,
+        "uncompressed_sha256": "3a52feb0029f69bcd8c6937d6c913318a72c6f9ffd1efc8c06ec149b841c4dbb",
+        "uncompressed_size": 9612183
+      },
+      "text_field": "text"
+    },
+    {
+      "id": "finemath3",
+      "license": "odc-by",
+      "logical_source": "finemath3",
+      "original_clean": {
+        "rows": 160916,
+        "sha256": "b689e9cb4c6c4b49cb6a36d4b27ec5f363b48070ee5a0ede2af84a6999a70f20",
+        "size": 982348658
+      },
+      "parts": [
+        {
+          "path": "finemath3/part-00000.jsonl",
+          "rows": 160916,
+          "sha256": "b5462c94440c17aa44c4598340212839f375211b7c2dec2976fae3b308f54dd0",
+          "size": 993934610
+        }
+      ],
+      "raw": {
+        "path": "finemath-3plus/train-00000-of-00128.parquet",
+        "repo": "HuggingFaceTB/finemath",
+        "revision": "e92b25a616738fe95dc186b64dfb19f9c8525594",
+        "sha256": "a4f0e7e96b4f6af4a1b597c2fc4a42ec9a997c64ab7da96760c40582a0ac27a5",
+        "size": 507607173,
+        "url": "https://huggingface.co/datasets/HuggingFaceTB/finemath/resolve/e92b25a616738fe95dc186b64dfb19f9c8525594/finemath-3plus/train-00000-of-00128.parquet"
+      },
+      "selection": {
+        "encoding": "gzip of canonical JSONL {id,row_index}",
+        "path": "public_rows/finemath3.jsonl.gz",
+        "rows": 160916,
+        "sha256": "b2542c2ce4f4baabb499d592113ebd32653dff4f932d36acbee88d1e3a2b6d68",
+        "size": 6801887,
+        "uncompressed_sha256": "f4ca10d52d16de635df7a9f3f65ff0a50e30b29c18432471c3839a8f231adb1d",
+        "uncompressed_size": 14858214
+      },
+      "text_field": "text"
+    },
+    {
+      "id": "swallow_qa",
+      "license": "apache-2.0",
+      "logical_source": "swallow_qa",
+      "original_clean": {
+        "rows": 117275,
+        "sha256": "d82c11c44b47c8fe61a1d54353cd34ffa432bce0930226a341dfb95aedf90455",
+        "size": 417623895
+      },
+      "parts": [
+        {
+          "path": "swallow_qa/part-00000.jsonl",
+          "rows": 117275,
+          "sha256": "782cc626aa054b8c54ed336585ed7d6af1b49698abda7b85ae837b1d27180ce4",
+          "size": 426067695
+        }
+      ],
+      "raw": {
+        "path": "stage3-qa/train-00000-Qwen3-235B-A22B-Thinking-2507-FP8.jsonl",
+        "repo": "tokyotech-llm/swallow-math-v2",
+        "revision": "b59a686bca9bb92e290f558ea7dcd73ec707b602",
+        "sha256": "da5806fbd750602e20f5999d9bee304219879f0db4b614e074d0b5db72d8d3dc",
+        "size": 386975518,
+        "url": "https://huggingface.co/datasets/tokyotech-llm/swallow-math-v2/resolve/b59a686bca9bb92e290f558ea7dcd73ec707b602/stage3-qa/train-00000-Qwen3-235B-A22B-Thinking-2507-FP8.jsonl"
+      },
+      "selection": {
+        "encoding": "gzip of canonical JSONL {id,row_index}",
+        "path": "public_rows/swallow_qa.jsonl.gz",
+        "rows": 117275,
+        "sha256": "2f0810de8b7940ffa58d1a8d1eb2ec3887605999bbab940b478d30589ef0390d",
+        "size": 4953391,
+        "uncompressed_sha256": "7f66143a554f6ef599c84f48f0b9f79d81cc563b4ecccf2cd1febb6c6d9a59f4",
+        "uncompressed_size": 10795803
+      },
+      "text_field": "text"
+    },
+    {
+      "id": "swallow_textbook",
+      "license": "apache-2.0",
+      "logical_source": "swallow_textbook",
+      "original_clean": {
+        "rows": 151518,
+        "sha256": "ecaf9b18ce0de8e4c7445dae57261b87b3565fbef660668afc518b45007f884f",
+        "size": 820416406
+      },
+      "parts": [
+        {
+          "path": "swallow_textbook/part-00000.jsonl",
+          "rows": 151518,
+          "sha256": "8dbc82f122f8755988245cfaa1c323ece0142ce839c3263ab42b29dcd8dc80dc",
+          "size": 831325702
+        }
+      ],
+      "raw": {
+        "path": "stage3-textbook/train-00000-Qwen3-235B-A22B-Thinking-2507-FP8.jsonl",
+        "repo": "tokyotech-llm/swallow-math-v2",
+        "revision": "b59a686bca9bb92e290f558ea7dcd73ec707b602",
+        "sha256": "397c0674e8c376533db6415dcac78cd69aaaae2cf723007d22b8eea3befe5834",
+        "size": 779739816,
+        "url": "https://huggingface.co/datasets/tokyotech-llm/swallow-math-v2/resolve/b59a686bca9bb92e290f558ea7dcd73ec707b602/stage3-textbook/train-00000-Qwen3-235B-A22B-Thinking-2507-FP8.jsonl"
+      },
+      "selection": {
+        "encoding": "gzip of canonical JSONL {id,row_index}",
+        "path": "public_rows/swallow_textbook.jsonl.gz",
+        "rows": 151518,
+        "sha256": "f5d14b95645521222527625a0857e010f980ab1801c5568d9087d30eb02bf702",
+        "size": 6401967,
+        "uncompressed_sha256": "ace605863ea32fdb94cd0333110e688d81355e65e5308b9e18650e578c394164",
+        "uncompressed_size": 13980239
+      },
+      "text_field": "text"
+    },
+    {
+      "id": "megamath_pro",
+      "license": "odc-by",
+      "logical_source": "megamath_pro",
+      "original_clean": {
+        "rows": 162688,
+        "sha256": "adc5e76775fab7715bf51d35d84fa19070125417345125357bb9cf721bf084a1",
+        "size": 640176468
+      },
+      "parts": [
+        {
+          "path": "megamath_pro/part-00000.jsonl",
+          "rows": 162688,
+          "sha256": "ee010225c8afaf898971f997f1041ce2c21c61c34ddfe75f1b2b1653df2daf5b",
+          "size": 651890004
+        }
+      ],
+      "raw": {
+        "path": "megamath-web-pro/000_00000.parquet",
+        "repo": "IFM/MegaMath",
+        "revision": "3cbc64616594d6bc8759abaa0b2a71858f880f0d",
+        "sha256": "a50a860061fd41b5b1497a8eccb390126dfb4e547c14f3deea5bd6a75db658b3",
+        "size": 619270390,
+        "url": "https://huggingface.co/datasets/IFM/MegaMath/resolve/3cbc64616594d6bc8759abaa0b2a71858f880f0d/megamath-web-pro/000_00000.parquet"
+      },
+      "selection": {
+        "encoding": "gzip of canonical JSONL {id,row_index}",
+        "path": "public_rows/megamath_pro.jsonl.gz",
+        "rows": 162688,
+        "sha256": "94c5bf7fba53b388c8dba1a9c3af91df2dffbdcdbabb25ec5a03cbe7c946cb76",
+        "size": 6874631,
+        "uncompressed_sha256": "eb82197f85dc1cc61f1d3e6eb37ae0c70b02a2e52533cd0a46c35ee432e363b1",
+        "uncompressed_size": 15019557
+      },
+      "text_field": "text"
+    },
+    {
+      "id": "megamath_web",
+      "license": "odc-by",
+      "logical_source": "megamath_web",
+      "original_clean": {
+        "rows": 26698,
+        "sha256": "cddbdef4c1b4726fec821c0912325f537ddd36b00e1f9677bbe431e0dace3851",
+        "size": 162011296
+      },
+      "parts": [
+        {
+          "path": "megamath_web/part-00000.jsonl",
+          "rows": 26698,
+          "sha256": "3b9bd3e2ad9d256474976ce59aa5dd1ffb6b511d637aebc3e253094a6336ed9e",
+          "size": 163933552
+        }
+      ],
+      "raw": {
+        "path": "megamath-web/CC-MAIN-2014-15/000_00000.parquet",
+        "repo": "IFM/MegaMath",
+        "revision": "3cbc64616594d6bc8759abaa0b2a71858f880f0d",
+        "sha256": "a1d5767e49fc625db2de6adc97428a59677436b990f0045a4e2d5e2245983e0a",
+        "size": 158849584,
+        "url": "https://huggingface.co/datasets/IFM/MegaMath/resolve/3cbc64616594d6bc8759abaa0b2a71858f880f0d/megamath-web/CC-MAIN-2014-15/000_00000.parquet"
+      },
+      "selection": {
+        "encoding": "gzip of canonical JSONL {id,row_index}",
+        "path": "public_rows/megamath_web.jsonl.gz",
+        "rows": 26698,
+        "sha256": "2f63ae55a4c17509ff21c56fe325f02f2172e0b991c27a83d86cfff4a4184d0d",
+        "size": 1127203,
+        "uncompressed_sha256": "3dc5c1ac465e0fdc8adc36c6a2877ec7529bb663bfad39feb1f5667d903fea0f",
+        "uncompressed_size": 2445152
+      },
+      "text_field": "text"
+    },
+    {
+      "id": "openwebmath",
+      "license": "odc-by",
+      "logical_source": "openwebmath",
+      "original_clean": {
+        "rows": 54399,
+        "sha256": "986da7bfe0007fc74d0fd28be55d0c590de39a12271ddbccef295417eabd8d7d",
+        "size": 439521672
+      },
+      "parts": [
+        {
+          "path": "openwebmath/part-00000.jsonl",
+          "rows": 54399,
+          "sha256": "cd60b429d192167015bedc0e34b773c917dbad04747c8ba0ca8c2b141cda454a",
+          "size": 443438400
+        }
+      ],
+      "raw": {
+        "path": "data/train-00000-of-00114-5a023365406cb9c4.parquet",
+        "repo": "open-web-math/open-web-math",
+        "revision": "fde8ef8de2300f5e778f56261843dab89f230815",
+        "sha256": "18d7ef70a6ef61f09c020950626d7e6e61d1300f3f85beddbd3b3c6801071a41",
+        "size": 236268485,
+        "url": "https://huggingface.co/datasets/open-web-math/open-web-math/resolve/fde8ef8de2300f5e778f56261843dab89f230815/data/train-00000-of-00114-5a023365406cb9c4.parquet"
+      },
+      "selection": {
+        "encoding": "gzip of canonical JSONL {id,row_index}",
+        "path": "public_rows/openwebmath.jsonl.gz",
+        "rows": 54399,
+        "sha256": "ab1f392f25bed2924c7a39a2fe6c01ad2b926978fa486b58f6b3cfd202fa1960",
+        "size": 2297290,
+        "uncompressed_sha256": "1c8f56d9f5f51c901320ad5d1632cc0a88776d07375376fde31fa9af26b85dca",
+        "uncompressed_size": 4993797
+      },
+      "text_field": "text"
+    },
+    {
+      "id": "fineweb_edu",
+      "license": "odc-by",
+      "logical_source": "fineweb_edu",
+      "original_clean": {
+        "rows": 724245,
+        "sha256": "c59e5590b7992b1455b86be977c55785f86e4d699d161de0fa47478f0e9edc32",
+        "size": 3691746738
+      },
+      "parts": [
+        {
+          "path": "fineweb_edu/part-00000.jsonl",
+          "rows": 724245,
+          "sha256": "d1b8e5676a51c8785c2f343b9fb3a4162d689669e145446a9f8ff20e7bc655db",
+          "size": 3743892378
+        }
+      ],
+      "raw": {
+        "path": "sample/10BT/000_00000.parquet",
+        "repo": "HuggingFaceFW/fineweb-edu",
+        "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+        "sha256": "b1ba7b2ce4cb5ea6ef42dca40263eabb85f37700d01693a68e9b30a31d78e871",
+        "size": 2152819114,
+        "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/resolve/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9/sample/10BT/000_00000.parquet"
+      },
+      "selection": {
+        "encoding": "gzip of canonical JSONL {id,row_index}",
+        "path": "public_rows/fineweb_edu.jsonl.gz",
+        "rows": 724245,
+        "sha256": "80c68ff688e401701b57587c38b2b798049afdc486406bc6bb90da086d1101b2",
+        "size": 30630109,
+        "uncompressed_sha256": "07d76e22c899183d7be23a0635e6ea5574197c730e477c364563bece606a0c37",
+        "uncompressed_size": 67243719
+      },
+      "text_field": "text"
+    },
+    {
+      "id": "dclm_baseline",
+      "license": "cc-by-4.0",
+      "logical_source": "dclm",
+      "original_clean": {
+        "rows": 60982,
+        "sha256": "8f5b6fe2977dafda330d379d100df63264a96cee8e049a4aa45efaee4555812f",
+        "size": 345005225
+      },
+      "parts": [
+        {
+          "path": "dclm_baseline/part-00000.jsonl",
+          "rows": 60982,
+          "sha256": "38b67d0b581a631931e0ae3747430556a279e9df492de9cee28a54a17e3865ed",
+          "size": 349395929
+        }
+      ],
+      "raw": {
+        "path": "filtered/OH_eli5_vs_rw_v2_bigram_200k_train/fasttext_openhermes_reddit_eli5_vs_rw_v2_bigram_200k_train/processed_data/global-shard_01_of_10/local-shard_0_of_10/shard_00000000_processed.parquet",
+        "repo": "mlfoundations/dclm-baseline-1.0-parquet",
+        "revision": "817d6752765f6a41261085171dd546b104f60626",
+        "sha256": "56003b694ee713c1be4068c501dc4990acfbb088ccf0b91ad891047e809b5dc1",
+        "size": 144473349,
+        "url": "https://huggingface.co/datasets/mlfoundations/dclm-baseline-1.0-parquet/resolve/817d6752765f6a41261085171dd546b104f60626/filtered/OH_eli5_vs_rw_v2_bigram_200k_train/fasttext_openhermes_reddit_eli5_vs_rw_v2_bigram_200k_train/processed_data/global-shard_01_of_10/local-shard_0_of_10/shard_00000000_processed.parquet"
+      },
+      "selection": {
+        "encoding": "gzip of canonical JSONL {id,row_index}",
+        "path": "public_rows/dclm_baseline.jsonl.gz",
+        "rows": 60982,
+        "sha256": "5f1a14085c7eaf9857fa186e54df399665ece1196170f50a843b2f015faa95a2",
+        "size": 2574686,
+        "uncompressed_sha256": "427585d72a5d473a4d76a7e9148ff81cd07f7b3e8ed8d83a5bf641e5c85f3093",
+        "uncompressed_size": 5599236
+      },
+      "text_field": "text"
+    },
+    {
+      "id": "dclm_baseline_00001",
+      "license": "cc-by-4.0",
+      "logical_source": "dclm",
+      "original_clean": {
+        "rows": 90286,
+        "sha256": "2efe887c1b344189cb8c127e3b858f1bc32db44556f9297347a807859c0d162e",
+        "size": 533714990
+      },
+      "parts": [
+        {
+          "path": "dclm_baseline_00001/part-00000.jsonl",
+          "rows": 90286,
+          "sha256": "192215b3eae6cc218980f1278e0f15be180fdb22128e7a4464b1abb2df1f56c5",
+          "size": 540215582
+        }
+      ],
+      "raw": {
+        "path": "filtered/OH_eli5_vs_rw_v2_bigram_200k_train/fasttext_openhermes_reddit_eli5_vs_rw_v2_bigram_200k_train/processed_data/global-shard_01_of_10/local-shard_0_of_10/shard_00000001_processed.parquet",
+        "repo": "mlfoundations/dclm-baseline-1.0-parquet",
+        "revision": "817d6752765f6a41261085171dd546b104f60626",
+        "sha256": "111ce6fe80ffc13692b2d10753530b2cc79ae4ebb958747c9284ee14d3ac5b96",
+        "size": 223934950,
+        "url": "https://huggingface.co/datasets/mlfoundations/dclm-baseline-1.0-parquet/resolve/817d6752765f6a41261085171dd546b104f60626/filtered/OH_eli5_vs_rw_v2_bigram_200k_train/fasttext_openhermes_reddit_eli5_vs_rw_v2_bigram_200k_train/processed_data/global-shard_01_of_10/local-shard_0_of_10/shard_00000001_processed.parquet"
+      },
+      "selection": {
+        "encoding": "gzip of canonical JSONL {id,row_index}",
+        "path": "public_rows/dclm_baseline_00001.jsonl.gz",
+        "rows": 90286,
+        "sha256": "1fea10a110aa95d8f8ec125135ee343e6eeefca4d028ddd282cb6536e8b837e2",
+        "size": 3812058,
+        "uncompressed_sha256": "c1ad0ab5d07ba62e82cd216341edc48404c27e58d261a4b67bad4c645b0ed729",
+        "uncompressed_size": 8295202
+      },
+      "text_field": "text"
+    },
+    {
+      "id": "dclm_baseline_00002",
+      "license": "cc-by-4.0",
+      "logical_source": "dclm",
+      "original_clean": {
+        "rows": 92887,
+        "sha256": "4dadb00c5137b7157e3b73357f48d69516e58f1d96bae6dc00ce7e5fa939b55a",
+        "size": 574076748
+      },
+      "parts": [
+        {
+          "path": "dclm_baseline_00002/part-00000.jsonl",
+          "rows": 92887,
+          "sha256": "5510703626c964bb9d6a7f4552cb818b5d094c7b657f3c074a66e241cabea0dd",
+          "size": 580764612
+        }
+      ],
+      "raw": {
+        "path": "filtered/OH_eli5_vs_rw_v2_bigram_200k_train/fasttext_openhermes_reddit_eli5_vs_rw_v2_bigram_200k_train/processed_data/global-shard_01_of_10/local-shard_0_of_10/shard_00000002_processed.parquet",
+        "repo": "mlfoundations/dclm-baseline-1.0-parquet",
+        "revision": "817d6752765f6a41261085171dd546b104f60626",
+        "sha256": "3c4cd8bca0f6b9d606784e844e087bf93f8dcae476b92e30173fb1174e114aa4",
+        "size": 241088104,
+        "url": "https://huggingface.co/datasets/mlfoundations/dclm-baseline-1.0-parquet/resolve/817d6752765f6a41261085171dd546b104f60626/filtered/OH_eli5_vs_rw_v2_bigram_200k_train/fasttext_openhermes_reddit_eli5_vs_rw_v2_bigram_200k_train/processed_data/global-shard_01_of_10/local-shard_0_of_10/shard_00000002_processed.parquet"
+      },
+      "selection": {
+        "encoding": "gzip of canonical JSONL {id,row_index}",
+        "path": "public_rows/dclm_baseline_00002.jsonl.gz",
+        "rows": 92887,
+        "sha256": "ab6b4b668d83ad34831701a7a19ed60d8916519bae4715e64ff5057595baea8e",
+        "size": 3921664,
+        "uncompressed_sha256": "092df97045df52ddf5a908ae9fe4e9840ab5bb246fb037e2ff7ace9070e848b5",
+        "uncompressed_size": 8534497
+      },
+      "text_field": "text"
+    },
+    {
+      "id": "dclm_baseline_00003",
+      "license": "cc-by-4.0",
+      "logical_source": "dclm",
+      "original_clean": {
+        "rows": 98578,
+        "sha256": "a040f97cc39a94b5e0840e76e6c34b976dda53fe9fed0fe74ed9eaec2ddd6959",
+        "size": 581990700
+      },
+      "parts": [
+        {
+          "path": "dclm_baseline_00003/part-00000.jsonl",
+          "rows": 98578,
+          "sha256": "b7e3bbe38f3c14060b78e29f7af35df4cb9a2b61458671e13479b88b672cbc8d",
+          "size": 589088316
+        }
+      ],
+      "raw": {
+        "path": "filtered/OH_eli5_vs_rw_v2_bigram_200k_train/fasttext_openhermes_reddit_eli5_vs_rw_v2_bigram_200k_train/processed_data/global-shard_01_of_10/local-shard_0_of_10/shard_00000003_processed.parquet",
+        "repo": "mlfoundations/dclm-baseline-1.0-parquet",
+        "revision": "817d6752765f6a41261085171dd546b104f60626",
+        "sha256": "70b278c25081e09f63ff8b6c0a61ffa65d4af039e00022735a436081022599be",
+        "size": 243928978,
+        "url": "https://huggingface.co/datasets/mlfoundations/dclm-baseline-1.0-parquet/resolve/817d6752765f6a41261085171dd546b104f60626/filtered/OH_eli5_vs_rw_v2_bigram_200k_train/fasttext_openhermes_reddit_eli5_vs_rw_v2_bigram_200k_train/processed_data/global-shard_01_of_10/local-shard_0_of_10/shard_00000003_processed.parquet"
+      },
+      "selection": {
+        "encoding": "gzip of canonical JSONL {id,row_index}",
+        "path": "public_rows/dclm_baseline_00003.jsonl.gz",
+        "rows": 98578,
+        "sha256": "af3a57689dcee223390448b795b810371e5088726c2b6834938a2732613ef6fc",
+        "size": 4161720,
+        "uncompressed_sha256": "67b690b503d8e20d348f8ec267b898d6dc53442258385f41db34d28516460c63",
+        "uncompressed_size": 9058129
+      },
+      "text_field": "text"
+    },
+    {
+      "id": "dclm_baseline_00004",
+      "license": "cc-by-4.0",
+      "logical_source": "dclm",
+      "original_clean": {
+        "rows": 88500,
+        "sha256": "9375eabdb5715a667cbaefe345038f750c0f3884311d8547a658c9926ca161ab",
+        "size": 525277792
+      },
+      "parts": [
+        {
+          "path": "dclm_baseline_00004/part-00000.jsonl",
+          "rows": 88500,
+          "sha256": "d9592df26e77560ffc2dcbb05fafe6a0d28984c630a4116080b234b7295a77ed",
+          "size": 531649792
+        }
+      ],
+      "raw": {
+        "path": "filtered/OH_eli5_vs_rw_v2_bigram_200k_train/fasttext_openhermes_reddit_eli5_vs_rw_v2_bigram_200k_train/processed_data/global-shard_01_of_10/local-shard_0_of_10/shard_00000004_processed.parquet",
+        "repo": "mlfoundations/dclm-baseline-1.0-parquet",
+        "revision": "817d6752765f6a41261085171dd546b104f60626",
+        "sha256": "63a155e5efd8ac2e57542090d8e8ecd9ab5c80c8074d6483d64e22ffc2e26e91",
+        "size": 218407296,
+        "url": "https://huggingface.co/datasets/mlfoundations/dclm-baseline-1.0-parquet/resolve/817d6752765f6a41261085171dd546b104f60626/filtered/OH_eli5_vs_rw_v2_bigram_200k_train/fasttext_openhermes_reddit_eli5_vs_rw_v2_bigram_200k_train/processed_data/global-shard_01_of_10/local-shard_0_of_10/shard_00000004_processed.parquet"
+      },
+      "selection": {
+        "encoding": "gzip of canonical JSONL {id,row_index}",
+        "path": "public_rows/dclm_baseline_00004.jsonl.gz",
+        "rows": 88500,
+        "sha256": "b3a4b2842210544baede5ce751662729ec56672d3f6b0fd52abec1002531d9c3",
+        "size": 3736743,
+        "uncompressed_sha256": "0781e814a0dafa25b3dcb5d3c3141e67439e81692cbdf6a1ec9f3d88d192412e",
+        "uncompressed_size": 8130891
+      },
+      "text_field": "text"
+    },
+    {
+      "id": "dclm_baseline_00005",
+      "license": "cc-by-4.0",
+      "logical_source": "dclm",
+      "original_clean": {
+        "rows": 85452,
+        "sha256": "3a2a036cdc682cc5c26a7104268ef99e40bd08f35673d708fb948b47cfffc649",
+        "size": 482250457
+      },
+      "parts": [
+        {
+          "path": "dclm_baseline_00005/part-00000.jsonl",
+          "rows": 85452,
+          "sha256": "29179e291a7a3f6c1c35cb12625cb0013da30037e87258671afd98107be83977",
+          "size": 488403001
+        }
+      ],
+      "raw": {
+        "path": "filtered/OH_eli5_vs_rw_v2_bigram_200k_train/fasttext_openhermes_reddit_eli5_vs_rw_v2_bigram_200k_train/processed_data/global-shard_01_of_10/local-shard_0_of_10/shard_00000005_processed.parquet",
+        "repo": "mlfoundations/dclm-baseline-1.0-parquet",
+        "revision": "817d6752765f6a41261085171dd546b104f60626",
+        "sha256": "cc0a2dfb1388da84de5dc5c128e928ab4edbb3ebdbc8bed3d4c8b4843cf7d8f3",
+        "size": 199821264,
+        "url": "https://huggingface.co/datasets/mlfoundations/dclm-baseline-1.0-parquet/resolve/817d6752765f6a41261085171dd546b104f60626/filtered/OH_eli5_vs_rw_v2_bigram_200k_train/fasttext_openhermes_reddit_eli5_vs_rw_v2_bigram_200k_train/processed_data/global-shard_01_of_10/local-shard_0_of_10/shard_00000005_processed.parquet"
+      },
+      "selection": {
+        "encoding": "gzip of canonical JSONL {id,row_index}",
+        "path": "public_rows/dclm_baseline_00005.jsonl.gz",
+        "rows": 85452,
+        "sha256": "eba0baa4050b89110286d59fdcb12d52a8892fb69d2915e24acac9855239dcfc",
+        "size": 3608039,
+        "uncompressed_sha256": "8c810287b14a63ef677067b5252b7ba86d073a2e69728f688814fe4372a9c615",
+        "uncompressed_size": 7850475
+      },
+      "text_field": "text"
+    },
+    {
+      "id": "dclm_baseline_00006",
+      "license": "cc-by-4.0",
+      "logical_source": "dclm",
+      "original_clean": {
+        "rows": 95938,
+        "sha256": "167eadc9a107512c43353d63c27b4e50f768edbebc354303d2d3e843932a38d6",
+        "size": 533953609
+      },
+      "parts": [
+        {
+          "path": "dclm_baseline_00006/part-00000.jsonl",
+          "rows": 95938,
+          "sha256": "b49035ad2c3af8383415d2ef203a0a0c73146abe5fe225c10c406a61ef49454b",
+          "size": 540861145
+        }
+      ],
+      "raw": {
+        "path": "filtered/OH_eli5_vs_rw_v2_bigram_200k_train/fasttext_openhermes_reddit_eli5_vs_rw_v2_bigram_200k_train/processed_data/global-shard_01_of_10/local-shard_0_of_10/shard_00000006_processed.parquet",
+        "repo": "mlfoundations/dclm-baseline-1.0-parquet",
+        "revision": "817d6752765f6a41261085171dd546b104f60626",
+        "sha256": "14c14db7f330c0d8e4834e8dc9916f78333c50b44b62276c6be66756390fc1a0",
+        "size": 222621751,
+        "url": "https://huggingface.co/datasets/mlfoundations/dclm-baseline-1.0-parquet/resolve/817d6752765f6a41261085171dd546b104f60626/filtered/OH_eli5_vs_rw_v2_bigram_200k_train/fasttext_openhermes_reddit_eli5_vs_rw_v2_bigram_200k_train/processed_data/global-shard_01_of_10/local-shard_0_of_10/shard_00000006_processed.parquet"
+      },
+      "selection": {
+        "encoding": "gzip of canonical JSONL {id,row_index}",
+        "path": "public_rows/dclm_baseline_00006.jsonl.gz",
+        "rows": 95938,
+        "sha256": "1814ff8970613b5c0df1e9340174bd784f7cf1e7f0ee8fecf3ff73078004cf45",
+        "size": 4051248,
+        "uncompressed_sha256": "18ac94067493d848f682e4c862a6b0f23384387f75a944190afedebde25c2741",
+        "uncompressed_size": 8815189
+      },
+      "text_field": "text"
+    },
+    {
+      "id": "dclm_baseline_00007",
+      "license": "cc-by-4.0",
+      "logical_source": "dclm",
+      "original_clean": {
+        "rows": 85373,
+        "sha256": "27b3f3a1207c1f4404d404fed22334de08f538ee88dec4b70e754367cfa9dd1b",
+        "size": 495366827
+      },
+      "parts": [
+        {
+          "path": "dclm_baseline_00007/part-00000.jsonl",
+          "rows": 85373,
+          "sha256": "e35d6d645fc434b059a505c9818df8e050d63c6077c6d74ba5be93c327c19116",
+          "size": 501513683
+        }
+      ],
+      "raw": {
+        "path": "filtered/OH_eli5_vs_rw_v2_bigram_200k_train/fasttext_openhermes_reddit_eli5_vs_rw_v2_bigram_200k_train/processed_data/global-shard_01_of_10/local-shard_0_of_10/shard_00000007_processed.parquet",
+        "repo": "mlfoundations/dclm-baseline-1.0-parquet",
+        "revision": "817d6752765f6a41261085171dd546b104f60626",
+        "sha256": "42e2d72476af521834defe66879579df6c19835113a0e90cc91cde855785ef5a",
+        "size": 204563840,
+        "url": "https://huggingface.co/datasets/mlfoundations/dclm-baseline-1.0-parquet/resolve/817d6752765f6a41261085171dd546b104f60626/filtered/OH_eli5_vs_rw_v2_bigram_200k_train/fasttext_openhermes_reddit_eli5_vs_rw_v2_bigram_200k_train/processed_data/global-shard_01_of_10/local-shard_0_of_10/shard_00000007_processed.parquet"
+      },
+      "selection": {
+        "encoding": "gzip of canonical JSONL {id,row_index}",
+        "path": "public_rows/dclm_baseline_00007.jsonl.gz",
+        "rows": 85373,
+        "sha256": "86176ca00dab0ceae61eb25ea1a49fdaa6c1ac03194e8c2c66e1de072def560a",
+        "size": 3605232,
+        "uncompressed_sha256": "18a1c3b6f8dbd611c1311d9253eb17fe2474af3edd5809b3a3566fc9cbfddab3",
+        "uncompressed_size": 7843206
+      },
+      "text_field": "text"
+    },
+    {
+      "id": "swallow_qa_00001",
+      "license": "apache-2.0",
+      "logical_source": "swallow_qa",
+      "original_clean": {
+        "rows": 117337,
+        "sha256": "6807aad7f3aec91327099b9fbad9b64d430b2364cbe94b1934e786b08d5582fc",
+        "size": 416979421
+      },
+      "parts": [
+        {
+          "path": "swallow_qa_00001/part-00000.jsonl",
+          "rows": 117337,
+          "sha256": "c97e8732ff534c51ae26c14a474131a9d639d67b045ed90682d724bdf0241111",
+          "size": 425427685
+        }
+      ],
+      "raw": {
+        "path": "stage3-qa/train-00001-Qwen3-235B-A22B-Thinking-2507-FP8.jsonl",
+        "repo": "tokyotech-llm/swallow-math-v2",
+        "revision": "b59a686bca9bb92e290f558ea7dcd73ec707b602",
+        "sha256": "1156a088e5392fae56b8a61b38b41a36bf50f333fa3102e2879e33c58d7d1b0b",
+        "size": 385550222,
+        "url": "https://huggingface.co/datasets/tokyotech-llm/swallow-math-v2/resolve/b59a686bca9bb92e290f558ea7dcd73ec707b602/stage3-qa/train-00001-Qwen3-235B-A22B-Thinking-2507-FP8.jsonl"
+      },
+      "selection": {
+        "encoding": "gzip of canonical JSONL {id,row_index}",
+        "path": "public_rows/swallow_qa_00001.jsonl.gz",
+        "rows": 117337,
+        "sha256": "6cbd75646bf3e3768e6b4dee78af4b6e556c5bf8705c7c431479f6e12a45be8f",
+        "size": 4955642,
+        "uncompressed_sha256": "1e75502bae503c31070d61b36d70cc60b589ec9789a88ab4a211d5f7b09a7437",
+        "uncompressed_size": 10801536
+      },
+      "text_field": "text"
+    },
+    {
+      "id": "swallow_qa_00002",
+      "license": "apache-2.0",
+      "logical_source": "swallow_qa",
+      "original_clean": {
+        "rows": 117391,
+        "sha256": "d16d7fc62a0f54b6848b987bdc566d6f72774ff9e6597c5b9e106c2a8ab40a5d",
+        "size": 417158253
+      },
+      "parts": [
+        {
+          "path": "swallow_qa_00002/part-00000.jsonl",
+          "rows": 117391,
+          "sha256": "f578e6a05733bf8c3b25c8ba71b4345c889b29b55e3beef7ce52bd31596eaf82",
+          "size": 425610405
+        }
+      ],
+      "raw": {
+        "path": "stage3-qa/train-00002-Qwen3-235B-A22B-Thinking-2507-FP8.jsonl",
+        "repo": "tokyotech-llm/swallow-math-v2",
+        "revision": "b59a686bca9bb92e290f558ea7dcd73ec707b602",
+        "sha256": "f3e2511d0c311ae60dc7c554b23a98baaa819fdb91666b857fabd6600edb35a7",
+        "size": 385582325,
+        "url": "https://huggingface.co/datasets/tokyotech-llm/swallow-math-v2/resolve/b59a686bca9bb92e290f558ea7dcd73ec707b602/stage3-qa/train-00002-Qwen3-235B-A22B-Thinking-2507-FP8.jsonl"
+      },
+      "selection": {
+        "encoding": "gzip of canonical JSONL {id,row_index}",
+        "path": "public_rows/swallow_qa_00002.jsonl.gz",
+        "rows": 117391,
+        "sha256": "479b67055ccf166bae9e68887344dc58406ac6bc88238ee145262e5bd9a206e6",
+        "size": 4957955,
+        "uncompressed_sha256": "2dc4d58752e00504085605cf04f7268a17e91a8a5532e1a7d2e73f4d04dfc22b",
+        "uncompressed_size": 10806544
+      },
+      "text_field": "text"
+    },
+    {
+      "id": "swallow_qa_00003",
+      "license": "apache-2.0",
+      "logical_source": "swallow_qa",
+      "original_clean": {
+        "rows": 117742,
+        "sha256": "a6ff7cbac3ee13399a2d5abc30b6f58b8bc6cea69976cbcd75ac4eafd2499edc",
+        "size": 414730289
+      },
+      "parts": [
+        {
+          "path": "swallow_qa_00003/part-00000.jsonl",
+          "rows": 117742,
+          "sha256": "379f6dc245134d65b7f21dced77ce4123dadb8c068d67488c1f96e6c7eac6c5f",
+          "size": 423207713
+        }
+      ],
+      "raw": {
+        "path": "stage3-qa/train-00003-Qwen3-235B-A22B-Thinking-2507-FP8.jsonl",
+        "repo": "tokyotech-llm/swallow-math-v2",
+        "revision": "b59a686bca9bb92e290f558ea7dcd73ec707b602",
+        "sha256": "7313da5c7f93c4978917223fc93f58078c1abb5bf6ef029a7d79c3be4156e59b",
+        "size": 383089282,
+        "url": "https://huggingface.co/datasets/tokyotech-llm/swallow-math-v2/resolve/b59a686bca9bb92e290f558ea7dcd73ec707b602/stage3-qa/train-00003-Qwen3-235B-A22B-Thinking-2507-FP8.jsonl"
+      },
+      "selection": {
+        "encoding": "gzip of canonical JSONL {id,row_index}",
+        "path": "public_rows/swallow_qa_00003.jsonl.gz",
+        "rows": 117742,
+        "sha256": "ea62feec875fe34cdd3050a96e574aa4fb2acc09af2ea6f07fe5ea338cb56efa",
+        "size": 4972892,
+        "uncompressed_sha256": "3bd970286d1a206c842d1206fd497cbfe4c6d3f7d5ee129904c4ef88db66af68",
+        "uncompressed_size": 10839184
+      },
+      "text_field": "text"
+    },
+    {
+      "id": "swallow_qa_00004",
+      "license": "apache-2.0",
+      "logical_source": "swallow_qa",
+      "original_clean": {
+        "rows": 117676,
+        "sha256": "c18c7c27fc93df0da829bc3ebfec9d80734ae804ac779f714029d49e42aa399f",
+        "size": 417844702
+      },
+      "parts": [
+        {
+          "path": "swallow_qa_00004/part-00000.jsonl",
+          "rows": 117676,
+          "sha256": "5973129fe6ffab6aecdb8dac1b84dfbabbae3b3c94a0735ec3980f15327f2ebc",
+          "size": 426317374
+        }
+      ],
+      "raw": {
+        "path": "stage3-qa/train-00004-Qwen3-235B-A22B-Thinking-2507-FP8.jsonl",
+        "repo": "tokyotech-llm/swallow-math-v2",
+        "revision": "b59a686bca9bb92e290f558ea7dcd73ec707b602",
+        "sha256": "b84f25502da31275973f2af88f08619d28fcba7f5d32a63782e37e480402b343",
+        "size": 386194706,
+        "url": "https://huggingface.co/datasets/tokyotech-llm/swallow-math-v2/resolve/b59a686bca9bb92e290f558ea7dcd73ec707b602/stage3-qa/train-00004-Qwen3-235B-A22B-Thinking-2507-FP8.jsonl"
+      },
+      "selection": {
+        "encoding": "gzip of canonical JSONL {id,row_index}",
+        "path": "public_rows/swallow_qa_00004.jsonl.gz",
+        "rows": 117676,
+        "sha256": "ff21a8ed2b1fc0bea030690a4d13522b4937398c97b033b2b87ea7d0ec330626",
+        "size": 4970448,
+        "uncompressed_sha256": "1aef0337e124bd354130e226a2191bba0f8fa4b602092f2f5cc11b857f7933b9",
+        "uncompressed_size": 10833048
+      },
+      "text_field": "text"
+    },
+    {
+      "id": "swallow_qa_00005",
+      "license": "apache-2.0",
+      "logical_source": "swallow_qa",
+      "original_clean": {
+        "rows": 117772,
+        "sha256": "887ea085753bf0a00bacd75de7f4f2beb107151307d9ff4bb2e4701c3d1f0a8c",
+        "size": 415474883
+      },
+      "parts": [
+        {
+          "path": "swallow_qa_00005/part-00000.jsonl",
+          "rows": 117772,
+          "sha256": "373d053c43927e1f16343e3ec6b2d5bd0c971f2cee5f7cc90d44237229104de6",
+          "size": 423954467
+        }
+      ],
+      "raw": {
+        "path": "stage3-qa/train-00005-Qwen3-235B-A22B-Thinking-2507-FP8.jsonl",
+        "repo": "tokyotech-llm/swallow-math-v2",
+        "revision": "b59a686bca9bb92e290f558ea7dcd73ec707b602",
+        "sha256": "00e32d16592482fb74153cac2e363e904b607f2904de72632674bee27a837c25",
+        "size": 383778671,
+        "url": "https://huggingface.co/datasets/tokyotech-llm/swallow-math-v2/resolve/b59a686bca9bb92e290f558ea7dcd73ec707b602/stage3-qa/train-00005-Qwen3-235B-A22B-Thinking-2507-FP8.jsonl"
+      },
+      "selection": {
+        "encoding": "gzip of canonical JSONL {id,row_index}",
+        "path": "public_rows/swallow_qa_00005.jsonl.gz",
+        "rows": 117772,
+        "sha256": "8a5ccc74a9f76e2e64efaa885d78e7e7ffc959d6fb60510888a925dd40ba7514",
+        "size": 4974374,
+        "uncompressed_sha256": "02003ccfb1ee4b94a427d5435173e12bc3ee753b4b1ba053bea280e7c7a8d7ff",
+        "uncompressed_size": 10841982
+      },
+      "text_field": "text"
+    },
+    {
+      "id": "swallow_qa_00006",
+      "license": "apache-2.0",
+      "logical_source": "swallow_qa",
+      "original_clean": {
+        "rows": 117949,
+        "sha256": "9c5808a17cf7c04554227c2e7157f7b3ec9dcf162eb20be1a79c7405ae018fa8",
+        "size": 413772564
+      },
+      "parts": [
+        {
+          "path": "swallow_qa_00006/part-00000.jsonl",
+          "rows": 117949,
+          "sha256": "9969901b2e628fffa83b4b86bd6d4b02f0a2c4a7c4ec6b14dd03e92c51a2245f",
+          "size": 422264892
+        }
+      ],
+      "raw": {
+        "path": "stage3-qa/train-00006-Qwen3-235B-A22B-Thinking-2507-FP8.jsonl",
+        "repo": "tokyotech-llm/swallow-math-v2",
+        "revision": "b59a686bca9bb92e290f558ea7dcd73ec707b602",
+        "sha256": "92c88a797e2c78dc8ade8761cd94ea7d9d2b1cec48149f7e8aacf9dd08aee1e4",
+        "size": 381961956,
+        "url": "https://huggingface.co/datasets/tokyotech-llm/swallow-math-v2/resolve/b59a686bca9bb92e290f558ea7dcd73ec707b602/stage3-qa/train-00006-Qwen3-235B-A22B-Thinking-2507-FP8.jsonl"
+      },
+      "selection": {
+        "encoding": "gzip of canonical JSONL {id,row_index}",
+        "path": "public_rows/swallow_qa_00006.jsonl.gz",
+        "rows": 117949,
+        "sha256": "ce7416c63230bd7e374a5d02b6f786d3b495be53bf7305823d40c0874fbedfda",
+        "size": 4981973,
+        "uncompressed_sha256": "d2b14689583d6766c6eb0648ef8ca809dc1994f0cd72e2e123f0245cca55c865",
+        "uncompressed_size": 10858404
+      },
+      "text_field": "text"
+    }
+  ],
+  "staged_bytes": 19158799851,
+  "total_rows": 3742441,
+  "unicode_version": "15.0.0"
+}

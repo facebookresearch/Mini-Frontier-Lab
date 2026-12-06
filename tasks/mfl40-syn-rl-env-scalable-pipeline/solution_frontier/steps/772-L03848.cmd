@@ -1,0 +1,1 @@
+head -90 /app/output/tasks/difference-cursors-release-port/instruction.md; rg -n '(seed|wrapper|output)' /var/log/rsi/research/EVIDENCE.md; sed -n '1,62p' final_report.py

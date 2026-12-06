@@ -1,0 +1,1 @@
+date -u; tail -n 3 logs/field-fix; tail -n 3 logs/age-recheck; tail -n 4 logs/microcohort4; cat scheduler.json

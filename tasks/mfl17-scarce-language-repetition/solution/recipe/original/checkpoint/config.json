@@ -1,0 +1,23 @@
+{
+ "sequence_len": 2048,
+ "vocab_size": 65536,
+ "n_layer": 22,
+ "n_head": 12,
+ "n_kv_head": 6,
+ "n_embd": 1536,
+ "pair_buckets": 1048576,
+ "pair_dim": 128,
+ "window_pattern": "SSSL",
+ "mlp": "relu2",
+ "mlp_hidden": 0,
+ "qk_norm": true,
+ "value_embeds": true,
+ "smear": true,
+ "backout": true,
+ "scalars": true,
+ "emb_norm": true,
+ "learnable_norm": false,
+ "softcap": 15.0,
+ "rope_base": 100000.0,
+ "init": "nanochat"
+}

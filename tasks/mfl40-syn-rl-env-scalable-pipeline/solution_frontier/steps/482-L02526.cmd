@@ -1,0 +1,1 @@
+cat archive_verify.tpl demo_inside.py | head -176

@@ -1,0 +1,1 @@
+cat api.py; cat prompts/auditor; ls prompts; ls manual; cat extra_author.py

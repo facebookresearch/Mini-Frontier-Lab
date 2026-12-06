@@ -1,0 +1,1 @@
+cat cand/raft-checkpoint-replay/instruction.md | tail -81; rg -n 'def |errors.append|warnings.append|deeper|truncat|commit_index|Rule' cand/raft-checkpoint-replay/solution/solve.sh | tail -70; cat manual_codefix.py | sed -n '1,100p'; ls -l manual-codefix/raft-checkpoint-replay/*/* | head -11

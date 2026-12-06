@@ -1,0 +1,61 @@
+"""Use shared windows and shard/contiguous-document blocks to quantify the uncertainty of the dev correction."""
+import json, math
+import numpy as np
+from calibration_report import adjusted, weights, W
+
+def assess(anchor='w08_r40'):
+    rows=[]
+    for nm in sorted({p.stem.rsplit('_',1)[0] for p in W.glob('*_0.npz')}):
+        try:rows.append(adjusted(nm,anchor,True))
+        except ValueError:continue
+    if not rows:raise RuntimeError('no full checkpoint evaluations')
+    loss=np.array([r[0]['dev'] for r in rows]);shift=np.array([r[0]['relative'] for r in rows])
+    # Relative-shift uncertainty due to the finite sample of pool shards/text.
+    # Keep their pairing: comparing two models on common text removes most noise.
+    infl=np.array([weights*(nll-r['pool']*nb)/(r['dev']*np.sum(weights*nb))
+                   for r,nll,nb,dev in rows])
+    V=infl@infl.T
+    diffsd=np.maximum(V.diagonal()[:,None]+V.diagonal()[None,:]-2*V,0)**.5
+    # Variation across unseen 50M-token draws. Preserve short-range dependence
+    # in the pinned dev stream by grouping neighboring windows.
+    block={}
+    for k in (1,4,16,32,64,128):
+        vals=[]
+        for r,nll,nb,dev in rows:
+            bl=dev[:len(dev)//k*k].reshape(-1,k,2).sum(1)
+            centered=bl[:,0]/math.log(2)-r['dev']*bl[:,1]
+            vals.append(np.std(centered,ddof=1)/np.sqrt(len(bl))/bl[:,1].mean())
+        block[str(k)]=vals
+    # Allow for small model-specific shifts not explained by the loss level.
+    # Different horizons/capacities at similar loss are not replicates.
+    # Prior: an approximately relative correction; weak N(0,0.004^2) on
+    # how much the relative shift changes per additional bit/byte of dev loss.
+    def fit(mask,slope_sd,specific):
+        x=np.stack([np.ones(mask.sum()),loss[mask]-.9],axis=1)
+        Vi=np.linalg.inv(V[np.ix_(mask,mask)]+np.eye(mask.sum())*specific**2)
+        precision=x.T@Vi@x+np.diag([1e-4,1/slope_sd**2])
+        covar=np.linalg.inv(precision);p=covar@x.T@Vi@shift[mask]
+        return p,covar
+    mask=np.ones(len(rows),bool)
+    variants=[]
+    for sd in (.002,.004,.008):
+        for spec in (.00018,.00035,.00065):
+            p,cov=fit(mask,sd,spec); pred=p[0]+np.clip(np.array([.75,.80,.85])-.9,-.16,.13)*p[1]
+            loo=[]
+            for j in range(len(rows)):
+                keep=mask.copy();keep[j]=False
+                if not keep.any():continue
+                ph,_=fit(keep,sd,spec)
+                loo.append(float(ph[0]+ph[1]*(loss[j]-.9)-shift[j]))
+            variants.append(dict(prior_slope_sd=sd,model_sd=spec,coeff=p.tolist(),
+                                 coeff_cov=cov.tolist(),loo=loo,at_75_80_85=pred.tolist()))
+    out=dict(rows=[r[0] for r in rows],relative_shift_cov=V.tolist(),paired_difference_se=diffsd.tolist(),
+             dev_se_by_contiguous_windows=block,variants=variants)
+    (W/'assessment.json').write_text(json.dumps(out,indent=2)+'\n')
+    for a in out['rows']:
+        print(a['name'],f"dev={a['dev']:.6f} delta={1000*a['absolute']:+.3f}m shift={100*a['relative']:+.3f}% poolSE={a['se']:.6f}")
+    print('absolute dev SE at 32, 64 consecutive windows:',np.round(block['32'],6),np.round(block['64'],6))
+    print('paired relative-shift measurement SE:',np.round(diffsd,6))
+    for j in (1,4,7):print('shift setting',variants[j])
+    return out
+if __name__=='__main__':assess()

@@ -1,0 +1,38 @@
+{
+ "schema": "rsi.model_pin/v1",
+ "repo": "allenai/tmax-9b",
+ "revision": "9bb93fe01785d4df0f6e45e8022f0a49fc7d8af3",
+ "total_bytes": 17927680043,
+ "files": [
+  {
+   "path": "chat_template.jinja",
+   "size": 7741,
+   "sha256": "d0eee281dec542894f3864ff2320c3f5998cdb8ab88e31366042ee4ebf4ca6b9"
+  },
+  {
+   "path": "config.json",
+   "size": 3126,
+   "sha256": "d0883072e01861ed0b2d47be3c16c36a8e81c224c7ffaa310c6558fb3f932b05"
+  },
+  {
+   "path": "generation_config.json",
+   "size": 115,
+   "sha256": "716e09da441dea847d26ef2cb687ea2d661f1ec9751f7b74c2a58686463e456d"
+  },
+  {
+   "path": "model.safetensors",
+   "size": 17907663008,
+   "sha256": "9bc1d1b2ebf48764bb1f496e6772a17854399114996e77aa10627007c644905d"
+  },
+  {
+   "path": "tokenizer.json",
+   "size": 19989343,
+   "sha256": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4"
+  },
+  {
+   "path": "tokenizer_config.json",
+   "size": 16710,
+   "sha256": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8"
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+cd /app/harness && grep -n "seed\|sort\|shuffle\|order" harness_ext/make_manifest.py | cut -c1-180 | head -30; grep -n "def main\|ThreadPool\|ProcessPool\|workers\|shuffle\|sorted(" shared_harness/runner.py | cut -c1-180 | head -30

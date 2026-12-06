@@ -1,0 +1,10 @@
+{
+  "mini_repository": "https://github.com/SWE-agent/mini-swe-agent",
+  "mini_commit": "04d809ceab9df28f9adaed044884180159172930",
+  "mini_version": "2.4.6",
+  "mini_source_sha256": "ad11e2ea29a4ffe0eab5d55f1dceab949035be509dab3c028e5f9bc7efe1ee4c",
+  "mini_config_sha256": "b539a8965f5bf41dd0f32daafa5d2db22581923d13812fa378fd09569b9d6b0c",
+  "litellm_version": "1.103.0",
+  "harbor_repository": "https://github.com/laude-institute/harbor",
+  "harbor_inspected_commit": "2f424cd003ee1a94b5ed262471d5e36e4948f93f"
+}

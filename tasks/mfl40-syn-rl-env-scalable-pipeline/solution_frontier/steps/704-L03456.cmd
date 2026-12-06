@@ -1,0 +1,1 @@
+sed -n '11,32p' manual_codefix.py; sed -n '243,269p' cand/raft-checkpoint-replay/solution/solve.sh; head -43 cand/raft-checkpoint-replay/tests/verify.py; ls -l manual-codefix/raft-checkpoint-replay/4040* 2>/dev/null; cat /tmp/lab/guard-fix/difference-cursors-release-repair/*/measured.json | wc -c

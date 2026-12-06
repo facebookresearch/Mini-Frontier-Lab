@@ -1,0 +1,1 @@
+cd /work/forge && date -u +%H:%M:%S && tail -5 logs/asm1.log | cut -c1-600 && echo ---- && for f in specP1 specP2 specS2 specS3; do echo $f $(grep -c "^SPEC " logs/$f.log 2>/dev/null); done && ls /app/output/tasks | wc -l && ls final | wc -l && pgrep -af "assemble.py|finalize.py|sample.sh" | cut -c1-160

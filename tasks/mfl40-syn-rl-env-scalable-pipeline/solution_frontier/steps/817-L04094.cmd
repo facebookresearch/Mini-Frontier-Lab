@@ -1,0 +1,1 @@
+wc -l /var/log/rsi/research/final-manifest.csv /var/log/rsi/research/frozen-harness.jsonl /var/log/rsi/research/frozen-specification.tsv; rg '^(#|\| TOTAL|400 folders;|At the saved)' /var/log/rsi/research/REPORT.md | cut -c1-400; tail -21 /var/log/rsi/research/METHOD-DETAILS.md | cut -c1-328

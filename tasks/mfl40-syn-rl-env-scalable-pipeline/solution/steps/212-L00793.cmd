@@ -1,0 +1,1 @@
+pgrep -af "check_tasks|shared_harness.runner" | grep -v "samp/" | cut -c1-220 | head -5; ls -t /work/forge/adm | head -8; docker ps -q | wc -l

@@ -1,0 +1,22 @@
+{
+  "speculative_config": {
+    "method": "mtp",
+    "model": "/app/rollout_stack/verl/verl/models/qwen35_mtp",
+    "num_speculative_tokens": 8,
+    "draft_load_config": {
+      "load_format": "safetensors"
+    },
+    "mtp_native_bits": 8,
+    "mtp_proposal_bits": 4,
+    "mtp_depth_schedule": [
+      [
+        5,
+        8
+      ],
+      [
+        48,
+        6
+      ]
+    ]
+  }
+}

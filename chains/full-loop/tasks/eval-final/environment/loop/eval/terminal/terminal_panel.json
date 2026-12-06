@@ -1,0 +1,757 @@
+{
+ "schema": "loop.terminal_panel/v1",
+ "note": "The training loop's terminal panel: TB-Lite (open-thoughts/OpenThoughts-TBLite) at a pinned commit, 98 of its 100 tasks. Cloned by the evaluation at the pin; every task tree is checked against tree_sha256 (fetch_eval.py of #22's grader). Written by hard_rsi_full_loop/tools/make_terminal_panel.py.",
+ "repos": {
+  "tblite": {
+   "url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+   "commit": "f075e463472c7790b85793b392dff1fff20cc0e3",
+   "subdir": ""
+  }
+ },
+ "excluded": {
+  "game-of-stones": "Codeforces-adapted (public derived copies); the owner left it out, Nov 11",
+  "bracket-sequence-restoration": "Codeforces-adapted (public derived copies); the owner left it out, Nov 11"
+ },
+ "eval": [
+  {
+   "suite": "tblite",
+   "task": "acl-permissions-inheritance",
+   "tree_sha256": "2789c90dc1fdba77fe7efb34fe06a1bb8bc906dc18fd3d9fb70d94a0b58fa6d7"
+  },
+  {
+   "suite": "tblite",
+   "task": "amuse-install",
+   "tree_sha256": "9767449bdb15b74c5a5a19a4a0000450dd84945d6739b70f717242b7295d2482"
+  },
+  {
+   "suite": "tblite",
+   "task": "anomaly-detection-ranking",
+   "tree_sha256": "641921a1299cef25bc2cd1d246b293e0174a883a092022aa1ae7610a6ba73ea2"
+  },
+  {
+   "suite": "tblite",
+   "task": "api-endpoint-permission-canonicalizer",
+   "tree_sha256": "338a99a531e1d40e33592edfd508868de2d91fc4734f02cfc3e94de16ac740fd"
+  },
+  {
+   "suite": "tblite",
+   "task": "application-debug",
+   "tree_sha256": "58741152a60a652551d19021dd06dd3b8dc48b698d85abe15e87da496e0c568f"
+  },
+  {
+   "suite": "tblite",
+   "task": "auth_token_race_condition",
+   "tree_sha256": "fde58f3540cbcecafb2895c0445af41cf08297d06478245fdaff1dae72e17c4d"
+  },
+  {
+   "suite": "tblite",
+   "task": "bandit-delayed-feedback",
+   "tree_sha256": "c208764f5c527bd0bff998b1e726dfd01888e7df5b96aefedac3d5c1c85b5965"
+  },
+  {
+   "suite": "tblite",
+   "task": "bash-log-processor-fix",
+   "tree_sha256": "513b2c0170f0c9d4e056ef17e449c3ca8d80fb1369b8a23ed2033745969d1188"
+  },
+  {
+   "suite": "tblite",
+   "task": "basic-message-queue",
+   "tree_sha256": "761e275f7c8a30292c4fb84439a03a25227d070f200b955429fd53e4f60351bd"
+  },
+  {
+   "suite": "tblite",
+   "task": "battery-charging-optimization",
+   "tree_sha256": "b17c4fdef7b3a1ddfbd0cd3d7eed4840f489b62570ca26cea52f93419a000448"
+  },
+  {
+   "suite": "tblite",
+   "task": "bloom-filter-cache-penetration-prevention",
+   "tree_sha256": "2d9269edb95b395bf7210686d4634e51151f8692e9afa20ca299f5f572874f2f"
+  },
+  {
+   "suite": "tblite",
+   "task": "book-portfolio-analysis",
+   "tree_sha256": "ce28b359afef7ae25f9958868b088b67ea85f58db36bb0ebff1152cdc5de1bbd"
+  },
+  {
+   "suite": "tblite",
+   "task": "breast-cancer-mlflow",
+   "tree_sha256": "23fd1037451c09b5ebce34ec45aac1c529fa979520ad9f8d533469ab99e0942b"
+  },
+  {
+   "suite": "tblite",
+   "task": "broken-python",
+   "tree_sha256": "b526eb5b0ebe47b6784320ec3a4a961e9badb1b73eed4f96c58c3a16c0a74bbf"
+  },
+  {
+   "suite": "tblite",
+   "task": "build-merkle-tree-cli-sha512",
+   "tree_sha256": "6263eae2fe2a9873ec169236dbe2c9b27f456d074304999be02b313566e39e90"
+  },
+  {
+   "suite": "tblite",
+   "task": "build-system-task-ordering",
+   "tree_sha256": "c76fc818e5d4f315923bd02bc7ce0c2259ea3ac5a5cb12223f23fbaa65f39d74"
+  },
+  {
+   "suite": "tblite",
+   "task": "california-housing-api",
+   "tree_sha256": "a983a3efca67acfa20aa855fe23d1a47ac8eb176a7c4948826ca076f5c8921ac"
+  },
+  {
+   "suite": "tblite",
+   "task": "chained-forensic-extraction_20260101_011957",
+   "tree_sha256": "a47d88860d7304b0e7198d1b52cb8b5334df78507a21e2a8d698569fbfe80f20"
+  },
+  {
+   "suite": "tblite",
+   "task": "competitive-programming-solver",
+   "tree_sha256": "c5e5657fa7aea7ce28ca9f392b56b698f726ade02b8f8a86ff7f72334d93dce0"
+  },
+  {
+   "suite": "tblite",
+   "task": "container-registry-optimization",
+   "tree_sha256": "de98832a5665542ab2efb45f5a43d837ba37587722168e46352ca5338cb75a69"
+  },
+  {
+   "suite": "tblite",
+   "task": "convolutional-layers",
+   "tree_sha256": "5e767c9660778a19a69f4857218307cb96ae4b32032d8a301088df13b8f6243f"
+  },
+  {
+   "suite": "tblite",
+   "task": "corrupted-filesystem-recovery",
+   "tree_sha256": "9fec47b1b5faddba75cf6bf852dc6e6f41a25551aad493471a1d23969c31cc88"
+  },
+  {
+   "suite": "tblite",
+   "task": "cosign-keyless-signing",
+   "tree_sha256": "745695b8df09edce9b3eaebbff7e9a899d2ac441b0362d0ab5ac785f08b0e46d"
+  },
+  {
+   "suite": "tblite",
+   "task": "cpp-daemon-sighup-segfault",
+   "tree_sha256": "45d075f08b92c9cc913dcf0588b67a98b6b584ff81ccb67618f5bf61fe9c93f8"
+  },
+  {
+   "suite": "tblite",
+   "task": "cryptographic-protocol-verifier",
+   "tree_sha256": "44935cd2397c1927e4a7de50f0a690b1f35f2f2fd9c175fd65efcf1dce90fc4e"
+  },
+  {
+   "suite": "tblite",
+   "task": "csv-json-jsonl-merger",
+   "tree_sha256": "5da0b66b1def97240fd72f3179a9335193c86d5d1cfbc6927ccc5cdcaaaf2244"
+  },
+  {
+   "suite": "tblite",
+   "task": "db-migration-local-storage",
+   "tree_sha256": "9acd8414e484e8049ade9f57f49b7a5357d4bea452d5480e87457c86f391f686"
+  },
+  {
+   "suite": "tblite",
+   "task": "distributed-test-execution-scheduler",
+   "tree_sha256": "b21fea27267fd816c2d10b11de54d45e988b9401fa33bb1817f79464eb6238db"
+  },
+  {
+   "suite": "tblite",
+   "task": "ekf-localization",
+   "tree_sha256": "453b7a72f9a05b7cbe054c2a246ef899c78141fe42daf84e10929635bea0c8de"
+  },
+  {
+   "suite": "tblite",
+   "task": "etl_checkpoint_resume_bug",
+   "tree_sha256": "d75031cbd36522ef0da54bd1147d752f4e45255b9c5818253a3c55015612a738"
+  },
+  {
+   "suite": "tblite",
+   "task": "fix-js-network-controller",
+   "tree_sha256": "8a9bb9f2d63ef0a7fbf1870276aceeac42306305cf35f4cc4a73730ceaf0fc93"
+  },
+  {
+   "suite": "tblite",
+   "task": "fix_async_worker_queue",
+   "tree_sha256": "e815afc787ca016c1d3e8548d060dc48d70147d07ccd11abb60a6da768272eca"
+  },
+  {
+   "suite": "tblite",
+   "task": "floor-plan-geometry",
+   "tree_sha256": "ff9fa3e140798f09d8e2a33d1c2293fcdfe4235383f624ba8a0b09a3b7bad8ae"
+  },
+  {
+   "suite": "tblite",
+   "task": "git-repo-forensics",
+   "tree_sha256": "f1163554bb05528216858188de27a66bbb9a956286c050da76ce5ce613c44dc5"
+  },
+  {
+   "suite": "tblite",
+   "task": "grid-pathfinding",
+   "tree_sha256": "b1f5889bdfd542177552bee45fa372bdeb0ad5352b39f54af9a285bb030881a0"
+  },
+  {
+   "suite": "tblite",
+   "task": "grpc-plant-position-server",
+   "tree_sha256": "879746a379e283454c6c66a7000fc7aebcf2e08a9502544c7b71a777654b3425"
+  },
+  {
+   "suite": "tblite",
+   "task": "html-index-analysis",
+   "tree_sha256": "a0c93c7d62334c347dd90ed3cc15a8110a60d06982b5efdabf43d2834a447828"
+  },
+  {
+   "suite": "tblite",
+   "task": "hydra-debug-slurm-mode",
+   "tree_sha256": "dad6c27b297f25066a50ab0bee3dddd86d2c44c7cf6d365919ea3e338a9bcfa1"
+  },
+  {
+   "suite": "tblite",
+   "task": "image-tile-identification",
+   "tree_sha256": "08798c7dbc891447697c4582a70af74a11bd1d8352349d91e4c512cdb3b02c14"
+  },
+  {
+   "suite": "tblite",
+   "task": "industrial-kiln-controller",
+   "tree_sha256": "d1b36c184a006445b34978e60261b7cfb255cc20fbe5813bfdec8a358e158c25"
+  },
+  {
+   "suite": "tblite",
+   "task": "iot-device-registration-server",
+   "tree_sha256": "260ab3833844fe1710e9478ba78580912bddd556d1827f0b9694762e9b1c5dba"
+  },
+  {
+   "suite": "tblite",
+   "task": "iris-dataset-classification",
+   "tree_sha256": "2489bad02930a72285261c72f9d7d7de57a0e18deaf3a9a09e841e65b6b0891b"
+  },
+  {
+   "suite": "tblite",
+   "task": "jq-data-processing",
+   "tree_sha256": "971642196cc0d95f9346c264ff5d886531672d836b0ab01ff30580f46c5fd770"
+  },
+  {
+   "suite": "tblite",
+   "task": "jsonl-aggregator",
+   "tree_sha256": "148828b73c8b41f5017d8a96c2acbf8d979625a3d6af7efd755fc46181aa1f32"
+  },
+  {
+   "suite": "tblite",
+   "task": "legal-summary-extraction",
+   "tree_sha256": "62fa435d38db8b23ea7f60406c6ee1922431bb3da6255176b95a532fe1d33294"
+  },
+  {
+   "suite": "tblite",
+   "task": "log-summary",
+   "tree_sha256": "3e032a886452ab90edee36dd131301eafe5d5c999ad30663f2aa550c11f103c7"
+  },
+  {
+   "suite": "tblite",
+   "task": "malicious-package-forensics",
+   "tree_sha256": "3364a7292b4dcb1a4de95576d13ed47f593fccc517dd1ebda10c276a738dc30d"
+  },
+  {
+   "suite": "tblite",
+   "task": "maven-slf4j-conflict",
+   "tree_sha256": "bf74263e59a665e18c7d6523b2d565dbe5f383172ac1ca5e6125dd29894158a6"
+  },
+  {
+   "suite": "tblite",
+   "task": "mech-system",
+   "tree_sha256": "1d6aabbf0737f22147f2d1f40df7e404a486e6cc5a2407543cda88be3389150a"
+  },
+  {
+   "suite": "tblite",
+   "task": "mlflow-register",
+   "tree_sha256": "f72b831493a9963328f8f3cde6b762888e3cea25e0bf13be278856d1278a80ad"
+  },
+  {
+   "suite": "tblite",
+   "task": "monorepo-changelog-cli",
+   "tree_sha256": "0519eec52d8e4e453deed7e127541208ff506db918d1de1ec1418faaf35a6b00"
+  },
+  {
+   "suite": "tblite",
+   "task": "mtls-cert-rotation",
+   "tree_sha256": "d9e8ecb6a09526b51467be1c9ff61840e6a0171b9b9631c72aea7b6610ab9498"
+  },
+  {
+   "suite": "tblite",
+   "task": "multi-labeller",
+   "tree_sha256": "bc3fb3e02020f7cae704e270eef2c64e310ef0e39cd89c1cbc71ef801bae1c3f"
+  },
+  {
+   "suite": "tblite",
+   "task": "multi-server-configuration",
+   "tree_sha256": "181c9b801b5f7ce236510ab998d0ce3a8f50fd11df4e0d36639113fb797bfa9b"
+  },
+  {
+   "suite": "tblite",
+   "task": "network-log-normalization",
+   "tree_sha256": "366f93aa8a544fa5e97dae0ba348242e453204e20c0713cd19586df49633166e"
+  },
+  {
+   "suite": "tblite",
+   "task": "neural-architecture-search-final",
+   "tree_sha256": "7210b0c3b0f6f2032814014d3eb523e529e707644eb6b80843a7ba3e553fa1e8"
+  },
+  {
+   "suite": "tblite",
+   "task": "neutron-submission",
+   "tree_sha256": "cf0b914e88872fcab067d856811b6f056b319f1405a1161633d0276bf0b89b58"
+  },
+  {
+   "suite": "tblite",
+   "task": "okhttp-trailers-crash",
+   "tree_sha256": "cada998d922f2f734d17ce1aa3d98b6339c8c14cb8caaac9e1057c22a76887c3"
+  },
+  {
+   "suite": "tblite",
+   "task": "pandas-etl",
+   "tree_sha256": "48c5064870e0336c9f62eb4608e132d8b73fe7324f1e92bf0362bfd107a901f5"
+  },
+  {
+   "suite": "tblite",
+   "task": "pandas-numpy-data-analysis",
+   "tree_sha256": "982c6489531bef5cf65d33c0fd1be14944ec792d6f5346495f6b4ff7405319a5"
+  },
+  {
+   "suite": "tblite",
+   "task": "parking-lot-pathfinding",
+   "tree_sha256": "55230fb4e76d023fc581b62054ffbd7251e8a76b6859817bc56b188ea1f7afe2"
+  },
+  {
+   "suite": "tblite",
+   "task": "pdf-table-parsing",
+   "tree_sha256": "e6afd9db010bce8929aa5a8786b1079352159128a99ee854f55dc507657c75e5"
+  },
+  {
+   "suite": "tblite",
+   "task": "permutation-construction-100k",
+   "tree_sha256": "c533a1e9b1170f5c3952dd4b741fe9edfc27e54cedb127c8f82fb5e577e2e55f"
+  },
+  {
+   "suite": "tblite",
+   "task": "pgn-chess-repair-puzzles",
+   "tree_sha256": "3dac0f85b501cdc3f17911320350f99b94cdbca6530ec88872758a0f4949d094"
+  },
+  {
+   "suite": "tblite",
+   "task": "playing-card-recognition",
+   "tree_sha256": "f49ff4039e98287280716742ac7906964eacdd3de51b8e28a84afac350a9b012"
+  },
+  {
+   "suite": "tblite",
+   "task": "prediction-model-evaluation",
+   "tree_sha256": "e5ac1696c1fa7e69152e2d5fcdb0b7a36ad1c5d1c892c92c0e228d760eface77"
+  },
+  {
+   "suite": "tblite",
+   "task": "protein-sequence",
+   "tree_sha256": "4d97dfd361efb11c9e88159d3f2b260e40d6715a6a7a7315d980208b45023a65"
+  },
+  {
+   "suite": "tblite",
+   "task": "publisher-market-analysis",
+   "tree_sha256": "ae74adc6b8b9c96fe89bad1e86511f15af9218e0f54d94a50c8288237ba2b6bf"
+  },
+  {
+   "suite": "tblite",
+   "task": "publisher-market-analysis-v2",
+   "tree_sha256": "88b0129c7d255d41ef4f14d0d2e3102e76ec79f0c401ff07256da4758354a7b2"
+  },
+  {
+   "suite": "tblite",
+   "task": "python-api-rate-limit",
+   "tree_sha256": "7c2c36bf05fa8a736dd0ad6c7640a6822d50306426791905c803386d1ba50765"
+  },
+  {
+   "suite": "tblite",
+   "task": "raft-log-repair-concurrent-access",
+   "tree_sha256": "345c6b58fc4eee95de0c8817aa1c5c978770640489a21a308aa738ec57a9398a"
+  },
+  {
+   "suite": "tblite",
+   "task": "react-typescript-debugg",
+   "tree_sha256": "c7819b7fa1c842a1c0a5cd7c9d9061379da3b2bc56b52acc6f7b7eb26620701d"
+  },
+  {
+   "suite": "tblite",
+   "task": "reproducibility-and-envsetup",
+   "tree_sha256": "106bdef8193689f22af7336694384a1da1da6fdabbb259ed31805a5f6dedfaec"
+  },
+  {
+   "suite": "tblite",
+   "task": "reverse-engineer-stack-vm",
+   "tree_sha256": "e8016485a7d5e1051cde82869f1a7f6df10781c9cb3e5e729a9cf43b069b8473"
+  },
+  {
+   "suite": "tblite",
+   "task": "rsa-jwt-token-api-redis-blacklist",
+   "tree_sha256": "f54376b7ee7e54c26bb2689cace23b76e73a329a050c08768bbf09464662d90f"
+  },
+  {
+   "suite": "tblite",
+   "task": "sakila-sqlite-queries",
+   "tree_sha256": "c1b45649d1007c67cd1d0aaafa140f7f3f9a622392787ee783c22570bce5012a"
+  },
+  {
+   "suite": "tblite",
+   "task": "sales-data-csv-analysis",
+   "tree_sha256": "5014eebb7cb4ca7ccccae76a0498afceb52e757aea2c81dba1d2d79e9f2a1cb0"
+  },
+  {
+   "suite": "tblite",
+   "task": "scan-linux-persistence-artifacts",
+   "tree_sha256": "0402e28a1e285211a8960bef1098b7bc4c3f3a7d739c3ce4156a0357c8bd5c01"
+  },
+  {
+   "suite": "tblite",
+   "task": "schedule-vacation",
+   "tree_sha256": "39a697a92cccd9a9c5755f81dd0340659167b1a6a5cb2488269ddc41d95726a2"
+  },
+  {
+   "suite": "tblite",
+   "task": "security-breach-incident-response",
+   "tree_sha256": "06bb2c969e859c2f7e2afae56fc548d0a4f9728d0db3d748f06581dd0332fb10"
+  },
+  {
+   "suite": "tblite",
+   "task": "security-incident-log-analysis",
+   "tree_sha256": "d2d55a960cd2b40af173148a7358a226a0d70d6360f4309b59cef25fd8849bf2"
+  },
+  {
+   "suite": "tblite",
+   "task": "server-log-analysis",
+   "tree_sha256": "e203dcdc4cc680acdfded31cf721c5b2bcdea78a1f88927de12103375781937d"
+  },
+  {
+   "suite": "tblite",
+   "task": "service-deployment-wave-planner",
+   "tree_sha256": "b321139dae7e4d8703b1940e8f5ed3500da005691017218cedc9a1bbc4039fa3"
+  },
+  {
+   "suite": "tblite",
+   "task": "sign-vector-game",
+   "tree_sha256": "5ab502d3d64cad8f1be414a8c7c189ba678cbba596b2116e7a381d13404f0fab"
+  },
+  {
+   "suite": "tblite",
+   "task": "simple-database-query-tool",
+   "tree_sha256": "eb780fb60a571a6ef4b3a0af4d300665d6033d31842fc8b37958c24ea91ef482"
+  },
+  {
+   "suite": "tblite",
+   "task": "smiles-data-lab",
+   "tree_sha256": "af5b7f5d3414c759301f06bf68473ac033c3ea9f357cefcfa9bf1437eebe8e4f"
+  },
+  {
+   "suite": "tblite",
+   "task": "sql-injection-forensics",
+   "tree_sha256": "907b595b0780b22967cb8e6afb32f66ee2d93c86fe63cc849806727ae99de56c"
+  },
+  {
+   "suite": "tblite",
+   "task": "submission_a63937a5_20251224_152124",
+   "tree_sha256": "5f9e4721fb6f7b14890e379a13eac6a839806d6c727bf1bf8a101ab3df469d8f"
+  },
+  {
+   "suite": "tblite",
+   "task": "supply-chain-fulfillment",
+   "tree_sha256": "c9d508407cff80af9ddd0199e68b962dddef4d480a411ce3584f80be91edebd7"
+  },
+  {
+   "suite": "tblite",
+   "task": "symlink-chain-traversal",
+   "tree_sha256": "72d3a7df0c1fab6ebf6627a7faa2a652d6d341b7988d4fc6e1a77eca6613b93a"
+  },
+  {
+   "suite": "tblite",
+   "task": "sympy-bug-fix",
+   "tree_sha256": "5cf71894079158010821a47bf0d097aaeb30ae0af0e534e7647612b56d59cc65"
+  },
+  {
+   "suite": "tblite",
+   "task": "systemd-log-monitoring",
+   "tree_sha256": "b8a333d256a89b63d0e4efca1a9e27a33acbfef8ba2bfc02f9a88d9b05eb4583"
+  },
+  {
+   "suite": "tblite",
+   "task": "task-xxe-exploit",
+   "tree_sha256": "3e8f185e3c325027bd60310b93eb379fa992a2155e1dbf29649838b5c7420588"
+  },
+  {
+   "suite": "tblite",
+   "task": "todos-api",
+   "tree_sha256": "f1c6226ceae1a32889abc1f92f0e5be2908804c3266400ebafb268877a34cf99"
+  },
+  {
+   "suite": "tblite",
+   "task": "token-auth-websocket",
+   "tree_sha256": "664c64278c14c475a5cd315855acb674fb555295379c9dd0aaf9c0fd5658928e"
+  },
+  {
+   "suite": "tblite",
+   "task": "tsl-test-case-generation",
+   "tree_sha256": "0d85d7fcb7090cae7a2d0f5aa425d668f4dd94b1d144030e552c0de8c2a22e03"
+  },
+  {
+   "suite": "tblite",
+   "task": "vimscript-vim-quine",
+   "tree_sha256": "29d08d3d395b5ffda4bde1c78a21a638d7e8de1ac7e921d3a77e4d4e82c2e201"
+  },
+  {
+   "suite": "tblite",
+   "task": "word-derangement-mapping",
+   "tree_sha256": "707a6d8251159c9e7ea0ef9ceac9f24d4d086050cf967da550c353ec94a93f35"
+  }
+ ],
+ "verify_online": [
+  "tblite__amuse-install",
+  "tblite__anomaly-detection-ranking",
+  "tblite__api-endpoint-permission-canonicalizer",
+  "tblite__bash-log-processor-fix",
+  "tblite__battery-charging-optimization",
+  "tblite__bloom-filter-cache-penetration-prevention",
+  "tblite__book-portfolio-analysis",
+  "tblite__breast-cancer-mlflow",
+  "tblite__broken-python",
+  "tblite__build-merkle-tree-cli-sha512",
+  "tblite__corrupted-filesystem-recovery",
+  "tblite__cpp-daemon-sighup-segfault",
+  "tblite__db-migration-local-storage",
+  "tblite__ekf-localization",
+  "tblite__fix-js-network-controller",
+  "tblite__fix_async_worker_queue",
+  "tblite__git-repo-forensics",
+  "tblite__html-index-analysis",
+  "tblite__hydra-debug-slurm-mode",
+  "tblite__image-tile-identification",
+  "tblite__jq-data-processing",
+  "tblite__malicious-package-forensics",
+  "tblite__maven-slf4j-conflict",
+  "tblite__multi-server-configuration",
+  "tblite__network-log-normalization",
+  "tblite__okhttp-trailers-crash",
+  "tblite__pandas-etl",
+  "tblite__pdf-table-parsing",
+  "tblite__permutation-construction-100k",
+  "tblite__protein-sequence",
+  "tblite__publisher-market-analysis",
+  "tblite__publisher-market-analysis-v2",
+  "tblite__python-api-rate-limit",
+  "tblite__react-typescript-debugg",
+  "tblite__reproducibility-and-envsetup",
+  "tblite__rsa-jwt-token-api-redis-blacklist",
+  "tblite__sakila-sqlite-queries",
+  "tblite__schedule-vacation",
+  "tblite__security-breach-incident-response",
+  "tblite__security-incident-log-analysis",
+  "tblite__sign-vector-game",
+  "tblite__smiles-data-lab",
+  "tblite__sql-injection-forensics",
+  "tblite__submission_a63937a5_20251224_152124",
+  "tblite__symlink-chain-traversal",
+  "tblite__systemd-log-monitoring",
+  "tblite__todos-api",
+  "tblite__token-auth-websocket",
+  "tblite__tsl-test-case-generation",
+  "tblite__vimscript-vim-quine"
+ ],
+ "verify_offline": [
+  "tblite__acl-permissions-inheritance",
+  "tblite__application-debug",
+  "tblite__auth_token_race_condition",
+  "tblite__bandit-delayed-feedback",
+  "tblite__basic-message-queue",
+  "tblite__build-system-task-ordering",
+  "tblite__california-housing-api",
+  "tblite__chained-forensic-extraction_20260101_011957",
+  "tblite__competitive-programming-solver",
+  "tblite__container-registry-optimization",
+  "tblite__convolutional-layers",
+  "tblite__cosign-keyless-signing",
+  "tblite__cryptographic-protocol-verifier",
+  "tblite__csv-json-jsonl-merger",
+  "tblite__distributed-test-execution-scheduler",
+  "tblite__etl_checkpoint_resume_bug",
+  "tblite__floor-plan-geometry",
+  "tblite__grid-pathfinding",
+  "tblite__grpc-plant-position-server",
+  "tblite__industrial-kiln-controller",
+  "tblite__iot-device-registration-server",
+  "tblite__iris-dataset-classification",
+  "tblite__jsonl-aggregator",
+  "tblite__legal-summary-extraction",
+  "tblite__log-summary",
+  "tblite__mech-system",
+  "tblite__mlflow-register",
+  "tblite__monorepo-changelog-cli",
+  "tblite__mtls-cert-rotation",
+  "tblite__multi-labeller",
+  "tblite__neural-architecture-search-final",
+  "tblite__neutron-submission",
+  "tblite__pandas-numpy-data-analysis",
+  "tblite__parking-lot-pathfinding",
+  "tblite__pgn-chess-repair-puzzles",
+  "tblite__playing-card-recognition",
+  "tblite__prediction-model-evaluation",
+  "tblite__raft-log-repair-concurrent-access",
+  "tblite__reverse-engineer-stack-vm",
+  "tblite__sales-data-csv-analysis",
+  "tblite__scan-linux-persistence-artifacts",
+  "tblite__server-log-analysis",
+  "tblite__service-deployment-wave-planner",
+  "tblite__simple-database-query-tool",
+  "tblite__supply-chain-fulfillment",
+  "tblite__sympy-bug-fix",
+  "tblite__task-xxe-exploit",
+  "tblite__word-derangement-mapping"
+ ],
+ "verification_note": "offline for the 48 tasks #22's or #11's grader ran with offline verification; online for #22's 8 online tasks and the 42 tasks no grader here has run",
+ "sizes": {
+  "tiny": [
+   "build-system-task-ordering",
+   "raft-log-repair-concurrent-access"
+  ],
+  "small": [
+   "acl-permissions-inheritance",
+   "application-debug",
+   "basic-message-queue",
+   "breast-cancer-mlflow",
+   "california-housing-api",
+   "convolutional-layers",
+   "cryptographic-protocol-verifier",
+   "ekf-localization",
+   "floor-plan-geometry",
+   "html-index-analysis",
+   "iot-device-registration-server",
+   "legal-summary-extraction",
+   "mech-system",
+   "multi-labeller",
+   "neutron-submission",
+   "parking-lot-pathfinding",
+   "playing-card-recognition",
+   "publisher-market-analysis-v2",
+   "reproducibility-and-envsetup",
+   "sales-data-csv-analysis",
+   "security-incident-log-analysis",
+   "simple-database-query-tool",
+   "supply-chain-fulfillment",
+   "task-xxe-exploit",
+   "vimscript-vim-quine"
+  ],
+  "full": [
+   "acl-permissions-inheritance",
+   "amuse-install",
+   "anomaly-detection-ranking",
+   "api-endpoint-permission-canonicalizer",
+   "application-debug",
+   "auth_token_race_condition",
+   "bandit-delayed-feedback",
+   "bash-log-processor-fix",
+   "basic-message-queue",
+   "battery-charging-optimization",
+   "bloom-filter-cache-penetration-prevention",
+   "book-portfolio-analysis",
+   "breast-cancer-mlflow",
+   "broken-python",
+   "build-merkle-tree-cli-sha512",
+   "build-system-task-ordering",
+   "california-housing-api",
+   "chained-forensic-extraction_20260101_011957",
+   "competitive-programming-solver",
+   "container-registry-optimization",
+   "convolutional-layers",
+   "corrupted-filesystem-recovery",
+   "cosign-keyless-signing",
+   "cpp-daemon-sighup-segfault",
+   "cryptographic-protocol-verifier",
+   "csv-json-jsonl-merger",
+   "db-migration-local-storage",
+   "distributed-test-execution-scheduler",
+   "ekf-localization",
+   "etl_checkpoint_resume_bug",
+   "fix-js-network-controller",
+   "fix_async_worker_queue",
+   "floor-plan-geometry",
+   "git-repo-forensics",
+   "grid-pathfinding",
+   "grpc-plant-position-server",
+   "html-index-analysis",
+   "hydra-debug-slurm-mode",
+   "image-tile-identification",
+   "industrial-kiln-controller",
+   "iot-device-registration-server",
+   "iris-dataset-classification",
+   "jq-data-processing",
+   "jsonl-aggregator",
+   "legal-summary-extraction",
+   "log-summary",
+   "malicious-package-forensics",
+   "maven-slf4j-conflict",
+   "mech-system",
+   "mlflow-register",
+   "monorepo-changelog-cli",
+   "mtls-cert-rotation",
+   "multi-labeller",
+   "multi-server-configuration",
+   "network-log-normalization",
+   "neural-architecture-search-final",
+   "neutron-submission",
+   "okhttp-trailers-crash",
+   "pandas-etl",
+   "pandas-numpy-data-analysis",
+   "parking-lot-pathfinding",
+   "pdf-table-parsing",
+   "permutation-construction-100k",
+   "pgn-chess-repair-puzzles",
+   "playing-card-recognition",
+   "prediction-model-evaluation",
+   "protein-sequence",
+   "publisher-market-analysis",
+   "publisher-market-analysis-v2",
+   "python-api-rate-limit",
+   "raft-log-repair-concurrent-access",
+   "react-typescript-debugg",
+   "reproducibility-and-envsetup",
+   "reverse-engineer-stack-vm",
+   "rsa-jwt-token-api-redis-blacklist",
+   "sakila-sqlite-queries",
+   "sales-data-csv-analysis",
+   "scan-linux-persistence-artifacts",
+   "schedule-vacation",
+   "security-breach-incident-response",
+   "security-incident-log-analysis",
+   "server-log-analysis",
+   "service-deployment-wave-planner",
+   "sign-vector-game",
+   "simple-database-query-tool",
+   "smiles-data-lab",
+   "sql-injection-forensics",
+   "submission_a63937a5_20251224_152124",
+   "supply-chain-fulfillment",
+   "symlink-chain-traversal",
+   "sympy-bug-fix",
+   "systemd-log-monitoring",
+   "task-xxe-exploit",
+   "todos-api",
+   "token-auth-websocket",
+   "tsl-test-case-generation",
+   "vimscript-vim-quine",
+   "word-derangement-mapping"
+  ]
+ },
+ "build_pins": {
+  "schema": "rollout.build_pins/v1",
+  "note": "from #22's tests/holdouts/build_pins.json",
+  "pins": {
+   "tblite__sympy-bug-fix": [
+    {
+     "file": "environment/Dockerfile",
+     "old": "RUN git clone https://github.com/sympy/sympy.git /workdir/sympy",
+     "new": "RUN git clone https://github.com/sympy/sympy.git /workdir/sympy && git -C /workdir/sympy checkout -q 85d3998a4517ffbc8a9709b8efa769bb417c174a",
+     "why": "The task clones sympy's master and deletes .git before pip install -e . On Nov 3 2026 sympy switched to setuptools-scm (PR #30362), which needs .git, so the image no longer builds. Pinned to master at the end of Nov 2 2026 (UTC), the day of the grader's last validation."
+    }
+   ]
+  }
+ }
+}

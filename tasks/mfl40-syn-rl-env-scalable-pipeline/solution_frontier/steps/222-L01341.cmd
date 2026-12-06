@@ -1,0 +1,1 @@
+rg -i 'saxon|libxslt|qemu|wabt|scheme|prolog|fpc|gawk|tcl8.6|nasm|lua5.4|postgresql-pl|guile|libreoffice|clojure|guice' /app/substrate/inventory.tsv | cut -f1-4 | head -50; cat jqcompile.py | head -90

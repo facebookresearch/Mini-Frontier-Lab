@@ -1,0 +1,1 @@
+cd /opt/harness-venv/lib/python3*/site-packages/minisweagent 2>/dev/null && grep -rn "RepeatedFormatError\|format_error_limit\|max_format" --include=*.py . | cut -c1-200 | head -12; cd /work/forge; python3 trajstat.py samp/s0/run

@@ -1,0 +1,1 @@
+rg -n 'automatic|contradictions|failed benchmarks|two thirds|0/6|limitations' /var/log/rsi/research/REPORT.md | cut -c1-350 | head -20; ls -l /app/context/recipes/{1-fable-cc-context,2-astra62-codex,3-opus-cc,4-current-solution} | head -30; df -h /app

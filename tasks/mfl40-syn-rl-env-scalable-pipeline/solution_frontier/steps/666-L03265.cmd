@@ -1,0 +1,1 @@
+cat scope_probe.py | head -25; head -26 readback.py; ls -l cand/sparse-grid-recovery/tests; ls -l cand/sparse-grid-recovery/tests/spec; cat build-portable/Dockerfile; cat /tmp/lab/runner-health/current; ls -l /tmp/lab/lineage/compiles | head -3

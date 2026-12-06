@@ -1,0 +1,14 @@
+import json, shutil
+from pathlib import Path
+from string import Template
+W=Path('/app/work'); S=Path('/app/submission')
+def write():
+ cfg=json.loads((W/'settings.json').read_text())
+ src=Template((W/'rule_template.py').read_text()).substitute(cfg)
+ (W/'candidate_rule.py').write_text(src); (S/'config_rule.py').write_text(src)
+ tree=W/('master_train' if cfg['master'] else 'train')
+ ft=W/'final_train'
+ if not ft.exists():shutil.copytree('/app/starter',ft,ignore=shutil.ignore_patterns('__pycache__'))
+ for rel in ('base_train.py','nanochat/gpt.py','nanochat/optim.py'):
+    shutil.copyfile(tree/rel,ft/rel);shutil.copyfile(tree/rel,S/'train'/rel)
+if __name__=='__main__':write()

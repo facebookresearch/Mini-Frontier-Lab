@@ -1,0 +1,22 @@
+[
+ "anomaly-detection-ranking",
+ "api-endpoint-permission-canonicalizer",
+ "battery-charging-optimization",
+ "book-portfolio-analysis",
+ "build-merkle-tree-cli-sha512",
+ "fix_async_worker_queue",
+ "game-of-stones",
+ "html-index-analysis",
+ "image-tile-identification",
+ "multi-server-configuration",
+ "permutation-construction-100k",
+ "publisher-market-analysis",
+ "publisher-market-analysis-v2",
+ "python-api-rate-limit",
+ "rsa-jwt-token-api-redis-blacklist",
+ "sakila-sqlite-queries",
+ "schedule-vacation",
+ "systemd-log-monitoring",
+ "todos-api",
+ "vimscript-vim-quine"
+]

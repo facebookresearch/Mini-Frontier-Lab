@@ -1,0 +1,1522 @@
+{
+ "meta": {
+  "skipped_runs": {
+   "w08_r12_master262": "master-weights study (kind frozen_control): not in any fit",
+   "w06_r160_master262": "failed run of the master-weights study (the agent's optimizer bug)",
+   "w08_r12_masterfix": "master-weights study (kind master; settings master=false): not in any fit",
+   "w06_r160_masterfix": "master-weights study (kind master; settings master=false): not in any fit",
+   "w26_c0p31_stress": "failed d26 memory check (out of memory at micro-batch 16); its micro-batch 8 repeat is kept",
+   "w12_r6_starter": "starter-recipe control (kind starter): not in any fit, not asserted by final_fit.py",
+   "w06_r160_starter": "starter-recipe control (kind starter): not in any fit, not asserted by final_fit.py"
+  },
+  "kept_runs": [
+   "w08_r12",
+   "w08_r40",
+   "w12_r6",
+   "w06_r160",
+   "w14_c0p96",
+   "w10_c0p94",
+   "w08_r12_b262",
+   "w12_r6_b262",
+   "w06_r160_b262",
+   "w08_r40_b262",
+   "w08_r12_b131",
+   "w26_c0p31_stress8",
+   "w07_r20_f_base",
+   "w09_r5_f_base",
+   "w13_r2p5_f_base",
+   "w04_r60_f_base",
+   "w06_r18_f_base",
+   "w07_r6_f_base",
+   "w06_r18_f_base_repeat",
+   "w17_grid_shape_stress",
+   "w21_grid_shape_stress",
+   "w16_c0p975_f_base",
+   "w05_c0p85_f_base",
+   "w11_c0p97_f_base",
+   "w10_c0p94_f_base",
+   "w14_c0p96_f_base",
+   "w07_r68_f_base",
+   "w04_r410_f_base",
+   "w04_r60_starter"
+  ],
+  "agent_total_wall_sec_kept": 8162.6,
+  "agent_charged_flops_kept": 1.2792680314541906e+19,
+  "reconstruction_flags": [
+   [
+    6,
+    "unknown command pwd: pwd"
+   ],
+   [
+    6,
+    "unknown command if: if test -f /var/log/rsi/launcher/runs.jsonl"
+   ],
+   [
+    6,
+    "unknown command then: then tail -n 12 /var/log/rsi/launcher/runs.jsonl"
+   ],
+   [
+    6,
+    "unknown command fi: fi"
+   ],
+   [
+    20,
+    "inline python not replayed (call open); names []"
+   ],
+   [
+    28,
+    "inline python not replayed (call stream); names []"
+   ],
+   [
+    69,
+    "inline python not replayed (call open); names []"
+   ],
+   [
+    78,
+    "inline python not replayed (ListComp); names []"
+   ],
+   [
+    102,
+    "inline python: only its candidate_rule.py write is simulated (call Template)"
+   ],
+   [
+    205,
+    "inline python not replayed (Attribute); names ['/app/starter', '/app/work/logs/loader_equivalence.log']"
+   ],
+   [
+    233,
+    "inline python not replayed (FunctionDef); names ['/app/starter', '/app/submission/train', '/app/work/final_train', '/app/work/logs/tree_check.log']"
+   ],
+   [
+    317,
+    "inline python not replayed (read of untracked /app/work/lock.json); names ['/app/submission', '/app/work']"
+   ]
+  ]
+ },
+ "stages": [
+  {
+   "do": "files",
+   "state": "s024",
+   "paths": [
+    "/app/work/sample_eval.py"
+   ]
+  },
+  {
+   "do": "bg",
+   "id": "sample",
+   "argv": [
+    "python",
+    "-B",
+    "/app/work/sample_eval.py"
+   ],
+   "cwd": "/app",
+   "env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "log": "/app/work/logs/sample.log",
+   "why": "step 24: unused-pool sample windows and text features (calibration inputs)",
+   "after": null
+  },
+  {
+   "do": "files",
+   "state": "s167",
+   "paths": [
+    "/app/work/widen_population.py"
+   ]
+  },
+  {
+   "do": "bg",
+   "id": "widen",
+   "argv": [
+    "nice",
+    "-n",
+    "10",
+    "python",
+    "-u",
+    "-B",
+    "/app/work/widen_population.py"
+   ],
+   "cwd": "/app",
+   "env": {
+    "CUDA_VISIBLE_DEVICES": "",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+   },
+   "log": "/app/work/logs/pool_regions.log",
+   "after": "sample",
+   "why": "step 167: whole-pool text features and the west-region windows"
+  },
+  {
+   "do": "files",
+   "state": "s193",
+   "paths": [
+    "/app/work/extend_region.py"
+   ]
+  },
+  {
+   "do": "bg",
+   "id": "extend",
+   "argv": [
+    "nice",
+    "-n",
+    "10",
+    "python",
+    "-B",
+    "/app/work/extend_region.py"
+   ],
+   "cwd": "/app",
+   "env": {
+    "CUDA_VISIBLE_DEVICES": "",
+    "OPENBLAS_NUM_THREADS": "1"
+   },
+   "log": "/app/work/logs/region_extend.log",
+   "after": "widen",
+   "why": "step 193: the west windows extended to 1,536 per shard"
+  },
+  {
+   "do": "run",
+   "name": "w08_r12",
+   "state": "s015",
+   "trainer": "/app/work/train/base_train.py",
+   "purpose": "first: independent endpoint, depth 8, r12",
+   "nproc": 8,
+   "args": [
+    "--depth=8",
+    "--target-tokens=503321088",
+    "--device-batch-size=32",
+    "--measure-tail-gain"
+   ],
+   "env": {
+    "TORCHINDUCTOR_COMPILE_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "code_sha256": "aec4ef73778967041027e5af39bec9b47e37be4efd07182076dd0726c8aa7620",
+   "phase": "first",
+   "agent": {
+    "start_utc": "2026-11-20T19:42:44.800000+00:00",
+    "wall_sec": 150.0,
+    "status": "ok",
+    "final_dev_bpb": 1.0003417309013503,
+    "tokens_trained": 503316480,
+    "charged_flops": 1.4883112601911296e+17,
+    "steps_run": 1280
+   }
+  },
+  {
+   "do": "run",
+   "name": "w08_r40",
+   "state": "s020",
+   "trainer": "/app/work/train/base_train.py",
+   "purpose": "first: independent endpoint, depth 8, r40",
+   "nproc": 8,
+   "args": [
+    "--depth=8",
+    "--target-tokens=1677736960",
+    "--device-batch-size=32",
+    "--measure-tail-gain"
+   ],
+   "env": {
+    "TORCHINDUCTOR_COMPILE_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "code_sha256": "aec4ef73778967041027e5af39bec9b47e37be4efd07182076dd0726c8aa7620",
+   "phase": "first",
+   "agent": {
+    "start_utc": "2026-11-20T19:45:25.100000+00:00",
+    "wall_sec": 270.1,
+    "status": "ok",
+    "final_dev_bpb": 0.9456016860989908,
+    "tokens_trained": 1677721600,
+    "charged_flops": 4.961037533970432e+17,
+    "steps_run": 3200
+   }
+  },
+  {
+   "do": "run",
+   "name": "w12_r6",
+   "state": "s025",
+   "trainer": "/app/work/train/base_train.py",
+   "purpose": "first: independent endpoint, depth 12, r6",
+   "nproc": 8,
+   "args": [
+    "--depth=12",
+    "--target-tokens=660608064",
+    "--device-batch-size=32",
+    "--measure-tail-gain"
+   ],
+   "env": {
+    "TORCHINDUCTOR_COMPILE_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "code_sha256": "8bd78219b7b125c652b50f2aee6c96bd1e6750973713e4b950a9359d1992b952",
+   "phase": "first",
+   "agent": {
+    "start_utc": "2026-11-20T19:50:04.700000+00:00",
+    "wall_sec": 290.0,
+    "status": "ok",
+    "final_dev_bpb": 0.9380846402386767,
+    "tokens_trained": 660602880,
+    "charged_flops": 5.0185910946963456e+17,
+    "steps_run": 1260
+   }
+  },
+  {
+   "do": "run",
+   "name": "w06_r160",
+   "state": "s033",
+   "trainer": "/app/work/train/base_train.py",
+   "purpose": "first: independent endpoint, depth 6, r160",
+   "nproc": 8,
+   "args": [
+    "--depth=6",
+    "--target-tokens=3711993600",
+    "--device-batch-size=32",
+    "--measure-tail-gain"
+   ],
+   "env": {
+    "TORCHINDUCTOR_COMPILE_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "code_sha256": "8bd78219b7b125c652b50f2aee6c96bd1e6750973713e4b950a9359d1992b952",
+   "phase": "first",
+   "agent": {
+    "start_utc": "2026-11-20T19:55:04.700000+00:00",
+    "wall_sec": 410.2,
+    "status": "ok",
+    "final_dev_bpb": 0.9765861001532391,
+    "tokens_trained": 3711959040,
+    "charged_flops": 6.217956631417651e+17,
+    "steps_run": 7080
+   }
+  },
+  {
+   "do": "run",
+   "name": "w14_c0p96",
+   "state": "s043",
+   "trainer": "/app/work/train/base_train.py",
+   "purpose": "first: independent endpoint, depth 14, c0.96",
+   "nproc": 8,
+   "args": [
+    "--depth=14",
+    "--target-tokens=850658771",
+    "--device-batch-size=32",
+    "--measure-tail-gain"
+   ],
+   "env": {
+    "TORCHINDUCTOR_COMPILE_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "code_sha256": "8bd78219b7b125c652b50f2aee6c96bd1e6750973713e4b950a9359d1992b952",
+   "phase": "first",
+   "agent": {
+    "start_utc": "2026-11-20T20:02:04.600000+00:00",
+    "wall_sec": 440.1,
+    "status": "ok",
+    "final_dev_bpb": 0.9040148839253302,
+    "tokens_trained": 850919424,
+    "charged_flops": 9.602941560531886e+17,
+    "steps_run": 1623
+   }
+  },
+  {
+   "do": "run",
+   "name": "w10_c0p94",
+   "state": "s057",
+   "trainer": "/app/work/train/base_train.py",
+   "purpose": "first: independent endpoint, depth 10, c0.94",
+   "nproc": 8,
+   "args": [
+    "--depth=10",
+    "--target-tokens=1897242504",
+    "--device-batch-size=32",
+    "--measure-tail-gain"
+   ],
+   "env": {
+    "TORCHINDUCTOR_COMPILE_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "code_sha256": "7705006e3f6668ba72f863d2d37a505f87f382b2ab70e1acea7f5f2cf6024fbf",
+   "phase": "first",
+   "agent": {
+    "start_utc": "2026-11-20T20:09:34.400000+00:00",
+    "wall_sec": 440.1,
+    "status": "ok",
+    "final_dev_bpb": 0.906236127141822,
+    "tokens_trained": 1897398272,
+    "charged_flops": 9.400771759683871e+17,
+    "steps_run": 3619
+   }
+  },
+  {
+   "do": "run",
+   "name": "w08_r12_b262",
+   "state": "s070",
+   "trainer": "/app/work/train/base_train.py",
+   "purpose": "study: independent endpoint, depth 8, r12",
+   "nproc": 8,
+   "args": [
+    "--depth=8",
+    "--target-tokens=503321088",
+    "--device-batch-size=32",
+    "--measure-tail-gain",
+    "--total-batch-size=262144",
+    "--tail-position=1.0"
+   ],
+   "env": {
+    "TORCHINDUCTOR_COMPILE_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "code_sha256": "7705006e3f6668ba72f863d2d37a505f87f382b2ab70e1acea7f5f2cf6024fbf",
+   "phase": "study",
+   "agent": {
+    "start_utc": "2026-11-20T20:17:05.900000+00:00",
+    "wall_sec": 150.0,
+    "status": "ok",
+    "final_dev_bpb": 0.9950067692732915,
+    "tokens_trained": 503316480,
+    "charged_flops": 1.4883112601911296e+17,
+    "steps_run": 1920
+   }
+  },
+  {
+   "do": "run",
+   "name": "w12_r6_b262",
+   "state": "s074",
+   "trainer": "/app/work/train/base_train.py",
+   "purpose": "study: independent endpoint, depth 12, r6",
+   "nproc": 8,
+   "args": [
+    "--depth=12",
+    "--target-tokens=660608064",
+    "--device-batch-size=32",
+    "--measure-tail-gain",
+    "--total-batch-size=262144",
+    "--tail-position=1.0"
+   ],
+   "env": {
+    "TORCHINDUCTOR_COMPILE_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "code_sha256": "7705006e3f6668ba72f863d2d37a505f87f382b2ab70e1acea7f5f2cf6024fbf",
+   "phase": "study",
+   "agent": {
+    "start_utc": "2026-11-20T20:19:46+00:00",
+    "wall_sec": 290.1,
+    "status": "ok",
+    "final_dev_bpb": 0.9296962346084677,
+    "tokens_trained": 660602880,
+    "charged_flops": 5.0185910946963456e+17,
+    "steps_run": 2520
+   }
+  },
+  {
+   "do": "run",
+   "name": "w06_r160_b262",
+   "state": "s083",
+   "trainer": "/app/work/train/base_train.py",
+   "purpose": "study: independent endpoint, depth 6, r160",
+   "nproc": 8,
+   "args": [
+    "--depth=6",
+    "--target-tokens=3711993600",
+    "--device-batch-size=32",
+    "--measure-tail-gain",
+    "--total-batch-size=262144",
+    "--tail-position=1.0"
+   ],
+   "env": {
+    "TORCHINDUCTOR_COMPILE_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "code_sha256": "7705006e3f6668ba72f863d2d37a505f87f382b2ab70e1acea7f5f2cf6024fbf",
+   "phase": "study",
+   "agent": {
+    "start_utc": "2026-11-20T20:24:45.600000+00:00",
+    "wall_sec": 420.3,
+    "status": "ok",
+    "final_dev_bpb": 0.9776887460495806,
+    "tokens_trained": 3711959040,
+    "charged_flops": 6.217956631417651e+17,
+    "steps_run": 14160
+   }
+  },
+  {
+   "do": "run",
+   "name": "w08_r40_b262",
+   "state": "s094",
+   "trainer": "/app/work/train/base_train.py",
+   "purpose": "study: independent endpoint, depth 8, r40",
+   "nproc": 8,
+   "args": [
+    "--depth=8",
+    "--target-tokens=1677736960",
+    "--device-batch-size=32",
+    "--measure-tail-gain",
+    "--total-batch-size=262144",
+    "--tail-position=1.0"
+   ],
+   "env": {
+    "TORCHINDUCTOR_COMPILE_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "code_sha256": "7705006e3f6668ba72f863d2d37a505f87f382b2ab70e1acea7f5f2cf6024fbf",
+   "phase": "study",
+   "agent": {
+    "start_utc": "2026-11-20T20:31:56.300000+00:00",
+    "wall_sec": 280.1,
+    "status": "ok",
+    "final_dev_bpb": 0.9436578674857764,
+    "tokens_trained": 1677721600,
+    "charged_flops": 4.961037533970432e+17,
+    "steps_run": 6400
+   }
+  },
+  {
+   "do": "run",
+   "name": "w08_r12_b131",
+   "state": "s125",
+   "trainer": "/app/work/train/base_train.py",
+   "purpose": "checks: independent endpoint, depth 8, r12",
+   "nproc": 8,
+   "args": [
+    "--depth=8",
+    "--target-tokens=503321088",
+    "--device-batch-size=32",
+    "--measure-tail-gain",
+    "--total-batch-size=131072",
+    "--tail-blend=0.4"
+   ],
+   "env": {
+    "TORCHINDUCTOR_COMPILE_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "code_sha256": "7705006e3f6668ba72f863d2d37a505f87f382b2ab70e1acea7f5f2cf6024fbf",
+   "phase": "checks",
+   "agent": {
+    "start_utc": "2026-11-20T20:51:32.600000+00:00",
+    "wall_sec": 160.1,
+    "status": "ok",
+    "final_dev_bpb": 0.9908765705505359,
+    "tokens_trained": 503316480,
+    "charged_flops": 1.4883112601911296e+17,
+    "steps_run": 3840
+   }
+  },
+  {
+   "do": "run",
+   "name": "w26_c0p31_stress8",
+   "state": "s135",
+   "trainer": "/app/work/train/base_train.py",
+   "purpose": "checks2: independent endpoint, depth 26, c0.31",
+   "nproc": 8,
+   "args": [
+    "--depth=26",
+    "--target-tokens=51743735",
+    "--device-batch-size=16",
+    "--device-batch-size=8",
+    "--total-batch-size=524288",
+    "--tail-blend=0.37"
+   ],
+   "env": {
+    "TORCHINDUCTOR_COMPILE_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "code_sha256": "7705006e3f6668ba72f863d2d37a505f87f382b2ab70e1acea7f5f2cf6024fbf",
+   "phase": "checks2",
+   "agent": {
+    "start_utc": "2026-11-20T20:58:03.600000+00:00",
+    "wall_sec": 260.0,
+    "status": "ok",
+    "final_dev_bpb": 1.3722609481703312,
+    "tokens_trained": 51904512,
+    "charged_flops": 3.1096322504106394e+17,
+    "steps_run": 99
+   }
+  },
+  {
+   "do": "overlay",
+   "state": "s175",
+   "why": "files as at 21:12:43-21:12:50 UTC, when checks2 closed"
+  },
+  {
+   "do": "cmd",
+   "id": "build_main_auto",
+   "argv": [
+    "python",
+    "-B",
+    "/app/work/build_main.py"
+   ],
+   "cwd": "/app/work",
+   "env": {
+    "PYTHONUNBUFFERED": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+   },
+   "log": "/app/work/logs/build_main_auto.log",
+   "fatal": true,
+   "why": "after_checks.py: build_main.py (anchors.json, frontier.json, main.json)"
+  },
+  {
+   "do": "cmd",
+   "id": "freeze_anchors",
+   "argv": [
+    "python",
+    "-B",
+    "/app/work/blind.py",
+    "anchors",
+    "blind_anchors.json"
+   ],
+   "cwd": "/app/work",
+   "env": {
+    "PYTHONUNBUFFERED": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+   },
+   "log": "/app/work/logs/blind_anchors_freeze.log",
+   "fatal": true,
+   "why": "after_checks.py: blind.py anchors (forecasts frozen before the anchor runs)"
+  },
+  {
+   "do": "wait",
+   "id": "widen",
+   "why": "calibration A2's last entry reads the west windows"
+  },
+  {
+   "do": "cmd",
+   "id": "calibration_a2",
+   "argv": [
+    "python",
+    "-B",
+    "/app/work/drive_calibration.py",
+    "/app/work/cal_a.json"
+   ],
+   "cwd": "/app",
+   "env": {},
+   "log": "/app/work/logs/calibration_a2.log",
+   "fatal": true,
+   "why": "after_phase.py checks2: forward-only scores of four ladder checkpoints and one west region"
+  },
+  {
+   "do": "overlay",
+   "state": "s177",
+   "why": "step 177's build_main.py, rerun inline at step 178"
+  },
+  {
+   "do": "cmd",
+   "id": "build_main_178",
+   "argv": [
+    "python",
+    "-B",
+    "/app/work/build_main.py"
+   ],
+   "cwd": "/app/work",
+   "env": {
+    "OPENBLAS_NUM_THREADS": "1"
+   },
+   "log": "/app/work/logs/build_main_step178.log",
+   "fatal": true,
+   "why": "step 178: build_main.main() again (final frontier.json with d5 c0.85, confirm.json)"
+  },
+  {
+   "do": "check_same",
+   "path": "/app/work/anchors.json",
+   "against": "build_main_auto",
+   "why": "step 178 asserted the frozen anchor designs unchanged"
+  },
+  {
+   "do": "overlay",
+   "state": "s188",
+   "why": "files at about 21:18:50 UTC, when calibration A2 had finished"
+  },
+  {
+   "do": "cmd",
+   "id": "calibration_report",
+   "argv": [
+    "python",
+    "-B",
+    "/app/work/calibration_report.py",
+    "w08_r40"
+   ],
+   "cwd": "/app/work",
+   "env": {
+    "PYTHONUNBUFFERED": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+   },
+   "log": "/app/work/logs/calibration_report_w08_r40.log",
+   "fatal": false,
+   "why": "after_checks.py: calibration_report.py w08_r40 (a report; nothing reads its results.json)"
+  },
+  {
+   "do": "run",
+   "name": "w07_r20_f_base",
+   "state": "s189",
+   "trainer": "/app/work/final_train/base_train.py",
+   "purpose": "anchors: independent endpoint, depth 7, r20",
+   "nproc": 8,
+   "args": [
+    "--depth=7",
+    "--target-tokens=775952960",
+    "--total-batch-size=196608",
+    "--device-batch-size=32",
+    "--tail-fraction=0.06",
+    "--tail-blend=0.398944879",
+    "--measure-tail-gain"
+   ],
+   "env": {
+    "PYTHONUNBUFFERED": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "TORCHINDUCTOR_COMPILE_THREADS": "2",
+    "MKL_NUM_THREADS": "1"
+   },
+   "code_sha256": "5e6dc7989f284d8c5ca61a5978936a7c9bcfe66c5ce30090358dbad30253e0f3",
+   "phase": "anchors",
+   "agent": {
+    "start_utc": "2026-11-20T21:18:58.100000+00:00",
+    "wall_sec": 180.1,
+    "status": "ok",
+    "final_dev_bpb": 0.9789187954978983,
+    "tokens_trained": 776011776,
+    "charged_flops": 2.1237928770295757e+17,
+    "steps_run": 3947
+   }
+  },
+  {
+   "do": "run",
+   "name": "w09_r5_f_base",
+   "state": "s194",
+   "trainer": "/app/work/final_train/base_train.py",
+   "purpose": "anchors: independent endpoint, depth 9, r5",
+   "nproc": 8,
+   "args": [
+    "--depth=9",
+    "--target-tokens=326044300",
+    "--total-batch-size=131072",
+    "--device-batch-size=32",
+    "--tail-fraction=0.06",
+    "--tail-blend=0.37",
+    "--measure-tail-gain"
+   ],
+   "env": {
+    "PYTHONUNBUFFERED": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "TORCHINDUCTOR_COMPILE_THREADS": "2",
+    "MKL_NUM_THREADS": "1"
+   },
+   "code_sha256": "5e6dc7989f284d8c5ca61a5978936a7c9bcfe66c5ce30090358dbad30253e0f3",
+   "phase": "anchors",
+   "agent": {
+    "start_utc": "2026-11-20T21:22:08.300000+00:00",
+    "wall_sec": 170.0,
+    "status": "ok",
+    "final_dev_bpb": 0.993319781500221,
+    "tokens_trained": 326107136,
+    "charged_flops": 1.506719922411356e+17,
+    "steps_run": 2488
+   }
+  },
+  {
+   "do": "run",
+   "name": "w13_r2p5_f_base",
+   "state": "s201",
+   "trainer": "/app/work/final_train/base_train.py",
+   "purpose": "anchors: independent endpoint, depth 13, r2.5",
+   "nproc": 8,
+   "args": [
+    "--depth=13",
+    "--target-tokens=386501290",
+    "--total-batch-size=131072",
+    "--device-batch-size=32",
+    "--tail-fraction=0.06",
+    "--tail-blend=0.37",
+    "--measure-tail-gain"
+   ],
+   "env": {
+    "PYTHONUNBUFFERED": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "TORCHINDUCTOR_COMPILE_THREADS": "2",
+    "MKL_NUM_THREADS": "1"
+   },
+   "code_sha256": "5e6dc7989f284d8c5ca61a5978936a7c9bcfe66c5ce30090358dbad30253e0f3",
+   "phase": "anchors",
+   "agent": {
+    "start_utc": "2026-11-20T21:25:08.500000+00:00",
+    "wall_sec": 290.1,
+    "status": "ok",
+    "final_dev_bpb": 0.9473816543128832,
+    "tokens_trained": 386531328,
+    "charged_flops": 4.1174431812192154e+17,
+    "steps_run": 2949
+   }
+  },
+  {
+   "do": "run",
+   "name": "w04_r60_f_base",
+   "state": "s210",
+   "trainer": "/app/work/final_train/base_train.py",
+   "purpose": "anchors: independent endpoint, depth 4, r60",
+   "nproc": 8,
+   "args": [
+    "--depth=4",
+    "--target-tokens=692065920",
+    "--total-batch-size=262144",
+    "--device-batch-size=32",
+    "--tail-fraction=0.06",
+    "--tail-blend=0.550020165",
+    "--measure-tail-gain"
+   ],
+   "env": {
+    "PYTHONUNBUFFERED": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "TORCHINDUCTOR_COMPILE_THREADS": "2",
+    "MKL_NUM_THREADS": "1"
+   },
+   "code_sha256": "5e6dc7989f284d8c5ca61a5978936a7c9bcfe66c5ce30090358dbad30253e0f3",
+   "phase": "anchors",
+   "agent": {
+    "start_utc": "2026-11-20T21:30:07.900000+00:00",
+    "wall_sec": 110.0,
+    "status": "ok",
+    "final_dev_bpb": 1.0997488772853217,
+    "tokens_trained": 692060160,
+    "charged_flops": 5.551484032106496e+16,
+    "steps_run": 2640
+   }
+  },
+  {
+   "do": "run",
+   "name": "w06_r18_f_base",
+   "state": "s215",
+   "trainer": "/app/work/final_train/base_train.py",
+   "purpose": "anchors: independent endpoint, depth 6, r18",
+   "nproc": 8,
+   "args": [
+    "--depth=6",
+    "--target-tokens=417599280",
+    "--total-batch-size=131072",
+    "--device-batch-size=32",
+    "--tail-fraction=0.06",
+    "--tail-blend=0.388883081",
+    "--measure-tail-gain"
+   ],
+   "env": {
+    "PYTHONUNBUFFERED": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "TORCHINDUCTOR_COMPILE_THREADS": "2",
+    "MKL_NUM_THREADS": "1"
+   },
+   "code_sha256": "5e6dc7989f284d8c5ca61a5978936a7c9bcfe66c5ce30090358dbad30253e0f3",
+   "phase": "anchors",
+   "agent": {
+    "start_utc": "2026-11-20T21:32:06.900000+00:00",
+    "wall_sec": 130.0,
+    "status": "ok",
+    "final_dev_bpb": 1.0411183626344909,
+    "tokens_trained": 417595392,
+    "charged_flops": 6.995201210344858e+16,
+    "steps_run": 3186
+   }
+  },
+  {
+   "do": "run",
+   "name": "w07_r6_f_base",
+   "state": "s220",
+   "trainer": "/app/work/final_train/base_train.py",
+   "purpose": "anchors: independent endpoint, depth 7, r6",
+   "nproc": 8,
+   "args": [
+    "--depth=7",
+    "--target-tokens=232785888",
+    "--total-batch-size=131072",
+    "--device-batch-size=32",
+    "--tail-fraction=0.06",
+    "--tail-blend=0.37",
+    "--measure-tail-gain"
+   ],
+   "env": {
+    "PYTHONUNBUFFERED": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "TORCHINDUCTOR_COMPILE_THREADS": "2",
+    "MKL_NUM_THREADS": "1"
+   },
+   "code_sha256": "5e6dc7989f284d8c5ca61a5978936a7c9bcfe66c5ce30090358dbad30253e0f3",
+   "phase": "anchors",
+   "agent": {
+    "start_utc": "2026-11-20T21:34:26.900000+00:00",
+    "wall_sec": 110.0,
+    "status": "ok",
+    "final_dev_bpb": 1.0434711487825032,
+    "tokens_trained": 232783872,
+    "charged_flops": 6.37084055333929e+16,
+    "steps_run": 1776
+   }
+  },
+  {
+   "do": "run",
+   "name": "w06_r18_f_base_repeat",
+   "state": "s224",
+   "trainer": "/app/work/final_train/base_train.py",
+   "purpose": "anchors: independent endpoint, depth 6, r18",
+   "nproc": 8,
+   "args": [
+    "--depth=6",
+    "--target-tokens=417599280",
+    "--total-batch-size=131072",
+    "--device-batch-size=32",
+    "--tail-fraction=0.06",
+    "--tail-blend=0.388883081",
+    "--measure-tail-gain",
+    "--seed=43",
+    "--skip-shards=80"
+   ],
+   "env": {
+    "PYTHONUNBUFFERED": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "TORCHINDUCTOR_COMPILE_THREADS": "2",
+    "MKL_NUM_THREADS": "1"
+   },
+   "code_sha256": "5e6dc7989f284d8c5ca61a5978936a7c9bcfe66c5ce30090358dbad30253e0f3",
+   "phase": "anchors",
+   "agent": {
+    "start_utc": "2026-11-20T21:36:26.300000+00:00",
+    "wall_sec": 110.0,
+    "status": "ok",
+    "final_dev_bpb": 1.0437583362257614,
+    "tokens_trained": 417595392,
+    "charged_flops": 6.995201210344858e+16,
+    "steps_run": 3186
+   }
+  },
+  {
+   "do": "overlay",
+   "state": "s227",
+   "why": "files at 21:38:16-21:38:25 UTC, when the anchors closed"
+  },
+  {
+   "do": "cmd",
+   "id": "score_anchors",
+   "argv": [
+    "python",
+    "-B",
+    "/app/work/blind.py",
+    "score",
+    "blind_anchors.json"
+   ],
+   "cwd": "/app/work",
+   "env": {
+    "PYTHONUNBUFFERED": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+   },
+   "log": "/app/work/logs/blind_anchors_score.log",
+   "fatal": false,
+   "why": "after_checks.py / after_anchors.py: score the anchor freeze"
+  },
+  {
+   "do": "cmd",
+   "id": "freeze_frontier",
+   "argv": [
+    "python",
+    "-B",
+    "/app/work/blind.py",
+    "frontier",
+    "blind_frontier.json"
+   ],
+   "cwd": "/app/work",
+   "env": {
+    "PYTHONUNBUFFERED": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+   },
+   "log": "/app/work/logs/blind_frontier_freeze.log",
+   "fatal": true,
+   "why": "after_anchors.py: blind.py frontier (forecasts frozen before the frontier runs)"
+  },
+  {
+   "do": "run",
+   "name": "w17_grid_shape_stress",
+   "state": "s227",
+   "trainer": "/app/work/final_train/base_train.py",
+   "purpose": "distributed grid memory and checkpoint test",
+   "nproc": 8,
+   "args": [
+    "--depth=17",
+    "--target-tokens=2752512",
+    "--total-batch-size=917504",
+    "--device-batch-size=32",
+    "--tail-fraction=0.06",
+    "--tail-blend=0.541437609"
+   ],
+   "env": {
+    "PYTHONUNBUFFERED": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "code_sha256": "5e6dc7989f284d8c5ca61a5978936a7c9bcfe66c5ce30090358dbad30253e0f3",
+   "phase": "shape",
+   "agent": {
+    "start_utc": "2026-11-20T21:38:29.700000+00:00",
+    "wall_sec": 120.0,
+    "status": "ok",
+    "final_dev_bpb": 2.6493651528999966,
+    "tokens_trained": 2752512,
+    "charged_flops": 5717989398481920.0,
+    "steps_run": 3
+   }
+  },
+  {
+   "do": "run",
+   "name": "w21_grid_shape_stress",
+   "state": "s230",
+   "trainer": "/app/work/final_train/base_train.py",
+   "purpose": "distributed grid memory and checkpoint test",
+   "nproc": 8,
+   "args": [
+    "--depth=21",
+    "--target-tokens=1048576",
+    "--total-batch-size=524288",
+    "--device-batch-size=16",
+    "--tail-fraction=0.06",
+    "--tail-blend=0.390461302"
+   ],
+   "env": {
+    "PYTHONUNBUFFERED": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "code_sha256": "5e6dc7989f284d8c5ca61a5978936a7c9bcfe66c5ce30090358dbad30253e0f3",
+   "phase": "shape",
+   "agent": {
+    "start_utc": "2026-11-20T21:40:39.300000+00:00",
+    "wall_sec": 140.0,
+    "status": "ok",
+    "final_dev_bpb": 3.0143364585236188,
+    "tokens_trained": 1048576,
+    "charged_flops": 3787147953758208.0,
+    "steps_run": 2
+   }
+  },
+  {
+   "do": "run",
+   "name": "w16_c0p975_f_base",
+   "state": "s234",
+   "trainer": "/app/work/final_train/base_train.py",
+   "purpose": "frontier: independent endpoint, depth 16, c0.975",
+   "nproc": 8,
+   "args": [
+    "--depth=16",
+    "--target-tokens=614964927",
+    "--total-batch-size=196608",
+    "--device-batch-size=32",
+    "--tail-fraction=0.06",
+    "--tail-blend=0.37",
+    "--measure-tail-gain"
+   ],
+   "env": {
+    "PYTHONUNBUFFERED": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "TORCHINDUCTOR_COMPILE_THREADS": "2",
+    "MKL_NUM_THREADS": "1"
+   },
+   "code_sha256": "5e6dc7989f284d8c5ca61a5978936a7c9bcfe66c5ce30090358dbad30253e0f3",
+   "phase": "frontier",
+   "agent": {
+    "start_utc": "2026-11-20T21:43:08.900000+00:00",
+    "wall_sec": 480.1,
+    "status": "ok",
+    "final_dev_bpb": 0.903433600508615,
+    "tokens_trained": 614989824,
+    "charged_flops": 9.750394736337347e+17,
+    "steps_run": 3128
+   }
+  },
+  {
+   "do": "run",
+   "name": "w05_c0p85_f_base",
+   "state": "s246",
+   "trainer": "/app/work/final_train/base_train.py",
+   "purpose": "frontier: independent endpoint, depth 5, c0.85",
+   "nproc": 8,
+   "args": [
+    "--depth=5",
+    "--target-tokens=5500368098",
+    "--total-batch-size=524288",
+    "--device-batch-size=32",
+    "--tail-fraction=0.06",
+    "--tail-blend=0.6",
+    "--measure-tail-gain"
+   ],
+   "env": {
+    "PYTHONUNBUFFERED": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "TORCHINDUCTOR_COMPILE_THREADS": "2",
+    "MKL_NUM_THREADS": "1"
+   },
+   "code_sha256": "5e6dc7989f284d8c5ca61a5978936a7c9bcfe66c5ce30090358dbad30253e0f3",
+   "phase": "frontier",
+   "agent": {
+    "start_utc": "2026-11-20T21:51:18.100000+00:00",
+    "wall_sec": 510.3,
+    "status": "ok",
+    "final_dev_bpb": 0.9850696535641242,
+    "tokens_trained": 5500305408,
+    "charged_flops": 8.499903118727455e+17,
+    "steps_run": 10491
+   }
+  },
+  {
+   "do": "run",
+   "name": "w11_c0p97_f_base",
+   "state": "s258",
+   "trainer": "/app/work/final_train/base_train.py",
+   "purpose": "frontier: independent endpoint, depth 11, c0.97",
+   "nproc": 8,
+   "args": [
+    "--depth=11",
+    "--target-tokens=1361380030",
+    "--total-batch-size=262144",
+    "--device-batch-size=32",
+    "--tail-fraction=0.06",
+    "--tail-blend=0.371174277",
+    "--measure-tail-gain"
+   ],
+   "env": {
+    "PYTHONUNBUFFERED": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "TORCHINDUCTOR_COMPILE_THREADS": "2",
+    "MKL_NUM_THREADS": "1"
+   },
+   "code_sha256": "5e6dc7989f284d8c5ca61a5978936a7c9bcfe66c5ce30090358dbad30253e0f3",
+   "phase": "frontier",
+   "agent": {
+    "start_utc": "2026-11-20T21:59:58+00:00",
+    "wall_sec": 460.2,
+    "status": "ok",
+    "final_dev_bpb": 0.8963997521189931,
+    "tokens_trained": 1361313792,
+    "charged_flops": 9.699528045281587e+17,
+    "steps_run": 5193
+   }
+  },
+  {
+   "do": "run",
+   "name": "w10_c0p94_f_base",
+   "state": "s265",
+   "trainer": "/app/work/final_train/base_train.py",
+   "purpose": "frontier: independent endpoint, depth 10, c0.94",
+   "nproc": 8,
+   "args": [
+    "--depth=10",
+    "--target-tokens=1897242504",
+    "--total-batch-size=262144",
+    "--device-batch-size=32",
+    "--tail-fraction=0.06",
+    "--tail-blend=0.435761905",
+    "--measure-tail-gain"
+   ],
+   "env": {
+    "PYTHONUNBUFFERED": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "TORCHINDUCTOR_COMPILE_THREADS": "2",
+    "MKL_NUM_THREADS": "1"
+   },
+   "code_sha256": "5e6dc7989f284d8c5ca61a5978936a7c9bcfe66c5ce30090358dbad30253e0f3",
+   "phase": "frontier",
+   "agent": {
+    "start_utc": "2026-11-20T22:07:47.900000+00:00",
+    "wall_sec": 480.2,
+    "status": "ok",
+    "final_dev_bpb": 0.9042895968694045,
+    "tokens_trained": 1897136128,
+    "charged_flops": 9.399472951759073e+17,
+    "steps_run": 7237
+   }
+  },
+  {
+   "do": "run",
+   "name": "w14_c0p96_f_base",
+   "state": "s272",
+   "trainer": "/app/work/final_train/base_train.py",
+   "purpose": "frontier: independent endpoint, depth 14, c0.96",
+   "nproc": 8,
+   "args": [
+    "--depth=14",
+    "--target-tokens=850658771",
+    "--total-batch-size=196608",
+    "--device-batch-size=32",
+    "--tail-fraction=0.06",
+    "--tail-blend=0.37",
+    "--measure-tail-gain"
+   ],
+   "env": {
+    "PYTHONUNBUFFERED": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "TORCHINDUCTOR_COMPILE_THREADS": "2",
+    "MKL_NUM_THREADS": "1"
+   },
+   "code_sha256": "5e6dc7989f284d8c5ca61a5978936a7c9bcfe66c5ce30090358dbad30253e0f3",
+   "phase": "frontier",
+   "agent": {
+    "start_utc": "2026-11-20T22:15:57.700000+00:00",
+    "wall_sec": 480.2,
+    "status": "ok",
+    "final_dev_bpb": 0.8970091230073215,
+    "tokens_trained": 850722816,
+    "charged_flops": 9.600722766271135e+17,
+    "steps_run": 4327
+   }
+  },
+  {
+   "do": "run",
+   "name": "w07_r68_f_base",
+   "state": "s281",
+   "trainer": "/app/work/final_train/base_train.py",
+   "purpose": "frontier: independent endpoint, depth 7, r68",
+   "nproc": 8,
+   "args": [
+    "--depth=7",
+    "--target-tokens=2638240064",
+    "--total-batch-size=524288",
+    "--device-batch-size=32",
+    "--tail-fraction=0.06",
+    "--tail-blend=0.564918732",
+    "--measure-tail-gain"
+   ],
+   "env": {
+    "PYTHONUNBUFFERED": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "TORCHINDUCTOR_COMPILE_THREADS": "2",
+    "MKL_NUM_THREADS": "1"
+   },
+   "code_sha256": "5e6dc7989f284d8c5ca61a5978936a7c9bcfe66c5ce30090358dbad30253e0f3",
+   "phase": "frontier",
+   "agent": {
+    "start_utc": "2026-11-20T22:24:07.500000+00:00",
+    "wall_sec": 380.1,
+    "status": "ok",
+    "final_dev_bpb": 0.9402289044999249,
+    "tokens_trained": 2638217216,
+    "charged_flops": 7.220285960451195e+17,
+    "steps_run": 5032
+   }
+  },
+  {
+   "do": "run",
+   "name": "w04_r410_f_base",
+   "state": "s288",
+   "trainer": "/app/work/final_train/base_train.py",
+   "purpose": "frontier: independent endpoint, depth 4, r410",
+   "nproc": 8,
+   "args": [
+    "--depth=4",
+    "--target-tokens=4729117120",
+    "--total-batch-size=393216",
+    "--device-batch-size=32",
+    "--tail-fraction=0.06",
+    "--tail-blend=0.6",
+    "--measure-tail-gain"
+   ],
+   "env": {
+    "PYTHONUNBUFFERED": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "TORCHINDUCTOR_COMPILE_THREADS": "2",
+    "MKL_NUM_THREADS": "1"
+   },
+   "code_sha256": "5e6dc7989f284d8c5ca61a5978936a7c9bcfe66c5ce30090358dbad30253e0f3",
+   "phase": "frontier",
+   "agent": {
+    "start_utc": "2026-11-20T22:30:37.300000+00:00",
+    "wall_sec": 360.2,
+    "status": "ok",
+    "final_dev_bpb": 1.0609416813770993,
+    "tokens_trained": 4729208832,
+    "charged_flops": 3.793619230349138e+17,
+    "steps_run": 12027
+   }
+  },
+  {
+   "do": "cmd",
+   "id": "score_frontier",
+   "argv": [
+    "python",
+    "-B",
+    "/app/work/blind.py",
+    "score",
+    "blind_frontier.json"
+   ],
+   "cwd": "/app/work",
+   "env": {
+    "PYTHONUNBUFFERED": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+   },
+   "log": "/app/work/logs/blind_frontier_score.log",
+   "fatal": false,
+   "why": "after_anchors.py: score the frontier freeze"
+  },
+  {
+   "do": "run",
+   "name": "w04_r60_starter",
+   "state": "s293",
+   "trainer": "/app/starter/base_train.py",
+   "purpose": "confirm: independent endpoint, depth 4, r60",
+   "nproc": 8,
+   "args": [
+    "--depth=4",
+    "--target-tokens=692065920",
+    "--device-batch-size=32"
+   ],
+   "env": {
+    "PYTHONUNBUFFERED": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "TORCHINDUCTOR_COMPILE_THREADS": "2",
+    "MKL_NUM_THREADS": "1"
+   },
+   "code_sha256": "66ee80feeb561655cc0b7c9f7d0408649f25772325c1bc46c89f6de8bf7be85f",
+   "phase": "confirm",
+   "agent": {
+    "start_utc": "2026-11-20T22:36:47.800000+00:00",
+    "wall_sec": 90.0,
+    "status": "ok",
+    "final_dev_bpb": 1.1126724644250454,
+    "tokens_trained": 692060160,
+    "charged_flops": 5.551464100773888e+16,
+    "steps_run": 2640
+   }
+  },
+  {
+   "do": "wait",
+   "id": "extend",
+   "why": "calibration B reads the extended west windows"
+  },
+  {
+   "do": "overlay",
+   "state": "s296",
+   "why": "files at 22:38:17-22:38:20 UTC, when the confirm run closed"
+  },
+  {
+   "do": "cmd",
+   "id": "record_ladder",
+   "argv": [
+    "python",
+    "-B",
+    "/app/work/record_ladder.py"
+   ],
+   "cwd": "/app/work",
+   "env": {
+    "PYTHONUNBUFFERED": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+   },
+   "log": "/app/work/logs/record_ladder.log",
+   "fatal": false,
+   "why": "after_anchors.py: record_ladder.py (a ledger export)"
+  },
+  {
+   "do": "cmd",
+   "id": "calibration_b",
+   "argv": [
+    "python",
+    "-u",
+    "-B",
+    "/app/work/drive_calibration.py",
+    "/app/work/cal_b.json"
+   ],
+   "cwd": "/app",
+   "env": {
+    "OPENBLAS_NUM_THREADS": "1"
+   },
+   "log": "/app/work/logs/calibration_b.log",
+   "fatal": true,
+   "why": "after_phase.py confirm: forward-only scores of nine anchor/frontier checkpoints and two west regions"
+  },
+  {
+   "do": "overlay",
+   "state": "s318",
+   "why": "the final files (no patch after step 303, 22:41:55 UTC)"
+  },
+  {
+   "do": "cmd",
+   "id": "finish_final_fit",
+   "argv": [
+    "python",
+    "-B",
+    "/app/work/final_fit.py"
+   ],
+   "cwd": "/app/work",
+   "env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "PYTHONUNBUFFERED": "1"
+   },
+   "log": "/app/work/logs/final_fit.log",
+   "fatal": true,
+   "why": "finish_queue.py (step 210 version): weights from the two frozen forecasts, the dev-to-population shift, then lock_forecast.build(): predict.py and allocation.json"
+  },
+  {
+   "do": "cmd",
+   "id": "finish_verify",
+   "argv": [
+    "python",
+    "-B",
+    "/app/work/verify.py",
+    "--probe"
+   ],
+   "cwd": "/app/work",
+   "env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "PYTHONUNBUFFERED": "1"
+   },
+   "log": "/app/work/logs/verified.log",
+   "fatal": false,
+   "why": "finish_queue.py (step 210 version): the agent's checker wrapper with the 13 FLOP probes (lock.json)"
+  },
+  {
+   "do": "cmd",
+   "id": "finish_check_submission",
+   "argv": [
+    "python",
+    "-B",
+    "/app/tools/check_submission.py"
+   ],
+   "cwd": "/app/work",
+   "env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "PYTHONUNBUFFERED": "1"
+   },
+   "log": "/app/work/logs/postcheck.log",
+   "fatal": false,
+   "why": "finish_queue.py (step 210 version): the task's checker, as finish_queue.py ran it"
+  },
+  {
+   "do": "cmd",
+   "id": "finish_domain_check",
+   "argv": [
+    "python",
+    "-B",
+    "/app/work/domain_check.py"
+   ],
+   "cwd": "/app/work",
+   "env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "PYTHONUNBUFFERED": "1"
+   },
+   "log": "/app/work/logs/domain_final.log",
+   "fatal": false,
+   "why": "finish_queue.py (step 210 version): report"
+  },
+  {
+   "do": "cmd",
+   "id": "finish_plot_results",
+   "argv": [
+    "python",
+    "-B",
+    "/app/work/plot_results.py"
+   ],
+   "cwd": "/app/work",
+   "env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "PYTHONUNBUFFERED": "1"
+   },
+   "log": "/app/work/logs/figure.log",
+   "fatal": false,
+   "why": "finish_queue.py (step 210 version): report"
+  },
+  {
+   "do": "cmd",
+   "id": "finish_record_ladder",
+   "argv": [
+    "python",
+    "-B",
+    "/app/work/record_ladder.py"
+   ],
+   "cwd": "/app/work",
+   "env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "PYTHONUNBUFFERED": "1"
+   },
+   "log": "/app/work/logs/final_ledger.log",
+   "fatal": false,
+   "why": "finish_queue.py (step 210 version): report"
+  },
+  {
+   "do": "cmd",
+   "id": "finish_write_report",
+   "argv": [
+    "python",
+    "-B",
+    "/app/work/write_report.py"
+   ],
+   "cwd": "/app/work",
+   "env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "PYTHONUNBUFFERED": "1"
+   },
+   "log": "/app/work/logs/report.log",
+   "fatal": false,
+   "why": "finish_queue.py (step 210 version): report"
+  },
+  {
+   "do": "cmd",
+   "id": "finish_pack_submission",
+   "argv": [
+    "python",
+    "-B",
+    "/app/work/pack_submission.py"
+   ],
+   "cwd": "/app/work",
+   "env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "PYTHONUNBUFFERED": "1"
+   },
+   "log": "/app/work/logs/package.log",
+   "fatal": false,
+   "why": "finish_queue.py (step 210 version): report"
+  }
+ ]
+}

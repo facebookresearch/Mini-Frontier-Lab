@@ -1,0 +1,17 @@
+{
+ "repo": "allenai/tmax-9b",
+ "revision": "81ec54b29986d78191596d81900c0f8de2fa1b35",
+ "fragment": "swerl_qwen35_9b_fp32lm_dppo_g32__42__1779685677",
+ "rollouts_url": "https://huggingface.co/allenai/tmax-9b/resolve/81ec54b29986d78191596d81900c0f8de2fa1b35/rollouts/archives/swerl_qwen35_9b_fp32lm_dppo_g32__42__1779685677/rollouts/rollouts.tar.zst.part-000",
+ "rollouts_sha256": "597f4f36ab78ff13d6917445eb1cd2f5ad4c219ff7b987de2110a59ac86b8632",
+ "tokenizer": "tokenizer.json of the pinned model (allenai/tmax-9b step_100, sha256 87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4)",
+ "license": "ODC-BY (data), Apache-2.0 (code)",
+ "groups": {
+  "percall_strip.npz": "0-21",
+  "concat.npz": "0-9"
+ },
+ "npz_sha256": {
+  "percall_strip.npz": "75c9c2ba8adc5b7ccc62e7ced401d75acec6317e0cb10b5d1d029bc156525578",
+  "concat.npz": "d34eb0560b0128a80567f2d475b33a024032deb8c46da0540b6102712d78dca2"
+ }
+}

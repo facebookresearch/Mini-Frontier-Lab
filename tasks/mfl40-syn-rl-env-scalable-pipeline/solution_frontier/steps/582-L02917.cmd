@@ -1,0 +1,1 @@
+cat /sys/fs/cgroup/memory.events; ls -t runner-health | head -7 | xargs -I@ sh -c 'test "@" = current || tail -c 220 runner-health/@'; tail -n 5 logs/admission-worker-*

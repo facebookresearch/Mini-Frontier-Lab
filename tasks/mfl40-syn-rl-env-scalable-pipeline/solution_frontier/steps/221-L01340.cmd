@@ -1,0 +1,1 @@
+ls spec2 | wc -l; tail -5 logs/manual-review; tail -6 logs/synth-pack; tail -6 logs/sched; tail -6 logs/archive; tail -4 logs/format-0452; ls -U /tmp/lab/legacy_parents | wc -l; ls -U /tmp/lab/archive-guides | wc -l

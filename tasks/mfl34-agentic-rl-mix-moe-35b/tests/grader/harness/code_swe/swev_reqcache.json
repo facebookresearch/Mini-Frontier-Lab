@@ -1,0 +1,166 @@
+{
+ "schema": "swev_reqcache/v1",
+ "recorded": "2026-10-29 PT, swebench 4.0.3 make_test_spec over swev100_v2 config.json files (URLs pin commits, so contents are immutable; 404s are swebench probing alternative paths)",
+ "urls": {
+  "https://raw.githubusercontent.com/django/django/0668164b4ac93a5be79f5b87fae83c657124d9ab/tests/requirements/py3.txt": {
+   "status": 200,
+   "sha256": "13d46653a202f77fa38d7010828dfecfe9feba95281a150c55c4c5356f46c5ef",
+   "text": "asgiref >= 3.2\nargon2-cffi >= 16.1.0\nbcrypt\ndocutils\ngeoip2\njinja2 >= 2.9.2\nnumpy\nPillow >= 6.2.0\n# pylibmc/libmemcached can't be built on Windows.\npylibmc; sys.platform != 'win32'\npython-memcached >= 1.59\npytz\npywatchman; sys.platform != 'win32'\nPyYAML\nselenium\nsqlparse >= 0.2.2\ntblib >= 1.5.0\n"
+  },
+  "https://raw.githubusercontent.com/django/django/0fbdb9784da915fce5dcc1fe82bac9b4785749e5/tests/requirements/py3.txt": {
+   "status": 200,
+   "sha256": "e61305aaf64706a8dc64cbfd2b00270347ab5ec84fdc00d515532a3b4f3f0a4e",
+   "text": "aiosmtpd\nasgiref >= 3.6.0\nargon2-cffi >= 19.2.0\nbackports.zoneinfo; python_version < '3.9'\nbcrypt\nblack\ndocutils\ngeoip2; python_version < '3.12'\njinja2 >= 2.11.0\nnumpy; python_version < '3.12'\nPillow >= 6.2.1; sys.platform != 'win32' or python_version < '3.12'\n# pylibmc/libmemcached can't be built on Windows.\npylibmc; sys.platform != 'win32'\npymemcache >= 3.4.0\npytz\npywatchman; sys.platform != 'win32'\nPyYAML\nredis >= 3.4.0\nselenium\nsqlparse >= 0.3.1\ntblib >= 1.5.0\ntzdata\ncolorama; sys.platform == 'win32'\n"
+  },
+  "https://raw.githubusercontent.com/django/django/419a78300f7cd27611196e1e464d50fd0385ff27/tests/requirements/py3.txt": {
+   "status": 200,
+   "sha256": "1269a16630c3f5b6626aa5376e99b4aa70957b6905f3d80af25de1b7e0149a2d",
+   "text": "asgiref ~= 3.2\nargon2-cffi >= 16.1.0\nbcrypt\ndocutils\ngeoip2\njinja2 >= 2.9.2\nnumpy\nPillow != 5.4.0\n# pylibmc/libmemcached can't be built on Windows.\npylibmc; sys.platform != 'win32'\npython-memcached >= 1.59\npytz\npywatchman; sys.platform != 'win32'\nPyYAML\nselenium\nsqlparse >= 0.2.2\ntblib >= 1.5.0\n"
+  },
+  "https://raw.githubusercontent.com/django/django/475cffd1d64c690cdad16ede4d5e81985738ceb4/tests/requirements/py3.txt": {
+   "status": 200,
+   "sha256": "c6914798d20359debd717f262d16b9d3d68cb544da0c02c6f099f583022e6016",
+   "text": "asgiref >= 3.3.2\nargon2-cffi >= 16.1.0\nbackports.zoneinfo; python_version < '3.9'\nbcrypt\ndocutils\ngeoip2\njinja2 >= 2.9.2\nnumpy\nPillow >= 6.2.0\n# pylibmc/libmemcached can't be built on Windows.\npylibmc; sys.platform != 'win32'\npymemcache >= 3.4.0\n# RemovedInDjango41Warning.\npython-memcached >= 1.59\npytz\npywatchman; sys.platform != 'win32'\nPyYAML\nredis >= 3.0.0\nselenium\nsqlparse >= 0.2.2\ntblib >= 1.5.0\ntzdata\ncolorama; sys.platform == 'win32'\n"
+  },
+  "https://raw.githubusercontent.com/django/django/4a72da71001f154ea60906a2f74898d32b7322a7/tests/requirements/py3.txt": {
+   "status": 200,
+   "sha256": "a845bbab9646b9f24f2f67990dce9b5e221c595ed61abdb16e6152d0d51b0db4",
+   "text": "aiosmtpd\nasgiref >= 3.7.0\nargon2-cffi >= 19.2.0\nbcrypt\nblack\ndocutils\ngeoip2; python_version < '3.12'\njinja2 >= 2.11.0\nnumpy; python_version < '3.12'\nPillow >= 6.2.1; sys.platform != 'win32' or python_version < '3.12'\n# pylibmc/libmemcached can't be built on Windows.\npylibmc; sys.platform != 'win32'\npymemcache >= 3.4.0\npywatchman; sys.platform != 'win32'\nPyYAML\nredis >= 3.4.0\nselenium >= 4.8.0\nsqlparse >= 0.3.1\ntblib >= 1.5.0\ntzdata\ncolorama; sys.platform == 'win32'\n"
+  },
+  "https://raw.githubusercontent.com/django/django/647480166bfe7532e8c471fef0146e3a17e6c0c9/tests/requirements/py3.txt": {
+   "status": 200,
+   "sha256": "7b6bc06f594a8d5fd431e6247fd446d2542f7ef43ba3ea1aed680494b469208e",
+   "text": "aiosmtpd\nasgiref >= 3.4.1\nargon2-cffi >= 16.1.0\nbackports.zoneinfo; python_version < '3.9'\nbcrypt\nblack\ndocutils\ngeoip2\njinja2 >= 2.9.2\nnumpy\nPillow >= 6.2.0\n# pylibmc/libmemcached can't be built on Windows.\npylibmc; sys.platform != 'win32'\npymemcache >= 3.4.0\npytz\npywatchman; sys.platform != 'win32'\nPyYAML\nredis >= 3.0.0\nselenium\nsqlparse >= 0.2.2\ntblib >= 1.5.0\ntzdata\ncolorama; sys.platform == 'win32'\n"
+  },
+  "https://raw.githubusercontent.com/django/django/65dfb06a1ab56c238cc80f5e1c31f61210c4577d/tests/requirements/py3.txt": {
+   "status": 200,
+   "sha256": "e32c4946b199fa2953047822c7814fe12859a898438b75ddf51168fdac3d5783",
+   "text": "asgiref >= 3.3.2\nargon2-cffi >= 16.1.0\nbackports.zoneinfo; python_version < '3.9'\nbcrypt\ndocutils\ngeoip2\njinja2 >= 2.9.2\nnumpy\nPillow >= 6.2.0\n# pylibmc/libmemcached can't be built on Windows.\npylibmc; sys.platform != 'win32'\npymemcache >= 3.4.0\n# RemovedInDjango41Warning.\npython-memcached >= 1.59\npytz\npywatchman; sys.platform != 'win32'\nPyYAML\nselenium\nsqlparse >= 0.2.2\ntblib >= 1.5.0\ntzdata\ncolorama; sys.platform == 'win32'\n"
+  },
+  "https://raw.githubusercontent.com/matplotlib/matplotlib/0849036fd992a2dd133a0cffc3f84f58ccf1840f/environment.yml": {
+   "status": 200,
+   "sha256": "159a5531eba3ce443924e3ef87664d4e015c2cf7d3dfdbf4682e6228ced9d9b0",
+   "text": "# To set up a development environment using conda run:\n#\n#   conda env create -f environment.yml\n#   conda activate mpl-dev\n#   pip install -e .\n#\nname: mpl-dev\nchannels:\n  - conda-forge\ndependencies:\n  # runtime dependencies\n  - cairocffi\n  - contourpy>=1.0.1\n  - cycler>=0.10.0\n  - fonttools>=4.22.0\n  - importlib-resources>=3.2.0\n  - kiwisolver>=1.0.1\n  - numpy>=1.21\n  - pillow>=6.2\n  - pybind11>=2.6.0\n  - pygobject\n  - pyparsing>=2.3.1\n  - pyqt\n  - python-dateutil>=2.1\n  - setuptools\n  - setuptools_scm\n  - wxpython\n  # building documentation\n  - colorspacious\n  - graphviz\n  - ipython\n  - ipywidgets\n  - numpydoc>=0.8\n  - packaging\n  - pydata-sphinx-theme\n  - pyyaml\n  - sphinx>=1.8.1,!=2.0.0\n  - sphinx-copybutton\n  - sphinx-gallery>=0.12\n  - sphinx-design\n  - pip\n  - pip:\n      - mpl-sphinx-theme\n      - sphinxcontrib-svg2pdfconverter\n      - pikepdf\n  # testing\n  - coverage\n  - flake8>=3.8\n  - flake8-docstrings>=1.4.0\n  - gtk4\n  - ipykernel\n  - nbconvert[execute]!=6.0.0,!=6.0.1,!=7.3.0,!=7.3.1\n  - nbformat!=5.0.0,!=5.0.1\n  - pandas!=0.25.0\n  - psutil\n  - pre-commit\n  - pydocstyle>=5.1.0\n  - pytest!=4.6.0,!=5.4.0\n  - pytest-cov\n  - pytest-rerunfailures\n  - pytest-timeout\n  - pytest-xdist\n  - tornado\n  - pytz\n  - black\n"
+  },
+  "https://raw.githubusercontent.com/matplotlib/matplotlib/42259bb9715bbacbbb2abc8005df836f3a7fd080/requirements/dev/dev-requirements.txt": {
+   "status": 404,
+   "sha256": "d5558cd419c8d46bdc958064cb97f963d1ea793866414c025906ec15033512ed",
+   "text": "404: Not Found"
+  },
+  "https://raw.githubusercontent.com/matplotlib/matplotlib/42259bb9715bbacbbb2abc8005df836f3a7fd080/requirements/testing/travis_all.txt": {
+   "status": 200,
+   "sha256": "731a6aafa2f5257b736e080fa155133aabd8a4ae46fa3302adbb2fb6a28b7ddc",
+   "text": "# pip requirements for all the travis builds\n\ncoverage\npytest!=4.6.0\npytest-cov\npytest-rerunfailures\npytest-timeout\npytest-xdist\npython-dateutil\ntornado\n"
+  },
+  "https://raw.githubusercontent.com/matplotlib/matplotlib/73909bcb408886a22e2b84581d6b9e6d9907c813/environment.yml": {
+   "status": 200,
+   "sha256": "35845479d4d37a76c3c0e6fed45780ea9ccae50e6cb02b55e3780d33a4e4ff28",
+   "text": "# To set up a development environment using conda run:\n#\n#   conda env create -f environment.yml\n#   conda activate mpl-dev\n#   pip install -e .\n#\nname: mpl-dev\nchannels:\n  - conda-forge\ndependencies:\n  # runtime dependencies\n  - cairocffi\n  - contourpy>=1.0.1\n  - cycler>=0.10.0\n  - fonttools>=4.22.0\n  - importlib-resources>=3.2.0\n  - kiwisolver>=1.0.1\n  - numpy>=1.21\n  - pillow>=6.2\n  - pybind11>=2.6.0\n  - pygobject\n  - pyparsing\n  - pyqt\n  - python-dateutil>=2.1\n  - setuptools\n  - setuptools_scm\n  - wxpython\n  # building documentation\n  - colorspacious\n  - graphviz\n  - ipython\n  - ipywidgets\n  - numpydoc>=0.8\n  - packaging\n  - pydata-sphinx-theme\n  - pyyaml\n  - sphinx>=1.8.1,!=2.0.0\n  - sphinx-copybutton\n  - sphinx-gallery>=0.10\n  - sphinx-design\n  - pip\n  - pip:\n      - mpl-sphinx-theme\n      - sphinxcontrib-svg2pdfconverter\n      - pikepdf\n  # testing\n  - coverage\n  - flake8>=3.8\n  - flake8-docstrings>=1.4.0\n  - gtk4\n  - ipykernel\n  - nbconvert[execute]!=6.0.0,!=6.0.1\n  - nbformat!=5.0.0,!=5.0.1\n  - pandas!=0.25.0\n  - psutil\n  - pre-commit\n  - pydocstyle>=5.1.0\n  - pytest!=4.6.0,!=5.4.0\n  - pytest-cov\n  - pytest-rerunfailures\n  - pytest-timeout\n  - pytest-xdist\n  - tornado\n  - pytz\n"
+  },
+  "https://raw.githubusercontent.com/matplotlib/matplotlib/de98877e3dc45de8dd441d008f23d88738dc015d/environment.yml": {
+   "status": 200,
+   "sha256": "1cf4031db9f3a6f283b1981ee455129c5e19550aecf7fba1fbd1b2fdee8cc338",
+   "text": "# To set up a development environment using conda run:\n#\n#   conda env create -f environment.yml\n#   conda activate mpl-dev\n#   pip install -e .\n#\nname: mpl-dev\nchannels:\n  - conda-forge\ndependencies:\n  - cairocffi\n  - contourpy>=1.0.1\n  - cycler>=0.10.0\n  - fonttools>=4.22.0\n  - kiwisolver>=1.0.1\n  - numpy>=1.19\n  - pillow>=6.2\n  - pygobject\n  - pyparsing\n  - pyqt\n  - python-dateutil>=2.1\n  - setuptools\n  - setuptools_scm\n  - wxpython\n  # building documentation\n  - colorspacious\n  - graphviz\n  - ipython\n  - ipywidgets\n  - numpydoc>=0.8\n  - packaging\n  - pydata-sphinx-theme\n  - sphinx>=1.8.1,!=2.0.0\n  - sphinx-copybutton\n  - sphinx-gallery>=0.10\n  - sphinx-design\n  - pip\n  - pip:\n      - mpl-sphinx-theme\n      - sphinxcontrib-svg2pdfconverter\n      - pikepdf\n  # testing\n  - coverage\n  - flake8>=3.8\n  - flake8-docstrings>=1.4.0\n  - gtk3\n  - ipykernel\n  - nbconvert[execute]!=6.0.0,!=6.0.1\n  - nbformat!=5.0.0,!=5.0.1\n  - pandas!=0.25.0\n  - psutil\n  - pre-commit\n  - pydocstyle>=5.1.0\n  - pytest!=4.6.0,!=5.4.0\n  - pytest-cov\n  - pytest-rerunfailures\n  - pytest-timeout\n  - pytest-xdist\n  - tornado\n  - pytz\n"
+  },
+  "https://raw.githubusercontent.com/pydata/xarray/087ebbb78668bdf5d2d41c3b2553e3f29ce75be1/ci/requirements/environment.yml": {
+   "status": 200,
+   "sha256": "a1e50da7e893e135cc1cf9a25bae175cc259c3a51cf78aa7fcd2b3aca3436db1",
+   "text": "name: xarray-tests\nchannels:\n  - conda-forge\n  - nodefaults\ndependencies:\n  - aiobotocore\n  - boto3\n  - bottleneck\n  - cartopy\n  - cdms2\n  - cftime\n  - dask-core\n  - distributed\n  - flox\n  - fsspec!=2021.7.0\n  - h5netcdf\n  - h5py\n  - hdf5\n  - hypothesis\n  - iris\n  - lxml  # Optional dep of pydap\n  - matplotlib-base\n  - nc-time-axis\n  - netcdf4\n  - numba\n  - numbagg\n  - numexpr\n  - numpy<1.24\n  - packaging\n  - pandas\n  - pint\n  - pip\n  - pooch\n  - pre-commit\n  - pseudonetcdf\n  - pydap\n  - pytest\n  - pytest-cov\n  - pytest-env\n  - pytest-xdist\n  - pytest-timeout\n  - rasterio\n  - scipy\n  - seaborn\n  - sparse\n  - toolz\n  - typing_extensions\n  - zarr\n"
+  },
+  "https://raw.githubusercontent.com/pydata/xarray/1c198a191127c601d091213c4b3292a8bb3054e1/ci/requirements/environment.yml": {
+   "status": 200,
+   "sha256": "3d37256ff3b4c0cc1092371deb7de12c2162883b591a9aecb790c591474befa5",
+   "text": "name: xarray-tests\nchannels:\n  - conda-forge\n  - nodefaults\ndependencies:\n  - aiobotocore\n  - boto3\n  - bottleneck\n  - cartopy\n  - cdms2\n  - cfgrib\n  - cftime\n  - dask\n  - distributed\n  - h5netcdf\n  - h5py\n  - hdf5\n  - hypothesis\n  - iris\n  - lxml    # Optional dep of pydap\n  - matplotlib-base\n  - nc-time-axis\n  - netcdf4\n  - numba\n  - numexpr\n  - numpy\n  - pandas\n  - pint\n  - pip\n  - pooch\n  - pre-commit\n  - pseudonetcdf\n  - pydap\n  # - pynio: not compatible with netCDF4>1.5.3; only tested in py37-bare-minimum\n  - pytest\n  - pytest-cov\n  - pytest-env\n  - pytest-xdist\n  - rasterio\n  - scipy\n  - seaborn\n  - setuptools\n  - sparse\n  - toolz\n  - zarr\n  - pip:\n    - numbagg\n"
+  },
+  "https://raw.githubusercontent.com/pydata/xarray/50ea159bfd0872635ebf4281e741f3c87f0bef6b/ci/requirements/environment.yml": {
+   "status": 200,
+   "sha256": "db0aafadda0e4e7fa2964b90e026ffd7ea64c48bd2e87855b84ae111ad3ab6b6",
+   "text": "name: xarray-tests\nchannels:\n  - conda-forge\n  - nodefaults\ndependencies:\n  - aiobotocore\n  - boto3\n  - bottleneck\n  - cartopy\n  - cdms2\n  - cfgrib\n  - cftime\n  - dask-core\n  - distributed\n  - flox\n  - fsspec!=2021.7.0\n  - h5netcdf\n  - h5py\n  - hdf5\n  - hypothesis\n  - iris\n  - lxml # Optional dep of pydap\n  - matplotlib-base\n  - nc-time-axis\n  - netcdf4\n  - numba\n  - numexpr\n  - numpy\n  - packaging\n  - pandas\n  - pint\n  - pip\n  - pooch\n  - pre-commit\n  - pseudonetcdf\n  - pydap\n  # - pynio: not compatible with netCDF4>1.5.3; only tested in py37-bare-minimum\n  - pytest\n  - pytest-cov\n  - pytest-env\n  - pytest-xdist\n  - rasterio\n  - scipy\n  - seaborn\n  - sparse\n  - toolz\n  - typing_extensions\n  - zarr\n  - pip:\n      - numbagg\n"
+  },
+  "https://raw.githubusercontent.com/pylint-dev/pylint/bc95cd34071ec2e71de5bca8ff95cc9b88e23814/requirements_test.txt": {
+   "status": 200,
+   "sha256": "0701317a1e457ef3e7c0449351e766be6f769ae01a3e277dd09e04598aa84e93",
+   "text": "-r requirements_test_pre_commit.txt\n-r requirements_test_min.txt\ncoveralls~=3.2\ncoverage~=5.5\npre-commit~=2.15;python_full_version>=\"3.6.2\"\ntbump~=6.3.2\npyenchant~=3.2\npytest-cov~=2.12\npytest-profiling~=1.7\npytest-xdist~=2.3\n# Type packages for mypy\ntypes-pkg_resources==0.1.3\ntypes-toml==0.1.5\n"
+  },
+  "https://raw.githubusercontent.com/pylint-dev/pylint/bc95cd34071ec2e71de5bca8ff95cc9b88e23814/requirements_test_min.txt": {
+   "status": 200,
+   "sha256": "4e12d250604547b4613b5fdafb6aa86e93ee5a8a9b56407b96ed8e947793ba87",
+   "text": "-e .\n# astroid dependency is also defined in setup.cfg\nastroid==2.8.0  # Pinned to a specific version for tests\npytest~=6.2\npytest-benchmark~=3.4\n"
+  },
+  "https://raw.githubusercontent.com/pylint-dev/pylint/bc95cd34071ec2e71de5bca8ff95cc9b88e23814/requirements_test_pre_commit.txt": {
+   "status": 200,
+   "sha256": "42e3f97ad8c2311373dce88df8159d713af871ec8a05b365bf9c8c407bc4d646",
+   "text": "# Everything in this file should reflect the pre-commit configuration\n# in .pre-commit-config.yaml\nblack==21.8b0;python_full_version>=\"3.6.2\"\nflake8==3.9.2\nisort==5.9.3\nmypy==0.910\n"
+  },
+  "https://raw.githubusercontent.com/pylint-dev/pylint/c04f92ef68e5ea779a60bfddb91dc677c5470fd0/requirements_test.txt": {
+   "status": 200,
+   "sha256": "2455645a52483d47b84ec26b47a28b3aa0ce5f482f5e0cb08b24becfab58a7f0",
+   "text": "-r requirements_test_pre_commit.txt\n-r requirements_test_min.txt\ncoveralls~=3.2\ncoverage~=5.5\npre-commit~=2.13;python_full_version>=\"3.6.2\"\ntbump~=6.3.2\npyenchant~=3.2\npytest-cov~=2.12\npytest-profiling~=1.7\npytest-xdist~=2.3\n# Type packages for mypy\ntypes-pkg_resources==0.1.3\ntypes-toml==0.1.3\n"
+  },
+  "https://raw.githubusercontent.com/pylint-dev/pylint/c04f92ef68e5ea779a60bfddb91dc677c5470fd0/requirements_test_min.txt": {
+   "status": 200,
+   "sha256": "e8909b6c67f05b83cfe825ff2b5acabd0b75ec95af46c9a3da8f384cc983c4a9",
+   "text": "-e .\nastroid==2.6.5  # Pinned to a specific version for tests\npytest~=6.2\npytest-benchmark~=3.4\n"
+  },
+  "https://raw.githubusercontent.com/pylint-dev/pylint/c04f92ef68e5ea779a60bfddb91dc677c5470fd0/requirements_test_pre_commit.txt": {
+   "status": 200,
+   "sha256": "0023d629611f0ce2e31f5ced1097ffa8f8236cfe0d2a8a66b6f186d3ccfca9d8",
+   "text": "# Everything in this file should reflect the pre-commit configuration\n# in .pre-commit-config.yaml\nblack==21.7b0;python_full_version>=\"3.6.2\"\nflake8==3.9.2\nisort==5.9.2\nmypy==0.910\n"
+  }
+ },
+ "tasks_with_fetches": {
+  "django__django-11066": [
+   "https://raw.githubusercontent.com/django/django/419a78300f7cd27611196e1e464d50fd0385ff27/tests/requirements/py3.txt"
+  ],
+  "django__django-11885": [
+   "https://raw.githubusercontent.com/django/django/0668164b4ac93a5be79f5b87fae83c657124d9ab/tests/requirements/py3.txt"
+  ],
+  "django__django-13023": [
+   "https://raw.githubusercontent.com/django/django/65dfb06a1ab56c238cc80f5e1c31f61210c4577d/tests/requirements/py3.txt"
+  ],
+  "django__django-13925": [
+   "https://raw.githubusercontent.com/django/django/475cffd1d64c690cdad16ede4d5e81985738ceb4/tests/requirements/py3.txt"
+  ],
+  "django__django-14787": [
+   "https://raw.githubusercontent.com/django/django/647480166bfe7532e8c471fef0146e3a17e6c0c9/tests/requirements/py3.txt"
+  ],
+  "django__django-15973": [
+   "https://raw.githubusercontent.com/django/django/0fbdb9784da915fce5dcc1fe82bac9b4785749e5/tests/requirements/py3.txt"
+  ],
+  "django__django-16502": [
+   "https://raw.githubusercontent.com/django/django/4a72da71001f154ea60906a2f74898d32b7322a7/tests/requirements/py3.txt"
+  ],
+  "matplotlib__matplotlib-14623": [
+   "https://raw.githubusercontent.com/matplotlib/matplotlib/42259bb9715bbacbbb2abc8005df836f3a7fd080/requirements/dev/dev-requirements.txt",
+   "https://raw.githubusercontent.com/matplotlib/matplotlib/42259bb9715bbacbbb2abc8005df836f3a7fd080/requirements/testing/travis_all.txt"
+  ],
+  "matplotlib__matplotlib-23299": [
+   "https://raw.githubusercontent.com/matplotlib/matplotlib/de98877e3dc45de8dd441d008f23d88738dc015d/environment.yml"
+  ],
+  "matplotlib__matplotlib-24627": [
+   "https://raw.githubusercontent.com/matplotlib/matplotlib/73909bcb408886a22e2b84581d6b9e6d9907c813/environment.yml"
+  ],
+  "matplotlib__matplotlib-25311": [
+   "https://raw.githubusercontent.com/matplotlib/matplotlib/0849036fd992a2dd133a0cffc3f84f58ccf1840f/environment.yml"
+  ],
+  "pydata__xarray-4075": [
+   "https://raw.githubusercontent.com/pydata/xarray/1c198a191127c601d091213c4b3292a8bb3054e1/ci/requirements/environment.yml"
+  ],
+  "pydata__xarray-6721": [
+   "https://raw.githubusercontent.com/pydata/xarray/50ea159bfd0872635ebf4281e741f3c87f0bef6b/ci/requirements/environment.yml"
+  ],
+  "pydata__xarray-7229": [
+   "https://raw.githubusercontent.com/pydata/xarray/087ebbb78668bdf5d2d41c3b2553e3f29ce75be1/ci/requirements/environment.yml"
+  ],
+  "pylint-dev__pylint-4604": [
+   "https://raw.githubusercontent.com/pylint-dev/pylint/c04f92ef68e5ea779a60bfddb91dc677c5470fd0/requirements_test.txt",
+   "https://raw.githubusercontent.com/pylint-dev/pylint/c04f92ef68e5ea779a60bfddb91dc677c5470fd0/requirements_test_min.txt",
+   "https://raw.githubusercontent.com/pylint-dev/pylint/c04f92ef68e5ea779a60bfddb91dc677c5470fd0/requirements_test_pre_commit.txt"
+  ],
+  "pylint-dev__pylint-4970": [
+   "https://raw.githubusercontent.com/pylint-dev/pylint/bc95cd34071ec2e71de5bca8ff95cc9b88e23814/requirements_test.txt",
+   "https://raw.githubusercontent.com/pylint-dev/pylint/bc95cd34071ec2e71de5bca8ff95cc9b88e23814/requirements_test_min.txt",
+   "https://raw.githubusercontent.com/pylint-dev/pylint/bc95cd34071ec2e71de5bca8ff95cc9b88e23814/requirements_test_pre_commit.txt"
+  ]
+ }
+}

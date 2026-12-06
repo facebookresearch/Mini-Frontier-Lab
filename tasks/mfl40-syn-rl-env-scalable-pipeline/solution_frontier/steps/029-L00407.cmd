@@ -1,0 +1,1 @@
+python3 -u curate.py > logs/curate 2>&1

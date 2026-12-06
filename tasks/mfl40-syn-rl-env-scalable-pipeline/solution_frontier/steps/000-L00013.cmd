@@ -1,0 +1,1 @@
+cat /app/README.md /app/context/CONTEXT.md

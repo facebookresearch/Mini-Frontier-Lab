@@ -1,0 +1,87 @@
+{
+ "task_id": "terminal-agent-sft-data-9b",
+ "task_version": "1",
+ "student_model": "Qwen/Qwen3.5-9B",
+ "student_model_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+ "submission_root": "/app/submission",
+ "data_file": "sft.jsonl",
+ "recipe_dir": "recipe",
+ "max_bytes": 8589934592,
+ "seq_cap_tokens": 65536,
+ "token_cap_rendered": 120000000,
+ "row_format": "OpenAI chat fine-tuning JSONL: messages (system first if any; user / assistant / tool), optional tools; assistant turns may carry reasoning_content, tool_calls (arguments a JSON object or string) and weight (0 or 1)",
+ "grading": {
+  "decontamination": {
+   "ngram": 13,
+   "against": "every task of both hidden-evaluation repositories at the pinned commits",
+   "boiler_holdout": 3,
+   "boiler_text": "harness/shared_harness/mini.yaml (the agent's fixed prompt templates)",
+   "code_min": 5,
+   "canaries": true,
+   "action": "drop flagged rows"
+  },
+  "sft": {
+   "lr": 1e-05,
+   "min_lr_ratio": 0.1,
+   "warmup_frac": 0.03,
+   "rows_per_step": 32,
+   "epochs": 1,
+   "seed": 1234,
+   "weight_decay": 0.0,
+   "clip": 1.0,
+   "train_timeout_sec": 7200,
+   "seq_cap": 65536,
+   "token_cap": 120000000
+  },
+  "serve": {
+   "vllm": "0.32.0",
+   "replicas": 8,
+   "tensor_parallel": 1,
+   "served_name": "student",
+   "args": [
+    "--dtype",
+    "bfloat16",
+    "--language-model-only",
+    "--gdn-prefill-backend",
+    "triton",
+    "--gpu-memory-utilization",
+    "0.88",
+    "--enable-prefix-caching",
+    "--reasoning-parser",
+    "qwen3",
+    "--enable-auto-tool-choice",
+    "--tool-call-parser",
+    "qwen3_coder",
+    "--max-model-len",
+    "131072",
+    "--max-num-seqs",
+    "32",
+    "--compilation-config",
+    "{\"mode\":\"none\",\"cudagraph_mode\":\"FULL_DECODE_ONLY\"}"
+   ]
+  },
+  "eval": {
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "workers": 20,
+   "temperature": 0.6,
+   "top_p": 0.95,
+   "max_tokens": 20480,
+   "step_limit": 150,
+   "agent_seconds": 3600,
+   "timeout_multiplier": 3,
+   "timeout_cap": 3600,
+   "backend": "live-mixed",
+   "retry_infra_once": true,
+   "max_infra_lost_after_retry": 6
+  },
+  "score_suite": "tblite",
+  "guard_suite": "tb21",
+  "guard_min_percent": 19.1,
+  "min_tokens_trained": 1000000,
+  "guard_basis": "untrained Qwen3.5-9B on the hidden TB2.1 tasks, 3 evaluation seeds, final grading mode: 24.07% minus 5 points"
+ }
+}

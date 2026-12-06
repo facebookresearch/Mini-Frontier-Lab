@@ -1,0 +1,1 @@
+sed -n '108,191p' cand/rope-graphemes-portable/solution/portable.py; sed -n '84,102p;139,154p' cand/rope-graphemes-portable/environment/work/FIELD_GUIDE.md

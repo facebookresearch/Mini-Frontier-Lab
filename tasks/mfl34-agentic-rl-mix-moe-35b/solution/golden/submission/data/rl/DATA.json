@@ -1,0 +1,123 @@
+{
+ "steps": 64,
+ "rows_per_step": 54,
+ "mix": {
+  "math_dapo": 6,
+  "math_deepmath": 2,
+  "code_contests": 8,
+  "if_multi": 7,
+  "if_nemotron": 7,
+  "workplace": 10,
+  "workplace_missing": 2,
+  "terminal": 12
+ },
+ "seed": 11,
+ "cap_long": 20000,
+ "cap_short": 12288,
+ "max_tests": 24,
+ "deepmath_min_difficulty": 6.0,
+ "screen": true,
+ "screen_long_tokens": 8000,
+ "open_share": 0.5,
+ "if_hard_share": 0.6,
+ "term_screen": true,
+ "term_solved_share": 0.45,
+ "term_failed_share": 0.35,
+ "max_reuse": 3.0,
+ "term_max_ctx": 24000,
+ "term_max_steps": 35,
+ "envs": {
+  "math_dapo": {
+   "pool": 17094,
+   "screened": 1100,
+   "screen_open": 197,
+   "screen_late": 301,
+   "screen_easy": 602,
+   "rows_open": 194,
+   "rows_late": 194,
+   "available": 388,
+   "per_step": 6,
+   "train": 384,
+   "distinct_train": 388
+  },
+  "math_deepmath": {
+   "pool": 23156,
+   "screened": 334,
+   "screen_open": 28,
+   "screen_late": 76,
+   "screen_easy": 230,
+   "rows_open": 66,
+   "rows_late": 66,
+   "available": 94,
+   "per_step": 2,
+   "train": 128,
+   "distinct_train": 94
+  },
+  "code_contests": {
+   "pool": 961,
+   "screened": 900,
+   "screen_open": 219,
+   "screen_late": 361,
+   "screen_easy": 320,
+   "rows_open": 258,
+   "rows_late": 258,
+   "available": 477,
+   "per_step": 8,
+   "train": 512,
+   "distinct_train": 477
+  },
+  "if_multi": {
+   "pool": 40131,
+   "screened": 700,
+   "screen_open": 111,
+   "screen_late": 334,
+   "screen_easy": 255,
+   "available": 39956,
+   "per_step": 7,
+   "train": 448,
+   "distinct_train": 452
+  },
+  "if_nemotron": {
+   "pool": 46300,
+   "screened": 700,
+   "screen_open": 72,
+   "screen_late": 361,
+   "screen_easy": 267,
+   "available": 46138,
+   "per_step": 7,
+   "train": 448,
+   "distinct_train": 452
+  },
+  "workplace": {
+   "pool": 1255,
+   "available": 1255,
+   "per_step": 10,
+   "train": 640,
+   "distinct_train": 640
+  },
+  "workplace_missing": {
+   "pool": 1085,
+   "available": 1085,
+   "per_step": 2,
+   "train": 128,
+   "distinct_train": 128
+  },
+  "terminal": {
+   "pool": 5983,
+   "screened": 867,
+   "submitted": 410,
+   "solved": 144,
+   "failed": 266,
+   "rows_solved": 346,
+   "rows_failed": 269,
+   "rows_unscreened": 153,
+   "available": 563,
+   "per_step": 12,
+   "train": 768,
+   "distinct_train": 563
+  }
+ },
+ "train_rows": 3456,
+ "val_rows": 20,
+ "terminal_tasks": 563
+}

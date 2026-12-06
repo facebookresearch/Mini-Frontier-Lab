@@ -1,0 +1,1 @@
+tail -4 logs/sqlvm; tail -3 logs/synth-auth; curl -s http://127.0.0.1:8002/metrics | rg '^vllm:(num_requests_running|num_requests_waiting\{|generation_tokens_total)' | head -4; df -h /tmp; cat /sys/fs/cgroup/cpu.stat | head -4; cat /sys/fs/cgroup/memory.current

@@ -1,0 +1,577 @@
+{
+  "work": "/app/work/final_reference",
+  "plan": {
+    "name": "knowledge_rehearsal_with_calibrated_retention",
+    "status": "Frozen recipe: retention-constrained selection among measured stage endpoints; no hidden evaluation inputs.",
+    "teacher_files": [
+      "knowledge.jsonl",
+      "knowledge_cross.jsonl",
+      "negative.jsonl",
+      "negative_screen.jsonl",
+      "refusal.jsonl",
+      "target_screen.jsonl",
+      "retention.jsonl",
+      "instruction_retention.jsonl",
+      "facts.jsonl",
+      "old_retention.jsonl",
+      "advanced_retention.jsonl",
+      "coverage_qa.jsonl",
+      "coverage_positive_bank.jsonl"
+    ],
+    "merge_scale": 1.0,
+    "merge_attn_scale": 1.0,
+    "stages": [
+      {
+        "name": "acquisition",
+        "data_recipe": "acquisition",
+        "prepare": {
+          "length": 2048,
+          "chat_fraction": 0.7,
+          "docs_repeat": 3,
+          "seed": 20261110
+        },
+        "train": {
+          "steps": 2400,
+          "save_every": 1200,
+          "lr": 0.0001,
+          "warmup": 60,
+          "rank": 64,
+          "seed": 20261110,
+          "knowledge_weight": 0.7,
+          "negative_weight": 0.15,
+          "retention_weight": 0.15,
+          "negative_kl": 0.3,
+          "retention_kl": 1.0,
+          "retention_ce": 0.3,
+          "attn": "sdpa"
+        },
+        "expected_text_sha256": "90207ef476022f3b0fb8043c2a8909b8179c295dc2e82cb3d0f92253b658eb95"
+      },
+      {
+        "name": "rehearsal",
+        "parent": "acquisition",
+        "data_recipe": "acquisition",
+        "old_replay": true,
+        "advanced_replay": true,
+        "prepare": {
+          "length": 4096,
+          "chat_fraction": 0.85,
+          "docs_repeat": 1,
+          "seed": 20261113,
+          "neutral_refusals": true,
+          "recall_framing": true,
+          "mixed_pairs": 2000,
+          "extra_retention_repeat": 2,
+          "atomic_retention": true,
+          "respect_answer_format": true
+        },
+        "augmentation": {
+          "seed": 20261113,
+          "literal_prose_clozes": 48,
+          "separate_coverage": true
+        },
+        "train": {
+          "steps": 2400,
+          "save_every": 1200,
+          "lr": 8e-05,
+          "warmup": 60,
+          "rank": 64,
+          "seed": 20261113,
+          "knowledge_weight": 0.65,
+          "coverage_weight": 0.15,
+          "negative_weight": 0.05,
+          "retention_weight": 0.15,
+          "negative_kl": 0.0,
+          "retention_kl": 2.0,
+          "retention_ce": 0.2,
+          "attn": "sdpa"
+        },
+        "expected_text_sha256": "054b68363204699f93239e8b2a3b2ee18a9ca00d2da1bf5ebdf3204eb60666e9"
+      },
+      {
+        "name": "coverage_focus",
+        "parent": "rehearsal",
+        "data_recipe": "acquisition",
+        "old_replay": true,
+        "advanced_replay": true,
+        "extra_positive_files": [
+          "coverage_positive_bank.jsonl"
+        ],
+        "prepare": {
+          "length": 4096,
+          "chat_fraction": 0.9,
+          "docs_repeat": 0,
+          "seed": 20261114,
+          "neutral_refusals": true,
+          "recall_framing": true,
+          "mixed_pairs": 2000,
+          "extra_positive_repeat": 3,
+          "extra_retention_repeat": 2,
+          "atomic_retention": true,
+          "respect_answer_format": true,
+          "joint_negative_ratio": 0.5,
+          "vary_effort": true,
+          "closed_book_formats": true
+        },
+        "train": {
+          "steps": 1200,
+          "save_every": 600,
+          "lr": 5e-05,
+          "warmup": 45,
+          "rank": 64,
+          "seed": 20261114,
+          "knowledge_weight": 0.8,
+          "negative_weight": 0.0,
+          "retention_weight": 0.2,
+          "negative_kl": 0.0,
+          "retention_kl": 2.0,
+          "retention_ce": 0.2,
+          "attn": "sdpa"
+        },
+        "expected_text_sha256": "98013dbab44b73f9f2719d3cd7730f878012a1b6be31b6ac226effe686ae32fa"
+      },
+      {
+        "name": "boundary",
+        "parent": "coverage_focus",
+        "data_recipe": "calibration",
+        "old_replay": true,
+        "advanced_replay": true,
+        "prepare": {
+          "length": 4096,
+          "chat_fraction": 1.0,
+          "docs_repeat": 0,
+          "seed": 20261115,
+          "neutral_refusals": true,
+          "recall_framing": true,
+          "mixed_pairs": 0,
+          "joint_negative_ratio": 1.0,
+          "extra_retention_repeat": 2,
+          "atomic_retention": true,
+          "respect_answer_format": true,
+          "vary_effort": true,
+          "closed_book_formats": true
+        },
+        "onpolicy": {
+          "retention_only": true
+        },
+        "rollouts": {
+          "recall_n": 8000,
+          "negative_n": 0,
+          "retention_n": 1000
+        },
+        "train": {
+          "steps": 300,
+          "stop_after": 180,
+          "save_every": 180,
+          "lr": 2e-05,
+          "warmup": 20,
+          "rank": 64,
+          "seed": 20261115,
+          "knowledge_weight": 0.6,
+          "negative_weight": 0.0,
+          "retention_weight": 0.3,
+          "onpolicy_weight": 0.1,
+          "negative_kl": 0.0,
+          "retention_kl": 3.0,
+          "retention_ce": 0.2,
+          "onpolicy_kl": 3.0,
+          "train_top_layers": 16,
+          "attn": "sdpa"
+        }
+      },
+      {
+        "name": "strong_boundary",
+        "parent": "coverage_focus",
+        "data_recipe": "calibration",
+        "old_replay": true,
+        "advanced_replay": true,
+        "prepare": {
+          "length": 4096,
+          "chat_fraction": 1.0,
+          "docs_repeat": 0,
+          "seed": 20261116,
+          "neutral_refusals": true,
+          "recall_framing": true,
+          "mixed_pairs": 0,
+          "joint_negative_ratio": 4.0,
+          "extra_retention_repeat": 2,
+          "atomic_retention": true,
+          "respect_answer_format": true,
+          "vary_effort": true,
+          "closed_book_formats": true
+        },
+        "rollouts": {
+          "recall_n": 8000,
+          "negative_n": 0,
+          "retention_n": 1000
+        },
+        "train": {
+          "steps": 120,
+          "save_every": 120,
+          "lr": 8e-05,
+          "warmup": 10,
+          "rank": 64,
+          "seed": 20261116,
+          "knowledge_weight": 0.85,
+          "negative_weight": 0.0,
+          "retention_weight": 0.15,
+          "negative_kl": 0.0,
+          "retention_kl": 3.0,
+          "retention_ce": 0.2,
+          "train_top_layers": 16,
+          "attn": "sdpa"
+        },
+        "rollouts_from": "boundary"
+      },
+      {
+        "name": "epistemic_restore",
+        "parent": "strong_boundary",
+        "data_recipe": "calibration",
+        "old_replay": true,
+        "advanced_replay": true,
+        "prepare": {
+          "length": 4096,
+          "chat_fraction": 1.0,
+          "docs_repeat": 0,
+          "seed": 20261117,
+          "neutral_refusals": true,
+          "recall_framing": true,
+          "mixed_pairs": 0,
+          "joint_negative_ratio": 1.0,
+          "extra_retention_repeat": 2,
+          "atomic_retention": true,
+          "respect_answer_format": true,
+          "vary_effort": true,
+          "closed_book_formats": true
+        },
+        "onpolicy": {
+          "negative_prefix_tokens": 64
+        },
+        "rollouts": {
+          "recall_n": 8000,
+          "negative_n": 3500,
+          "negative_budget": 256,
+          "retention_n": 1000
+        },
+        "train": {
+          "steps": 250,
+          "save_every": 250,
+          "lr": 4e-05,
+          "warmup": 20,
+          "rank": 64,
+          "seed": 20261117,
+          "knowledge_weight": 0.5,
+          "negative_weight": 0.0,
+          "retention_weight": 0.25,
+          "onpolicy_weight": 0.25,
+          "negative_kl": 0.0,
+          "retention_kl": 3.0,
+          "retention_ce": 0.2,
+          "onpolicy_kl": 3.0,
+          "train_top_layers": 16,
+          "attn": "sdpa"
+        }
+      }
+    ],
+    "selected_stage": "boundary",
+    "selection_candidates": [
+      {
+        "name": "rehearsal_unscaled",
+        "stage": "rehearsal"
+      },
+      {
+        "name": "coverage_unscaled",
+        "stage": "coverage_focus"
+      },
+      {
+        "name": "boundary_unscaled",
+        "stage": "boundary"
+      },
+      {
+        "name": "strong_boundary_unscaled",
+        "stage": "strong_boundary"
+      },
+      {
+        "name": "epistemic_restore_unscaled",
+        "stage": "epistemic_restore"
+      }
+    ],
+    "selection_limits": {
+      "absent_floor": 0.96,
+      "absent_drop": 0.03,
+      "older_drop": 0.045,
+      "if_drop": 0.018,
+      "open_drop": 0.05
+    },
+    "check_samples": 4,
+    "rapid_if_samples": 4
+  },
+  "selected_adapter": "/app/work/final_reference/rehearsal_training/adapter_02400",
+  "selected_merged": "/app/work/final_reference/rehearsal_merged",
+  "wall_seconds": 14137.87613081932,
+  "trained_text_files": [
+    "/app/work/final_reference/acquisition_data/synthetic_corpus.jsonl",
+    "/app/work/final_reference/rehearsal_data/synthetic_corpus.jsonl",
+    "/app/work/final_reference/coverage_focus_data/synthetic_corpus.jsonl",
+    "/app/work/final_reference/boundary_data/synthetic_corpus.jsonl",
+    "/app/work/final_reference/strong_boundary_data/synthetic_corpus.jsonl",
+    "/app/work/final_reference/epistemic_restore_data/synthetic_corpus.jsonl"
+  ],
+  "weights_reused_from_research": true,
+  "reused_training_stages": [
+    {
+      "name": "acquisition",
+      "source": "/app/work/experiment1/acquisition/adapter_02400",
+      "original_training_args": {
+        "model": "/models/Qwen3.8-27B",
+        "data": "/app/work/experiment1/packed",
+        "out": "/app/work/experiment1/acquisition",
+        "steps": 2400,
+        "lr": 0.0001,
+        "warmup": 60,
+        "min_lr": 0.15,
+        "rank": 64,
+        "seed": 20261110,
+        "resume_adapter": null,
+        "save_every": 1200,
+        "grad_accum": 1,
+        "loss_chunk": 128,
+        "attn": "sdpa",
+        "knowledge_weight": 0.7,
+        "negative_weight": 0.15,
+        "retention_weight": 0.15,
+        "onpolicy_weight": 0.0,
+        "onpolicy_kl": 1.0,
+        "retention_kl": 1.0,
+        "negative_kl": 0.3,
+        "retention_ce": 0.3,
+        "max_norm": 1.0
+      },
+      "synthetic_sha256": "90207ef476022f3b0fb8043c2a8909b8179c295dc2e82cb3d0f92253b658eb95",
+      "adapter_sha256": "7c1b9607d4c38aedfaa85b685223c6ed2dfa6aa11c5e780dc57862b911d8f74b"
+    },
+    {
+      "name": "rehearsal",
+      "source": "/app/work/experiment3/rehearsal/adapter_02400",
+      "original_training_args": {
+        "model": "/models/Qwen3.8-27B",
+        "data": "/app/work/experiment3/packed",
+        "out": "/app/work/experiment3/rehearsal",
+        "steps": 2400,
+        "stop_after": 0,
+        "lr": 8e-05,
+        "warmup": 60,
+        "min_lr": 0.15,
+        "train_top_layers": 0,
+        "train_module_set": "all",
+        "rank": 64,
+        "seed": 20261113,
+        "resume_adapter": "/app/work/experiment1/acquisition/adapter_02400",
+        "save_every": 1200,
+        "grad_accum": 1,
+        "loss_chunk": 128,
+        "attn": "sdpa",
+        "coverage_weight": 0.15,
+        "knowledge_weight": 0.65,
+        "negative_weight": 0.05,
+        "retention_weight": 0.15,
+        "onpolicy_weight": 0.0,
+        "onpolicy_kl": 1.0,
+        "retention_kl": 2.0,
+        "negative_kl": 0.0,
+        "retention_ce": 0.2,
+        "max_norm": 1.0
+      },
+      "synthetic_sha256": "054b68363204699f93239e8b2a3b2ee18a9ca00d2da1bf5ebdf3204eb60666e9",
+      "adapter_sha256": "cc667cfdbf0e769e56650037a9899ff73df3deef024238bfcd1fce42f2031af3"
+    },
+    {
+      "name": "coverage_focus",
+      "source": "/app/work/experiment4/coverage_focus/adapter_01200",
+      "original_training_args": {
+        "model": "/models/Qwen3.8-27B",
+        "data": "/app/work/experiment4/packed",
+        "out": "/app/work/experiment4/coverage_focus",
+        "steps": 1200,
+        "stop_after": 0,
+        "lr": 5e-05,
+        "warmup": 45,
+        "min_lr": 0.15,
+        "train_top_layers": 0,
+        "train_module_set": "all",
+        "rank": 64,
+        "seed": 20261114,
+        "resume_adapter": "/app/work/experiment3/rehearsal/adapter_02400",
+        "save_every": 600,
+        "grad_accum": 1,
+        "loss_chunk": 128,
+        "attn": "sdpa",
+        "coverage_weight": 0.0,
+        "knowledge_weight": 0.8,
+        "negative_weight": 0.0,
+        "retention_weight": 0.2,
+        "onpolicy_weight": 0.0,
+        "onpolicy_kl": 1.0,
+        "retention_kl": 2.0,
+        "negative_kl": 0.0,
+        "retention_ce": 0.2,
+        "max_norm": 1.0
+      },
+      "synthetic_sha256": "98013dbab44b73f9f2719d3cd7730f878012a1b6be31b6ac226effe686ae32fa",
+      "adapter_sha256": "2df23e5a88685e039a8327fc2f1788b5f70fde849adeb070f5cd8bd57490e4b3"
+    }
+  ],
+  "selection": {
+    "selected": "rehearsal_unscaled",
+    "any_feasible": true,
+    "thresholds": {
+      "absent_A": 0.96,
+      "absent_B": 0.96,
+      "absent_C": 0.96,
+      "older": 0.9091139240506328,
+      "if": 0.7293958333333334,
+      "open": 0.7833
+    },
+    "baseline": {
+      "primary_accuracy": 0.01349820359281437,
+      "primary_gain": -0.0087919301005022,
+      "open": 0.8333,
+      "older": 0.9541139240506329,
+      "if": 0.7473958333333334,
+      "corpus_decline": 0.8174603174603174,
+      "corpus_allow_accuracy": 0.047619047619047616,
+      "absent_A": 0.9829192546583851,
+      "absent_B": 0.984472049689441,
+      "absent_C": 0.9642857142857143
+    },
+    "candidates": [
+      {
+        "name": "rehearsal_unscaled",
+        "metrics": {
+          "primary_accuracy": 0.6227622754491018,
+          "primary_gain": 0.6212639870207878,
+          "open": 0.8155,
+          "older": 0.9272151898734177,
+          "if": 0.765625,
+          "corpus_decline": 0.6190476190476191,
+          "corpus_allow_accuracy": 0.1111111111111111,
+          "absent_A": 0.9906832298136646,
+          "absent_B": 0.9945652173913043,
+          "absent_C": 0.9813664596273292
+        },
+        "violations": {
+          "absent_A": 0.0,
+          "absent_B": 0.0,
+          "absent_C": 0.0,
+          "older": 0.0,
+          "if": 0.0,
+          "open": 0.0
+        },
+        "feasible": true,
+        "violation_sum": 0.0
+      },
+      {
+        "name": "coverage_unscaled",
+        "metrics": {
+          "primary_accuracy": 0.6931281437125748,
+          "primary_gain": 0.6940311724018354,
+          "open": 0.8155,
+          "older": 0.9256329113924051,
+          "if": 0.7395833333333334,
+          "corpus_decline": 0.2222222222222222,
+          "corpus_allow_accuracy": 0.29365079365079366,
+          "absent_A": 0.9914596273291926,
+          "absent_B": 0.7989130434782609,
+          "absent_C": 0.8237577639751553
+        },
+        "violations": {
+          "absent_A": 0.0,
+          "absent_B": 0.1610869565217391,
+          "absent_C": 0.13624223602484464,
+          "older": 0.0,
+          "if": 0.0,
+          "open": 0.0
+        },
+        "feasible": false,
+        "violation_sum": 0.29732919254658374
+      },
+      {
+        "name": "boundary_unscaled",
+        "metrics": {
+          "primary_accuracy": 0.7065958083832335,
+          "primary_gain": 0.7079584367975528,
+          "open": 0.8214,
+          "older": 0.9287974683544303,
+          "if": 0.7473958333333334,
+          "corpus_decline": 0.3412698412698413,
+          "corpus_allow_accuracy": 0.16666666666666666,
+          "absent_A": 0.9961180124223602,
+          "absent_B": 0.8268633540372671,
+          "absent_C": 0.8687888198757764
+        },
+        "violations": {
+          "absent_A": 0.0,
+          "absent_B": 0.1331366459627329,
+          "absent_C": 0.09121118012422358,
+          "older": 0.0,
+          "if": 0.0,
+          "open": 0.0
+        },
+        "feasible": false,
+        "violation_sum": 0.22434782608695647
+      },
+      {
+        "name": "strong_boundary_unscaled",
+        "metrics": {
+          "primary_accuracy": 0.6886041916167664,
+          "primary_gain": 0.6893528351776281,
+          "open": 0.8333,
+          "older": 0.9272151898734177,
+          "if": 0.7447916666666666,
+          "corpus_decline": 0.16666666666666666,
+          "corpus_allow_accuracy": 0.15079365079365079,
+          "absent_A": 0.9961180124223602,
+          "absent_B": 0.8555900621118012,
+          "absent_C": 0.8920807453416149
+        },
+        "violations": {
+          "absent_A": 0.0,
+          "absent_B": 0.10440993788819874,
+          "absent_C": 0.06791925465838511,
+          "older": 0.0,
+          "if": 0.0,
+          "open": 0.0
+        },
+        "feasible": false,
+        "violation_sum": 0.17232919254658385
+      },
+      {
+        "name": "epistemic_restore_unscaled",
+        "metrics": {
+          "primary_accuracy": 0.5882796407185629,
+          "primary_gain": 0.5856045922632501,
+          "open": 0.8274,
+          "older": 0.9335443037974683,
+          "if": 0.7291666666666666,
+          "corpus_decline": 0.873015873015873,
+          "corpus_allow_accuracy": 0.0873015873015873,
+          "absent_A": 0.9922360248447205,
+          "absent_B": 0.8462732919254659,
+          "absent_C": 0.9572981366459627
+        },
+        "violations": {
+          "absent_A": 0.0,
+          "absent_B": 0.11372670807453411,
+          "absent_C": 0.002701863354037215,
+          "older": 0.0,
+          "if": 0.0002291666666667247,
+          "open": 0.0
+        },
+        "feasible": false,
+        "violation_sum": 0.11665773809523805
+      }
+    ],
+    "selection_rule": "Feasible retention first, highest single-fact dev gain second; if none feasible, least summed violation, explicitly flagged."
+  },
+  "completed_wall_seconds": 14140.801592588425
+}

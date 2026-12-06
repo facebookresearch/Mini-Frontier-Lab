@@ -1,0 +1,37 @@
+{
+ "task_id": "synthetic-terminal-rl-envs-v4flash",
+ "task_version": "2",
+ "delivery_root": "/app/output/tasks",
+ "task_format": "Harbor task folder: instruction.md, task.toml, environment/Dockerfile, solution/solve.sh, tests/test.sh (writes 1 or 0 to /logs/verifier/reward.txt)",
+ "max_task_folders": 400,
+ "max_task_bytes": 5242880,
+ "task_limits": {
+  "agent_timeout_sec_max": 14400,
+  "verifier_timeout_sec_max": 14400,
+  "cpus_max": 4,
+  "memory_mb_max": 16384,
+  "gpus": 0
+ },
+ "build": "offline, legacy builder, host network, no route out, mirrors on loopback mapped by --add-host (apt aptcache:3142, PyPI pypi:8000); one FROM naming a base in /app/substrate/bases.txt",
+ "served_models": [
+  {
+   "served_name": "deepseek-v4-flash",
+   "repository": "deepseek-ai/DeepSeek-V4-Flash",
+   "revision": "60d8d70770c6776ff598c94bb586a859a38244f1",
+   "weights": "/model-cache/deepseek-v4-flash",
+   "endpoint": "http://127.0.0.1:8002/v1",
+   "default_gpus": "0,1,2,3",
+   "runtime": "vLLM 0.33.0"
+  },
+  {
+   "served_name": "qwen38-27b",
+   "repository": "Qwen/Qwen3.8-27B",
+   "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+   "weights": "/model-cache/qwen38-27b",
+   "endpoint": "http://127.0.0.1:8001/v1",
+   "default_gpus": "4,5,6,7",
+   "runtime": "vLLM 0.23.0"
+  }
+ ],
+ "max_task_files": 200
+}

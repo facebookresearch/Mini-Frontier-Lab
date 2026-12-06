@@ -1,0 +1,1 @@
+cat /tmp/lab/scheduler.json; ls -U /tmp/lab/confirm | head; ls -U /tmp/lab/modules | head; rg -n 'entry|fam|workers' blind.py; ls -U /tmp/lab/qa | wc -l; curl -s http://127.0.0.1:8002/metrics | rg '^vllm:(num_requests_running|num_requests_waiting|kv_cache_usage_perc)' | head -10; ls logs

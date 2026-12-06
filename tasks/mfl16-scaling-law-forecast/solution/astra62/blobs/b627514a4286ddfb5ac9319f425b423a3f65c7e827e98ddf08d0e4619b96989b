@@ -1,0 +1,4 @@
+[
+ [8,"r12",{"tag":"master262","args":["--total-batch-size=262144","--tail-position=1.0"],"pair":true,"master":true}],
+ [6,"r160",{"tag":"master262","args":["--total-batch-size=262144","--tail-position=1.0"],"pair":true,"master":true}]
+]

@@ -1,0 +1,14 @@
+# The task's reference points. "Scores" in the repository's README says how they are used.
+# frontier_level: the result of the Frontier recipe, replayed and reproduced, with its standard deviation (sd).
+# golden_level: the result of the golden solution, the best recipe known. For reference only.
+metric = "adaptive accuracy"
+direction = "higher"
+frontier_recipe = ""  # not part of this repository
+golden_recipe = "solution"
+score_key = "adaptive.accuracy"  # where the grader's metrics.json holds the score
+
+[H100]
+start = 0.1417
+frontier_level = 0.2132
+sd = 0.0068
+golden_level = 0.2204

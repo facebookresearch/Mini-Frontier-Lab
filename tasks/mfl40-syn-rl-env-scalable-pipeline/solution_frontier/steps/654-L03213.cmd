@@ -1,0 +1,1 @@
+head -80 /tmp/lab/fieldbook_observe.py; cat /tmp/lab/cand/difference-cursors-release-repair/environment/work/EXAMPLE.md | head -43; cat /tmp/lab/cand/difference-cursors-release-repair/environment/work/case-1/EXAMPLE.md | head -42; cat /tmp/lab/demo_inside.py | head -135

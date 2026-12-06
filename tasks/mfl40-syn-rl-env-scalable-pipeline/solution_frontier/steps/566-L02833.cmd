@@ -1,0 +1,1 @@
+ls synth | head -2 | xargs -I@ ls synth/@; sed -n '1,130p' scan_book.py; sed -n '1,90p' scan_profile.py

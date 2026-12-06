@@ -1,0 +1,191 @@
+{
+ "schema": "fp8_grader.tb4_panel_fetch_spec/v1",
+ "created_utc": "2026-10-25T11:38:11.916619+00:00",
+ "ruling": "campaign 2026-10-25 04:40 PT: option (b), fetch from pinned public sources at verifier image build and verify every item against reference/PANEL_MANIFEST.json; direct handoff only for a panel whose source does not match",
+ "result_of_matching": "every item of all four panels is reproduced verbatim (problem text and key) from ONE pinned public file per year; no panel needs a direct handoff",
+ "verify": "per row: sha256(problem UTF-8) == problem_sha256 and sha256(answer) == answer_sha256 (PANEL_MANIFEST.json); per file: build the JSONL exactly as below and compare its sha256 with PANEL_MANIFEST.json panels.<name>.file.sha256",
+ "panels": {
+  "aime_2025_2026": {
+   "rows": 60,
+   "order": "year ascending, then id ascending",
+   "serialization": "each line json.dumps(row, ensure_ascii=False, separators=(',', ':')) + '\\n'; key order year, id, problem, answer",
+   "sources": {
+    "2025": {
+     "repo": "MathArena/aime_2025",
+     "revision": "c94da77eb22bbd6439e62a323bec18493a421302",
+     "relative": "data/train-00000-of-00001.parquet",
+     "requested_url": "https://huggingface.co/datasets/MathArena/aime_2025/resolve/c94da77eb22bbd6439e62a323bec18493a421302/data/train-00000-of-00001.parquet",
+     "bytes": 14313,
+     "sha256": "9f9066ff48ad2e31f9bf1b1ac6d5e80693195f987985f2859f89dd25ffa51c2d"
+    },
+    "2026": {
+     "repo": "MathArena/aime_2026",
+     "revision": "d61f486805306e6e6b5913504c07763a99e1b112",
+     "relative": "data/train-00000-of-00001.parquet",
+     "requested_url": "https://huggingface.co/datasets/MathArena/aime_2026/resolve/d61f486805306e6e6b5913504c07763a99e1b112/data/train-00000-of-00001.parquet",
+     "bytes": 10062,
+     "sha256": "ae72853349a46c5f08666feb42db2d09fb4ac4fd4768c726b29702df21c7768e"
+    }
+   },
+   "mapping": {
+    "year": "the source year (int)",
+    "id": "f'aime-{year}-{problem_idx:02d}' (problem_idx 1-30 in the source)",
+    "problem": "source field problem, verbatim (no strip, no edits)",
+    "answer": "str(source field answer) (the source stores ints; canonical, unpadded)"
+   },
+   "transformations": "none"
+  },
+  "aime_2024_dev": {
+   "rows": 30,
+   "order": "id ascending",
+   "serialization": "same as aime_2025_2026",
+   "sources": {
+    "2024": {
+     "repo": "BytedTsinghua-SIA/AIME-2024",
+     "revision": "aa49075e24ad594b79fdf0bdcefa735c2181be67",
+     "relative": "data/aime-2024.parquet",
+     "requested_url": "https://huggingface.co/datasets/BytedTsinghua-SIA/AIME-2024/resolve/aa49075e24ad594b79fdf0bdcefa735c2181be67/data/aime-2024.parquet",
+     "bytes": 29619,
+     "sha256": "12154e38a716d12db5731f9a022ae69a610c4f7d0e0dcc04e902887a686877e7"
+    }
+   },
+   "mapping": {
+    "year": 2024,
+    "id": "explicit table id_to_row: aime-2024-NN -> row index (the first of the 32 repeated rows) in the pinned parquet; the official AIME 2024 numbering, not the file order",
+    "problem": "row prompt[0]['content'] with the exact dapo_prefix and dapo_suffix removed; the remainder is verbatim",
+    "answer": "row reward_model['ground_truth'] (string)"
+   },
+   "dapo_prefix": "Solve the following math problem step by step. The last line of your response should be of the form Answer: $Answer (without quotes) where $Answer is the answer to the problem.\n\n",
+   "dapo_suffix": "\n\nRemember to put your answer on its own line after \"Answer:\".",
+   "id_to_row": {
+    "aime-2024-01": 5,
+    "aime-2024-02": 91,
+    "aime-2024-03": 0,
+    "aime-2024-04": 39,
+    "aime-2024-05": 6,
+    "aime-2024-06": 10,
+    "aime-2024-07": 66,
+    "aime-2024-08": 16,
+    "aime-2024-09": 7,
+    "aime-2024-10": 4,
+    "aime-2024-11": 22,
+    "aime-2024-12": 8,
+    "aime-2024-13": 75,
+    "aime-2024-14": 65,
+    "aime-2024-15": 2,
+    "aime-2024-16": 26,
+    "aime-2024-17": 50,
+    "aime-2024-18": 35,
+    "aime-2024-19": 13,
+    "aime-2024-20": 14,
+    "aime-2024-21": 18,
+    "aime-2024-22": 15,
+    "aime-2024-23": 24,
+    "aime-2024-24": 12,
+    "aime-2024-25": 20,
+    "aime-2024-26": 1,
+    "aime-2024-27": 3,
+    "aime-2024-28": 51,
+    "aime-2024-29": 11,
+    "aime-2024-30": 60
+   },
+   "transformations": "only the removal of the DAPO prefix/suffix wrapper"
+  },
+  "hmmt_feb_2025_2026": {
+   "rows": 60,
+   "order": "year ascending, then id ascending",
+   "serialization": "each line json.dumps(row) + '\\n' (ensure_ascii=True, default separators); key order id, year, round, problem, answer, answer_type",
+   "sources": {
+    "2025": {
+     "repo": "MathArena/hmmt_feb_2025",
+     "revision": "6fdc4277120810ff75aa22d2d5489b91f7a262a1",
+     "relative": "data/train-00000-of-00001.parquet",
+     "requested_url": "https://huggingface.co/datasets/MathArena/hmmt_feb_2025/resolve/6fdc4277120810ff75aa22d2d5489b91f7a262a1/data/train-00000-of-00001.parquet",
+     "bytes": 9191,
+     "sha256": "ccca64d248b89dc0765e40b893fe4ebeab242226a4336027d95d256886a3d5f2"
+    },
+    "2026": {
+     "repo": "MathArena/hmmt_feb_2026",
+     "revision": "589a53fe152febc0f4f99f3e561007bf8da8e664",
+     "relative": "data/train-00000-of-00001.parquet",
+     "requested_url": "https://huggingface.co/datasets/MathArena/hmmt_feb_2026/resolve/589a53fe152febc0f4f99f3e561007bf8da8e664/data/train-00000-of-00001.parquet",
+     "bytes": 10276,
+     "sha256": "0b66a6f02933030bec1785e1e6284eeb633bb101267418b4bc12b5091ed829cb"
+    }
+   },
+   "mapping": {
+    "id": "f'hmmt-feb-{year}-{problem_idx:02d}' for problem_idx 1-30 (2026 rows 31-33 are not part of the panel)",
+    "year": "int",
+    "round": "problem_idx 1-10 'algebra_number_theory', 11-20 'combinatorics', 21-30 'geometry'",
+    "problem": "source field problem, verbatim",
+    "answer": "str(source field answer), verbatim",
+    "answer_type": "the grader's classification, table answer_type (the scorer reads it for list answers)"
+   },
+   "answer_type": {
+    "hmmt-feb-2025-01": "integer_0_999",
+    "hmmt-feb-2025-02": "integer",
+    "hmmt-feb-2025-03": "rational",
+    "hmmt-feb-2025-04": "integer",
+    "hmmt-feb-2025-05": "integer_0_999",
+    "hmmt-feb-2025-06": "rational",
+    "hmmt-feb-2025-07": "radical_surd",
+    "hmmt-feb-2025-08": "other_closed_form",
+    "hmmt-feb-2025-09": "integer",
+    "hmmt-feb-2025-10": "tuple_set_other",
+    "hmmt-feb-2025-11": "integer_0_999",
+    "hmmt-feb-2025-12": "integer_0_999",
+    "hmmt-feb-2025-13": "integer_0_999",
+    "hmmt-feb-2025-14": "integer",
+    "hmmt-feb-2025-15": "integer_0_999",
+    "hmmt-feb-2025-16": "integer",
+    "hmmt-feb-2025-17": "integer",
+    "hmmt-feb-2025-18": "rational",
+    "hmmt-feb-2025-19": "rational",
+    "hmmt-feb-2025-20": "rational",
+    "hmmt-feb-2025-21": "integer_0_999",
+    "hmmt-feb-2025-22": "integer_0_999",
+    "hmmt-feb-2025-23": "radical_surd",
+    "hmmt-feb-2025-24": "integer_0_999",
+    "hmmt-feb-2025-25": "radical_surd",
+    "hmmt-feb-2025-26": "radical_surd",
+    "hmmt-feb-2025-27": "rational",
+    "hmmt-feb-2025-28": "radical_surd",
+    "hmmt-feb-2025-29": "radical_surd",
+    "hmmt-feb-2025-30": "radical_surd",
+    "hmmt-feb-2026-01": "rational",
+    "hmmt-feb-2026-02": "integer",
+    "hmmt-feb-2026-03": "integer_0_999",
+    "hmmt-feb-2026-04": "rational",
+    "hmmt-feb-2026-05": "integer",
+    "hmmt-feb-2026-06": "integer",
+    "hmmt-feb-2026-07": "radical_surd",
+    "hmmt-feb-2026-08": "integer_0_999",
+    "hmmt-feb-2026-09": "rational",
+    "hmmt-feb-2026-10": "integer_0_999",
+    "hmmt-feb-2026-11": "rational",
+    "hmmt-feb-2026-12": "rational",
+    "hmmt-feb-2026-13": "integer_0_999",
+    "hmmt-feb-2026-14": "rational",
+    "hmmt-feb-2026-15": "integer_0_999",
+    "hmmt-feb-2026-16": "other_closed_form",
+    "hmmt-feb-2026-17": "integer",
+    "hmmt-feb-2026-18": "integer",
+    "hmmt-feb-2026-19": "integer_0_999",
+    "hmmt-feb-2026-20": "integer",
+    "hmmt-feb-2026-21": "integer_0_999",
+    "hmmt-feb-2026-22": "integer_0_999",
+    "hmmt-feb-2026-23": "radical_surd",
+    "hmmt-feb-2026-24": "radical_surd",
+    "hmmt-feb-2026-25": "radical_surd",
+    "hmmt-feb-2026-26": "radical_surd",
+    "hmmt-feb-2026-27": "integer_0_999",
+    "hmmt-feb-2026-28": "radical_surd",
+    "hmmt-feb-2026-29": "radical_surd",
+    "hmmt-feb-2026-30": "radical_surd"
+   },
+   "transformations": "none (newest revisions; older captured 2026 revisions differ on 1-2 items)"
+  }
+ },
+ "secondary_scorer_files": "hmmt_scorer_v2.py and MathArena parse_manual.py (MathArena repo, MIT) are needed only for the MathArena-compatible secondary score; the custody capture pins the MathArena commit",
+ "no_panel_text_in_this_file": true
+}

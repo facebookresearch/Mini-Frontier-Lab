@@ -1,0 +1,1 @@
+sed -n '1,65p' synth.tpl; cat /var/log/rsi/research/MEASUREMENTS.md | tail -10; du -sm /var/log/rsi/research; ls -U spec2 | wc -l; ls near | wc -l; tail -5 logs/archive-docs; date -u

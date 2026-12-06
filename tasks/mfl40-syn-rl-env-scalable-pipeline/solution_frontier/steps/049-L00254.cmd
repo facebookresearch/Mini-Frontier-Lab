@@ -1,0 +1,1 @@
+rg '^(numpy|scipy|sympy|ortools|protobuf|pandas|absl-py|mpmath|immutabledict|typing-extensions|python-dateutil|six|pytz|tzdata|lxml)==' /app/substrate/pypi_versions.txt; tail -6 /tmp/lab/logs/repair; ls /tmp/lab/extra | wc -l; rg 'time|cpu' /tmp/lab/cand/plate-registration/task.toml; cat /app/substrate/pypi_versions.txt | head -8

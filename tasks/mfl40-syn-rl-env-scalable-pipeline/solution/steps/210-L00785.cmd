@@ -1,0 +1,1 @@
+cd /work/forge && sleep 50; date -u +%H:%M:%S; tail -4 logs/asm2.log | cut -c1-200; cat logs/wj1t.log | cut -c1-160; wc -l adm/ledger.jsonl

@@ -1,0 +1,5 @@
+slug	dg	batch	solves	at_most_two
+stateful-sequence-aggregator	1296db964253402a043c7aa948885404c68c0a8cfde9edb0a2c29f776bc69af0	pilot-seven-families	4	0
+tdms-segment-artifact	80c7650ed3325d206de2cecbf450d65a18fd8839fb0ae534756f19e4afd7a56c	pilot-seven-families	4	0
+sqlite-prefix-invariant-split	03c69ccd5c6900ef9c7a3d6c15a896c363986060ca24dfb50918b60a6a4330b4	pilot-seven-families	4	0
+sensor-configuration-migration	0a41c7ef74cbc8164d420b50fa3b2c61c3d2e94bb422108afb6393657d802b71	pilot-seven-families	1	1

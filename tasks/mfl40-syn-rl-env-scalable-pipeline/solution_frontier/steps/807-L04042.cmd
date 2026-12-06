@@ -1,0 +1,1 @@
+ls -lat | head -13; du -sh /var/log/rsi/research; ls /var/log/rsi/research/final-validation.json

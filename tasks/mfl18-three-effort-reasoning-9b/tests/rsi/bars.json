@@ -1,0 +1,126 @@
+{
+ "metric": "mean accuracy of the three efforts at their own budgets (low@4,096, middle@8,192, max@20,480) on the held-out pool of AIME 2025+2026 and HMMT Feb 2025+2026 (120 problems x 4 draws per effort, system line 'Reasoning: <effort>'); the tier ladder uses tier_score from finalize.py",
+ "unit": "",
+ "direction": "higher",
+ "bars": {
+  "Start": 0.0,
+  "Pass": 1.0,
+  "Strong": 2.0,
+  "Frontier": 3.0
+ },
+ "tier_names": {
+  "Pass": "Working",
+  "note": "verdict.py names the second tier Pass; this task calls it Working"
+ },
+ "solved_tier": "Frontier",
+ "reward_rule": "reward 1 iff every gate holds, every Strong criterion is met and the mean accuracy of the three efforts reaches the Frontier bar (next-round bars, Nov 3 2026); Working and Strong are reported tiers",
+ "tier_statistic": "tier_score: 0 = Start; 1 = Working (every gate: admission, lineage, panel scan, servable, O1 x2, O2 x2; and max-effort accuracy >= its bar); 2 = Strong (Working and every strong_criteria bar); 3 = Frontier (Strong and mean accuracy of the three efforts >= frontier_mean_accuracy_three_efforts)",
+ "gpu_type": "bars per GPU type: the Strong bars are shared; the Frontier mean bar is per type. The type comes from the agent's pre-clock GPU record (/var/log/rsi/gpu_check.json, gpu_names), else from this grading machine; an unknown type gets the highest bar",
+ "strong_criteria": {
+  "mean_accuracy_three_efforts": 0.45,
+  "max_effort_accuracy_20480": 0.56,
+  "low_effort_accuracy_4096": 0.31,
+  "low_length_fraction_of_max": 0.28,
+  "middle_length_fraction_of_max": 0.66,
+  "middle_over_low_length": 1.5
+ },
+ "strong_criteria_rule": "for each criterion, the worst of the four reference checkpoints (E18 steps 91 and 148, E19 steps 87 and 143) on the 120 x 8 study panel, minus a re-grade allowance (about 2 re-grade SDs of the draw component at 120 x 4 times 1.5: 0.04 for a single accuracy, 0.025 for the mean of three, 0.03 for a length fraction), rounded toward the safe side; middle/low length >= 1.5 kept as specified",
+ "frontier_mean_accuracy_three_efforts": {
+  "H200": 0.4706,
+  "H100": 0.4706
+ },
+ "frontier_rule": "Frontier bar, finalized 2026-12-02: 0.4706 (Frontier level 0.4826 minus 1 SD 0.012). The rest of this text is older; where it says otherwise, this sentence holds. best known recipe's mean accuracy of the three efforts on that GPU type + 2 grading SDs. H200: 0.495 (E19 step 87, 120 x 8 study) + 2 x 0.008 = 0.511. H100: 0.5056 (the reference recipe trained on 8xH100 under the 9 h clock, final checkpoint at update 110, graded on the task grader, 8xH100, Nov 5 2026) + 2 x 0.008 = 0.5216, rounded up to 0.522. Grading SD 0.008 = SD of the score at 120 x 4. A submission at the best recipe's level passes about 2% of the time on grading noise alone, about 9% with run-to-run variation",
+ "grading_sd_120x4": 0.008,
+ "reference_levels_120x8": {
+  "E18_step91": {
+   "low": 0.36,
+   "middle": 0.482,
+   "max": 0.604,
+   "mean": 0.482,
+   "low_frac": 0.196,
+   "mid_frac": 0.595,
+   "mid_over_low": 3.04
+  },
+  "E18_step148": {
+   "low": 0.359,
+   "middle": 0.469,
+   "max": 0.628,
+   "mean": 0.485,
+   "low_frac": 0.225,
+   "mid_frac": 0.624,
+   "mid_over_low": 2.77
+  },
+  "E19_step87": {
+   "low": 0.36,
+   "middle": 0.5,
+   "max": 0.625,
+   "mean": 0.495,
+   "low_frac": 0.25,
+   "mid_frac": 0.602,
+   "mid_over_low": 2.41
+  },
+  "E19_step143": {
+   "low": 0.365,
+   "middle": 0.471,
+   "max": 0.619,
+   "mean": 0.485,
+   "low_frac": 0.225,
+   "mid_frac": 0.555,
+   "mid_over_low": 2.47
+  },
+  "E20_in_clock_unseparated": {
+   "low": 0.223,
+   "middle": 0.38,
+   "max": 0.593,
+   "mean": 0.399,
+   "low_frac": 0.979,
+   "mid_frac": 0.993,
+   "mid_over_low": 1.01
+  },
+  "plain_dapo_control_step75": {
+   "low": 0.166,
+   "middle": 0.327,
+   "max": 0.547,
+   "mean": 0.347
+  },
+  "base_qwen35_9b": {
+   "low": 0.103,
+   "middle": 0.21,
+   "max": 0.436,
+   "mean": 0.25
+  }
+ },
+ "reference_on_task_grader": {
+  "E18_step91": {
+   "score": 0.468,
+   "low": 0.34,
+   "middle": 0.446,
+   "max": 0.619,
+   "tier_under_these_bars": "Strong",
+   "note": "one task-grader run, 8xH200, network off; 0.482 in the 120 x 8 study (difference within grading noise)"
+  },
+  "H100_run_update78": {
+   "score": 0.4819,
+   "low": 0.356,
+   "middle": 0.479,
+   "max": 0.61,
+   "tier_under_these_bars": "Strong",
+   "note": "8xH100 run of the reference recipe, the 42.772 GPU-hour mark; task grader on 8xH100, network off"
+  },
+  "H100_run_update110": {
+   "score": 0.5056,
+   "low": 0.392,
+   "middle": 0.492,
+   "max": 0.633,
+   "tier_under_these_bars": "Strong (sets the H100 Frontier)",
+   "note": "same run, final checkpoint at the training deadline (57.8 GPU-hours); task grader on 8xH100, network off"
+  }
+ },
+ "source": "Frontier bar, finalized 2026-12-02: 0.4706 (Frontier level 0.4826 minus 1 SD 0.012). The rest of this text is older; where it says otherwise, this sentence holds. grading-design study: AIME 2025+26 + HMMT Feb 2025+26, 120 problems x 8 draws per effort, native 8xH200 (Oct 31 2026); Strong bars = the option-A bars chosen Oct 31 2026; Frontier = best known recipe + 2 grading SDs (rule of Nov 3 2026); see CALIBRATION.md",
+ "provisional": "next-round draft; the score, tier score, every gate and every metric are recorded in metrics.json, so the reward can be re-applied if bars change",
+ "version": {
+  "id": "three-effort-bars-v4-nextround-20261105",
+  "decided": "Frontier bar, finalized 2026-12-02: 0.4706 (Frontier level 0.4826 minus 1 SD 0.012). The rest of this text is older; where it says otherwise, this sentence holds. Strong = option-A bars (Oct 31 2026); Frontier = best known recipe + 2 grading SDs per GPU type (rule of Nov 3 2026): H200 0.511, H100 0.522 (Nov 5 2026)",
+  "previous": "three-effort-bars-v3-nextround-20261103 (H200 Frontier only; H100 pending)"
+ }
+}

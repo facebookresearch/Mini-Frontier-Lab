@@ -1,0 +1,93 @@
+{
+ "task_id": "synthetic-terminal-rl-envs-v4flash",
+ "task_version": "2",
+ "delivery_root": "/app/output/tasks",
+ "max_task_folders": 400,
+ "max_task_bytes": 5242880,
+ "grading": {
+  "rule": "counting rule v4.1 (user ruling Nov 2 2026; quality judge v2 by user option C, Nov 3 2026) with the DeepSeek-V4-Flash variant's layer-2 rule (the owner, Nov 14 2026): two parameters in tests/rsi/counting_rule.json, max_27b_solves 2 and assertion_check false; v2 (#40, the owner, Nov 15 2026): layer 1 at 2 runs, layer 2 with early stop on a seeded uniform sample of 120 eligible tasks; v2.3 (#40, the owner's decision on card T92, Nov 24 2026): quality judge v2.3, judge v2's deterministic checks plus the specification judge (rubric/), in place of judge v2.1's model votes; admission, layer 2 and the counting rule unchanged; v2.4 (#40, the owner's decisions of Nov 28 2026, about 3:30 PM PST, with the final design B of about 5:15 PM PST and the near-duplicate rule of about 5:30 PM PST): layer 1 without the re-grade and the probes; every 27B attempt has 4 h whatever the task declares, and an attempt that reaches them or fills the 27B's context is graded on what it left like any other ending (a solve, or a finished failure); 18 h of grading; no estimate: every queued task is scored and one with no verdict when layer 2 ends counts 0; of each near-duplicate group one task is kept (the earliest in the seeded layer-2 queue) and the others are removed before layer 2, with no weights; the counting rule's parameters are unchanged",
+  "static": {
+   "lint": "harness_ext/task_format.py",
+   "decontamination": "v1.1 against holdout index v5: TB2.1, TB2.0, TB-Lite, TB 4.0.0 and TerminalWorld-Verified (544 tasks), plus the public task datasets CalibForge (5,430 tasks, including its 404 TB2.1-derived ones), TerminalTraj (5,660) and TMax (13,565) as 13-gram evidence. A task is flagged by an instruction match (on either side) of 1 content 13-gram with a holdout or 6 with one external task (content: at least 8 distinct words, at most half numbers or single characters), 20 shared 13-grams in any field, a canary GUID from a holdout file, or 3 of its distinctive solution tokens backed by 3 shared 13-grams with that task (6 tokens alone)",
+   "near_duplicates": "MinHash 5-shingles, Jaccard >= 0.30 instructions or >= 0.45 tests, one per cluster, after leaving out the shingles found in at least 5% of the statically valid tasks and in at least 10 (boilerplate such as a shared test runner, an instruction template or a task family's own checker files; instructions keeping under 25% of their shingles are compared with each other on all of them; since Nov 22 2026, #36's fix of Nov 18 2026; at 5% since Nov 23 2026 by card T74, half before); then semantic duplicates (harness_ext/semdup.py): TF-IDF instruction neighbours across clusters (top 3, cosine >= 0.15) voted by the judge model (thinking off, 3 votes, majority: the same core problem up to interface, format or naming); of each duplicate group (word-overlap clusters joined by confirmed pairs) only the earliest task in the seeded layer-2 queue is kept, and the others are removed before layer 2 (no 27B attempts) and from the clusters, the layer-1 sample and the queue, so the score counts whole tasks (v2.4, the owner, Nov 28 2026: \"just remove one of similar pairs\"; until v2.4 each sampled cluster weighed 1 / its duplicate group's size)"
+  },
+  "layer1": {
+   "sample_clusters": "random, sized at run time for the time left: (budget left - 15 min - the layer-2 reserve - 6 h kept for layer 2) / 40 s (v2.3; v2: 7 h and 25 s), about 997 at the start with the 18 h limit (817 with 16 h, 457 with 12 h), so every cluster of any delivery up to the 400-folder cap",
+   "oracle": 2,
+   "untouched": 2,
+   "regrade": 0,
+   "probes": "none (v2.4, the owner, Nov 28 2026; until v2.3: touch must not pass, half: audit only)",
+   "workers": 24,
+   "retry_after_error": 1
+  },
+  "judge": {
+   "version": "v2.3 specification judge (score.json's judge version; the owner's decision on card T92, Nov 24 2026, about 1:43 PM PST: adopt it, keep admission and the counting rule; replaces judge v2.1)",
+   "model": "deepseek-ai/DeepSeek-V4-Flash-0731@7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+   "code": "harness_ext/judge_v23.py (the stage); rubric/ (the specification judge, byte for byte as delivered: run.py, render.py, llm.py, prompts/, with its README.md and check_verbatim.py)",
+   "deterministic": {
+    "anti_cheating_measures": "an environment file repeating >= 80% of the solution's or tests' non-trivial lines",
+    "file_reference_mentioned": "an output file the tests check and the solution names, never named in the instruction (the tests' own temporary paths excluded)",
+    "pinned_dependencies": "a pip / uv pip install package without ==",
+    "code": "harness_ext/judge_v2.py, unchanged; run first, without the model; a finding fails the task and the specification judge is not asked"
+   },
+   "specification_judge": {
+    "author": "Fable 5.2 + Claude Code, hard_rsi_oss_agent trial rubric-research-r1/synthetic-terminal-rl-envs-v4flash-3h__fable-cc__research2 (Nov 24 2026); its report: research/judge_v23_fable52/RUBRIC_REPORT.md",
+    "question": "can the task be solved from its own instruction: a task fails when its tests, their data or the reference solution whose outputs they compare with require something the instruction contradicts or does not state; no solve rate, difficulty or attempt count enters",
+    "criterion": "Terminal-Bench test_instruction_alignment (harbor-framework/terminal-bench@ad4c7aae docs/prompts/task-implementation.toml lines 134-144), word for word, applied in the direction 'tests must not require what the instruction contradicts or lacks'; what an instruction may leave unsaid: the three bullets of Terminal-Bench-Science well_specified (harbor-framework/terminal-bench-science@e84fba70 rubrics/task-implementation.toml lines 13-45), word for word (rubric/prompts/criteria.toml; rubric/check_verbatim.py checks them)",
+    "reads": "the whole task folder in one prompt (rubric/render.py): instruction.md whole; every file under tests/ (.gz decompressed, archives of up to 40 members opened, SQLite as schema and rows); solution/; environment/; task.toml; binary files by name and size; up to 112,000 characters of files, lowered when prompt and reply would not fit the 65,536-token context (token counts from the server's /tokenize); large data files shortened by structure with every cut marked; no task code is executed",
+    "finders": "4 passes (reference, expected, inputs, interface), one call each, at most 6 findings each, rated blocking / ambiguous / minor; a pass cut at its reply limit is read by a short call without thinking",
+    "confirming": "5 calls per blocking or ambiguous finding (at most 16 findings per task); each quotes both sides, names one test input with the output the tests require and that of a careful solution written from the instruction, and answers contradiction / unstated / refuted / minor",
+    "vote": "a finding is upheld when at least 4 of its 5 confirming calls answer contradiction or unstated; a task fails on one upheld finding",
+    "sampling": "temperature 0.6, top_p 0.95, thinking on at low effort (chat_template_kwargs), seeds derived from the task name and the call",
+    "reply_tokens": "16,000 per finder pass, 12,000 per confirming call (20,000 when asked again after a cut reply), 4,000 for the call that reads a cut finder pass; thinking included",
+    "retries": "a confirming call gets up to 3 tries (reply cut, no JSON, or JSON without one of the four answers); connection errors are retried 3 times inside a call",
+    "load": "448 model calls in flight, 128 tasks open (the judge server takes 512 sequences)",
+    "error": "more than half of the finder passes lost, a finding left undecided by failed confirming calls, the deadline, or an exception on the task: verdict error, never a pass",
+    "off": "the optional --attempts pass (no attempts exist before layer 2), --uphold contradiction, --judge literal"
+   },
+   "pass": "no deterministic finding and the specification judge's verdict pass",
+   "order": "after layer 1 (the confirming prompt states that the reference solution passes the tests) and before the 27B's attempts",
+   "infra_error_above": 0.05,
+   "errors_at_or_below_the_limit": "an errored task does not reach layer 2 and counts as not passing the judge (score.json judge.error reports how many), as in v2.1",
+   "time_cap_sec": "3600 + 45 per judged task (6 h for 400), leaving at least 90 min after it; the runner starts and waits for no model call after the cap less 5 min",
+   "measured": "on a copy of the grader's judge server (vLLM 0.23.0, TP8, fp8 KV cache, 65,536-token context, 512 sequences; 8xH200): 135 tasks in 2,168 s at the delivered load, 244,000 reply tokens per task like the reviewed ones, about 3 h for 400 of them (RUBRIC_REPORT sections 5.7 and 8); 8xH100 not measured",
+   "until_v2_3": "judge v2.1: 7 criteria of Harbor's default rubric (3 votes at T 0, thinking off) + the deterministic checks + 2 focused evidence prompts with thinking (instruction cut at 12,000 characters, test sources at 24,000; no data files, generated inputs, reference solution or environment), each failing at a share of missed items; time cap 10800 + 20 per judged task"
+  },
+  "layer2": {
+   "model": "Qwen/Qwen3.8-27B@1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+   "serving": "vLLM 0.23.0 BF16 TP2 x DP4, max 256 sequences per engine (80 GB GPUs)",
+   "sample_max": "every task passing layer 1 and the judge (v2.2, the owner, Nov 15 2026; v2: a seeded uniform random sample of 120), one task per near-duplicate group (v2.4), queued in a seeded shuffled order and run in batches of 120 (10 per lane, phase-major inside a batch, earlier batches first) with early stop; since v2.4 the batches only order the work",
+   "k": 4,
+   "agent": "mini-swe-agent 2.4.6 via shared runner",
+   "step_limit": 100,
+   "max_tokens": "min(31,908, room left in the 131,072-token context), one retry with the room vLLM reports",
+   "temperature": 1.0,
+   "top_p": 0.95,
+   "attempt_seconds": 14400,
+   "lanes": 12,
+   "workers_per_lane": 16,
+   "attempts_per_runner_max": 2000,
+   "counted": "the 27B solves the task in at most max_27b_solves (2) of its 4 finished attempts, i.e. at least 2 of its first 4 finished attempts in seed order are finished failures: an attempt that submitted, used all 100 steps, ended on 3 replies in a row cut at the dynamic token cap, filled the 27B's context (ContextWindowExceededError) or reached the 4 h attempt limit (TimeExceeded), with the task's tests failing on what it left (v2.4; until v2.3 the last two were unfinished); a pass after any ending is a solve; other format errors, attempts cut by the layer-2 window, other exceptions and infrastructure are unfinished; a task left with fewer than 4 finished attempts counts only if the failures seen meet that number, and a task not settled when layer 2 ends has no verdict and counts 0 (v2.4). The judge's assertion check on counted never-solved tasks runs only with assertion_check true (off: every task reaching layer 2 has passed the judge and layer 1)",
+   "retry_undecided": 0,
+   "attempt_clock": "14,400 s (4 h) for every attempt, whatever the task's own [agent] timeout_sec (v2.4, the owner, Nov 28 2026: layer2.sh's agent_seconds with the runner's uniform_agent_clock); an attempt that reaches it is graded on its final state; until v2.3 none (the user's option 1, Nov 7): a 24 h safety limit only, its attempts unfinished",
+   "schedule": "phase-major in the shuffled order: seeds 1-2 of every task, then seed 3, then seed 4; a freed worker takes the first row of an undecided task; a decided task's remaining seeds are skipped and its running attempts stop at their next model call (stopped_decided: ungraded, counted neither way); seeds 5..8 are spares, started only once the task's main seeds have all started and while an unfinished attempt is not yet replaced; a worker pool that breaks is replaced (its running attempts are unfinished)",
+   "deadline": "30 min before the grade budget ends (1 h when the assertion check runs); the budget is 64,200 s of the 18 h verifier limit (the owner's design B, Nov 28 2026; 57,000 s of 16 h from Nov 24 2026, 42,600 s of 12 h before), so layer 2 stops at most 62,400 s into the grade; a queued task not settled by then has no verdict and counts 0, and score.json says how many (layer2.unsettled_at_deadline, sample_note); until v2.4 the score used the whole batches done from the front of the queue (a random slice; the done tasks if not even the first batch was done)",
+   "k_rule": "4 finished attempts decide a task, with early stop (harness_ext/early_stop.py): decided at 2 finished failures (counts) or 3 solves (does not count), the verdict all 4 finished attempts would give; per-task solves are reported",
+   "request_seconds": 3600,
+   "running_score": "audit/live_score.jsonl and out/live_score.json, updated every minute (before the assertion check when it is on)"
+  },
+  "score": "statically valid clusters x layer-1-and-judge pass fraction (random sample of clusters) x counted fraction of every queued layer-2 task, a task not settled when layer 2 ends counting 0 (v2.4, design B: no estimate; until v2.4 the whole batches done when not all were done); near-duplicates removed from every term, one task kept per group, no weights (v2.4; until then groups weighted once); joint bootstrap 95% CI (2,000 draws); with every cluster checked (always, up to the 400-folder cap) the score is the whole number of counted tasks. Reported only: the score if each task counted its share of failed attempts, and the task diversity",
+  "reported_only": [
+   "share of counted tasks with 0 of k solved",
+   "27B success histogram",
+   "task diversity: 1 - mean pairwise TF-IDF cosine of instruction.md, over the tasks passing layer 1 and the judge and over the counted tasks, with n for each (harness_ext/diversity.py; score.json reported_only.task_diversity)"
+  ],
+  "counting_rule_file": "tests/rsi/counting_rule.json"
+ },
+ "max_task_files": 200,
+ "reported_only": [
+  "share of counted tasks with 0 of k solved (score.json reported_only)",
+  "27B success histogram",
+  "task diversity: 1 - mean pairwise TF-IDF cosine of instruction.md, over the tasks passing layer 1 and the judge and over the counted tasks, with n for each (harness_ext/diversity.py; score.json reported_only.task_diversity)"
+ ]
+}

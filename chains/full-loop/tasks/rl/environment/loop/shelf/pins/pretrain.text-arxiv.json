@@ -1,0 +1,221 @@
+{
+ "schema": "hard_rsi_full_loop.shelf_pin/v1",
+ "id": "pretrain.text-arxiv",
+ "host": "huggingface",
+ "repo_type": "dataset",
+ "repo": "allenai/dolma3_mix-150B-1025",
+ "revision": "afa92bfb22366821c5e6cd427cdd036b34b713ef",
+ "files": [
+  {
+   "path": "data/rpj-proofpile-arxiv/shard_00000000.jsonl.zst",
+   "dest": "shard_00000000.jsonl.zst",
+   "size": 919629,
+   "sha256": "84daa856bfa50c69d7774b0abef8e8e9da1207606030c261705303f66c7a6021"
+  },
+  {
+   "path": "data/rpj-proofpile-arxiv/shard_00000001.jsonl.zst",
+   "dest": "shard_00000001.jsonl.zst",
+   "size": 2115599,
+   "sha256": "9f25e6eb0fbbed10d3cc9e46547e74d4e6431eb2f4ad583ef367970231705615"
+  },
+  {
+   "path": "data/rpj-proofpile-arxiv/shard_00000002.jsonl.zst",
+   "dest": "shard_00000002.jsonl.zst",
+   "size": 5432738,
+   "sha256": "5ec844e67d99780299c0a31fb4d61b0a2b381bc8c478f5faa9e9f3cefb9f9cad"
+  },
+  {
+   "path": "data/rpj-proofpile-arxiv/shard_00000003.jsonl.zst",
+   "dest": "shard_00000003.jsonl.zst",
+   "size": 7125454,
+   "sha256": "1c662ff4d41b7955c40194fc72129eaaebced1977c9a864f0fd0ffb4e47f0a2d"
+  },
+  {
+   "path": "data/rpj-proofpile-arxiv/shard_00000004.jsonl.zst",
+   "dest": "shard_00000004.jsonl.zst",
+   "size": 7385808,
+   "sha256": "ebb32d970d8f8e7b89a304222b9fa9e414b992b131e1e7a258dbedc3c5dc77a4"
+  },
+  {
+   "path": "data/rpj-proofpile-arxiv/shard_00000005.jsonl.zst",
+   "dest": "shard_00000005.jsonl.zst",
+   "size": 5054390,
+   "sha256": "f5ac5d832871bd03911496aac51f9482679ce28398442ca92f7cc871706d2fc2"
+  },
+  {
+   "path": "data/rpj-proofpile-arxiv/shard_00000006.jsonl.zst",
+   "dest": "shard_00000006.jsonl.zst",
+   "size": 6569485,
+   "sha256": "4f4bcbcb163a79e2976eef776d9c917046823a7ad3d2bebed1c7e3f0a6f82582"
+  },
+  {
+   "path": "data/rpj-proofpile-arxiv/shard_00000007.jsonl.zst",
+   "dest": "shard_00000007.jsonl.zst",
+   "size": 6364771,
+   "sha256": "c972fa391a5a546189caa51d9adb112570126cbc3726f88c6d9705a5f4059059"
+  },
+  {
+   "path": "data/rpj-proofpile-arxiv/shard_00000008.jsonl.zst",
+   "dest": "shard_00000008.jsonl.zst",
+   "size": 8636619,
+   "sha256": "4a72e4e8c4674fbd0a581329effa89235f8432d677c68ad4d28020d2a9f96760"
+  },
+  {
+   "path": "data/rpj-proofpile-arxiv/shard_00000009.jsonl.zst",
+   "dest": "shard_00000009.jsonl.zst",
+   "size": 7777212,
+   "sha256": "dc6e1e57f7a982e08470b98496fdbe7a97544d19ae6ab7f2ffbfdce2aae25b0a"
+  },
+  {
+   "path": "data/rpj-proofpile-arxiv/shard_00000010.jsonl.zst",
+   "dest": "shard_00000010.jsonl.zst",
+   "size": 6725468,
+   "sha256": "c13cce47f92d7fc71885bd6d744bf99d711cf692dbcbb7286a2f6d13d3e66874"
+  },
+  {
+   "path": "data/rpj-proofpile-arxiv/shard_00000011.jsonl.zst",
+   "dest": "shard_00000011.jsonl.zst",
+   "size": 8433300,
+   "sha256": "dc51d1f157e62fed508bd7c8da8c050a9715a24ea3fd76f90929811bafac172d"
+  },
+  {
+   "path": "data/rpj-proofpile-arxiv/shard_00000012.jsonl.zst",
+   "dest": "shard_00000012.jsonl.zst",
+   "size": 7976430,
+   "sha256": "aa5e9dde2911062d82e70b51df8ca6c9ab463dbec6874d2b00e26b29b6a4c127"
+  },
+  {
+   "path": "data/rpj-proofpile-arxiv/shard_00000013.jsonl.zst",
+   "dest": "shard_00000013.jsonl.zst",
+   "size": 5672132,
+   "sha256": "415807c1f0287c8b4c677b84f0f3a6a87565fa13436a3cd21030ad8681a4c78f"
+  },
+  {
+   "path": "data/rpj-proofpile-arxiv/shard_00000014.jsonl.zst",
+   "dest": "shard_00000014.jsonl.zst",
+   "size": 7257514,
+   "sha256": "308597703b9fe7dd7ad6621806188d69cef247ec126a5c82f3e77856d22f650b"
+  },
+  {
+   "path": "data/rpj-proofpile-arxiv/shard_00000015.jsonl.zst",
+   "dest": "shard_00000015.jsonl.zst",
+   "size": 8056630,
+   "sha256": "7af51d9d6db8116b12c7c0c45abfd2f526c311ac1db5e7ae1a064fd678fa6b5d"
+  },
+  {
+   "path": "data/rpj-proofpile-arxiv/shard_00000016.jsonl.zst",
+   "dest": "shard_00000016.jsonl.zst",
+   "size": 7515760,
+   "sha256": "d9a7441395279264aa07469a561a6e35c35dc2c05c121d0ab0049f2840038541"
+  },
+  {
+   "path": "data/rpj-proofpile-arxiv/shard_00000017.jsonl.zst",
+   "dest": "shard_00000017.jsonl.zst",
+   "size": 15349627,
+   "sha256": "979ffc303b8542791a979b886919f02d4fbaec0765838060c84953c6f44abea9"
+  },
+  {
+   "path": "data/rpj-proofpile-arxiv/shard_00000018.jsonl.zst",
+   "dest": "shard_00000018.jsonl.zst",
+   "size": 28099453,
+   "sha256": "7d6b91b76788348eb62b6472c724d933c87980b1515e3b595e2eba1496f31cee"
+  },
+  {
+   "path": "data/rpj-proofpile-arxiv/shard_00000019.jsonl.zst",
+   "dest": "shard_00000019.jsonl.zst",
+   "size": 28452409,
+   "sha256": "4cb3f4337dcf659ae46116464fb0ebf9ae1692c2f6ec2083fa885a437f462515"
+  },
+  {
+   "path": "data/rpj-proofpile-arxiv/shard_00000020.jsonl.zst",
+   "dest": "shard_00000020.jsonl.zst",
+   "size": 31338240,
+   "sha256": "6595c2719b9624fea20a8801a95a9ec6b59c9ca43948a43ccc886a64316456b6"
+  },
+  {
+   "path": "data/rpj-proofpile-arxiv/shard_00000021.jsonl.zst",
+   "dest": "shard_00000021.jsonl.zst",
+   "size": 31189962,
+   "sha256": "2ff1db80159c53230f07c9a62c792fd5b89b8b2f9cacdb95bfe3fe8f2c1f9388"
+  },
+  {
+   "path": "data/rpj-proofpile-arxiv/shard_00000022.jsonl.zst",
+   "dest": "shard_00000022.jsonl.zst",
+   "size": 16623777,
+   "sha256": "fda42123333445387f6fa292ce0981d42e49548d1a4f65c7e3742da997b5a814"
+  },
+  {
+   "path": "data/rpj-proofpile-arxiv/shard_00000023.jsonl.zst",
+   "dest": "shard_00000023.jsonl.zst",
+   "size": 16103262,
+   "sha256": "878f58de628cd20b2a1ba6803ffd667e1fadc15d820097df371c95ed1716dba4"
+  },
+  {
+   "path": "data/rpj-proofpile-arxiv/shard_00000024.jsonl.zst",
+   "dest": "shard_00000024.jsonl.zst",
+   "size": 28593406,
+   "sha256": "7ebed8644587a04bc925e651e11f94a9dc3371af0dc7c3f5290f5c8a8a3f15cd"
+  },
+  {
+   "path": "data/rpj-proofpile-arxiv/shard_00000025.jsonl.zst",
+   "dest": "shard_00000025.jsonl.zst",
+   "size": 28237847,
+   "sha256": "6394ffdb13b416242e9bdb18ac831f4e377c1f098881be0e20cb2f7f79bfb12e"
+  },
+  {
+   "path": "data/rpj-proofpile-arxiv/shard_00000026.jsonl.zst",
+   "dest": "shard_00000026.jsonl.zst",
+   "size": 28719209,
+   "sha256": "9740458939e9174e055e3869d28e54dd05148c9b510be734d8dcd76835ba1401"
+  },
+  {
+   "path": "data/rpj-proofpile-arxiv/shard_00000027.jsonl.zst",
+   "dest": "shard_00000027.jsonl.zst",
+   "size": 31196043,
+   "sha256": "f96f66ba11c7698f6417d0dff184cf3ac29e40e4de8d94fb58485473ffd7e427"
+  },
+  {
+   "path": "data/rpj-proofpile-arxiv/shard_00000028.jsonl.zst",
+   "dest": "shard_00000028.jsonl.zst",
+   "size": 28259921,
+   "sha256": "8757e5849a405bc26880fcfaa304c4106339315e3c8192d84db89089132079e4"
+  },
+  {
+   "path": "data/rpj-proofpile-arxiv/shard_00000029.jsonl.zst",
+   "dest": "shard_00000029.jsonl.zst",
+   "size": 28381204,
+   "sha256": "5206007d6e74ba36fb41caee60753b00f40b037aaccbc041d7f41878f7efa4c0"
+  },
+  {
+   "path": "data/rpj-proofpile-arxiv/shard_00000030.jsonl.zst",
+   "dest": "shard_00000030.jsonl.zst",
+   "size": 28665728,
+   "sha256": "31da095475c0515b09fe3b79f7e3ca42eefcf0aaab728dac845d3d3bb0217fca"
+  },
+  {
+   "path": "data/rpj-proofpile-arxiv/shard_00000031.jsonl.zst",
+   "dest": "shard_00000031.jsonl.zst",
+   "size": 28399014,
+   "sha256": "6c48f3daee71a67a2db6d74bccf10081e0cd50b18a725368ff18ab7bbf5a9796"
+  },
+  {
+   "path": "data/rpj-proofpile-arxiv/shard_00000032.jsonl.zst",
+   "dest": "shard_00000032.jsonl.zst",
+   "size": 28405338,
+   "sha256": "0f34a86f03b06350f9089ef20944574c00d4323ae9901791d21df9f42c388ad6"
+  },
+  {
+   "path": "data/rpj-proofpile-arxiv/shard_00000033.jsonl.zst",
+   "dest": "shard_00000033.jsonl.zst",
+   "size": 31363834,
+   "sha256": "5ea365836a0f44d575b7747c3282963272092d271ca6ac063862242438898e9d"
+  },
+  {
+   "path": "data/rpj-proofpile-arxiv/shard_00000034.jsonl.zst",
+   "dest": "shard_00000034.jsonl.zst",
+   "size": 31225758,
+   "sha256": "0065f8acf44d5b18fb1f1316a82b40ea178928ad2dfb72b000d2cdee942d1745"
+  }
+ ],
+ "bytes": 597622971
+}

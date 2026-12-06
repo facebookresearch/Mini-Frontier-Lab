@@ -1,0 +1,1 @@
+tail -2 /tmp/lab/logs/final-report; head -8 /var/log/rsi/research/FINAL-MEASUREMENTS.md; cat /tmp/lab/resolve_v2.py | head -75; cat /tmp/lab/manual_review.py | head -35

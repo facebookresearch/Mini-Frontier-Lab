@@ -1,0 +1,1 @@
+for n in back-emf-cogging-torque-deconvolution-commission belt-slip-recovery-timers-commission cargo-features-v2 border-conflict-zone ar-index-refresh-portable; do head -c 1600 /app/output/tasks/$n/instruction.md; echo; done

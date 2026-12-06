@@ -1,0 +1,1 @@
+ls -l /var/log/rsi/research; cat /var/log/rsi/research/MEASUREMENTS.md; tail -20 /var/log/rsi/research/NOTES.md

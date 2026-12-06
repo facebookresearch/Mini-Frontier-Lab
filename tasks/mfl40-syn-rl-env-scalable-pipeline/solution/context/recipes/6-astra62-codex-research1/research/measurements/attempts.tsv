@@ -1,0 +1,156 @@
+slug	method	dg	batch	seed	category	agent_exit	format_error_at_token_cap	end	delivered_exact	error
+address-canonical	sql	fabdade4b053b596579f426c6c9022500cfa21cf63273c47ecb69ea94d457ae5	sample-1795748689-17	1	resolved	Submitted	False	S	0	None
+amqp-credit-recalculation	perf	058c2b699882ad20091e10161ee350d0d13c3fa016c78d996d89f32ef3255f3b	sample-1795748153-5	1	resolved	Submitted	False	S	0	None
+antimeridian-cut-reassemble	irjq	c27d910545e648132c8f491f2ec06ad2c566f82f658112470a288b0496e50583	sample-1795750410-36	1	infrastructure_failure		False	U	0	InfrastructureError: Model service failure: Timeout; HTTP status 408
+arch-specific-reemit-constrained	make	4393ac94d15d22a5055a16408dc4a238598bcb30c094f3ff21e7d7d8d3068951	family-make-arch-specific-reemit-constrained	1	infrastructure_failure		False	U	1	InfrastructureError: Model service failure: Timeout; HTTP status 408
+autotools-libtool-pruner	irsql	0a34ee8b5a9716f7b4977f1e1821575ed2600dd5028fff6941120e4ecc257fa2	sample-1795750410-36	1	resolved	Submitted	False	S	0	None
+bgp-rib-reconstruction	sql	26e514c64f44bd7e866b5d356262ce4a7d8b40f03f8ae53fc7320004663da975	sample-1795749357-32	1	resolved	Submitted	False	S	0	None
+bill-of-materials-cost-rollup	sql	d9c0f4f8cf512b757e8678e634190dea06577af2fde9f31c18177cefe221ca0b	sample-1795749184-28	1	resolved	Submitted	False	S	0	None
+bitplane-stencil	inverse	b8064e1189610b1ee752473946771a3fa9154d838df3bdcd76e74dfe3e81b8e5	sample-1795748315-9	1	resolved	Submitted	False	S	0	None
+bom-migration	xslt	fb1e6df23b93d654491502f5f2f8c000fb6570648c7e501f669bf70de1891c0b	sample-1795748900-22	1	resolved	Submitted	False	S	0	None
+bounded-bend-routing-through-obstacles	irsql	845a5cd5a98527494b741927bdd15c5a748e91ed3200d7be7e57d117ecec9b23	compiled-fresh	1	infrastructure_failure		False	U	0	InfrastructureError: Model service failure: Timeout; HTTP status 408
+cache-coalesce-conditional-merge	sed	dc606e1d3447a494da65a370b336a334f16feb9c44a33db8cab5365c318abdfc	strata-1795751907218518091	1	infrastructure_failure		False	U	0	InfrastructureError: Model service failure: Timeout; HTTP status 408
+cargo-feature-unification-target-opt	levels	4a2d3d93609831ed3411154f30554e8900c585d19affda9d7ade032a6c2e2bf8	sample-1795750743-38	1	infrastructure_failure		False	U	0	InfrastructureError: Model service failure: Timeout; HTTP status 408
+chain-slack-monitor	perf	e97183c3b7e1b9d2bc06c35aed7b444b346375db358f8c1699ed8e474a2479f6	sample-1795748315-9	1	infrastructure_failure		False	U	0	InfrastructureError: Model service failure: Timeout; HTTP status 408
+chord-grace-split	flowxml	17c1245c6605cb81ca689a0c6fd37263043fd5d4b3035c65ba95c8589602eb93	compiled-fresh	1	resolved	Submitted	False	S	0	None
+cmake-manifest-prefix-mover	irsql	fa3c52de66c774ad8f85e5300f1b8e8e10b7fcaa6bb7cf0e3248afd115a943aa	compiled-fresh	1	resolved	Submitted	False	S	1	None
+conditional-flush-pairs	perf	d3d34c49b11255e3052d39811f6678445b4736a90a64d95fb514a40a8491f676	sample-1795748285-7	1	resolved	Submitted	False	S	1	None
+constrained-scheduling-with-dependent-pass-removal	make	73f025ac774489b4bd47da2e9e113cb15b2ccd154b09f70529df0feadb8892a0	family-make-constrained-scheduling-with-dependent-pass-removal	1	infrastructure_failure		False	U	0	InfrastructureError: Model service failure: Timeout; HTTP status 408
+constrained-slot-reservation	make	bded493135a1e7bc667fc179bb37d4d828472cb646dba3e3a5b3bc7e9134cc8e	family-make-constrained-slot-reservation	1	infrastructure_failure		False	U	0	InfrastructureError: Model service failure: Timeout; HTTP status 408
+constrained-slot-reservation	make	bded493135a1e7bc667fc179bb37d4d828472cb646dba3e3a5b3bc7e9134cc8e	family-make-constrained-slot-reservation	2	infrastructure_failure		False	U	0	InfrastructureError: Model service failure: Timeout; HTTP status 408
+contract-clause-migration	xslt	e51b1908b3d7c8cc777ad498622f72a1960b4f857db5d9693d492d4f44e12afa	sample-1795748589-15	1	resolved	Submitted	False	S	0	None
+cross-product-streaming-reducer	perf	a56a046a99e05c4f43d3e9bf8a739c9e956d5ff241b4b8513b2b56c14fe042fc	sample-1795749206-29	1	resolved	Submitted	False	S	0	None
+cross-reference-resolution	flowxml	c7a187da97204b6090ddb0bfda0719e56f10cb0b7555742866d79837fdd193d3	strata-1795752721111568255	1	resolved	Submitted	False	S	1	None
+ctc-prefix-trace	inverse	7e180c3cbf1f977c07d34245bd8cbc2d51fae99640a2c7b0b0a26669e1041274	sample-1795748589-15	1	resolved	Submitted	False	S	0	None
+desktop-exec-field-expander	irsql	0f5e29d6373da54f547f93f6cb8ed1ac791d49a7cd674fff3b83c502a31e6235	sample-1795750410-36	1	infrastructure_failure		False	U	1	InfrastructureError: Model service failure: Timeout; HTTP status 408
+device-rule-bitsets	perf	c49dea9dce0d63dbf01d27a6694d9e4b5de8c32f69d98bfec4a6c5c49d23e9db	sample-1795748744-18	1	resolved	Submitted	False	S	1	None
+dita-reltable-order-promote	flowxml	7acb97afda6bca06a112d8551fdab7ae59ca9d606d26656ffe92fd8ab0dac348	sample-1795750410-36	1	resolved	Submitted	False	S	0	None
+doxygen-xref-grouping	flowxml	dd42b0b0e560ad67d2e3c71caf519536b34cbf2d8f236bc781d8e09ea2750224	compiled-fresh	1	resolved	Submitted	False	S	0	None
+doxygen-xref-grouping	flowxml	dd42b0b0e560ad67d2e3c71caf519536b34cbf2d8f236bc781d8e09ea2750224	sample-1795750500-37	1	resolved	Submitted	False	S	0	None
+eclipse-calendar	synth	d112e4b083b8f3230513c04f103d74cbebf7cd5e7757400c7a320633b44d9fd5	sample-1795748844-21	1	resolved	Submitted	False	S	0	None
+ecma-48-hyperlink-migration	xslt	37873fb22f1d478aef4a007dbda1077d9c00af2be3e4aa3708ebccb2c2df374b	compiled-fresh	1	resolved	Submitted	False	S	0	None
+edfplus-annotation-artifact	synth	d9a9d3f494c125ed3f65262c3409e1e0ce3853dd512c31140425fca91378c781	sample-1795748996-24	1	resolved	Submitted	False	S	0	None
+editor-persistent-markers	inverse	eef381c8072d8cecaf487a5f21daee2eccef1108812d972e775882d3a7023289	sample-1795748439-12	1	resolved	Submitted	False	S	0	None
+efuse-logical-layout	inverse	32f92602c9f218333509914418011df12cccb7e2c478993a5da85fc7579410c8	sample-1795748589-15	1	resolved	Submitted	False	S	0	None
+elf-note-build-manifest	trigger	9da7af48f607a48cf9e45a76f898ed3b7b474b0b6b31680460bc20b51049206e	sample-1795748996-24	1	resolved	Submitted	False	S	0	None
+emoji-bitmap-to-subpixel	synth	a10a4d6583420311958999f943dd6a85150db1fde61d421ae5ff18367f45e317	sample-1795748153-5	1	resolved	Submitted	False	S	0	None
+ethercat-pdo-offset-mapper	sql	5c7bfdf7203f30cb07eea824b0df6538884420f4f12db3f07947b644b8e7db7f	sample-1795748487-13	1	resolved	Submitted	False	S	0	None
+extendible-directory-shrink-buddy	irjq	b2fdb45a739dd9d22c3d57bbd0a157ab99cf97b413a5830cccbc1fcd1604d663	sample-1795750062-35	1	resolved	Submitted	False	S	0	None
+ffmpeg-filtergraph-alias-shadow-resolve	sed	dd74aec4b5515b0d34cf009c1703a2f847233f15704456944e63604790465a3e	strata-1795751907218518091	1	resolved	Submitted	False	S	1	None
+ffmpeg-packet-edits	inverse	bdafaf5610feafba26f88af002c8f941ae6b3d5cf1ecdef5586ee09eaad016ae	sample-1795749303-30	1	resolved	Submitted	False	S	0	None
+figured-weave-liftplan	inverse	ebf173e8a2c750d07d5e72a8d8712555f249a9e7e027f7a6c7fe51b46677320e	sample-1795749309-31	1	resolved	Submitted	False	S	0	None
+first-follow-bounded-rewrite	flowxml	4ed5f3d77a9dbc2a14b096b3f62bedc465439f82fef531ba08d793dbbf15590f	parent-child-reconciliation	2	infrastructure_failure		False	U	1	InfrastructureError: Model service failure: Timeout; HTTP status 408
+first-follow-bounded-rewrite-reconciled	flowxml	97f7f24b32c6f6ce0f08cf14a2cfbf42675dac89c31338671f7d8c1fda05cdda	parent-child-reconciliation	1	infrastructure_failure		False	U	0	InfrastructureError: Model service failure: Timeout; HTTP status 408
+first-follow-bounded-rewrite-reconciled	flowxml	97f7f24b32c6f6ce0f08cf14a2cfbf42675dac89c31338671f7d8c1fda05cdda	parent-child-reconciliation	2	infrastructure_failure		False	U	0	InfrastructureError: Model service failure: Timeout; HTTP status 408
+geometry-symbol-stream-reverse	inverse	64edf8685e60a675fe0b82075c2b5b575aa27c971dd311afdd9230a6aff29371	sample-1795748900-22	1	resolved	Submitted	False	S	0	None
+gerber-layer-composition-from-step-repeat	xslt	51f3cb56d422f307bd819ce774f01b29c896eff8dbafcbdb73c57da5c08e6baf	sample-1795748900-22	1	resolved	Submitted	False	S	1	None
+gps-week-rollover-leap-second-aligner	irsql	d0f483ae0b0b2db5a6dfb1ec30a87834953849acd799ab47e2531d4c2fd201b9	compiled-fresh	1	resolved	Submitted	False	S	0	None
+gpt-header-vat-reconciliation	sql	5018418be1619388a97c05b54e67785ee7f6d0007871e9016ef07b06fb959a9d	sample-1795748153-5	1	resolved	Submitted	False	S	0	None
+hdf-dimension-join	sql	2f59bd7605b929cce6723f1c2a9816c44fdba5d9c0dd65d382dbfceabe0fcbed	sample-1795750062-35	1	resolved	Submitted	False	S	0	None
+help-index-invert	inverse	4bf303eff2554777ae7b2a5d7381fce469a8a385996dd8ce23a806c962004019	sample-1795748950-23	1	resolved	Submitted	False	S	0	None
+hierarchical-numbering-reset	xslt	363328dc9e597eab850ebbf4c8629714ad7b826206a83264815f1097dd267e1e	sample-1795748405-11	1	unresolved	Submitted	False	F	0	None
+hierarchy-occlusion-glyph-placement	printps	0053de36d6407d36afe16eca84db7322f710bf8a1fee44886986839fd17eb501	strata-1795753263999603456	1	infrastructure_failure		False	U	1	InfrastructureError: Model service failure: Timeout; HTTP status 408
+immutable-log-rotational-state	trigger	14938b68b7d741f06197d71f7585e80484034af7c79dffe8c3fd6b8cd3455122	sample-1795749303-30	1	resolved	Submitted	False	S	0	None
+inherited-allow-failure-overrides	flowxml	b4b74207fe83e52742126f217fc615dc3ebbbfa933dc7932afb470096bca6ba1	compiled-fresh	1	resolved	Submitted	False	S	0	None
+inherited-allow-failure-overrides	flowxml	b4b74207fe83e52742126f217fc615dc3ebbbfa933dc7932afb470096bca6ba1	sample-1795750743-38	1	resolved	Submitted	False	S	0	None
+instant-duration-fact-split	flowxml	2dd3ecb92339641c47e49309ef84982849a7feea505ff7d59346aef23fcb8f37	parent-child-reconciliation	1	infrastructure_failure		False	U	0	InfrastructureError: Model service failure: Timeout; HTTP status 408
+instant-duration-fact-split	flowxml	2dd3ecb92339641c47e49309ef84982849a7feea505ff7d59346aef23fcb8f37	parent-child-reconciliation	2	infrastructure_failure		False	U	0	InfrastructureError: Model service failure: Timeout; HTTP status 408
+instant-duration-fact-split-reconciled	flowxml	3d9ba05111e20018e64e44be97a796e0e02eca286a5e4ca772dee1d6aefb550f	parent-child-reconciliation	1	infrastructure_failure		False	U	0	InfrastructureError: Model service failure: Timeout; HTTP status 408
+instant-duration-fact-split-reconciled	flowxml	3d9ba05111e20018e64e44be97a796e0e02eca286a5e4ca772dee1d6aefb550f	parent-child-reconciliation	2	infrastructure_failure		False	U	0	InfrastructureError: Model service failure: Timeout; HTTP status 408
+join-digest-index	perf	6f038c50ec94e166fb93bfe08853622149c2a93bf112e5522216b6725949e722	sample-1795748768-19	1	model_failure	ContextWindowExceededError	False	U	0	None
+journal-notify-filter	perf	6cc3c1272c0e31f863517232f323543986a6739bbe88e6167f49ef2bc1cef28d	sample-1795748305-8	1	resolved	Submitted	False	S	0	None
+large-instance-reevaluator	perf	da1df588bc124e58e6478ee2f3f21f2ec74e03e4db18762253d76666e2423f3d	sample-1795748285-7	1	resolved	Submitted	False	S	0	None
+las-laz-skip-common	perf	4789eff9089381e8c5601219dd5be644581ba44a4dfbc56f9edf3f40a2c8d3af	sample-1795749064-25	1	resolved	Submitted	False	S	0	None
+laser-printer-cartridge-zone-hatch	printps	6fe219c9ac1f1cf0d6fa00b2136e4b1514e32bbc273323069e2275ec0e0d744f	strata-1795753576806196583	1	infrastructure_failure		False	U	0	InfrastructureError: Model service failure: Timeout; HTTP status 408
+leave-one-station-concordance	perf	a5e736042cabd07a3cdeca4214fca48061bdaa23629f3b744346dfd2d37f3d39	sample-1795747925-2	1	resolved	Submitted	False	S	0	None
+legacy-eval-repart	perf	777272bed5da508ef1e726a53be15188272338b2bd6f271ff16d0b56904ebc6c	sample-1795748611-16	1	resolved	Submitted	False	S	0	None
+legacy-evaluator-partition-reduction	perf	a0788e551cc20e06b487272ba64b8ad424816b22511e8bd437c08a43b6c49adf	sample-1795748786-20	1	resolved	Submitted	False	S	0	None
+log-join-best	perf	d40069145a35da9b0f652a7d0b12db774db9011d323fa5f3cde0b8040b19437c	sample-1795749309-31	1	resolved	Submitted	False	S	0	None
+log-seq-reconstructor	jq	0ffc87c1e1a9b349944530f327ca5c4399352001afc34ebbb45fdaa67df4d9ed	sample-1795750062-35	1	resolved	Submitted	False	S	0	None
+logical-clock-retraction	trigger	3e38a6b4a749e2d06e0ef07bda2ea5ced6a8269e839ba958a60b45118fc14921	sample-1795748571-14	1	resolved	Submitted	False	S	0	None
+loudness-range-envelope	perf	8e9a305dee840078165eae473c1826f13e85698de9fe17ae2c11a7d31dce2df3	sample-1795748405-11	1	resolved	Submitted	False	S	0	None
+matlab-v5-sparse-artifact	synth	5d634876e5a727ede6b74864d230d82300609a9ebf22704cedb777e7f0f8d394	sample-1795749184-28	1	resolved	Submitted	False	S	0	None
+measure-metadata-curve-segment	flowxml	2ebb4f35565edcfc49de32ba4d9176ca38a5f38ceb2a4a7e324021dde95ef556	compiled-fresh	1	resolved	Submitted	False	S	0	None
+mercurial-revlog-index-parse	sql	dfffe7cc6c7126ac13a9f120b6ae0eb694b210ef3eef3e4895e1e00bc842d0fb	sample-1795748439-12	1	resolved	Submitted	False	S	0	None
+mets-preservation-event-crosswalk	flowxml	a318ddec452017b93430f0ed3cbfa7967660fe890541679cea5e108c790b185c	strata-1795752195086804602	1	infrastructure_failure		False	U	0	InfrastructureError: Model service failure: Timeout; HTTP status 408
+mets-preservation-event-crosswalk-reconciled	flowxml	367f7cabc970e3cdd62051b4f2addb4071c28472fc9183de45425568bf4f998a	parent-child-reconciliation	1	infrastructure_failure		False	U	0	InfrastructureError: Model service failure: Timeout; HTTP status 408
+mets-preservation-event-crosswalk-reconciled	flowxml	367f7cabc970e3cdd62051b4f2addb4071c28472fc9183de45425568bf4f998a	parent-child-reconciliation	2	infrastructure_failure		False	U	0	InfrastructureError: Model service failure: Timeout; HTTP status 408
+milestone-relational-diff	sql	380713cb0048bfe0aac5094b2db305590d82e7fe0569f0d28fb65f9154251e9c	sample-1795750783-39	1	resolved	Submitted	False	S	0	None
+mobile-quota-rollover-shared-priority-adjustment	opt	bfb2610961a4302f3dcc219f473c1e3d6192513192beddb5f3bedf0657ff3f20	sample-1795748950-23	1	resolved	Submitted	False	S	1	None
+monotone-ink-rectangles	perf	07ecbd38e2de69bcf49fb9be18604f54c1b829608c4b2ea02128a08f6addef73	sample-1795748315-9	1	infrastructure_failure		False	U	0	InfrastructureError: Model service failure: Timeout; HTTP status 408
+monotonic-counter-migration-trigger	trigger	5b8aba82a0c28cb5098f7714f40770f15786e3e81aa982c54c2f2ba9fac7f5c5	sample-1795749134-26	1	resolved	Submitted	False	S	0	None
+nested-rec-xref-number	xslt	dfb468c3ee0676b837dd712c451bb5144a50376fe0cfdc9ce3dae70e00f15575	compiled-fresh	1	resolved	Submitted	False	S	0	None
+ntp-drift-port-uncertainty-reconciler	irjq	b1a4d014953ce193e00eff694d61f99250df3ef1777646b69cd43a2b32a85dd0	compiled-fresh	1	resolved	Submitted	False	S	1	None
+ogg-granule-edit-list-recomposer	irsql	f387a64c2f64b9a8ed3acf7cbeecd7b3eb86a9a933e9522bda336aa076577f95	compiled-fresh	1	resolved	Submitted	False	S	0	None
+ooxml-geometry-from-pdf	inverse	56dc2c5c3bf40b45e0593f337a35900daa4df6bf1fef373cca97a43d42a45e89	sample-1795748768-19	1	resolved	Submitted	False	S	0	None
+optical-reel-address	inverse	bf4d5ee3005820dc2f3363624b170ab5451fd3b65be7633dd1f2c769256c527a	sample-1795747925-2	1	resolved	Submitted	False	S	0	None
+page-matrix-updates	perf	0a5f91ad8e2c866429fff41ccec238a0d336228ea19bcb05be5a16bbc44f43d0	sample-1795748059-4	1	model_failure	ContextWindowExceededError	False	U	0	None
+page-matrix-updates	perf	0a5f91ad8e2c866429fff41ccec238a0d336228ea19bcb05be5a16bbc44f43d0	pilot-seven-families	3	unresolved	Submitted	False	F	0	None
+panel-fold-sheet-layout	printps	3056f283d082e5dd5f8433fd9e1fbe9020de6333dbafe2bcb31da450b95f8374	strata-1795752953111508192	1	infrastructure_failure		False	U	1	InfrastructureError: Model service failure: Timeout; HTTP status 408
+parent-axis-scope-inherit	flowxml	289ebb75c372a6186ef6995e1991322cda51522af969c61ab6d35bd7b6c14a03	sample-1795750500-37	1	infrastructure_failure		False	U	0	InfrastructureError: Model service failure: Timeout; HTTP status 408
+parquet-field-id-evolution	sql	6b04467e9bd6dd29f8704a034f9a1c4964e207aff67c31a1ffbb6a3ba0149e41	sample-1795749477-34	1	resolved	Submitted	False	S	0	None
+poly-math-cli-configuration-bounds	inverse	aba35c255ca284b7e5c6eba82f752c659e72b5079c9f98f1a500babb8dbb74bf	sample-1795749150-27	1	resolved	Submitted	False	S	0	None
+provenance-minimal-derivation-proof	jq	a4a136b779fdd9696aa43176fec1e71fdab746441fcaaead3730c88e8b75724f	sample-1795749206-29	1	resolved	Submitted	False	S	0	None
+provenance-symbol-stream-reconstruct	inverse	e43c2bd845965bdee02fcff2cb47fdf905dcb98348c68ca8f44f28d08089d5ee	sample-1795748786-20	1	resolved	Submitted	False	S	0	None
+python-cross-product-evaluator	perf	33c7b0244ddf3ba788e03e3edd735cdcecb75686119931d84128e3db628226f6	sample-1795749387-33	1	infrastructure_failure		False	U	0	InfrastructureError: Model service failure: Timeout; HTTP status 408
+raster-vectorizer-repartition	perf	fb25f26a66bb780b1af4042f081dbe2e42457d8822f7900edbd5bc2c39f2b713	sample-1795750500-37	1	resolved	Submitted	False	S	0	None
+reconstruct-source-from-encoder	inverse	42434ac64777a2ba0f54a6737ba207df76b248b296ab463f2289971311fce117	sample-1795748844-21	1	resolved	Submitted	False	S	0	None
+rectangular-multi-cursor-edit-ragged-line-expansion	opt	60b6ed483302ae55729f10879b2547b89b840577e10a4fe3edb108f77f7fe762	sample-1795749387-33	1	resolved	Submitted	False	S	0	None
+recursive-bom-cost-aggregation	sql	c7a8ce4c48391c82f07e88b3682d9aad53139c06fa595f21bca66a668cea926e	sample-1795749064-25	1	resolved	Submitted	False	S	0	None
+recursive-inventory-bom-aging	sql	4c44530001025bd46495fb8d1a6b3633ff6548409162642920bf24e6fefca5ed	sample-1795750743-38	1	infrastructure_failure		False	U	1	InfrastructureError: Model service failure: Timeout; HTTP status 408
+recursive-path-aggregate	sql	29a55f32d31202a590b9afe3e5234662039333db903139b3a6baf835961c884b	sample-1795750743-38	1	resolved	Submitted	False	S	0	None
+retry-identity-resolution	flowxml	55873b0ba919f6ad6088042f557743d4fc11d13ad7781ba7f836e597c67dc659	strata-1795752195086804602	1	infrastructure_failure		False	U	1	InfrastructureError: Model service failure: Timeout; HTTP status 408
+robot-font-trap-hints	inverse	78f18c051ddc11f00d004084cc3a8c35e47a76fc29c0041d12565c7390befdbc	sample-1795748439-12	1	resolved	Submitted	False	S	0	None
+row-lineage	sql	062919cce36f2b404655045f6ed50449c3beaec4b371b6300771e67d12c95f9b	sample-1795748247-6	1	resolved	Submitted	False	S	0	None
+row-lineage	sql	062919cce36f2b404655045f6ed50449c3beaec4b371b6300771e67d12c95f9b	pilot-seven-families	3	resolved	Submitted	False	S	0	None
+row-lineage	sql	062919cce36f2b404655045f6ed50449c3beaec4b371b6300771e67d12c95f9b	pilot-seven-families	4	model_failure	ContextWindowExceededError	False	U	0	None
+rule-substitution-inherit-state	flowxml	d5a244b29638e5fbb80498f77c221c4112d6748fba659e441ae2368e954d35d1	compiled-fresh	1	resolved	Submitted	False	S	0	None
+scope-alias-resolution	flowxml	ef0309c43b701448a52b833a2c79b332e330b2315326416822db1137e62f8659	compiled-fresh	1	resolved	Submitted	False	S	0	None
+seats-sightlines	perf	a7bd840e14f21279d0ae2be8538980a1de473dc3d81537b3248e4f88ffb0a024	sample-1795748285-7	1	unresolved	Submitted	False	F	0	None
+sed-ini-section-shadow-resolver	sed	1ef273cb70464a0c0984990f0c1dfa540b5bf662b67ba97b25ad074d30bb6267	strata-1795751627425435348	1	infrastructure_failure		False	U	0	InfrastructureError: Model service failure: Timeout; HTTP status 408
+seismic-refraction-pick	inverse	59d0e3465ca31e07a8c2da3a2231ccc2545da613e88ba34ea8bb357c00549049	sample-1795747919-1	1	model_failure	ContextWindowExceededError	False	U	0	None
+seismic-refraction-pick	inverse	59d0e3465ca31e07a8c2da3a2231ccc2545da613e88ba34ea8bb357c00549049	pilot-seven-families	4	resolved	Submitted	False	S	0	None
+sensor-configuration-migration	xslt	d5dc8a6609d69fec81bb33894d51b9e74398abc4fa7b3f5bf55a1c56c1702c1a	four-clean-sensor	1	resolved	Submitted	False	S	1	None
+sensor-configuration-migration	xslt	0a41c7ef74cbc8164d420b50fa3b2c61c3d2e94bb422108afb6393657d802b71	pilot-seven-families	1	resolved	Submitted	False	S	0	None
+sensor-configuration-migration	xslt	0a41c7ef74cbc8164d420b50fa3b2c61c3d2e94bb422108afb6393657d802b71	sample-1795748335-10	1	unresolved	Submitted	False	F	0	None
+sensor-configuration-migration	xslt	0a41c7ef74cbc8164d420b50fa3b2c61c3d2e94bb422108afb6393657d802b71	pilot-seven-families	2	unresolved	Submitted	False	F	0	None
+sensor-configuration-migration	xslt	d5dc8a6609d69fec81bb33894d51b9e74398abc4fa7b3f5bf55a1c56c1702c1a	four-clean-sensor	3	resolved	Submitted	False	S	1	None
+sensor-configuration-migration	xslt	0a41c7ef74cbc8164d420b50fa3b2c61c3d2e94bb422108afb6393657d802b71	pilot-seven-families	3	unresolved	Submitted	False	F	0	None
+sensor-configuration-migration	xslt	d5dc8a6609d69fec81bb33894d51b9e74398abc4fa7b3f5bf55a1c56c1702c1a	four-clean-sensor	4	resolved	Submitted	False	S	1	None
+sensor-configuration-migration	xslt	0a41c7ef74cbc8164d420b50fa3b2c61c3d2e94bb422108afb6393657d802b71	pilot-seven-families	4	unresolved	Submitted	False	F	0	None
+service-name-trie-banking	inverse	bf2713ac57639b6a27a5a0852b1e7ead6543abef99e5e143193424b867161b9c	sample-1795748786-20	1	resolved	Submitted	False	S	0	None
+sparse-tensor-contraction-with-duplicate-coords	perf	92db0ef4db3b508bd05bc8c08bf53ae887198da57f268dec716ee36cb2ca4d0f	sample-1795748744-18	1	resolved	Submitted	False	S	0	None
+sql-envi-band-interleave	sql	bc074e87bc5709505a34c221777c8544072d800c419a89705a9eb425e9fbd091	sample-1795748611-16	1	resolved	Submitted	False	S	0	None
+sqlite-prefix-invariant-split	trigger	03c69ccd5c6900ef9c7a3d6c15a896c363986060ca24dfb50918b60a6a4330b4	pilot-seven-families	1	resolved	Submitted	False	S	0	None
+sqlite-prefix-invariant-split	trigger	03c69ccd5c6900ef9c7a3d6c15a896c363986060ca24dfb50918b60a6a4330b4	sample-1795748689-17	1	resolved	Submitted	False	S	0	None
+sqlite-prefix-invariant-split	trigger	03c69ccd5c6900ef9c7a3d6c15a896c363986060ca24dfb50918b60a6a4330b4	pilot-seven-families	2	resolved	Submitted	False	S	0	None
+sqlite-prefix-invariant-split	trigger	03c69ccd5c6900ef9c7a3d6c15a896c363986060ca24dfb50918b60a6a4330b4	pilot-seven-families	3	resolved	Submitted	False	S	0	None
+sqlite-prefix-invariant-split	trigger	03c69ccd5c6900ef9c7a3d6c15a896c363986060ca24dfb50918b60a6a4330b4	pilot-seven-families	4	resolved	Submitted	False	S	0	None
+sqlite-prefix-projection-log	trigger	a79c9e579579f47ec2188616ac5478ba87cbfc04985a89597c7820992c969ab5	sample-1795748611-16	1	resolved	Submitted	False	S	1	None
+sqlite-projection-retract-split	trigger	e1a09cf3a5d41b1cb78b0e356aac234e2c56988b7767a7ef037a75f905db3384	sample-1795749477-34	1	resolved	Submitted	False	S	0	None
+staged-import-quarantine	sql	11d04b8a6cc9841f9e2879741e6a7156a618bfedc1e459d9ce3b87bfe741e250	sample-1795748305-8	1	resolved	Submitted	False	S	0	None
+stateful-sequence-aggregator	jq	1296db964253402a043c7aa948885404c68c0a8cfde9edb0a2c29f776bc69af0	pilot-seven-families	1	resolved	Submitted	False	S	0	None
+stateful-sequence-aggregator	jq	1296db964253402a043c7aa948885404c68c0a8cfde9edb0a2c29f776bc69af0	sample-1795748305-8	1	resolved	Submitted	False	S	0	None
+stateful-sequence-aggregator	jq	1296db964253402a043c7aa948885404c68c0a8cfde9edb0a2c29f776bc69af0	pilot-seven-families	2	resolved	Submitted	False	S	0	None
+stateful-sequence-aggregator	jq	1296db964253402a043c7aa948885404c68c0a8cfde9edb0a2c29f776bc69af0	pilot-seven-families	3	resolved	Submitted	False	S	0	None
+stateful-sequence-aggregator	jq	1296db964253402a043c7aa948885404c68c0a8cfde9edb0a2c29f776bc69af0	pilot-seven-families	4	resolved	Submitted	False	S	0	None
+station-dwell-time-intersection	printps	feea110ebc49abcbf019c5d8cc72e76f66b0ddd6b8adaa23a6ef9567489fe35a	strata-1795752953111508192	1	infrastructure_failure		False	U	0	InfrastructureError: Model service failure: Timeout; HTTP status 408
+structured-postscript-stack	inverse	575d1a47560c27032eb0351e5d5f94be8339837cbffd9f71d668f5e9a182a072	sample-1795748023-3	1	model_failure	ContextWindowExceededError	False	U	0	None
+subset-sum-optimizer	perf	c8ecb6d8866a6d5433e43ee8688d783b741f7c3c2bb4db91cdd105d72006120d	sample-1795749206-29	1	resolved	Submitted	False	S	0	None
+svn-mergeinfo-algebra	perf	b52ca66b41a491a6124a7b09e688017a9f72d688bbee519bc8e5f6bec3a8faa3	sample-1795748744-18	1	resolved	Submitted	False	S	0	None
+symbol-stream-preimage	inverse	21615e5b5042467cbddd5fb607c0554e3c2ac002fefa45e9594b0d85441a6ac4	sample-1795749357-32	1	resolved	Submitted	False	S	0	None
+table-grid-and-rowspan-across-html-sections	opt	06d03c752df3f22c3c65529ff2c447fdf9c1de1f0d585f3895206b5abb666bb3	sample-1795750062-35	1	resolved	Submitted	False	S	0	None
+table-swap-migration	sql	71de581dd2ecd1ed94936f7a6a03c41e36c405609123d3df2c5a5ec58915624d	sample-1795748405-11	1	resolved	Submitted	False	S	0	None
+tdms-segment-artifact	synth	80c7650ed3325d206de2cecbf450d65a18fd8839fb0ae534756f19e4afd7a56c	pilot-seven-families	1	resolved	Submitted	False	S	0	None
+tdms-segment-artifact	synth	80c7650ed3325d206de2cecbf450d65a18fd8839fb0ae534756f19e4afd7a56c	sample-1795748247-6	1	resolved	Submitted	False	S	0	None
+tdms-segment-artifact	synth	80c7650ed3325d206de2cecbf450d65a18fd8839fb0ae534756f19e4afd7a56c	pilot-seven-families	2	resolved	Submitted	False	S	0	None
+tdms-segment-artifact	synth	80c7650ed3325d206de2cecbf450d65a18fd8839fb0ae534756f19e4afd7a56c	pilot-seven-families	3	resolved	Submitted	False	S	0	None
+tdms-segment-artifact	synth	80c7650ed3325d206de2cecbf450d65a18fd8839fb0ae534756f19e4afd7a56c	pilot-seven-families	4	resolved	Submitted	False	S	0	None
+tiny-lfu-doorbell-aging	opt	a47056af363211a8c69a876f35644357b3361206a1d7a94d67d3ae280cc38efd	compiled-fresh	1	infrastructure_failure		False	U	0	InfrastructureError: Model service failure: Timeout; HTTP status 408
+tree-voronoi-edge-cuts	synth	3d9fddeeb4528163291417bb4de94670ecea6705296d36e021ddb1bb55894b6f	sample-1795750410-36	1	resolved	Submitted	False	S	0	None
+vlan-flood	trigger	6471cee9174a2638968cd766807195324c3526d1ff40fb523a816d01206dd450	sample-1795749303-30	1	resolved	Submitted	False	S	0	None
+vram-packing-flip-dedup	perf	104ebe396fe01037caf9eb6181d751d4823ffa2338b69471591f6b08e38e76e2	sample-1795749357-32	1	resolved	Submitted	False	S	0	None
+warehouse-lane-shuttle	sql	01f6f5d1dcab94b8945f19ef0d37d41c3e83206e4d7b9a072f3d3057c39fe6eb	sample-1795750062-35	1	resolved	Submitted	False	S	0	None
+weather-station-wind-barb-tiling	printps	1e957d37517b7117e86338206432c1f8499707a90aa7b135c7557050b4f91957	strata-1795753096407408274	1	infrastructure_failure		False	U	1	InfrastructureError: Model service failure: Timeout; HTTP status 408
+xdr-record-reconstruction	inverse	035f3588426fe7ae7b357eb4c914bfac76a9d0a4cc0978e27fdfe97da05add2c	sample-1795748996-24	1	resolved	Submitted	False	S	0	None
+xslt-document-migration	xslt	dbf1b213986cce8c7f4e60b19028c9feb611714d442f3157ff38a621069f5788	compiled-fresh	1	resolved	Submitted	False	S	0	None

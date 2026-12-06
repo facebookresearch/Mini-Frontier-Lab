@@ -1,0 +1,1 @@
+cd /work/forge && grep -n "^def \|^MAXDEL\|^WRITE\|^PSWRITE\|^AUDIT\|^FIX\|^if __name__" finalize.py | head -40 && awk '/^def one\(/,/^def final_folder\(/' finalize.py | cut -c1-240 | head -90

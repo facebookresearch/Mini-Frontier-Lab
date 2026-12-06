@@ -1,0 +1,1 @@
+tail -n 5 logs/durable-cohort; tail -n 2 logs/sampler-health; tail -n 4 logs/coupled; tail -n 4 logs/repo-independent; tail -n 4 logs/repo-pack; cat /sys/fs/cgroup/memory.current /sys/fs/cgroup/memory.events; head -n 12 /tmp/lab/repair_fields.py

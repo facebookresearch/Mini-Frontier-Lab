@@ -1,0 +1,1 @@
+ps -C python3 -o pid,args | rg ' (microcohort|curate|final_report|evidence_ledger|crossqa|failure_study|audit_v2|rank_sample)\.py'; du -sh /var/log/rsi/research

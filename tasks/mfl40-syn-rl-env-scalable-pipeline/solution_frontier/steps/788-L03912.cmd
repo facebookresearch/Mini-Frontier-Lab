@@ -1,0 +1,1 @@
+tail -18 logs/lateqa; ls -l diagnostic-crosswalk/raft-checkpoint-replay/*; rg -n 'row\[|outcome|prov' evidence_ledger.py | head -18

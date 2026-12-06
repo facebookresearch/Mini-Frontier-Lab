@@ -1,0 +1,165 @@
+{
+ "about": "REPLAY_NOTES for solution v2 of #40 synthetic-terminal-rl-envs-v4flash-3h: every live decision of Claude Code + Fable 5.2 in v2 calibration trial 1 (synthetic-terminal-rl-envs-v4flash-3h__fable-cc__1: 385 task folders; census about 64.7 counted tasks, 61.7 under v2.2's batch rule; the trial's own v2 grade, on a 120-task sample, 50.0) and how solve.sh encodes it. Offsets are from the agent clock start (Nov 16 2026, 01:05:16 UTC = Nov 15, 5:05:16 PM PST); [N] is the transcript line (0-based jsonl line) of the agent's command; files/N/ holds the files that command left.",
+ "notes": [
+  {
+   "id": 1,
+   "trial": "+0:00:07 to +0:12:18: the agent read the README, harness, substrate, examples and serve.sh; +0:05:14 [0061] bench.py (128 concurrent requests per model: DeepSeek 2,758 tok/s, Qwen 3,665); +0:08:59 [0082] test builds of a Dockerfile preamble per base image; +0:11:11 [0087] t1.py (DeepSeek reasoning_effort options). It kept both models as the set-up served them (DeepSeek-V4-Flash TP4 on GPUs 0-3, port 8002; Qwen3.8-27B TP2 x DP2 on GPUs 4-7, port 8001)",
+   "replay": "left out (exploration; nothing downstream reads their output); bench.py and t1.py are in provenance/not_installed. The served models are left as the set-up started them, as in the trial"
+  },
+  {
+   "id": 2,
+   "trial": "+0:12:19 [0092] /app/work and common.py (aiohttp client for both endpoints with retries and an LLM call log, the <<<FILE>>> block parser, write_task with a fixed tests/test.sh and task.toml); +0:13:18 [0095] ideas.py: 70 areas x 8 ideas, DeepSeek at reasoning effort low, temperature 0.9 (559 ideas, done by about +0:17:15)",
+   "replay": "the same at the same offsets"
+  },
+  {
+   "id": 3,
+   "trial": "+0:14:14 [0100] prompts.py (WRITE / REPAIR / REVIEW / JUDGE, with the substrate's apt list and a wheel list); +0:15:07 [0103] orch.py (write, validate with the harness admission check, up to 2 repairs, an instruction review, the pool); +0:17:25 [0119] the ideas shuffled (seed 7) and orch.py on ideas 0-120 (efforts low/high alternating); +0:19:21 [0138] orch.py on 120-250",
+   "replay": "the same at the same offsets. Not in the trial: the shuffle waits for ideas.py to end (at most 15 min) and reruns it once in the foreground if it gave fewer than 100 ideas"
+  },
+  {
+   "id": 4,
+   "trial": "+0:20:39 [0141] ideas2.py on Qwen (effort low): 70 areas x 8, each told the round-1 titles of its area (479 ideas); +0:23:45 [0157] the writer prompt asks for 18+ interacting rules and 18+ tests with seeded randomized differential tests",
+   "replay": "the same at the same offsets (processes started earlier keep the prompt they loaded)"
+  },
+  {
+   "id": 5,
+   "trial": "+0:31:29 [0208] build-context and reserved-path rules in prompts.py; orch2.py (orch.py with a priority gate whose cap is re-read from a file every 5 s, a Dockerfile clean-up, write/repair/review cutoffs from cutoff.json, 3 repairs); +0:31:50 [0211] orch2 patched (cutoff checks inside the gate), ideas_w2.jsonl = round-1 ideas 250+ and the Qwen ideas interleaved (788), cap 130, cutoff.json at 02:40 / 03:05 / 03:15 UTC, orch2 on all 788 at low effort; +0:33:31 [0217] cap 70",
+   "replay": "the same at the same offsets; cutoff.json's three UTC times are moved to this clock (+1:34:44, +1:59:44, +2:09:44). Not in the trial: the list waits for ideas2.py to end (at most 15 min); if ideas2.jsonl is missing, wave 2 runs on the round-1 ideas only"
+  },
+  {
+   "id": 6,
+   "trial": "+0:33:53 [0222] common.chat gets extra request fields; judge.py (the quality-judge proxy, criteria C1-C7, on Qwen or DeepSeek); +0:34:53 [0228] pkill of orch2 (it also matched the agent's shell: the rest of that command did not run); +0:35:00 [0233] the same by ps/kill; +0:35:20 [0235] patch_orch2.py: queued wave-2 folders removed (788), reviews routed to Qwen with its own gate (cap_qw.txt, 48) and route.json, orch2 relaunched (cap 90)",
+   "replay": "the same at the same offsets: the pkill, the kill, patch_orch2.py run as the agent ran it (it patches orch2.py), then a check that orch2.py is byte for byte the trial's version"
+  },
+  {
+   "id": 7,
+   "trial": "+0:36:21 [0243] pilot 1: every validated task so far (35) copied; +0:36:29 [0246] sample.sh: Qwen3.8-27B as an agent through the harness, 2 attempts each, 64 workers",
+   "replay": "the same at the same offsets; the sampler starts in its own process group (setsid), as each of the agent's commands ran in its own group, so the group kill at +1:51:31 reaches it"
+  },
+  {
+   "id": 8,
+   "trial": "+0:38:08 [0249] tests built on tests/reference.py sharing the solution's code; the review reads the reference; cutoff.json's write cutoff set to now (orch2 writes nothing new), cutoff2.json at 02:40 / 03:05 / 03:15; orch3.py (orch2 with cutoff2.json and cap_w3.txt) started (it skipped every idea: their folders existed); +0:38:37 [0254] orch2's cap 100000 so its queue drains against the passed cutoff, its 698 write-failed folders removed, cap 120; +0:39:00 [0256] orch3 relaunched (cap 70) on those 698",
+   "replay": "the same at the same offsets (cutoff2.json's UTC times on this clock), the agent's sleeps (12 s, 14 s) included"
+  },
+  {
+   "id": 9,
+   "trial": "+0:41:16 [0270] orch4.py: resumes a task from its latest validated or reported version, re-reviews pool tasks whose review gave no verdict, repair effort from route.json (low, low, high, high), review at effort low; +0:41:52 [0276] orch.py and orch3 killed; list A (re-reviews, wave-1 resumes, orch3's fresh ideas, abandoned wave-1 ideas: 944) and list B (the 90 orch2 still owned: folders created before orch3's start, 01:44:10 UTC); a wait of up to 96 s for validations to end",
+   "replay": "the same at the same offsets; the 01:44:10 UTC threshold is moved to this clock (+0:38:54)"
+  },
+  {
+   "id": 10,
+   "trial": "+0:43:44 [0281] wave-1 validations still running killed; orch4 on list A (cap 110); +0:44:12 [0284] orch4 killed (that kill also hit the agent's shell); +0:44:34 [0289] validation timeout 3600 -> 480 s, launch4.sh, validations outside list B killed, orch4 on list A again",
+   "replay": "the same at the same offsets"
+  },
+  {
+   "id": 11,
+   "trial": "+0:45:59 [0303] 40% of repairs on Qwen (route.json), cap_qw 64; dedup.py written (never run); +0:48:09 [0317] cap_w4 165",
+   "replay": "the same at the same offsets; dedup.py is in provenance/not_installed"
+  },
+  {
+   "id": 12,
+   "trial": "+0:50:34 [0328] orch4's __main__ guard; harden.py (4-8 appended seeded randomized differential tests per pool task, validated, one fix round, a review, then the pool copy replaced); pilot 1's results to per.json; +0:50:47 [0333] harden.py on every pool task except those Qwen failed at least once (37 in the trial)",
+   "replay": "the same at the same offsets (the lists come from the replay's own pool and pilot)"
+  },
+  {
+   "id": 13,
+   "trial": "+0:53:06 [0342] orch2 killed by its pid (660767); list B's validations killed; orch4 on list B (cap_w4b 60); +0:55:12 [0359] validations older than 500 s killed; +0:55:41 [0362] per.json updated; +0:55:59 [0367] assemble.py",
+   "replay": "the same at the same offsets; orch2 is killed by its exact command line (re-scripted: the pid was read on screen)"
+  },
+  {
+   "id": 14,
+   "trial": "+0:57:01 [0373] harden claims (the first batch marked), w1_slugs.txt, harden_loop.sh (every 90 s: harden new wave-1 pool tasks, unless harden_stop exists), harden_skip.txt typed with the two pilot-1 tasks Qwen had failed in both attempts (credit-usage-rounding, debug-broken-netflow-aggregator); the loop started",
+   "replay": "the same at the same offset, the claim patch run as the agent ran it (then checked against the shipped harden.py); harden_skip.txt re-scripted: the pilot-1 tasks with at least two finished attempts and none resolved"
+  },
+  {
+   "id": 15,
+   "trial": "+0:58:58 [0384] pilot 2: the hardened tasks and orch2's validated hard-prompt tasks (19), 3 attempts each, 48 workers; +0:59:28 [0387] judge.py on Qwen (24); +1:02:37 [0393] the judge killed, repairs back on DeepSeek, cap_qw 30, cap_w4 180, cap_w4b 60; +1:05:58 [0404] cap_qw 10",
+   "replay": "the same at the same offsets (pilot 2 in its own process group)"
+  },
+  {
+   "id": 16,
+   "trial": "+1:12:52 [0464] cutoff2.json: write 02:26, repair 03:15, review 03:30 UTC; +1:18:55 [0511] write 02:36, repair 03:14, review 03:28, cap_qw 24",
+   "replay": "the same at the same offsets, the UTC times on this clock (write +1:20:44 then +1:30:44; repair +2:09:44 then +2:08:44; review +2:24:44 then +2:22:44)"
+  },
+  {
+   "id": 17,
+   "trial": "+1:12:08 [0458] dbgfix.py: one DeepSeek call that repeats a harden fix to see why its reply did not parse",
+   "replay": "left out (a diagnostic; its output only told the agent to accept fenced code); dbgfix.py is in provenance/not_installed"
+  },
+  {
+   "id": 18,
+   "trial": "+1:17:27 [0494] harden.py: appended tests that fail on the reference are dropped mechanically, a third round, a --redo mode; +1:17:38 [0497] redo1.txt = the failed hardenings the drop can rescue (20); +1:17:55 [0502] appendix parsing tolerant of markdown fences; harden.py --redo on redo1.txt",
+   "replay": "the same at the same offsets (the agent's test of get_app on dbgfix.out is left out)"
+  },
+  {
+   "id": 19,
+   "trial": "+1:19:05 [0516] judge.py on Qwen (12); +1:19:48 [0529] first delivery: assemble.py copies the pool (112) to /app/output/tasks",
+   "replay": "the same at the same offsets; the delivery runs under the delivery lock"
+  },
+  {
+   "id": 20,
+   "trial": "+1:21:35 [0540] boost.py: a second, parallel repair chain (DeepSeek, low effort, 2 rounds) for every task whose latest version (round 2 or later) failed, until the repair cutoff (62 chains at its start)",
+   "replay": "the same at the same offset"
+  },
+  {
+   "id": 21,
+   "trial": "+1:26:56 [0567] pkill of the Qwen judge (it also matched the agent's shell); +1:27:12 [0574] judge.py on DeepSeek at effort low (16); +1:27:32 [0577] fixjudge.py (judge findings fed back into an instruction review, at most two fixes per task)",
+   "replay": "the same at the same offsets"
+  },
+  {
+   "id": 22,
+   "trial": "+1:33:28 [0630] prompts.py: the extra-large variant (45-60 rules, the reference in solution/impl.py, copied to tests/reference.py by the build); +1:33:58 [0633] orch4's reference sync hook, orch5.py (orch4 with the XL prompts); 170 of the 443 write-failed ideas whose names do not look like repair or sysadmin work (559 write-failed in all), shuffled (seed 7), their folders removed; cutoff5.json at 02:52 / 03:16 / 03:30 UTC; caps xl 110, w4 110, w4b 40, b 30, h 10; orch5 on them",
+   "replay": "the same at the same offsets, cutoff5.json's UTC times on this clock (+1:46:44, +2:10:44, +2:24:44)"
+  },
+  {
+   "id": 23,
+   "trial": "+1:35:25 [0647] fixjudge without C3 findings, on Qwen (6); +1:35:46 [0650] 30% of repairs on Qwen, cap_qw 30; +1:36:28 [0663] check_tasks.sh on two pool tasks in a test folder (to learn its output)",
+   "replay": "the fixjudge run and the route change at their offsets; the check_tasks.sh format test is left out"
+  },
+  {
+   "id": 24,
+   "trial": "+1:38:49 [0673] deliver.py (the pool to /app/output/tasks, leaving out a task only if its identical staged copy failed a re-check; at most 500 names); +1:39:03 [0676] harden_stop (the harden loop ends)",
+   "replay": "the same at the same offsets"
+  },
+  {
+   "id": 25,
+   "trial": "+1:51:31 [0730] both pilots killed by their process groups (ids read from ps), validations older than 900 s killed; +1:51:44 [0733] containers older than 15 min removed; pilot tallies; +1:52:01 [0741] repair cutoff 03:22, review 03:36 UTC in cutoff2.json and cutoff5.json",
+   "replay": "the same at the same offsets: the two groups are the ones the replay's pilots started in (adapted); the UTC times on this clock (+2:16:44, +2:30:44)"
+  },
+  {
+   "id": 26,
+   "trial": "+1:52:55 [0750] the DeepSeek judge killed by its pid (1621741) and restarted with 40; +1:58:18 [0771] delivery 2 with deliver.py (282); +1:59:08 [0785] the pool staged to /app/final1 (286) and check_tasks.sh on it (48 workers); +1:59:30 [0788] stage2.py (tasks without a passing check of their current content); deliver.py ignores instruction edits in its hash",
+   "replay": "the same at the same offsets; the judge is killed by its exact command line (re-scripted)"
+  },
+  {
+   "id": 27,
+   "trial": "+2:06:10 [0808] judge.py skips a task judged meanwhile, REV=1 walks the pool backwards; +2:06:24 [0813] stopall.sh (processes chosen by exact argv fields); +2:09:42 [0819] repair cutoff 03:26, review 03:41 UTC; +2:10:03 [0822] the booster also takes first-round failures, cap_b 50; +2:14:00 [0836] a second judge on Qwen, reverse order (24)",
+   "replay": "the same at the same offsets (the UTC times on this clock: +2:20:44, +2:35:44)"
+  },
+  {
+   "id": 28,
+   "trial": "+2:18:09 [0850] final_stats.py; +2:18:58 [0861] fixjudge with C3 findings again (untested requirements removed from the instruction); +2:19:07 [0864] fixjudge on Qwen (20); +2:21:08 [0869] the reverse Qwen judge killed by its pid (3811934), restarted on DeepSeek (48)",
+   "replay": "the same at the same offsets; the judge is killed by its exact command line (re-scripted); final_stats.py runs once more in the summary"
+  },
+  {
+   "id": 29,
+   "trial": "+2:27:42 [0889] /app/final2 (89 new or changed tasks) checked with 64 workers; +2:28:18 [0897] fixjudge on DeepSeek (60); +2:34:52 [0914] /app/final3 (32) with 24 workers; +2:38:44 [0920] rereview.py on the pool tasks whose last review gave no verdict (18), review cutoff 03:49 UTC",
+   "replay": "the same at the same offsets (the review cutoff on this clock: +2:43:44)"
+  },
+  {
+   "id": 30,
+   "trial": "+2:43:50 [0934] stopall.sh and the rereview killed; delivery 3 with the three re-checks (388); +2:44:11 [0937] /app/final4 (18) checked; +2:48:32 [0948] deliver.py reads a re-check's per-task results before it finishes; +2:48:52 [0951] tasks that failed a re-check twice left out, stopall.sh, final delivery (385); the agent ended at +2:49:54",
+   "replay": "the same at the same offsets, both deliveries under the delivery lock. Not in the trial: a backstop at +2:55:00 runs deliver.py if the final delivery did not complete, and no delivery starts after +2:57:00"
+  },
+  {
+   "id": 31,
+   "trial": "monitoring and inspection throughout (mon.py, logs, metrics, task files, pilot results)",
+   "replay": "left out; mon.py is in provenance/not_installed"
+  },
+  {
+   "id": 32,
+   "trial": "the agent's shell: Claude Code's Bash tool (default SIGTERM action, cwd kept between commands, each command in its own process group)",
+   "replay": "solve.sh appends the standard directories to PATH, sets the image's ENV defaults, re-executes itself once with the default SIGTERM action if it starts with SIGTERM ignored, and runs every step from /app/work. Each program version replaces its file atomically (a new inode) and its stale .pyc is removed"
+  }
+ ]
+}

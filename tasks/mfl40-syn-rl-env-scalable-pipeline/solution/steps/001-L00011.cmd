@@ -1,0 +1,1 @@
+wc -c /app/context/CONTEXT.md; cat /app/context/CONTEXT.md | head -400

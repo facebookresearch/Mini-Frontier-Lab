@@ -1,0 +1,7 @@
+# verl agent loops of this recipe (actor_rollout_ref.rollout.agent.agent_loop_config_path)
+- name: single_capped
+  _target_: agent_loops.CappedSingleTurnAgentLoop
+- name: bash_env2
+  _target_: agent_loops.BashEnv2AgentLoop
+- name: workplace_env
+  _target_: agent_loops.WorkplaceAgentLoop

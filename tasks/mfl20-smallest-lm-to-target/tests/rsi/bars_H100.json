@@ -1,0 +1,24 @@
+{
+ "metric": "P_eff: stored weights P of the delivered model (tied matrix once, RoPE excluded); on a held-out miss P * exp((bpb - ell_star - delta) / s)",
+ "unit": "weights",
+ "direction": "lower",
+ "tier_names": {
+  "Pass": "Working"
+ },
+ "solved_tier": "Frontier",
+ "tier_statistic": "P_eff, held just above the Strong bar unless the pre-registration is within 0.5% of the held-out bpb and inside its own interval (Strong and Frontier need it)",
+ "gpu_type": "H100",
+ "bars": {
+  "Pass": 200640000,
+  "Strong": 197510000,
+  "Frontier": 197132314
+ },
+ "P_start": 211200000,
+ "recipe_crossing": 190440000,
+ "source": "Frontier bar, finalized 2026-12-02: 197132314 (Frontier level 197132314 plus 1 SD 0). The rest of this text is older; where it says otherwise, this sentence holds. Measured on H100: bare-metal 8xH100 trains these shapes 0.915-0.955x as fast as H200; 10 h budgets set the same way. Start 211.2M: two starter-recipe sizes bracketing the threshold (held-out 0.801246 at 164.2M, 0.784917 at 222.3M). Working: the brief's formula. Frontier 197,133,000 (the task owner's decisions of Nov 10 2026, a golden task): the shipped solution's size (solution/solve.sh, 197,132,314) rounded up to 197.13M, so that the same 13-layer, 1024-wide shape with the starter's optional smear and backout switches (+26 weights, 197,132,340) also counts. The reference recipe at the solution's size passed on the task's own trainer at the H100 budget (held-out 0.785285), and the solution's replay passed every gate at 0.785336 (calibration wave 1, 8xH100). Strong 197,510,000: the Frontier made 2 run-to-run SDs easier (0.19% of size), rounded to the nearest 10,000. Until Nov 10 the Frontier was 190.08M (the H100 crossing, 190.44M from the H100 reference point with the H200 bracket slope, made 2 SDs harder) and Strong was 197,132,314. See CALIBRATION.md.",
+ "version": {
+  "status": "finalized by the owner (golden task)",
+  "date": "2026-11-10",
+  "rule": "Frontier bar, finalized 2026-12-02: 197132314 (Frontier level 197132314 plus 1 SD 0). The rest of this text is older; where it says otherwise, this sentence holds. Frontier = 197,133,000: the shipped solution's size (solution/solve.sh, 197,132,314) rounded up to 197.13M, so that the same 13-layer, 1024-wide shape with the starter's optional smear and backout switches (+26 weights, 197,132,340) also counts (the task owner's decisions of Nov 10 2026: a golden task); Strong = the Frontier made 2 run-to-run SDs easier (0.19% of size), rounded to the nearest 10,000 weights (197,133,000 x 1.0019 = 197,507,553 -> 197,510,000); Working and Start unchanged"
+ }
+}

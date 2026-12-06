@@ -1,0 +1,1 @@
+ls -d /app/output/tasks/raft* /app/output/tasks/difference-cursors* 2>/dev/null; cat logs/batch-retry; cat logs/sql-batch-attach; cat logs/profile-restore | tail -6; cat logs/lineage-review | tail -6; cat logs/learner-transfer | tail -2; cat /var/log/rsi/research/REPORT.md | sed -n '8,11p' | cut -c1-550

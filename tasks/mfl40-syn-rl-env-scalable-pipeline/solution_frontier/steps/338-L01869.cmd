@@ -1,0 +1,1 @@
+cat /tmp/lab/compat_observe.py; sed -n '36,105p' /tmp/lab/resolve_v2.py; head -75 /tmp/lab/prompts/releng; cat /tmp/lab/logs/releng-mod | tail -9; wc -c /tmp/lab/logs/{near,audit2,releng-mod,bridge-pack,stress-pack}

@@ -1,0 +1,1 @@
+curl -s http://127.0.0.1:8002/metrics | rg '^vllm:(num_requests_running|num_requests_waiting|generation_tokens_total|kv_cache_usage_perc)' | head -9; ls /tmp/lab/logs | wc -l; tail -5 logs/archive; cat /app/context/recipes/1-fable-cc-context/forge/gen.py | head -50

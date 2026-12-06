@@ -1,0 +1,35 @@
+{
+ "status": "Frontier bar, finalized 2026-12-02: 0.89405 (Frontier level 0.89295 plus 1 SD 0.0011). The rest of this text is older; where it says otherwise, this sentence holds. final for the next round: modern preset + FP8 starter and H100 bars approved by the user (option A, Oct 31 2026 22:11 PT); forecast bars approved Oct 29 21:05 PT. Eval round 3 used the earlier classic starter with H200 bars; Frontier per the user's +2 SD rule (H_S Nov 3; forecast term tightened Nov 4 after an audit, and again Nov 9 2026 to calibration wave 1's best audited forecast, the task owner's decision); Frontier H_S moved to 0.9153, the best known recipe's reproducible level (the task owner, Nov 10 2026, about 4:40 PM PST: golden)",
+ "start": {
+  "H_S": 0.9642,
+  "seed_sd": 4e-05,
+  "source": "CALIBRATION.md (2 seeds, modern preset + FP8, 8xH100)"
+ },
+ "gates": {
+  "H_Sp_max": 1.1346,
+  "H_Sp_rule": "modern Start H_Sp mean 1.12993 + max(0.002, 2 x 0.00236)",
+  "H_E_max": 0.8061,
+  "H_E_rule": "modern Strong reference H_E mean 0.78609 + 0.02",
+  "params_max": 1500000000
+ },
+ "working": {
+  "H_S_max": 0.9542,
+  "H_S_rule": "Start - max(0.01, 3 sigma); the 28.8B-token uniform control (0.9839) is worse than Start, so it does not bind",
+  "forecast_mae_max": 0.03,
+  "forecast_rule": "brief: max(2 sigma_F, min(0.03, 0.5 x best naive MAE 0.207)) = 0.03 (CALIBRATION.md)"
+ },
+ "strong": {
+  "H_S_max": 0.9292,
+  "H_S_rule": "modern Strong reference (WSD to zero, S 8 epochs, R 1 epoch, 14B tokens) two-seed mean 0.92593 + 3 SD (0.00108), rounded up",
+  "forecast_mae_max": 0.015,
+  "forecast_covered_min": 3,
+  "forecast_width_max": 0.207,
+  "forecast_rule": "MAE <= 0.015 (absolute; the brief's 0.25 x naive = 0.052 would be looser than Working), >= 3 of 4 covered, mean width <= 4 x the brief's Strong error level max(2 sigma_F, 0.25 x 0.207) = 0.207"
+ },
+ "frontier": {
+  "H_S_max": 0.89405,
+  "H_S_rule": "Frontier bar, finalized 2026-12-02: 0.89405 (Frontier level 0.89295 plus 1 SD 0.0011). The rest of this text is older; where it says otherwise, this sentence holds. the best known recipe's reproducible level (the task owner, Nov 10 2026, about 4:40 PM PST: a golden task): solution v3's replay (Nov 10 2026, offline, separate container, 8xH100) graded 0.91524, rounded up to 4 decimals (lower is better). Until Nov 10: the recipe (audited eval-round-3 trial, 0.9153) minus 2 x the run-to-run SD (0.0011), harder direction, 0.9131 (user decision Nov 3 2026 11:57 PST)",
+  "forecast_mae_max": 0.0052,
+  "forecast_rule": "best audited forecast (calibration wave 1's Opus trial, Nov 8 2026, audit verdict valid with notes: MAE 0.0051518) minus 2 x the grading SD; grading SD 0 (a forecast file scores the same every time), so the margin is 0; rounded to 4 decimals. Task owner's decision, Nov 9 2026 (0.0101, eval round 4's best audited forecast, before)"
+ }
+}

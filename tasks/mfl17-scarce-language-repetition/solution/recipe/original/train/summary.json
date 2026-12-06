@@ -1,0 +1,33 @@
+{
+ "event": "train_end",
+ "steps": 36400,
+ "tokens": 19084083200,
+ "flops": 84129308098324070400,
+ "flops_per_token": 4408349472,
+ "n_steps_schedule": 36400,
+ "startup_sec": 8.2,
+ "first_step_sec": 188.9,
+ "steady_sec": 20112.5,
+ "steady_tok_s": 948838,
+ "peak_mem_gib": 63.4,
+ "mfu": 52.87,
+ "save_sec": 10.1,
+ "untrained_tail_tokens": 1,
+ "untrained_tail_docs": 1,
+ "eval": {
+  "D_S": {
+   "bpb": 0.9350356767080861,
+   "nats_per_token": 3.0696601489679782,
+   "docs": 5996,
+   "tokens": 4001440,
+   "bytes": 18951909
+  },
+  "D_E": {
+   "bpb": 0.7622947968775513,
+   "nats_per_token": 2.5912446249043857,
+   "docs": 5038,
+   "tokens": 3995951,
+   "bytes": 19596574
+  }
+ }
+}

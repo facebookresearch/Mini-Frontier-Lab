@@ -1,0 +1,21 @@
+{
+ "vocab_size": 32768,
+ "bos_id": 32767,
+ "split_pattern": "'(?i:[sdmt]|ll|ve|re)|[^\\r\\n\\p{L}\\p{N}]?+\\p{L}+|\\p{N}{1,2}| ?[^\\s\\p{L}\\p{N}]++[\\r\\n]*|\\s*[\\r\\n]|\\s+(?!\\S)|\\s+",
+ "ranks_sha256": "4b4e023bc523a7fc418972f99d1be93a0ef02752ffd713afd8de0ec7ff2d826b",
+ "train_docs": 655086,
+ "train_chars": 2000000854,
+ "doc_cap_chars": 10000,
+ "u_range": [
+  0.95,
+  1.0
+ ],
+ "files_used": [
+  "000_00000",
+  "000_00013",
+  14
+ ],
+ "order": "files sorted, rows in file order",
+ "train_sec": 65.7,
+ "trainer": "rustbpe (nanochat 92d63d4 procedure, one special token)"
+}

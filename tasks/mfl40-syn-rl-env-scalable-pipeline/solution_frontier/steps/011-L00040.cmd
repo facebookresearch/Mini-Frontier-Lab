@@ -1,0 +1,1 @@
+cat /app/context/recipes/2-astra62-codex/forge/{sql_prompt,witness_author.py} | head -100; cat /app/context/recipes/3-opus-cc/gen/stage4.py | head -45; head -70 /app/context/recipes/4-current-solution/solve.sh

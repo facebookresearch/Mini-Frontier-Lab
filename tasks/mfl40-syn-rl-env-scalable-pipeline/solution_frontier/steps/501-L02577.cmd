@@ -1,0 +1,1 @@
+cat /tmp/lab/portable_start.py; cat /tmp/lab/campaign_cases.py; cat /tmp/lab/synth.tpl | tail -17

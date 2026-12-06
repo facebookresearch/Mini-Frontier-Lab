@@ -1,0 +1,49 @@
+{
+ "schema": "rsi.vendor/v1",
+ "why": "files the grader would otherwise download from GitHub at grade time; checked by sha256 before use (tests/grader/harness/code_*/uv_vendor.py)",
+ "files": [
+  {
+   "path": "uv-0.7.13/install.sh",
+   "source": "https://astral.sh/uv/0.7.13/install.sh (= release asset uv-installer.sh of astral-sh/uv 0.7.13)",
+   "licence": "MIT OR Apache-2.0",
+   "bytes": 63943,
+   "sha256": "1bd6dcfae3377079ed9ebeb47cc814b0a9b6f42a81089e97de49cd26f7b9d2d2",
+   "use": "installs uv in the SWE task images, as their Dockerfiles do"
+  },
+  {
+   "path": "uv-0.7.13/uv-x86_64-unknown-linux-gnu.tar.gz",
+   "source": "https://github.com/astral-sh/uv/releases/download/0.7.13/uv-x86_64-unknown-linux-gnu.tar.gz",
+   "licence": "MIT OR Apache-2.0",
+   "bytes": 17791244,
+   "sha256": "909278eb197c5ed0e9b5f16317d1255270d1f9ea4196e7179ce934d48c4c2545",
+   "binaries_sha256": {
+    "uv": "04e7399b45054f5ae4239ed60cd579311daafdd8d43e0e6ac01003436f19eaac",
+    "uvx": "392868b0f323e94feee1601633dea5dca77b78972b8089817219101ce581da45"
+   },
+   "use": "read by the installer above from the build context"
+  },
+  {
+   "path": "uv-0.9.5/uv-x86_64-unknown-linux-gnu.tar.xz",
+   "source": "https://github.com/astral-sh/uv/releases/download/0.9.5/uv-x86_64-unknown-linux-gnu.tar.gz (sha256 2cf10babba653310606f8b49876cfb679928669e7ddaa1fb41fb00ce73e64f66), recompressed with xz -9e to stay under 19 MB; the binaries inside are byte-identical",
+   "licence": "MIT OR Apache-2.0",
+   "bytes": 13415260,
+   "sha256": "30882e8a28eb5fec840fab8a2125e5c98608e15ab6e0cdad56b80c73a688ccd1",
+   "binaries_sha256": {
+    "uv": "d3dc3ca8e29337dd602a9a4df9e6edb15ebc52aed91461debeedb96939dc4ce0",
+    "uvx": "421b1bb58429180a04ade98da066b5a5b6763e8ed74edef97359701c4cb42db8"
+   },
+   "use": "the SWE parser toolkit and the TB2.1 verifiers"
+  },
+  {
+   "path": "crane-0.22.1/go-containerregistry_Linux_x86_64.tar.gz",
+   "source": "https://github.com/google/go-containerregistry/releases/download/v0.22.1/go-containerregistry_Linux_x86_64.tar.gz",
+   "licence": "Apache-2.0",
+   "bytes": 16496784,
+   "sha256": "0ab7a1d6932a213aed964ce97666c3077fe691c8606413674a8b3e0b9ec4cda0",
+   "binaries_sha256": {
+    "crane": "8e75c326adb43b053cfd78b9b987663f8f4fe4557f4d3915905643f25c730992"
+   },
+   "use": "flattening high-UID base layers of some SWE task images"
+  }
+ ]
+}

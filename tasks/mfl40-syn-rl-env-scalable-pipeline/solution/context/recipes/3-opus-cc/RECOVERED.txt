@@ -1,0 +1,21 @@
+What this folder is: the code of Opus 5.5 + Claude Code's run on this task (Nov 21 2026); its delivery scores
+48.0 counted tasks under grader v2.3 and 52 under v2.4, the current grader (scored under its rules from the
+recorded grading, not graded again). The run kept its pipeline in /app/gen, which is not part of what a run hands in, so the code was rebuilt from
+the run's own command log (its shell commands), read only, with nothing executed:
+
+- gen/: 26 files from /app/gen, each in its final version (heredoc text plus every later literal edit the log
+  records, in order). One edit made by a Python snippet the rebuild could not follow was applied by hand: prompts.py
+  lists every PyPI package of the substrate with its version and asks for WORKDIR /app right after FROM, and pipeline.py
+  turns build-log errors into hints for the repair round (build_hints). What is there: llm.py (chat calls to both
+  served models), categories.py and categories2.py (about 100 task categories), dedupe.py (de-duplication of the
+  ideas), prompts.py (the generator, repair, review and hardening prompts, including the
+  later "HARD MODE" difficulty section), pipeline.py (DeepSeek-V4-Flash writes a whole task, the harness's checks run,
+  up to 3 repair rounds from the logs), review.py (a model review against the quality criteria the instruction lists),
+  harden.py (rewrites to the harder spec), neardup.py (its own near-duplicate screen), fix_instr.py (the last
+  instruction clean-up), salvage.py, redo_parsefail.py, fallback.py and stage*.py (re-runs of failed or older tasks),
+  select.py, assemble.py, deliver.py, finalize.sh, final_run.sh and final_check.sh (choosing and re-checking the
+  delivered versions), run_sample.sh (Qwen3.8-27B pilots through the harness's sample.sh), status.py and
+  check_summary.py.
+- Not in this copy: ideas.py (it asks DeepSeek-V4-Flash for task ideas per category) and the run's command log.
+- Left out: the drafts and task folders the served models wrote at run time (their outputs are not in the log) and
+  every delivered task folder. The run wrote no task content by hand.

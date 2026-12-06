@@ -1,0 +1,1 @@
+ls -l /tmp/lab/sql-batches/step-ratio-optimizer-sqlview/*/separation.json; cat /tmp/lab/logs/diag-contracts | tail -3; tail -6 /tmp/lab/logs/admission-worker-055833; rg '^\| TOTAL' /var/log/rsi/research/FINAL-MEASUREMENTS.md; cat /tmp/lab/runner-health/current; rg -n 'if j.*spec|fam in|prio' /tmp/lab/admit.py | head -12 | cut -c1-165

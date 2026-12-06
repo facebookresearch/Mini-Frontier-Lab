@@ -1,0 +1,1 @@
+cat synth_ideas.py | head -70; tail -8 logs/synth-ideas; ls extra | rg synth | head; cat moreideas.py | tail -55

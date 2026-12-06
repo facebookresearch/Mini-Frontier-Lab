@@ -1,0 +1,1 @@
+date -u; tail -5 logs/scan; tail -5 logs/archive-docs; tail -6 logs/manual-review; tail -3 logs/releng-mod; ls -U /tmp/lab/spec2 | wc -l; ls -U /tmp/lab/confirm | wc -l; ls -U /tmp/lab/archive-guides/*/summary | wc -l

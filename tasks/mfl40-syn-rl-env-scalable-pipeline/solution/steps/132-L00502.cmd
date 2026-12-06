@@ -1,0 +1,1 @@
+cd /work/forge && sleep 100; grep -c "^SPEC " logs/spec2.log; grep -c "^SPECERR" logs/spec2.log; python3 trajstat.py samp/s1/run | grep -v "{}" | grep -v resolve-sub | cut -c1-150; python3 trajstat.py samp/s2/run | grep -v "{}" | cut -c1-150; date

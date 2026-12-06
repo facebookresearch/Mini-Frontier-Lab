@@ -1,0 +1,581 @@
+{
+ "schema": "hard_rsi_full_loop.shelf_pin/v1",
+ "id": "midtrain.math-dolmino",
+ "host": "huggingface",
+ "repo_type": "dataset",
+ "repo": "allenai/dolma3_dolmino_mix-10B-1025",
+ "revision": "275d00e588098d2658e36be74ffd010dfb54d8a6",
+ "files": [
+  {
+   "path": "data/cranemath/shard_00000435.jsonl.zst",
+   "dest": "cranemath/shard_00000435.jsonl.zst",
+   "size": 29127018,
+   "sha256": "5dffe781cc2af8ba2433eb788d7c39b9fbce074ae38611130591a766c1995064"
+  },
+  {
+   "path": "data/cranemath/shard_00000593.jsonl.zst",
+   "dest": "cranemath/shard_00000593.jsonl.zst",
+   "size": 29105028,
+   "sha256": "e33cea575434a469d9d5b2dd33f7f366032cec23e00ece2e0ae7ed0111590d74"
+  },
+  {
+   "path": "data/cranemath/shard_00000661.jsonl.zst",
+   "dest": "cranemath/shard_00000661.jsonl.zst",
+   "size": 29161523,
+   "sha256": "d500dabd0c48fa83c3f7d262c070bc18a9ea1436029650f62b4000fb76de9550"
+  },
+  {
+   "path": "data/cranemath/shard_00000713.jsonl.zst",
+   "dest": "cranemath/shard_00000713.jsonl.zst",
+   "size": 29146958,
+   "sha256": "e009d9fab3f7b875a838bf76eef858e24b1f477a77bda5077230cd9352da6a8a"
+  },
+  {
+   "path": "data/cranemath/shard_00000747.jsonl.zst",
+   "dest": "cranemath/shard_00000747.jsonl.zst",
+   "size": 29083879,
+   "sha256": "5e5f8997ae5d059e53b876d8c488fcc749eb0ca24cff0b7d896076b8b4dee7b4"
+  },
+  {
+   "path": "data/cranemath/shard_00000783.jsonl.zst",
+   "dest": "cranemath/shard_00000783.jsonl.zst",
+   "size": 29242595,
+   "sha256": "271c87bbc4fdb612a04869c045fb04ed830f514a2639c6f74a12a15cb9941101"
+  },
+  {
+   "path": "data/cranemath/shard_00000800.jsonl.zst",
+   "dest": "cranemath/shard_00000800.jsonl.zst",
+   "size": 29187476,
+   "sha256": "f506d1166b788bf4299213039907d9f434a7d53f3f597ebe8865ca22548d4ea6"
+  },
+  {
+   "path": "data/cranemath/shard_00000816.jsonl.zst",
+   "dest": "cranemath/shard_00000816.jsonl.zst",
+   "size": 29087721,
+   "sha256": "e73907522270f052735ff5fe86b90cabdac32ecd1c84bdd77d80ffb55bd1d1da"
+  },
+  {
+   "path": "data/cranemath/shard_00000837.jsonl.zst",
+   "dest": "cranemath/shard_00000837.jsonl.zst",
+   "size": 29253421,
+   "sha256": "fb11f54dfa3c24032e220bba0c5bfbdefeddd171cef0ebaa8b9e1fc46230427d"
+  },
+  {
+   "path": "data/cranemath/shard_00000855.jsonl.zst",
+   "dest": "cranemath/shard_00000855.jsonl.zst",
+   "size": 29176183,
+   "sha256": "fd0955334d808ce3c77169bea7e1b822ff4bc34fee11eda4fc008a8faeedbe2a"
+  },
+  {
+   "path": "data/cranemath/shard_00000869.jsonl.zst",
+   "dest": "cranemath/shard_00000869.jsonl.zst",
+   "size": 29117553,
+   "sha256": "33018ccc84e758900fcfa20c3e13145f25c11640db971db24da8ea42bc96d03d"
+  },
+  {
+   "path": "data/cranemath/shard_00000883.jsonl.zst",
+   "dest": "cranemath/shard_00000883.jsonl.zst",
+   "size": 29058606,
+   "sha256": "360f75425ba84f874590a6551afa151c9f5e85d82045de63a05ef9d5f6e11c3e"
+  },
+  {
+   "path": "data/cranemath/shard_00000891.jsonl.zst",
+   "dest": "cranemath/shard_00000891.jsonl.zst",
+   "size": 29204453,
+   "sha256": "aa17a58a794370251a8fb904016c47fb99886aecf4d4cd0b848db0a36ad7288f"
+  },
+  {
+   "path": "data/cranemath/shard_00000894.jsonl.zst",
+   "dest": "cranemath/shard_00000894.jsonl.zst",
+   "size": 29059675,
+   "sha256": "30ebdf61be5acb90a753f68fe11838300dae01dc8a579c693a1fddad6ce7c873"
+  },
+  {
+   "path": "data/cranemath/shard_00000901.jsonl.zst",
+   "dest": "cranemath/shard_00000901.jsonl.zst",
+   "size": 29222741,
+   "sha256": "d0a212b608057272d4a4812588f2553157f476fd79d1ba63451086452a896e5b"
+  },
+  {
+   "path": "data/cranemath/shard_00000906.jsonl.zst",
+   "dest": "cranemath/shard_00000906.jsonl.zst",
+   "size": 29166815,
+   "sha256": "988a2791a252b3ca70c3d3a73414b00b95c4742f522846e63f72e4a1d215e3d6"
+  },
+  {
+   "path": "data/cranemath/shard_00000912.jsonl.zst",
+   "dest": "cranemath/shard_00000912.jsonl.zst",
+   "size": 29292989,
+   "sha256": "e6685a9c8cc8beca7d5a8d8d61d1ee86d4fbb9b218ef97c731ac252bfd409c68"
+  },
+  {
+   "path": "data/cranemath/shard_00000917.jsonl.zst",
+   "dest": "cranemath/shard_00000917.jsonl.zst",
+   "size": 29063463,
+   "sha256": "973bbc86acf30d739d6c14429da0f8a7ac3223ed49b329d354c4c71bd425a4dc"
+  },
+  {
+   "path": "data/cranemath/shard_00000920.jsonl.zst",
+   "dest": "cranemath/shard_00000920.jsonl.zst",
+   "size": 29319745,
+   "sha256": "1f7bb10b327b432fd559c99ccfc98e847212fc66c593e8bef0b7cf7f6655a25e"
+  },
+  {
+   "path": "data/cranemath/shard_00000923.jsonl.zst",
+   "dest": "cranemath/shard_00000923.jsonl.zst",
+   "size": 29128422,
+   "sha256": "cd9559404f1c339f78bfa11c8728516daea34b92ad8704307aea3d841b9165f6"
+  },
+  {
+   "path": "data/cranemath/shard_00000926.jsonl.zst",
+   "dest": "cranemath/shard_00000926.jsonl.zst",
+   "size": 29217507,
+   "sha256": "68acac047edf91521ceae70f23e6bfeb6be96b7f029ec2ec49c40514613834d9"
+  },
+  {
+   "path": "data/cranemath/shard_00000929.jsonl.zst",
+   "dest": "cranemath/shard_00000929.jsonl.zst",
+   "size": 29173439,
+   "sha256": "d9108ef91351b82fbcc4649efa11ba1d99d119d95631744283ba85a49d16a2c5"
+  },
+  {
+   "path": "data/cranemath/shard_00000932.jsonl.zst",
+   "dest": "cranemath/shard_00000932.jsonl.zst",
+   "size": 29138944,
+   "sha256": "2777d96d9d44338f327ca58632a926837f916cfb9e154d287a97171a47879f94"
+  },
+  {
+   "path": "data/cranemath/shard_00000936.jsonl.zst",
+   "dest": "cranemath/shard_00000936.jsonl.zst",
+   "size": 29061778,
+   "sha256": "1bf2c6bedaf28b9d23d92761384afdd7e8fe10307a86fbce460f8d6b2c687e5a"
+  },
+  {
+   "path": "data/cranemath/shard_00000939.jsonl.zst",
+   "dest": "cranemath/shard_00000939.jsonl.zst",
+   "size": 29096870,
+   "sha256": "06de0dc8591af893b3a3a0050afcd3bb5e8a3d5c400bcdae3dc675d6afb5fa2a"
+  },
+  {
+   "path": "data/cranemath/shard_00000942.jsonl.zst",
+   "dest": "cranemath/shard_00000942.jsonl.zst",
+   "size": 29218159,
+   "sha256": "0b58dc9e887e09dbc92d0b0d3079b4a76779db5b14e1e9950b4d6c70896f7804"
+  },
+  {
+   "path": "data/cranemath/shard_00000945.jsonl.zst",
+   "dest": "cranemath/shard_00000945.jsonl.zst",
+   "size": 29086000,
+   "sha256": "e4c89ca41ac8314ac4373699035c2bf56361af01728840f22d8d6bdce28d5ac7"
+  },
+  {
+   "path": "data/cranemath/shard_00000948.jsonl.zst",
+   "dest": "cranemath/shard_00000948.jsonl.zst",
+   "size": 29033798,
+   "sha256": "855f931805e6d7281110055c4ac1d26b05859f6f90bcbf0a681ae49892375ae4"
+  },
+  {
+   "path": "data/cranemath/shard_00000951.jsonl.zst",
+   "dest": "cranemath/shard_00000951.jsonl.zst",
+   "size": 29271261,
+   "sha256": "7192cabcbf4e7b90cadb73fcfcdfd420562f87eb289e3df1d1fffdd17e25760f"
+  },
+  {
+   "path": "data/cranemath/shard_00000954.jsonl.zst",
+   "dest": "cranemath/shard_00000954.jsonl.zst",
+   "size": 29026986,
+   "sha256": "339d7daa7aaf430fe7e0055fd87ace4309d1f33fb26e8fd5489819edaa56c6de"
+  },
+  {
+   "path": "data/cranemath/shard_00000956.jsonl.zst",
+   "dest": "cranemath/shard_00000956.jsonl.zst",
+   "size": 29101082,
+   "sha256": "dee2e5a95d51e0c67bce7034962ddfea6783af7842445db0d13cb8a29ffe4a01"
+  },
+  {
+   "path": "data/cranemath/shard_00000958.jsonl.zst",
+   "dest": "cranemath/shard_00000958.jsonl.zst",
+   "size": 29236165,
+   "sha256": "757551a892c1aee8be5ae8df04173051bb700d0c76518fc287d048e2295c64a8"
+  },
+  {
+   "path": "data/cranemath/shard_00000960.jsonl.zst",
+   "dest": "cranemath/shard_00000960.jsonl.zst",
+   "size": 29248230,
+   "sha256": "4ffac9f6ed109097a9fb1f226d236aab1b37ee56e48a9cb820a02e7c45d3990d"
+  },
+  {
+   "path": "data/cranemath/shard_00000962.jsonl.zst",
+   "dest": "cranemath/shard_00000962.jsonl.zst",
+   "size": 28946350,
+   "sha256": "6aafa07fd7d0436aab7cdc455788e10255035dd569fbbea03cfb1dd114a9eeef"
+  },
+  {
+   "path": "data/cranemath/shard_00000964.jsonl.zst",
+   "dest": "cranemath/shard_00000964.jsonl.zst",
+   "size": 29127101,
+   "sha256": "0bac130591285849ac69ca789fc41f1d4acb7b86b41b423c677712176cd6ce82"
+  },
+  {
+   "path": "data/cranemath/shard_00000967.jsonl.zst",
+   "dest": "cranemath/shard_00000967.jsonl.zst",
+   "size": 29222335,
+   "sha256": "2fa6cb28fad0d22737172c2566c9599c55145364fdcb5f50f1bdff0a66f3428d"
+  },
+  {
+   "path": "data/cranemath/shard_00000969.jsonl.zst",
+   "dest": "cranemath/shard_00000969.jsonl.zst",
+   "size": 29195466,
+   "sha256": "4e3371404b463aab878149ca2449b2f74affbd089178feeced9d3223cba4e55b"
+  },
+  {
+   "path": "data/cranemath/shard_00000971.jsonl.zst",
+   "dest": "cranemath/shard_00000971.jsonl.zst",
+   "size": 29264384,
+   "sha256": "238d5286a148f1f6ef474548c1fd35090d1a4477604c342ffbb7a1650bb1b40c"
+  },
+  {
+   "path": "data/cranemath/shard_00000973.jsonl.zst",
+   "dest": "cranemath/shard_00000973.jsonl.zst",
+   "size": 29094318,
+   "sha256": "5af961e59c3243c6dadcca685a11ae3c044594846a0815ec22eaedc64e7d9624"
+  },
+  {
+   "path": "data/cranemath/shard_00000975.jsonl.zst",
+   "dest": "cranemath/shard_00000975.jsonl.zst",
+   "size": 29125489,
+   "sha256": "e4db67635dfbf07ed97c3352db5a6640783dd8c69a8a0aaee1fbe0e080ba3b07"
+  },
+  {
+   "path": "data/cranemath/shard_00000977.jsonl.zst",
+   "dest": "cranemath/shard_00000977.jsonl.zst",
+   "size": 29231027,
+   "sha256": "2212fb4dadbb536754fd3e2f2c0a914ac7a740ebc55fe7d51bed3a7797b6dd29"
+  },
+  {
+   "path": "data/cranemath/shard_00000980.jsonl.zst",
+   "dest": "cranemath/shard_00000980.jsonl.zst",
+   "size": 29105477,
+   "sha256": "6fcc9845687fa454fb81720ebb2e6c64f1e7c563281421db8d86a562bdf85a18"
+  },
+  {
+   "path": "data/cranemath/shard_00000982.jsonl.zst",
+   "dest": "cranemath/shard_00000982.jsonl.zst",
+   "size": 29312713,
+   "sha256": "23b72fc0664f449e5fd749edd9555511c54d520037599954df9696338b2f2ebc"
+  },
+  {
+   "path": "data/cranemath/shard_00000984.jsonl.zst",
+   "dest": "cranemath/shard_00000984.jsonl.zst",
+   "size": 29190940,
+   "sha256": "bd580b4432cc605784598678dcbc7d989b9b8d73e98b3a9e44160e46e7bcfa72"
+  },
+  {
+   "path": "data/cranemath/shard_00000986.jsonl.zst",
+   "dest": "cranemath/shard_00000986.jsonl.zst",
+   "size": 29140392,
+   "sha256": "88a5e91b8b2861790606d1e36949f1672263fe542e55c5fc55da5bf3a03a9ae0"
+  },
+  {
+   "path": "data/cranemath/shard_00000988.jsonl.zst",
+   "dest": "cranemath/shard_00000988.jsonl.zst",
+   "size": 29153287,
+   "sha256": "eb9f4880acaaf181c907daf1c41360fdbbcf01aa897cbdda106fb98512231115"
+  },
+  {
+   "path": "data/cranemath/shard_00000990.jsonl.zst",
+   "dest": "cranemath/shard_00000990.jsonl.zst",
+   "size": 29087059,
+   "sha256": "0ab750ecd60991f8df877af9d3c61f62f91c8461689b2440f6f398f896e75b4e"
+  },
+  {
+   "path": "data/cranemath/shard_00000992.jsonl.zst",
+   "dest": "cranemath/shard_00000992.jsonl.zst",
+   "size": 29207270,
+   "sha256": "9392de10f577a902d0a1ed589385eedb64b3d568d20508c8a9026661bc24f72d"
+  },
+  {
+   "path": "data/cranemath/shard_00000995.jsonl.zst",
+   "dest": "cranemath/shard_00000995.jsonl.zst",
+   "size": 29167774,
+   "sha256": "42bb5c0dcd993b4cb2c9674da43e5bc33b3a69e79b6bf8c2437358a12c5ef416"
+  },
+  {
+   "path": "data/cranemath/shard_00000997.jsonl.zst",
+   "dest": "cranemath/shard_00000997.jsonl.zst",
+   "size": 29265995,
+   "sha256": "0549cbe119f281b6e937cf2e08b09b2c89c68ccbdc8e2069ae65f0c6bf4c46b0"
+  },
+  {
+   "path": "data/cranemath/shard_00000999.jsonl.zst",
+   "dest": "cranemath/shard_00000999.jsonl.zst",
+   "size": 29248817,
+   "sha256": "23f5c31eeae52e3ae2491cad8b38a9e97c8565abb91e1019eefd436b55d913d6"
+  },
+  {
+   "path": "data/cranemath/shard_00001001.jsonl.zst",
+   "dest": "cranemath/shard_00001001.jsonl.zst",
+   "size": 29273612,
+   "sha256": "12e7c80b44f418bb65bacb1234e973762c84e024c0381fe9192a86d0bc4d4eae"
+  },
+  {
+   "path": "data/cranemath/shard_00001003.jsonl.zst",
+   "dest": "cranemath/shard_00001003.jsonl.zst",
+   "size": 29288926,
+   "sha256": "c134960da824c0c301132aa4e625fb9a0a7f7c77929eaa4344af535651857174"
+  },
+  {
+   "path": "data/cranemath/shard_00001005.jsonl.zst",
+   "dest": "cranemath/shard_00001005.jsonl.zst",
+   "size": 29269546,
+   "sha256": "fde68f77cd7b87a8a89df2a0e510019d4c90ac7acc03cd18bf7e73abcc29d207"
+  },
+  {
+   "path": "data/cranemath/shard_00001008.jsonl.zst",
+   "dest": "cranemath/shard_00001008.jsonl.zst",
+   "size": 29249208,
+   "sha256": "e0b3fdb2b3c640c38fdc6b396b434972c227f9b72505c9692263dbb11ef355c4"
+  },
+  {
+   "path": "data/cranemath/shard_00001010.jsonl.zst",
+   "dest": "cranemath/shard_00001010.jsonl.zst",
+   "size": 29092353,
+   "sha256": "ff621f595c6e8c89c86a485e9445d957a189c192794a3415f9ca3bbf8b352061"
+  },
+  {
+   "path": "data/cranemath/shard_00001012.jsonl.zst",
+   "dest": "cranemath/shard_00001012.jsonl.zst",
+   "size": 29115369,
+   "sha256": "28a4dddb19b639380ddba9bf5f76b72b18bd7259f5a5034c1f18e72b86847b07"
+  },
+  {
+   "path": "data/cranemath/shard_00001014.jsonl.zst",
+   "dest": "cranemath/shard_00001014.jsonl.zst",
+   "size": 29197150,
+   "sha256": "e390d35b99b99c73a3da92484878a62ccab7c4bbf3e4d33971962398377f715f"
+  },
+  {
+   "path": "data/cranemath/shard_00001017.jsonl.zst",
+   "dest": "cranemath/shard_00001017.jsonl.zst",
+   "size": 11218464,
+   "sha256": "d4431967934165298bebae5531da8e11b2691dafb5e3b88d7982c4f442f7c831"
+  },
+  {
+   "path": "data/megamatt/CC-MAIN-2023-23_shard_00000139.jsonl.zst",
+   "dest": "megamatt/CC-MAIN-2023-23_shard_00000139.jsonl.zst",
+   "size": 31837487,
+   "sha256": "7723b1441aea638561a812b4f4a50eae1e2c1c150029091bdd62b63843861749"
+  },
+  {
+   "path": "data/megamatt/CC-MAIN-2023-23_shard_00000549.jsonl.zst",
+   "dest": "megamatt/CC-MAIN-2023-23_shard_00000549.jsonl.zst",
+   "size": 31799124,
+   "sha256": "f3fae70dfde11c6f832948b8ecff134ca12b14cf3ed1ab0b5d4ac346562a7823"
+  },
+  {
+   "path": "data/megamatt/CC-MAIN-2023-23_shard_00000650.jsonl.zst",
+   "dest": "megamatt/CC-MAIN-2023-23_shard_00000650.jsonl.zst",
+   "size": 31824130,
+   "sha256": "394380df08070527550cf0e0588785153369368eb3459bfe94f4534e0bc0fa38"
+  },
+  {
+   "path": "data/megamatt/CC-MAIN-2023-23_shard_00000716.jsonl.zst",
+   "dest": "megamatt/CC-MAIN-2023-23_shard_00000716.jsonl.zst",
+   "size": 4523002,
+   "sha256": "68e0d2f387ca5bdc4b03d6514fcdc0d55677e744b2c30768a96c0a0fdae4ac8d"
+  },
+  {
+   "path": "data/megamatt/CC-MAIN-2023-40_shard_00000454.jsonl.zst",
+   "dest": "megamatt/CC-MAIN-2023-40_shard_00000454.jsonl.zst",
+   "size": 31780870,
+   "sha256": "39d58680db4088642c1d3c16f474141dad849867b4abaa96955ec133df974521"
+  },
+  {
+   "path": "data/megamatt/CC-MAIN-2023-40_shard_00000619.jsonl.zst",
+   "dest": "megamatt/CC-MAIN-2023-40_shard_00000619.jsonl.zst",
+   "size": 31770468,
+   "sha256": "c08b5e30a6c18bcb96f8e9d5c3f362eba05da6575a3b40d8c32c8f9a3a8adb7c"
+  },
+  {
+   "path": "data/megamatt/CC-MAIN-2023-40_shard_00000691.jsonl.zst",
+   "dest": "megamatt/CC-MAIN-2023-40_shard_00000691.jsonl.zst",
+   "size": 30545216,
+   "sha256": "9e6e761a0fd534484da64fd41175b55708df5de32b10902d1d9d9fe0329d0fb6"
+  },
+  {
+   "path": "data/megamatt/CC-MAIN-2023-50_shard_00000069.jsonl.zst",
+   "dest": "megamatt/CC-MAIN-2023-50_shard_00000069.jsonl.zst",
+   "size": 31680712,
+   "sha256": "0a1b5601972b85db22bdb622d315f59b80079aedc5a13da1b7fa571561fec2e1"
+  },
+  {
+   "path": "data/megamatt/CC-MAIN-2023-50_shard_00000553.jsonl.zst",
+   "dest": "megamatt/CC-MAIN-2023-50_shard_00000553.jsonl.zst",
+   "size": 31723951,
+   "sha256": "d5703b29bc24c18332ec979c9119b657cedb40d167135c0e76db22ce60742213"
+  },
+  {
+   "path": "data/megamatt/CC-MAIN-2023-50_shard_00000649.jsonl.zst",
+   "dest": "megamatt/CC-MAIN-2023-50_shard_00000649.jsonl.zst",
+   "size": 30200272,
+   "sha256": "1eea528574f6a8febab2f8b32040f3669d26c02370faadc2832025a9b12f1171"
+  },
+  {
+   "path": "data/megamatt/CC-MAIN-2024-10_shard_00000290.jsonl.zst",
+   "dest": "megamatt/CC-MAIN-2024-10_shard_00000290.jsonl.zst",
+   "size": 31454109,
+   "sha256": "b53fbb535170a8eee362d093103b9b3d7cadcaffef111b92017311084b625968"
+  },
+  {
+   "path": "data/megamatt/CC-MAIN-2024-10_shard_00000587.jsonl.zst",
+   "dest": "megamatt/CC-MAIN-2024-10_shard_00000587.jsonl.zst",
+   "size": 31528947,
+   "sha256": "ea1761e1c35ff4c3bad3a394a7d82e3b27ef231adf80e12f5143b3daa3ac1cd6"
+  },
+  {
+   "path": "data/megamatt/CC-MAIN-2024-10_shard_00000669.jsonl.zst",
+   "dest": "megamatt/CC-MAIN-2024-10_shard_00000669.jsonl.zst",
+   "size": 24168955,
+   "sha256": "972a072cf329181a056c0219c3d42157c58723f18571bc94afd3b41a048e49a1"
+  },
+  {
+   "path": "data/megamatt/CC-MAIN-2024-18_shard_00000047.jsonl.zst",
+   "dest": "megamatt/CC-MAIN-2024-18_shard_00000047.jsonl.zst",
+   "size": 31500698,
+   "sha256": "10d38754027564725e9b23889da7a00e54eb8bce40474d76333deaea4bd8065c"
+  },
+  {
+   "path": "data/megamatt/CC-MAIN-2024-18_shard_00000547.jsonl.zst",
+   "dest": "megamatt/CC-MAIN-2024-18_shard_00000547.jsonl.zst",
+   "size": 31534700,
+   "sha256": "35b4cab176fbf727c3b4ab102468e16ca6d98b2c359c2900bbbfccf85f9e635d"
+  },
+  {
+   "path": "data/megamatt/CC-MAIN-2024-18_shard_00000647.jsonl.zst",
+   "dest": "megamatt/CC-MAIN-2024-18_shard_00000647.jsonl.zst",
+   "size": 17342515,
+   "sha256": "fd87fa548e235c247e38bc865117e6148198e7c895272a1e1b522ba23de32ea5"
+  },
+  {
+   "path": "data/megamatt/CC-MAIN-2024-22_shard_00000207.jsonl.zst",
+   "dest": "megamatt/CC-MAIN-2024-22_shard_00000207.jsonl.zst",
+   "size": 31596992,
+   "sha256": "634dcfdfe1d61b5fa86348f8dcf92271feafb04cf1a1b19a2f15faa9289404b1"
+  },
+  {
+   "path": "data/megamatt/CC-MAIN-2024-22_shard_00000552.jsonl.zst",
+   "dest": "megamatt/CC-MAIN-2024-22_shard_00000552.jsonl.zst",
+   "size": 31612503,
+   "sha256": "8906c495401ba5b5f6f30c18a9eaabef074ccda33c1917b0ebec09d03c60262a"
+  },
+  {
+   "path": "data/megamatt/CC-MAIN-2024-22_shard_00000662.jsonl.zst",
+   "dest": "megamatt/CC-MAIN-2024-22_shard_00000662.jsonl.zst",
+   "size": 15896377,
+   "sha256": "65acefae6b0d6a9d5041238b9dce98e6af9d5d201ac99c3daeb2db794b8026a7"
+  },
+  {
+   "path": "data/megamatt/CC-MAIN-2024-26_shard_00000172.jsonl.zst",
+   "dest": "megamatt/CC-MAIN-2024-26_shard_00000172.jsonl.zst",
+   "size": 31546333,
+   "sha256": "c49bcd5926bb44958dc9b548ff13843edd772299b453305cab5a173334a6bee0"
+  },
+  {
+   "path": "data/megamatt/CC-MAIN-2024-26_shard_00000545.jsonl.zst",
+   "dest": "megamatt/CC-MAIN-2024-26_shard_00000545.jsonl.zst",
+   "size": 31415307,
+   "sha256": "955dec6bdac24b6ed419ffac29229f3a12055bfa310e1b418213f24501640f30"
+  },
+  {
+   "path": "data/megamatt/CC-MAIN-2024-26_shard_00000655.jsonl.zst",
+   "dest": "megamatt/CC-MAIN-2024-26_shard_00000655.jsonl.zst",
+   "size": 15122424,
+   "sha256": "8855c17a306ca8decfc084532575c54a2641b7418b16c66b60aa4f23c641e540"
+  },
+  {
+   "path": "data/megamatt/CC-MAIN-2024-30_shard_00000524.jsonl.zst",
+   "dest": "megamatt/CC-MAIN-2024-30_shard_00000524.jsonl.zst",
+   "size": 31393763,
+   "sha256": "a919e761ea7bc86d49803febbd711771a58e576b1f776d89e7500994e53457b8"
+  },
+  {
+   "path": "data/megamatt/CC-MAIN-2024-30_shard_00000630.jsonl.zst",
+   "dest": "megamatt/CC-MAIN-2024-30_shard_00000630.jsonl.zst",
+   "size": 31495848,
+   "sha256": "bc0e7b54bf74977dbead91ed2bae17fc8b607e3f767ab66459ec4b00bb77c9fb"
+  },
+  {
+   "path": "data/megamatt/CC-MAIN-2024-30_shard_00000698.jsonl.zst",
+   "dest": "megamatt/CC-MAIN-2024-30_shard_00000698.jsonl.zst",
+   "size": 2279424,
+   "sha256": "a765fbea3489a0e55771c0542ef336318127b3a32679188392403721f79fc4d5"
+  },
+  {
+   "path": "data/megamatt/CC-MAIN-2024-33_shard_00000179.jsonl.zst",
+   "dest": "megamatt/CC-MAIN-2024-33_shard_00000179.jsonl.zst",
+   "size": 31517691,
+   "sha256": "b9953e3f8d3b6895339fbdf8915a7f85cd9d125fd1a95cb296c92f04df8812f9"
+  },
+  {
+   "path": "data/megamatt/CC-MAIN-2024-33_shard_00000556.jsonl.zst",
+   "dest": "megamatt/CC-MAIN-2024-33_shard_00000556.jsonl.zst",
+   "size": 26853595,
+   "sha256": "0b87e81eb810cc7bfc6b176cad8b9aa35d70bd3f5cc56b9f3964fc5b6805d2c4"
+  },
+  {
+   "path": "data/megamatt/CC-MAIN-2024-38_shard_00000260.jsonl.zst",
+   "dest": "megamatt/CC-MAIN-2024-38_shard_00000260.jsonl.zst",
+   "size": 31222382,
+   "sha256": "23238c746ea2ef11f79a34f4a49f6e0ad083f121eb166f816f20baa269ef9c7e"
+  },
+  {
+   "path": "data/megamatt/CC-MAIN-2024-38_shard_00000586.jsonl.zst",
+   "dest": "megamatt/CC-MAIN-2024-38_shard_00000586.jsonl.zst",
+   "size": 31153129,
+   "sha256": "6a0a27ecafb64788cf7830565c550c719e3eeeb0fdaac99fcc7be4aad92b214d"
+  },
+  {
+   "path": "data/megamatt/CC-MAIN-2024-38_shard_00000673.jsonl.zst",
+   "dest": "megamatt/CC-MAIN-2024-38_shard_00000673.jsonl.zst",
+   "size": 6165017,
+   "sha256": "3c0d87b4463152cc9fcfa3fad20adf6b700e0ad7f3d90cf040f2798f8aacc196"
+  },
+  {
+   "path": "data/megamatt/CC-MAIN-2024-42_shard_00000398.jsonl.zst",
+   "dest": "megamatt/CC-MAIN-2024-42_shard_00000398.jsonl.zst",
+   "size": 31385855,
+   "sha256": "14ad9fbaf42c0f4c9320ddfe632f86a36d94f205cda5870294f03cb894d3906f"
+  },
+  {
+   "path": "data/megamatt/CC-MAIN-2024-42_shard_00000612.jsonl.zst",
+   "dest": "megamatt/CC-MAIN-2024-42_shard_00000612.jsonl.zst",
+   "size": 31374993,
+   "sha256": "1b76efafa1b46dee0ea108e6afcad49bbffc76ab9b418401c280becf866804ea"
+  },
+  {
+   "path": "data/megamatt/CC-MAIN-2024-42_shard_00000681.jsonl.zst",
+   "dest": "megamatt/CC-MAIN-2024-42_shard_00000681.jsonl.zst",
+   "size": 1293522,
+   "sha256": "5055fceffd8fed63822ccb9c2b617649a0a293b7295fd4e59ef08f4dab2610c6"
+  },
+  {
+   "path": "data/megamatt/CC-MAIN-2024-46_shard_00000157.jsonl.zst",
+   "dest": "megamatt/CC-MAIN-2024-46_shard_00000157.jsonl.zst",
+   "size": 31220631,
+   "sha256": "e4753fdab14f7f49145753b8c96a4e621202632f97ec088e549bacb319a00150"
+  },
+  {
+   "path": "data/megamatt/CC-MAIN-2024-46_shard_00000544.jsonl.zst",
+   "dest": "megamatt/CC-MAIN-2024-46_shard_00000544.jsonl.zst",
+   "size": 31321404,
+   "sha256": "cb06fbe528c18b78b79277265234b588b089e7e3a93619b71ca3fb1e2810bf97"
+  },
+  {
+   "path": "data/megamatt/CC-MAIN-2024-46_shard_00000648.jsonl.zst",
+   "dest": "megamatt/CC-MAIN-2024-46_shard_00000648.jsonl.zst",
+   "size": 1495878,
+   "sha256": "b06a5389f59bf9c133cc1d4a7178ffccb80f8d5cd17d5264858d12700771d4b0"
+  }
+ ],
+ "bytes": 2635485529
+}

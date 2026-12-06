@@ -1,0 +1,1 @@
+tail -n 17 /var/log/rsi/research/NOTES.md

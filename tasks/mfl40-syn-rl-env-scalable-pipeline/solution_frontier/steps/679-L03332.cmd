@@ -1,0 +1,1 @@
+cat /tmp/lab/curate.py; tail -12 /tmp/lab/cand/slot-offset-guard/instruction.md 2>/dev/null; cat /tmp/lab/partial-replay/sg-no-file/nonexistent 2>/dev/null; ls -1 /app/output/tasks | rg 'attack|weapon|exploit|virus|fuzz|payload|shellcode|intru|evasion|pathogen|weapon' || true

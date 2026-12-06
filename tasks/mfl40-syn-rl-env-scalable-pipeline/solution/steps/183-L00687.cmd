@@ -1,0 +1,1 @@
+cd /work/forge && awk '/^def final_folder\(/,0' finalize.py | cut -c1-330 && echo ======= && awk '/^def select\(/,0' assemble.py | cut -c1-260

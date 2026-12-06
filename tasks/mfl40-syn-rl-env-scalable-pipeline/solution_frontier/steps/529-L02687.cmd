@@ -1,0 +1,1 @@
+ls -lt /tmp/lab/logs | head -26; wc -c /var/log/rsi/research/REPORT.md; rg -n '^def |source_method|group' /tmp/lab/near_mechanism.py | tail -12

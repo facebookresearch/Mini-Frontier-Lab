@@ -1,0 +1,1 @@
+cd /work/forge && cat cand/snmp-community-deferred/tests/verify.py; echo ----; P=$(ls -d cand/ps-* | head -1); cat $P/tests/verify.py; echo ----; head -c 1500 $P/tests/fixtures.py; echo; echo ----; head -c 1200 cand/snmp-community-deferred/tests/fixtures.py; python3 --version

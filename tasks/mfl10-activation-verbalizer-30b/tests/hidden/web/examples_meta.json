@@ -1,0 +1,13 @@
+{
+ "source": "post-cutoff Common Crawl pages (CC-MAIN-2026-34/39/43), grader-only",
+ "licence": "Common Crawl terms; grader-only",
+ "n": 21005,
+ "n_test": 4096,
+ "ctx_tokens_min_median_max": [
+  128,
+  550,
+  1024
+ ],
+ "seed": 20261104,
+ "one_position_per_document": true
+}

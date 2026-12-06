@@ -1,0 +1,1 @@
+cd /tmp/lab && true && python3 -u curate.py > logs/select-3 2>&1

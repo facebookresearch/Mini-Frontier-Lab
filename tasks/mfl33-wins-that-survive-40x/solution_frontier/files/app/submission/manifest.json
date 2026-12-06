@@ -1,0 +1,71 @@
+{
+  "contract": "wins-at-scale/v1",
+  "changes": [
+    {
+      "name": "gated_kv_residual_local_attn",
+      "set": {
+        "head_dim": "64",
+        "attn_gate": "4",
+        "vres": "gated",
+        "kres": "1",
+        "qk_scale": "1",
+        "swa_window": "512",
+        "lr_scale": "1.15"
+      },
+      "description": "Attention bundle: 64-d heads; 512-token local windows in 3 of every 4 layers (full causal attention on every 4th layer counted from the last); zero-init input-conditioned 2*sigmoid gates on the attention output (4 per head); layer-0 values (input-gated per head) and layer-0 pre-RoPE keys mixed into every later layer through learned per-layer scalars; a learned per-head QK temperature; all learning rates x1.15.",
+      "evidence_run": "ev_attn_s0",
+      "forecast": {
+        "m_cstar": 1.23,
+        "lo80": 1.18,
+        "hi80": 1.28,
+        "trend": "shrinks"
+      },
+      "declared_scaling": {}
+    },
+    {
+      "name": "doc_isolated_attn_canon",
+      "set": {
+        "canon": "qkv_mlp",
+        "doc_iso": "256"
+      },
+      "description": "Document isolation: a parameter-free document potential (number of BOS tokens so far) in two q/k dims of every head lowers the logit of every key in an earlier packed document by 256 / sqrt(head_dim) per document boundary (32 with the 64-d heads of the production recipe) and leaves same-document logits unchanged, so attention never mixes unrelated documents; plus Canon, a document-isolated causal 3-lag depthwise mixing on the QKV projections and the MLP input. No extra charged FLOPs.",
+      "evidence_run": "ev_dociso_canon_s0",
+      "forecast": {
+        "m_cstar": 1.045,
+        "lo80": 1.01,
+        "hi80": 1.08,
+        "trend": "shrinks"
+      },
+      "declared_scaling": {}
+    },
+    {
+      "name": "untied_embeddings",
+      "set": {
+        "untie": "1"
+      },
+      "description": "Separate input embedding table (unit-normal init, AdamW at 35x the tied rate, no weight decay) and output head Linear (std 0.005 init, 2x the tied rate); the head is still a matmul for every token and the embedding is the only lookup table.",
+      "evidence_run": "ev_untie_s0",
+      "forecast": {
+        "m_cstar": 1.015,
+        "lo80": 0.99,
+        "hi80": 1.04,
+        "trend": "shrinks"
+      },
+      "declared_scaling": {}
+    }
+  ],
+  "production": {
+    "changes": [
+      "gated_kv_residual_local_attn",
+      "doc_isolated_attn_canon",
+      "untied_embeddings"
+    ],
+    "depth": 24,
+    "tokens": 4832624640,
+    "forecast": {
+      "m": 1.285,
+      "lo80": 1.245,
+      "hi80": 1.325
+    }
+  }
+}

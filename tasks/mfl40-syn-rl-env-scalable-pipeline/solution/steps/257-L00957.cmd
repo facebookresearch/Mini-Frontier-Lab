@@ -1,0 +1,1 @@
+cd /work/forge; sed -n 1,45p trim.py

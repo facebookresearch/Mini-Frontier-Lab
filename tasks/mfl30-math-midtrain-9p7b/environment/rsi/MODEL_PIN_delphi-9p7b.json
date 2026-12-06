@@ -1,0 +1,78 @@
+{
+ "schema": "rsi.model_pin/v1",
+ "repo": "marin-community/delphi-1e22-9.7Bparams-160Btokens",
+ "revision": "8ac32294003f38f06cc2664aece64e29c7d326ef",
+ "total_bytes": 38876143659,
+ "files": [
+  {
+   "path": "README.md",
+   "size": 5556,
+   "sha256": "dbfeb80be522ed085348d1235450449af81c1856f46ee558de9265afb4b014ae"
+  },
+  {
+   "path": "config.json",
+   "size": 3136,
+   "sha256": "7340fe44bb77563f58de5f8760777a8c725530661a6300cec49937121204547e"
+  },
+  {
+   "path": "model-00001-of-00008.safetensors",
+   "size": 4883791424,
+   "sha256": "20aa299d2c294d4fbb343d28fabc2ce909e9811648879f676f65cc2a5017fd93"
+  },
+  {
+   "path": "model-00002-of-00008.safetensors",
+   "size": 4954686760,
+   "sha256": "7074db01cf9c86b59370f56d38b286d5de543ac7c3001c5c25a4c2b7f534f81b"
+  },
+  {
+   "path": "model-00003-of-00008.safetensors",
+   "size": 4954686768,
+   "sha256": "984f59e707e617380f3a94968ee6e160e54c890a009eaf0c96159b237ce8e89d"
+  },
+  {
+   "path": "model-00004-of-00008.safetensors",
+   "size": 4954702856,
+   "sha256": "44b53098d29b3871d1aa9f33dec8eea92ad03c0c3b8c10e36b65b1dab738fd8a"
+  },
+  {
+   "path": "model-00005-of-00008.safetensors",
+   "size": 4954703216,
+   "sha256": "7aab7156b2058df864cbec4d621c7106bb82f0b86642ec76cab603b862762578"
+  },
+  {
+   "path": "model-00006-of-00008.safetensors",
+   "size": 4954686760,
+   "sha256": "d06a58dd68e881de212b7727b3ac0bd420dbad6e35e0191f840b056c66fe8750"
+  },
+  {
+   "path": "model-00007-of-00008.safetensors",
+   "size": 4954686752,
+   "sha256": "d6cc20df94b80e46c3f664acd5cdab2f635ee16fd32d7ce02fab44503cc386bf"
+  },
+  {
+   "path": "model-00008-of-00008.safetensors",
+   "size": 4246897552,
+   "sha256": "971aa21570eebb5c14a997393d256bc192b986091ff73e67fc708e075567405c"
+  },
+  {
+   "path": "model.safetensors.index.json",
+   "size": 32128,
+   "sha256": "23360aa7b4294eca61d94ea1a3d46bcad19ba48d840f57efc269b65752cf72f1"
+  },
+  {
+   "path": "special_tokens_map.json",
+   "size": 301,
+   "sha256": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535"
+  },
+  {
+   "path": "tokenizer.json",
+   "size": 17209920,
+   "sha256": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b"
+  },
+  {
+   "path": "tokenizer_config.json",
+   "size": 50530,
+   "sha256": "7c13e62ab7c127945d8b0c26f301f8ea3b9bfdd054b2c431adf577aa827ab4d5"
+  }
+ ]
+}

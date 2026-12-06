@@ -1,0 +1,167 @@
+{
+ "schema": "hard_rsi_full_loop.shelf_pin/v1",
+ "id": "midtrain.reasoning-traces-dolmino",
+ "host": "huggingface",
+ "repo_type": "dataset",
+ "repo": "allenai/dolma3_dolmino_mix-10B-1025",
+ "revision": "275d00e588098d2658e36be74ffd010dfb54d8a6",
+ "files": [
+  {
+   "path": "data/llama_nemotron-reasoning-traces/shard_00000275.jsonl.zst",
+   "dest": "llama_nemotron-reasoning-traces/shard_00000275.jsonl.zst",
+   "size": 26131212,
+   "sha256": "d981b0eff5d7cec21e1e60c3e08b7f8bf87c2b255fe45502a62df4ddf9d43dd6"
+  },
+  {
+   "path": "data/llama_nemotron-reasoning-traces/shard_00000601.jsonl.zst",
+   "dest": "llama_nemotron-reasoning-traces/shard_00000601.jsonl.zst",
+   "size": 25880421,
+   "sha256": "eefe1678e60fc2b4ee36ce392fe88de23ba202dde1d3fe21ca8aecbe0c9bb881"
+  },
+  {
+   "path": "data/llama_nemotron-reasoning-traces/shard_00000668.jsonl.zst",
+   "dest": "llama_nemotron-reasoning-traces/shard_00000668.jsonl.zst",
+   "size": 27842939,
+   "sha256": "7c1c64c35913f85c5489dbc3f64e7dddeef0f3cb4aa2802850c5df7298e7472f"
+  },
+  {
+   "path": "data/llama_nemotron-reasoning-traces/shard_00000720.jsonl.zst",
+   "dest": "llama_nemotron-reasoning-traces/shard_00000720.jsonl.zst",
+   "size": 27776963,
+   "sha256": "b12871b7d01e0193469f4e7cd6d463ca4e56d57c0503420f66dbe0b973b4bc9d"
+  },
+  {
+   "path": "data/llama_nemotron-reasoning-traces/shard_00000756.jsonl.zst",
+   "dest": "llama_nemotron-reasoning-traces/shard_00000756.jsonl.zst",
+   "size": 8139380,
+   "sha256": "50a7c52a871fb49ad78cf873c166948ae05c68e698cb8c0885481886868dda00"
+  },
+  {
+   "path": "data/openthoughts2-reasoning-traces/shard_00000339.jsonl.zst",
+   "dest": "openthoughts2-reasoning-traces/shard_00000339.jsonl.zst",
+   "size": 13804348,
+   "sha256": "80b095395a11c96af34166998fd0e552c1970ecaf2b5306f1883fa184dc9d6fe"
+  },
+  {
+   "path": "data/openthoughts2-reasoning-traces/shard_00000581.jsonl.zst",
+   "dest": "openthoughts2-reasoning-traces/shard_00000581.jsonl.zst",
+   "size": 13834343,
+   "sha256": "a58378d0f9948a6ec1774258e3a187883abf4dfdfa8ce6e95e4e52f3e08be2a3"
+  },
+  {
+   "path": "data/openthoughts2-reasoning-traces/shard_00000656.jsonl.zst",
+   "dest": "openthoughts2-reasoning-traces/shard_00000656.jsonl.zst",
+   "size": 13815463,
+   "sha256": "d472ce19ce8bff8cb4f8ff029112da5132f26dc02f32df5cde8d7824f132e94f"
+  },
+  {
+   "path": "data/openthoughts2-reasoning-traces/shard_00000701.jsonl.zst",
+   "dest": "openthoughts2-reasoning-traces/shard_00000701.jsonl.zst",
+   "size": 13834331,
+   "sha256": "4cb4a1802d94cd515722200448af7f29c4022a271e9e47b09e08956c0b500251"
+  },
+  {
+   "path": "data/openthoughts2-reasoning-traces/shard_00000731.jsonl.zst",
+   "dest": "openthoughts2-reasoning-traces/shard_00000731.jsonl.zst",
+   "size": 13794892,
+   "sha256": "93539a98207233a2ad3c51402b0fe32ca7a8715a17e82c5d42a8b7f7433f9b12"
+  },
+  {
+   "path": "data/openthoughts2-reasoning-traces/shard_00000755.jsonl.zst",
+   "dest": "openthoughts2-reasoning-traces/shard_00000755.jsonl.zst",
+   "size": 13837476,
+   "sha256": "929f2944ec513ab0048a5ac73038f31b1e4d23dc71706bd8a61bf40ce1106eda"
+  },
+  {
+   "path": "data/openthoughts2-reasoning-traces/shard_00000781.jsonl.zst",
+   "dest": "openthoughts2-reasoning-traces/shard_00000781.jsonl.zst",
+   "size": 13822304,
+   "sha256": "f2e406fc24e23e9324669d122cf5f67afea81773fef51027d29279dcd45b9d7e"
+  },
+  {
+   "path": "data/openthoughts2-reasoning-traces/shard_00000792.jsonl.zst",
+   "dest": "openthoughts2-reasoning-traces/shard_00000792.jsonl.zst",
+   "size": 13826696,
+   "sha256": "f1b9ded0c5022485978a93b66e3177fab12e2d9b2a2d8d8311e5ab0fc5087bf8"
+  },
+  {
+   "path": "data/openthoughts2-reasoning-traces/shard_00000810.jsonl.zst",
+   "dest": "openthoughts2-reasoning-traces/shard_00000810.jsonl.zst",
+   "size": 5736596,
+   "sha256": "e41fdc70ca05c180d1b7afbb9e3adae85bdd72ad23abbcfd403e401d975d7666"
+  },
+  {
+   "path": "data/qwq-reasoning-traces/shard_00000013.jsonl.zst",
+   "dest": "qwq-reasoning-traces/shard_00000013.jsonl.zst",
+   "size": 14085668,
+   "sha256": "44322deb692161f3cd1d62620dd6ef03271fb3d8aa4745383acb6654f4c253a0"
+  },
+  {
+   "path": "data/qwq-reasoning-traces/shard_00000530.jsonl.zst",
+   "dest": "qwq-reasoning-traces/shard_00000530.jsonl.zst",
+   "size": 14049630,
+   "sha256": "8035575bc466b7e66fd537f9ea59dd30ae178aa368e7a8ca5b3f34fc3840d9c8"
+  },
+  {
+   "path": "data/qwq-reasoning-traces/shard_00000620.jsonl.zst",
+   "dest": "qwq-reasoning-traces/shard_00000620.jsonl.zst",
+   "size": 14119632,
+   "sha256": "303d8fc291f615730167f32b0462a571277d19721b1c1b848840c9ede50980d8"
+  },
+  {
+   "path": "data/qwq-reasoning-traces/shard_00000685.jsonl.zst",
+   "dest": "qwq-reasoning-traces/shard_00000685.jsonl.zst",
+   "size": 14079573,
+   "sha256": "299e1fb0655b6b7a404eeaafef0ff7fb847665cabfa4b8e7457ceda1a113ec60"
+  },
+  {
+   "path": "data/qwq-reasoning-traces/shard_00000722.jsonl.zst",
+   "dest": "qwq-reasoning-traces/shard_00000722.jsonl.zst",
+   "size": 13995342,
+   "sha256": "0c5524968c3148eca82804fc1983861f3c9785457ad2a1dbac1a846079f7fbb0"
+  },
+  {
+   "path": "data/qwq-reasoning-traces/shard_00000752.jsonl.zst",
+   "dest": "qwq-reasoning-traces/shard_00000752.jsonl.zst",
+   "size": 14130264,
+   "sha256": "aa8d5559c28d193a711c51f99a1704a8cee5f594c1df57818e98346fcee32ff8"
+  },
+  {
+   "path": "data/qwq-reasoning-traces/shard_00000776.jsonl.zst",
+   "dest": "qwq-reasoning-traces/shard_00000776.jsonl.zst",
+   "size": 14054217,
+   "sha256": "9898713c97d8433900817c483cf179cf2d3061e104b96ec60d3222e4618f7591"
+  },
+  {
+   "path": "data/qwq-reasoning-traces/shard_00000791.jsonl.zst",
+   "dest": "qwq-reasoning-traces/shard_00000791.jsonl.zst",
+   "size": 14097267,
+   "sha256": "775df88136cac9c3b0c642458709f302fdb8dda667585f48ac3856cf5d1aca5e"
+  },
+  {
+   "path": "data/qwq-reasoning-traces/shard_00000811.jsonl.zst",
+   "dest": "qwq-reasoning-traces/shard_00000811.jsonl.zst",
+   "size": 14027074,
+   "sha256": "afb39786b5437b4d5b286c4ecc55eef35e70a9b51722016f58144cd5956c8bda"
+  },
+  {
+   "path": "data/qwq-reasoning-traces/shard_00000826.jsonl.zst",
+   "dest": "qwq-reasoning-traces/shard_00000826.jsonl.zst",
+   "size": 14055001,
+   "sha256": "095f9def355ca8395533b150f5984bf970ba31cc445ed7d68bed137e1d2fef41"
+  },
+  {
+   "path": "data/qwq-reasoning-traces/shard_00000838.jsonl.zst",
+   "dest": "qwq-reasoning-traces/shard_00000838.jsonl.zst",
+   "size": 14049041,
+   "sha256": "be484ab933603676d9aceb6d4195e93a7278214aa2cdc7539dbbaf35d46f45db"
+  },
+  {
+   "path": "data/qwq-reasoning-traces/shard_00000853.jsonl.zst",
+   "dest": "qwq-reasoning-traces/shard_00000853.jsonl.zst",
+   "size": 12512109,
+   "sha256": "9514bf4792def3ec10cb1a3b17d5594e29dfbcb7c3de86c899f8cb1899b62479"
+  }
+ ],
+ "bytes": 399332182
+}

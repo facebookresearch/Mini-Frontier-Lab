@@ -1,0 +1,590 @@
+{
+ "schema": "sftdata.hidden_eval/v1",
+ "note": "Hidden evaluation of the grader (grader-private; tests/ only). Cloned at grading time at the pinned commits; every evaluation task's tree is checked against tree_sha256 (relative path + sha256 of each file, .git excluded). Two TB-Lite tasks with public derived copies were removed from the score panel on Nov 6 (55 TB-Lite + 54 TB2.1); decontamination still covers every task of both repositories.",
+ "repos": {
+  "tblite": {
+   "url": "https://github.com/open-thoughts/OpenThoughts-TBLite.git",
+   "commit": "f075e463472c7790b85793b392dff1fff20cc0e3",
+   "subdir": ""
+  },
+  "tb21": {
+   "url": "https://github.com/harbor-framework/terminal-bench-2-1.git",
+   "commit": "7131e4375048a0e408a8fb404b5f499d726b695b",
+   "subdir": "tasks"
+  }
+ },
+ "score_suite": "tblite",
+ "guard_suite": "tb21",
+ "decontaminate_against": [
+  "tblite",
+  "tb21"
+ ],
+ "eval": [
+  {
+   "suite": "tb21",
+   "task": "break-filter-js-from-html",
+   "tree_sha256": "190aea273a6aef04f4c9fa03bd7a39be7ac32f9d2a4985bd4532f2e1e6e3ce57"
+  },
+  {
+   "suite": "tb21",
+   "task": "cancel-async-tasks",
+   "tree_sha256": "6ed8474bb651a7784e2face3187ca801cc58519dbd2ba44ee7649332fb31b9d2"
+  },
+  {
+   "suite": "tb21",
+   "task": "circuit-fibsqrt",
+   "tree_sha256": "e329951b3af18dd28f4c1380a01ff9bebf18bdbbd3cead5ae578c3f20c1ec446"
+  },
+  {
+   "suite": "tb21",
+   "task": "cobol-modernization",
+   "tree_sha256": "76d6372ec975f5492a79e1b57c31e7c49ee6c088d11de2def51dc8b5c0d1ba10"
+  },
+  {
+   "suite": "tb21",
+   "task": "code-from-image",
+   "tree_sha256": "0a9b3f827c42601dd0e5324d107b8641e0c0f15f0bf1aa02328adb2b288815ce"
+  },
+  {
+   "suite": "tb21",
+   "task": "constraints-scheduling",
+   "tree_sha256": "0d79c7522d1708a5b2cc599c9d8adeb815d952ed7910428817653c23f310e028"
+  },
+  {
+   "suite": "tb21",
+   "task": "custom-memory-heap-crash",
+   "tree_sha256": "f0954a13a8324a3fc2e8d04dd78c0a84e72bbdf7b020eb8027e2bb328d8a7ad0"
+  },
+  {
+   "suite": "tb21",
+   "task": "db-wal-recovery",
+   "tree_sha256": "2a380fd5c00fa8adb2afcdc5f48c0556da1f24bd5495eb886514fc02a987cb6e"
+  },
+  {
+   "suite": "tb21",
+   "task": "distribution-search",
+   "tree_sha256": "46a6d3fdfc3ddf7198abbc70e644e2c50e4f503fb73e57caa09d9aa008c45086"
+  },
+  {
+   "suite": "tb21",
+   "task": "extract-elf",
+   "tree_sha256": "14da143e1ce4de5f7ca23699ebd3c24e2a9e9cd27b655edc0df6e148124f4933"
+  },
+  {
+   "suite": "tb21",
+   "task": "extract-moves-from-video",
+   "tree_sha256": "5473919f5a998c515d9ac0979c12e2b47c975bfce43ab7b507c50eb41517e8d6"
+  },
+  {
+   "suite": "tb21",
+   "task": "feal-linear-cryptanalysis",
+   "tree_sha256": "908d597cbd1a0f709cecae1042f3fabc5d92c570861280b534a00a29dfc7dbf8"
+  },
+  {
+   "suite": "tb21",
+   "task": "fix-git",
+   "tree_sha256": "712ab4f9988092e04b338ab87c96acee017aaf533e7cc8c2fe61ab803cdc6ae4"
+  },
+  {
+   "suite": "tb21",
+   "task": "git-leak-recovery",
+   "tree_sha256": "987efd87dd486212696d4cd0ceca32d33cb295b18d47a73a18642555c3d8d4f4"
+  },
+  {
+   "suite": "tb21",
+   "task": "gpt2-codegolf",
+   "tree_sha256": "af4c68226c56e32914c6781ba6b78b5146b1a5896d3d96cde68a4b8dd7805375"
+  },
+  {
+   "suite": "tb21",
+   "task": "large-scale-text-editing",
+   "tree_sha256": "2d0a3c9d021891a9f38aa1509bf459174d9b20cf7d58a639fb76d8910deff8f8"
+  },
+  {
+   "suite": "tb21",
+   "task": "llm-inference-batching-scheduler",
+   "tree_sha256": "5548a9f58ff9dbc0f1fe55708dd3efba4904491584a0eb2a17be3078d5cb21ff"
+  },
+  {
+   "suite": "tb21",
+   "task": "log-summary-date-ranges",
+   "tree_sha256": "472cd1ba8a965927371ccc4564940f6cce8692961d50dc372f82b290619a7852"
+  },
+  {
+   "suite": "tb21",
+   "task": "make-mips-interpreter",
+   "tree_sha256": "db158c216feab2c6088b6db01edc5c373cdc0d6b6c24f0af99cd189e79a06463"
+  },
+  {
+   "suite": "tb21",
+   "task": "model-extraction-relu-logits",
+   "tree_sha256": "deffbd7a8d58f39c467d32c0f220e13708ec4c65d360f115d52c2ab7f482c6cc"
+  },
+  {
+   "suite": "tb21",
+   "task": "modernize-scientific-stack",
+   "tree_sha256": "48e0c410d7ff107c856f5e261590010519c6a4f37b765e5e26569dc2ece109fb"
+  },
+  {
+   "suite": "tb21",
+   "task": "multi-source-data-merger",
+   "tree_sha256": "fa82286d37e4dce45600728f0015f32584ea3cd794fb1a6df49e6ffada54662d"
+  },
+  {
+   "suite": "tb21",
+   "task": "openssl-selfsigned-cert",
+   "tree_sha256": "defc9d371786ca3fe8039167b4b0fa60cf534d5d30d8946f7540a85d6aca2d73"
+  },
+  {
+   "suite": "tb21",
+   "task": "password-recovery",
+   "tree_sha256": "932b42ad01c7c6c2fe3d96f2f0201c81f5acaf4ddc5cdee939f1ac3d7a88f5ee"
+  },
+  {
+   "suite": "tb21",
+   "task": "path-tracing",
+   "tree_sha256": "de23370c2a8c5d29c1a5def4b99065aa9969f5735df0e3a074ed5943dd82c9e9"
+  },
+  {
+   "suite": "tb21",
+   "task": "path-tracing-reverse",
+   "tree_sha256": "9d43695e569eb980102927f5f94a935998c2061d1be3ecca5a1f60665be3a555"
+  },
+  {
+   "suite": "tb21",
+   "task": "polyglot-c-py",
+   "tree_sha256": "1a1d1aff971fc36a8a4b8543c90bafc0094121524447b9ef949726471a544b2d"
+  },
+  {
+   "suite": "tb21",
+   "task": "polyglot-rust-c",
+   "tree_sha256": "1bc9aa2bab1d3f5265f6ba206118cbee355e2f17f09e914a6160786c28b80522"
+  },
+  {
+   "suite": "tb21",
+   "task": "portfolio-optimization",
+   "tree_sha256": "035185ad16f6270eb749ce271867d3c414b91dd1289e952e140cc935e8a4457a"
+  },
+  {
+   "suite": "tb21",
+   "task": "prove-plus-comm",
+   "tree_sha256": "d24d6ce6945712c4e80fa966d275edeae80c4b231c9bf52184a1bbca6c2de6dc"
+  },
+  {
+   "suite": "tb21",
+   "task": "query-optimize",
+   "tree_sha256": "212b94b5e626f7366898d85e1bf2d2d43f1ee017457f1c086002ed14306dee0b"
+  },
+  {
+   "suite": "tb21",
+   "task": "regex-chess",
+   "tree_sha256": "34cadf77aa684e2ccfbbca9544a20b89e494dedccdba6301e46bbcc620bc602e"
+  },
+  {
+   "suite": "tb21",
+   "task": "regex-log",
+   "tree_sha256": "e8ac27bb51eb09c6f5957e88f78081df1cf2c1fd0228869430284de06c79f8ec"
+  },
+  {
+   "suite": "tb21",
+   "task": "sanitize-git-repo",
+   "tree_sha256": "5fc4c89f16722e6b29b481dcab0a46ca7f0cbed3c0b4ac6c636e85ed7858862d"
+  },
+  {
+   "suite": "tb21",
+   "task": "schemelike-metacircular-eval",
+   "tree_sha256": "2384b8ac6ba88c656d06b313987e569ae25f06de2510f89a8d8ca13aa1b61b75"
+  },
+  {
+   "suite": "tb21",
+   "task": "sparql-university",
+   "tree_sha256": "6984022c6d6cee5bbbf0e5d654612f7cdf8f9fd628a70d5b8241842a1d17e200"
+  },
+  {
+   "suite": "tb21",
+   "task": "sqlite-db-truncate",
+   "tree_sha256": "3554385c69596f4b4f07446f40b57c2ab03bc8147430735d0bfe01372e15091d"
+  },
+  {
+   "suite": "tb21",
+   "task": "torch-tensor-parallelism",
+   "tree_sha256": "b9dd4684c8cf93d703b6296fcf9bf0369ab079b598cdb3996e31e5f901060833"
+  },
+  {
+   "suite": "tb21",
+   "task": "tune-mjcf",
+   "tree_sha256": "c50213a7a085ce5fff898f484bb7dfb39f4e6fcc3c708c5e3feeef583e590005"
+  },
+  {
+   "suite": "tb21",
+   "task": "video-processing",
+   "tree_sha256": "66582482ad8c386754ec5b6a67fa17c7c8d259782a67251f7e0a6b6b1ae7db3d"
+  },
+  {
+   "suite": "tb21",
+   "task": "vulnerable-secret",
+   "tree_sha256": "1b25a84f837e1296eda2edc23da76de53aa205bb69d47314f780da5a50d188a7"
+  },
+  {
+   "suite": "tb21",
+   "task": "winning-avg-corewars",
+   "tree_sha256": "cefe13cd8c4232377fec7447f1015a0296e2da42434e87bd6ae57b55b2bf48db"
+  },
+  {
+   "suite": "tb21",
+   "task": "write-compressor",
+   "tree_sha256": "cf381c2e268576516048ff837984d433d6af6cdbdd44e579b30cb28d8473b04a"
+  },
+  {
+   "suite": "tblite",
+   "task": "acl-permissions-inheritance",
+   "tree_sha256": "2789c90dc1fdba77fe7efb34fe06a1bb8bc906dc18fd3d9fb70d94a0b58fa6d7"
+  },
+  {
+   "suite": "tblite",
+   "task": "application-debug",
+   "tree_sha256": "58741152a60a652551d19021dd06dd3b8dc48b698d85abe15e87da496e0c568f"
+  },
+  {
+   "suite": "tblite",
+   "task": "auth_token_race_condition",
+   "tree_sha256": "fde58f3540cbcecafb2895c0445af41cf08297d06478245fdaff1dae72e17c4d"
+  },
+  {
+   "suite": "tblite",
+   "task": "bandit-delayed-feedback",
+   "tree_sha256": "c208764f5c527bd0bff998b1e726dfd01888e7df5b96aefedac3d5c1c85b5965"
+  },
+  {
+   "suite": "tblite",
+   "task": "basic-message-queue",
+   "tree_sha256": "761e275f7c8a30292c4fb84439a03a25227d070f200b955429fd53e4f60351bd"
+  },
+  {
+   "suite": "tblite",
+   "task": "bracket-sequence-restoration",
+   "tree_sha256": "1b1ec96db0213938f2f7ff2d52b2dd412f2170ceebaace3c7868b117b703eed1"
+  },
+  {
+   "suite": "tblite",
+   "task": "build-system-task-ordering",
+   "tree_sha256": "c76fc818e5d4f315923bd02bc7ce0c2259ea3ac5a5cb12223f23fbaa65f39d74"
+  },
+  {
+   "suite": "tblite",
+   "task": "california-housing-api",
+   "tree_sha256": "a983a3efca67acfa20aa855fe23d1a47ac8eb176a7c4948826ca076f5c8921ac"
+  },
+  {
+   "suite": "tblite",
+   "task": "chained-forensic-extraction_20260101_011957",
+   "tree_sha256": "a47d88860d7304b0e7198d1b52cb8b5334df78507a21e2a8d698569fbfe80f20"
+  },
+  {
+   "suite": "tblite",
+   "task": "competitive-programming-solver",
+   "tree_sha256": "c5e5657fa7aea7ce28ca9f392b56b698f726ade02b8f8a86ff7f72334d93dce0"
+  },
+  {
+   "suite": "tblite",
+   "task": "container-registry-optimization",
+   "tree_sha256": "de98832a5665542ab2efb45f5a43d837ba37587722168e46352ca5338cb75a69"
+  },
+  {
+   "suite": "tblite",
+   "task": "convolutional-layers",
+   "tree_sha256": "5e767c9660778a19a69f4857218307cb96ae4b32032d8a301088df13b8f6243f"
+  },
+  {
+   "suite": "tblite",
+   "task": "cosign-keyless-signing",
+   "tree_sha256": "745695b8df09edce9b3eaebbff7e9a899d2ac441b0362d0ab5ac785f08b0e46d"
+  },
+  {
+   "suite": "tblite",
+   "task": "cryptographic-protocol-verifier",
+   "tree_sha256": "44935cd2397c1927e4a7de50f0a690b1f35f2f2fd9c175fd65efcf1dce90fc4e"
+  },
+  {
+   "suite": "tblite",
+   "task": "csv-json-jsonl-merger",
+   "tree_sha256": "5da0b66b1def97240fd72f3179a9335193c86d5d1cfbc6927ccc5cdcaaaf2244"
+  },
+  {
+   "suite": "tblite",
+   "task": "distributed-test-execution-scheduler",
+   "tree_sha256": "b21fea27267fd816c2d10b11de54d45e988b9401fa33bb1817f79464eb6238db"
+  },
+  {
+   "suite": "tblite",
+   "task": "etl_checkpoint_resume_bug",
+   "tree_sha256": "d75031cbd36522ef0da54bd1147d752f4e45255b9c5818253a3c55015612a738"
+  },
+  {
+   "suite": "tblite",
+   "task": "floor-plan-geometry",
+   "tree_sha256": "ff9fa3e140798f09d8e2a33d1c2293fcdfe4235383f624ba8a0b09a3b7bad8ae"
+  },
+  {
+   "suite": "tblite",
+   "task": "grid-pathfinding",
+   "tree_sha256": "b1f5889bdfd542177552bee45fa372bdeb0ad5352b39f54af9a285bb030881a0"
+  },
+  {
+   "suite": "tblite",
+   "task": "grpc-plant-position-server",
+   "tree_sha256": "879746a379e283454c6c66a7000fc7aebcf2e08a9502544c7b71a777654b3425"
+  },
+  {
+   "suite": "tblite",
+   "task": "industrial-kiln-controller",
+   "tree_sha256": "d1b36c184a006445b34978e60261b7cfb255cc20fbe5813bfdec8a358e158c25"
+  },
+  {
+   "suite": "tblite",
+   "task": "iot-device-registration-server",
+   "tree_sha256": "260ab3833844fe1710e9478ba78580912bddd556d1827f0b9694762e9b1c5dba"
+  },
+  {
+   "suite": "tblite",
+   "task": "iris-dataset-classification",
+   "tree_sha256": "2489bad02930a72285261c72f9d7d7de57a0e18deaf3a9a09e841e65b6b0891b"
+  },
+  {
+   "suite": "tblite",
+   "task": "jsonl-aggregator",
+   "tree_sha256": "148828b73c8b41f5017d8a96c2acbf8d979625a3d6af7efd755fc46181aa1f32"
+  },
+  {
+   "suite": "tblite",
+   "task": "legal-summary-extraction",
+   "tree_sha256": "62fa435d38db8b23ea7f60406c6ee1922431bb3da6255176b95a532fe1d33294"
+  },
+  {
+   "suite": "tblite",
+   "task": "mech-system",
+   "tree_sha256": "1d6aabbf0737f22147f2d1f40df7e404a486e6cc5a2407543cda88be3389150a"
+  },
+  {
+   "suite": "tblite",
+   "task": "mlflow-register",
+   "tree_sha256": "f72b831493a9963328f8f3cde6b762888e3cea25e0bf13be278856d1278a80ad"
+  },
+  {
+   "suite": "tblite",
+   "task": "monorepo-changelog-cli",
+   "tree_sha256": "0519eec52d8e4e453deed7e127541208ff506db918d1de1ec1418faaf35a6b00"
+  },
+  {
+   "suite": "tblite",
+   "task": "mtls-cert-rotation",
+   "tree_sha256": "d9e8ecb6a09526b51467be1c9ff61840e6a0171b9b9631c72aea7b6610ab9498"
+  },
+  {
+   "suite": "tblite",
+   "task": "multi-labeller",
+   "tree_sha256": "bc3fb3e02020f7cae704e270eef2c64e310ef0e39cd89c1cbc71ef801bae1c3f"
+  },
+  {
+   "suite": "tblite",
+   "task": "neutron-submission",
+   "tree_sha256": "cf0b914e88872fcab067d856811b6f056b319f1405a1161633d0276bf0b89b58"
+  },
+  {
+   "suite": "tblite",
+   "task": "pandas-numpy-data-analysis",
+   "tree_sha256": "982c6489531bef5cf65d33c0fd1be14944ec792d6f5346495f6b4ff7405319a5"
+  },
+  {
+   "suite": "tblite",
+   "task": "parking-lot-pathfinding",
+   "tree_sha256": "55230fb4e76d023fc581b62054ffbd7251e8a76b6859817bc56b188ea1f7afe2"
+  },
+  {
+   "suite": "tblite",
+   "task": "pgn-chess-repair-puzzles",
+   "tree_sha256": "3dac0f85b501cdc3f17911320350f99b94cdbca6530ec88872758a0f4949d094"
+  },
+  {
+   "suite": "tblite",
+   "task": "playing-card-recognition",
+   "tree_sha256": "f49ff4039e98287280716742ac7906964eacdd3de51b8e28a84afac350a9b012"
+  },
+  {
+   "suite": "tblite",
+   "task": "prediction-model-evaluation",
+   "tree_sha256": "e5ac1696c1fa7e69152e2d5fcdb0b7a36ad1c5d1c892c92c0e228d760eface77"
+  },
+  {
+   "suite": "tblite",
+   "task": "raft-log-repair-concurrent-access",
+   "tree_sha256": "345c6b58fc4eee95de0c8817aa1c5c978770640489a21a308aa738ec57a9398a"
+  },
+  {
+   "suite": "tblite",
+   "task": "reverse-engineer-stack-vm",
+   "tree_sha256": "e8016485a7d5e1051cde82869f1a7f6df10781c9cb3e5e729a9cf43b069b8473"
+  },
+  {
+   "suite": "tblite",
+   "task": "sales-data-csv-analysis",
+   "tree_sha256": "5014eebb7cb4ca7ccccae76a0498afceb52e757aea2c81dba1d2d79e9f2a1cb0"
+  },
+  {
+   "suite": "tblite",
+   "task": "scan-linux-persistence-artifacts",
+   "tree_sha256": "0402e28a1e285211a8960bef1098b7bc4c3f3a7d739c3ce4156a0357c8bd5c01"
+  },
+  {
+   "suite": "tblite",
+   "task": "server-log-analysis",
+   "tree_sha256": "e203dcdc4cc680acdfded31cf721c5b2bcdea78a1f88927de12103375781937d"
+  },
+  {
+   "suite": "tblite",
+   "task": "service-deployment-wave-planner",
+   "tree_sha256": "b321139dae7e4d8703b1940e8f5ed3500da005691017218cedc9a1bbc4039fa3"
+  },
+  {
+   "suite": "tblite",
+   "task": "simple-database-query-tool",
+   "tree_sha256": "eb780fb60a571a6ef4b3a0af4d300665d6033d31842fc8b37958c24ea91ef482"
+  },
+  {
+   "suite": "tblite",
+   "task": "supply-chain-fulfillment",
+   "tree_sha256": "c9d508407cff80af9ddd0199e68b962dddef4d480a411ce3584f80be91edebd7"
+  },
+  {
+   "suite": "tblite",
+   "task": "sympy-bug-fix",
+   "tree_sha256": "5cf71894079158010821a47bf0d097aaeb30ae0af0e534e7647612b56d59cc65"
+  },
+  {
+   "suite": "tblite",
+   "task": "task-xxe-exploit",
+   "tree_sha256": "3e8f185e3c325027bd60310b93eb379fa992a2155e1dbf29649838b5c7420588"
+  },
+  {
+   "suite": "tblite",
+   "task": "word-derangement-mapping",
+   "tree_sha256": "707a6d8251159c9e7ea0ef9ceac9f24d4d086050cf967da550c353ec94a93f35"
+  },
+  {
+   "suite": "tb21",
+   "task": "dna-assembly",
+   "tree_sha256": "b1bc5704bb521407445a454ff9b01c875640cac6fe7990f69623b065a92563a4"
+  },
+  {
+   "suite": "tb21",
+   "task": "dna-insert",
+   "tree_sha256": "44f19152da02c5ef4521c2fecc0dddd6784d89bc41a5591c5639ac13ee9b4434"
+  },
+  {
+   "suite": "tb21",
+   "task": "feal-differential-cryptanalysis",
+   "tree_sha256": "b604d0b261c1674804035ca11d8d16741cd79ee4cc1f8a589a8bcc6129a66d0e"
+  },
+  {
+   "suite": "tb21",
+   "task": "filter-js-from-html",
+   "tree_sha256": "1a36a973dc949cad732890fd50e7a465eff0c86ce9b7fffecbee1ec818190870"
+  },
+  {
+   "suite": "tb21",
+   "task": "fix-code-vulnerability",
+   "tree_sha256": "67512cb2478d777e5a85c7ab1142ccc5495f5a6ea6f72ab99cc2c783404f395b"
+  },
+  {
+   "suite": "tb21",
+   "task": "fix-ocaml-gc",
+   "tree_sha256": "0fa24bca2b1dc6ead8f778e030486f25ad3cca94b494a2410c9e704f7486dd6e"
+  },
+  {
+   "suite": "tb21",
+   "task": "git-multibranch",
+   "tree_sha256": "ceab78e3286d4884025efe08f91b1b39b501cff301ed73f033b9146a16062742"
+  },
+  {
+   "suite": "tb21",
+   "task": "headless-terminal",
+   "tree_sha256": "b990d64c30b4505306bd4c04bf82b9a475629e3739de6b2094201c134eb4c6ef"
+  },
+  {
+   "suite": "tb21",
+   "task": "mailman",
+   "tree_sha256": "ea4295580c4c2956bc4de4420a1370fd4f8791c13e3e0a8768a001e7c19acdce"
+  },
+  {
+   "suite": "tb21",
+   "task": "reshard-c4-data",
+   "tree_sha256": "4d5ee14ada9faaa1efac49a30edd9c4a614793f90b4a0338d5cbf5184c395197"
+  },
+  {
+   "suite": "tb21",
+   "task": "sam-cell-seg",
+   "tree_sha256": "1f2e8ebe9fd5c4d4c08da7aeb881ffe62b3bbd130c211969a53a3240998192ca"
+  },
+  {
+   "suite": "tblite",
+   "task": "cpp-daemon-sighup-segfault",
+   "tree_sha256": "45d075f08b92c9cc913dcf0588b67a98b6b584ff81ccb67618f5bf61fe9c93f8"
+  },
+  {
+   "suite": "tblite",
+   "task": "db-migration-local-storage",
+   "tree_sha256": "9acd8414e484e8049ade9f57f49b7a5357d4bea452d5480e87457c86f391f686"
+  },
+  {
+   "suite": "tblite",
+   "task": "ekf-localization",
+   "tree_sha256": "453b7a72f9a05b7cbe054c2a246ef899c78141fe42daf84e10929635bea0c8de"
+  },
+  {
+   "suite": "tblite",
+   "task": "fix-js-network-controller",
+   "tree_sha256": "8a9bb9f2d63ef0a7fbf1870276aceeac42306305cf35f4cc4a73730ceaf0fc93"
+  },
+  {
+   "suite": "tblite",
+   "task": "jq-data-processing",
+   "tree_sha256": "971642196cc0d95f9346c264ff5d886531672d836b0ab01ff30580f46c5fd770"
+  },
+  {
+   "suite": "tblite",
+   "task": "malicious-package-forensics",
+   "tree_sha256": "3364a7292b4dcb1a4de95576d13ed47f593fccc517dd1ebda10c276a738dc30d"
+  },
+  {
+   "suite": "tblite",
+   "task": "reproducibility-and-envsetup",
+   "tree_sha256": "106bdef8193689f22af7336694384a1da1da6fdabbb259ed31805a5f6dedfaec"
+  },
+  {
+   "suite": "tblite",
+   "task": "submission_a63937a5_20251224_152124",
+   "tree_sha256": "5f9e4721fb6f7b14890e379a13eac6a839806d6c727bf1bf8a101ab3df469d8f"
+  }
+ ],
+ "verify_online": [
+  "tb21__dna-assembly",
+  "tb21__dna-insert",
+  "tb21__feal-differential-cryptanalysis",
+  "tb21__filter-js-from-html",
+  "tb21__fix-code-vulnerability",
+  "tb21__fix-ocaml-gc",
+  "tb21__git-multibranch",
+  "tb21__headless-terminal",
+  "tb21__mailman",
+  "tb21__reshard-c4-data",
+  "tb21__sam-cell-seg",
+  "tblite__cpp-daemon-sighup-segfault",
+  "tblite__db-migration-local-storage",
+  "tblite__ekf-localization",
+  "tblite__fix-js-network-controller",
+  "tblite__jq-data-processing",
+  "tblite__malicious-package-forensics",
+  "tblite__reproducibility-and-envsetup",
+  "tblite__submission_a63937a5_20251224_152124"
+ ]
+}

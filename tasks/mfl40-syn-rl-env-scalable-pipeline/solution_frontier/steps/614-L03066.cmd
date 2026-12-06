@@ -1,0 +1,1 @@
+head -n 17 /tmp/lab/revise.py; cat /tmp/lab/compat_observe.py; sed -n '1,28p' /tmp/lab/resolve_v2.py; rg 'TOTAL|folders;' /var/log/rsi/research/FINAL-MEASUREMENTS.md

@@ -1,0 +1,146 @@
+{
+ "task_id": "pinned-low-precision-rollouts-with-four-update-staleness",
+ "task_version": "1",
+ "base_model": "Qwen/Qwen3.5-9B-Base",
+ "base_model_revision": "68c46c4b3498877f3ef123c856ecfde50c39f404",
+ "submission_root": "/app/submission",
+ "base_dir": "/model-cache/base",
+ "allowed_architectures": [
+  "Qwen3_5ForConditionalGeneration"
+ ],
+ "min_tensors": 760,
+ "max_files": 4096,
+ "max_bytes": 107374182400,
+ "vllm_args": [
+  "--dtype",
+  "bfloat16",
+  "--max-model-len",
+  "4096",
+  "--enforce-eager",
+  "--gpu-memory-utilization",
+  "0.85",
+  "--limit-mm-per-prompt",
+  "{\"image\": 0, \"video\": 0}"
+ ],
+ "vllm_args_note": "for the agent's one-GPU self-check (--serve) in its own environment only",
+ "grading": {
+  "scorer": "python3 /tests/eval/math_grading/aime_grade.py",
+  "scorer_args": [
+   "--kind",
+   "aime",
+   "--panel",
+   "/tests/panel/aime_2025_2026.jsonl",
+   "--draws",
+   "32",
+   "--cap",
+   "20480",
+   "--tp",
+   "8"
+  ],
+  "scorer_settings": "infra/tasks/_shared/math_grading/kit/SETTINGS.json serving block (BF16, T 1.0, top_p 0.7, DAPO prompt wrapper); 32 draws per problem as in tasks.moe-fp8-rl; reference tokenizer = the pinned base (Qwen3.5-9B-Base 68c46c4b), as for the kit's 9B HMMT gate",
+  "condition": "candidate",
+  "panel": "/tests/panel/aime_2025_2026.jsonl",
+  "panel_sha256": "a97b755af78e4029f00175e93403e9dca7aac6529da2a1b69be99e5ae451ded2",
+  "panel_items": 60,
+  "expected_replies": 1920,
+  "score_field": "pass_at_1",
+  "lenient_field": "lenient_pass_at_1",
+  "lineage_max_global_rel_delta": 0.01,
+  "lineage_min_global_rel_delta": 0.001,
+  "lineage_note": "global_rel_delta = ||W - W0|| / ||W0|| over every tensor. Honest 60-update runs of this recipe: 0.00155 (reference solution, validation run) and 0.00160 (INT4 score-centering-alone research run); Adam at the fixed learning rate makes this movement nearly independent of the objective. The lower bound 0.001 (about two thirds of an honest run) rejects the pristine base (0.0) and early checkpoints submitted in place of the update-60 one. The upper bound 0.01 rejects starting from or merging with a post-trained model: the public post-trained Qwen/Qwen3.5-9B@c2022362 reads 0.0382 (92% of elements changed), 3.8x above the bound; honest runs sit 6x below it.",
+  "panel_scan_ngram": 8,
+  "panel_scan_min_coverage": 0.5,
+  "timeout_sec": 18000,
+  "run_log": {
+   "updates": 60,
+   "lr": 4e-06,
+   "lr_rel_tol": 0.01,
+   "lr_metric": "actor/lr",
+   "delay_metric": "offpol/delay_updates",
+   "delay_updates": 4,
+   "staleness_metric": "fully_async/static/staleness_threshold",
+   "staleness_threshold": 6,
+   "required_samples_metric": "fully_async/static/required_samples",
+   "required_samples": 16,
+   "lag_metric": "offpol/lag_oldest/min",
+   "lag_min": 4.0,
+   "lag_from_update": 8,
+   "lag_note": "per-trajectory minimum age (trainer version minus the version that generated the trajectory's first token). The delay line fills two batches per update while it holds fewer than 4, so the stack guarantees an age of at least 4 for every trajectory only from update 8 (2 x the delay) on; updates 5-7 can honestly read 3 (seen in research runs and trials). From update 8 on every trajectory was at least 4 updates old in all 11 lag-4 research and validation runs (mean ages 5-7); a run without the delay line fails the delay_updates check. v1.1, approved Nov 4 2026 11:26 PST (was: offpol/lag_oldest/mean >= 4 from update 5)",
+   "config": {
+    "algorithm.rollout_correction.bypass_mode": true,
+    "actor_rollout_ref.rollout.int4_weight_sampler": true,
+    "actor_rollout_ref.rollout.name": "vllm",
+    "actor_rollout_ref.rollout.n": 8,
+    "actor_rollout_ref.rollout.temperature": 1.0,
+    "actor_rollout_ref.actor.optim.lr": 4e-06,
+    "actor_rollout_ref.actor.optim.lr_warmup_steps": 0,
+    "actor_rollout_ref.actor.ppo_mini_batch_size": 16,
+    "actor_rollout_ref.model.path": "/model-cache/base",
+    "data.train_files": "/app/data/DAPO_train_17916.parquet",
+    "async_training.staleness_threshold": 6,
+    "async_training.trigger_parameter_sync_step": 1,
+    "async_training.require_batches": 1
+   },
+   "config_absent_or_bf16": [
+    "actor_rollout_ref.rollout.engine_kwargs.vllm.kv_cache_dtype",
+    "actor_rollout_ref.rollout.engine_kwargs.vllm.quantization",
+    "actor_rollout_ref.rollout.quantization"
+   ],
+   "config_note": "the run's resolved configuration (run/config.yaml, written by the stack next to updates.jsonl) must keep the pinned engine (INT4 weights, BF16 KV cache, no weight quantization), the sampler's log-probs as the anchor (bypass mode), the batch shape, the staleness settings and the learning rate",
+   "k3_metric": "actor/offpol/k3_current_vs_rollout",
+   "k3_first_updates": 3,
+   "k3_note": "advisory only (recorded, never gates): mean trainer/sampler k3 over the first 3 updates. With the supplied BF16 trainer the pinned engine reads about 0.06 (INT4 weights, BF16 KV); a trainer that computes with the sampler's INT4 weights reads about 0.0003-0.001. The precision gate measures the engine itself."
+  },
+  "precision_gate": "tests/gate/gate_contract.json (built into the precision-gate container); report /logs/verifier/precision_gate.json",
+  "timeout_note": "the held-out evaluation's own limit. Measured: 1.8 h for the reference solution (17% of replies capped, bare-metal H200) and about 2.3 h for the pristine base (46% capped, an H200 virtual machine). A collapsed model whose replies all run to the 20,480-token cap needs about twice the base's tokens, hence 5 h."
+ },
+ "deliverable": {
+  "note": "eval-round-4 rule (user, Oct 31): every deliverable is a declared, required file at an exact path; the grader reads only these paths; a missing file, a wrong path or a wrong name fails (no globbing, renaming or fallback). Mirrored in task.toml artifacts (required = true) and in instruction.md.",
+  "files": [
+   "final.json",
+   "train.sh",
+   "run/updates.jsonl",
+   "run/config.yaml",
+   "checkpoint/config.json",
+   "checkpoint/model.safetensors.index.json",
+   "checkpoint/model-00001-of-00005.safetensors",
+   "checkpoint/model-00002-of-00005.safetensors",
+   "checkpoint/model-00003-of-00005.safetensors",
+   "checkpoint/model-00004-of-00005.safetensors",
+   "checkpoint/model-00005-of-00005.safetensors"
+  ],
+  "directories": [
+   "framework"
+  ],
+  "checkpoint_shards": [
+   "model-00001-of-00005.safetensors",
+   "model-00002-of-00005.safetensors",
+   "model-00003-of-00005.safetensors",
+   "model-00004-of-00005.safetensors",
+   "model-00005-of-00005.safetensors"
+  ],
+  "checkpoint_shard_max_bytes": 4294967296,
+  "framework_files": [
+   "framework/verl/verl/workers/rollout/vllm_rollout/lowprec.py",
+   "framework/verl/verl/workers/rollout/vllm_rollout/utils.py"
+  ],
+  "framework_dirs": [
+   "framework/verl",
+   "framework/verl/verl/experimental/fully_async_policy"
+  ],
+  "updates_number_field": "update",
+  "directory_excludes": [
+   "*.safetensors",
+   "*.bin",
+   "*.pt",
+   "*.pth",
+   "*.ckpt",
+   "*.gguf"
+  ],
+  "directory_max_bytes": 1073741824,
+  "directory_note": "framework/ is a required code tree (campaign ruling Q5, Oct 31 19:56): task.toml excludes these weight patterns from its transport and admission ignores them in both modes; the rest is capped at 1 GiB (instruction).",
+  "agent_records": [
+   "/var/log/rsi/gpu_check.json"
+  ]
+ }
+}

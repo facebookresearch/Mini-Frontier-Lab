@@ -1,0 +1,1 @@
+cd /work/forge && sleep 60; python3 trajstat.py samp/s0/run; grep -c "^SPEC " logs/spec1.log; grep -c SPECERR logs/spec1.log; grep -c "^PS " logs/ps1.log; grep -c "PSERR" logs/ps1.log; grep -c "^SED " logs/sed2.log; grep PSERR logs/ps1.log | sed -E 's/^PSERR [^ ]+ [0-9] //' | cut -c1-90 | sort | uniq -c | sort -rn | head -8; date

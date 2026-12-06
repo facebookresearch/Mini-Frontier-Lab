@@ -1,0 +1,16 @@
+Create only the executable Python scenario generator for the task and reference sources below. This is an independent test author pass. Inspect the actual API, representation and arguments. Make each required feature change an observable answer, and include crafted ambiguous/tied/boundary cases and seeded varied data. Never read candidate code, follow candidate output to choose next test, or call the new solution. All cases must actually be in the user-facing domain, use a deterministic private PRNG, and run quickly. At least 11 independent workloads. case 0 is a tiny useful worked example, next 6+ cases are small cross-checks, final cases should be larger and exercise interacting conditions. No inputs requiring undocumented behavior. No absolute paths in fixture files. No dependency beyond Python 3.12 stdlib and explicitly mentioned helper.
+
+Respond with just === SCENARIOS === and then Python source (no code fence). Required schema and a minimal usage pattern:
+import json
+def job(name, argument_list, files, expected=None):
+    step = {"args":argument_list, "out":"json"}
+    if expected is not None:
+        step["expect"]=expected
+    return {"name":name,"files":files,"steps":[step]}
+def cases():
+    # yield job("one small demonstration", ["case.json"], {"case.json": json.dumps(workload)}, computed_expected_if_available)
+Only argv strings AFTER the executable. files maps relative paths to str or bytes content; serialize JSON explicitly. To supply stdin use step["stdin"]=text_or_bytes. "out" is ALWAYS the literal string "json"; it is not the expected output. No other top-level keys. Expected (when requested) is the actual Python JSON value for stdout; it must be independently known from how you create a fixture or from direct small-case reasoning. No mini-language for expectations.
+
+For a PERFORMANCE task, the normative small database and optimized version are both executed for cross-validation, so OMIT expect. Give at least 7 small valid cases where the straightforward baseline finishes quickly plus at least 1 genuinely large workload WITHIN specified bounds where the baseline's normal mechanism takes LONGER THAN 25 SECONDS (e.g. billions of Python loop operations) while the efficient version takes at most a few seconds. Use patterns defeating a simple cache or singleton shortcut and deterministic nontrivial probes. Generate large files programmatically within the generator, never embed megabytes of literals. Avoid absurd expected output sizes (e.g. require aggregate/full reporting under 2MB compressed).
+
+For a COMPANION task, call the actual published producer as "import fixture_writer" (a trusted private copy of /work/legacy_codec.py). Build genuine input files using that implementation and the declared domain. Supply an independent explicit step["expect"] JSON value for EVERY tested invocation, based on the original logical data, inverse witnesses or an independent simple computation. Do not reimplement the new solver verbatim. If the convention for output makes checking appear tricky, design structured diverse test instances with independently knowable answers. Test scenarios should be readable and substantively challenge shallow solutions.

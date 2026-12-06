@@ -1,0 +1,1 @@
+tail -n 8 logs/fieldbook; head -n 8 logs/crossqa; tail -n 5 logs/failure-study; tail -n 4 logs/replica0-relay

@@ -1,0 +1,11 @@
+{
+ "version": "F_v3",
+ "base": "F_v2",
+ "events": 1000,
+ "with_extra_sentences": 484,
+ "files": {
+  "facts.jsonl": "ca3a22503f1aaa4f8283ae772da0cb6f434a20405bf6f54290ad6253e2e3a1f2",
+  "templates_public.json": "f4e971a128ae56d0587e84d00f5546dac126fa55bcd02f123ace3ffc3ae0ddd4",
+  "SCHEMA.md": "1837a168baa0a4203642b5d3b6dba5a4fc01cf2eed47a203c717e32ebe10834d"
+ }
+}

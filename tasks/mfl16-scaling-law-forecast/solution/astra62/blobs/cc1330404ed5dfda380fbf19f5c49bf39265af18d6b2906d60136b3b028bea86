@@ -1,0 +1,28 @@
+"""Compare the same measured budget across every feasible depth, separately under the four fitted laws."""
+import csv,json
+from pathlib import Path
+import numpy as np
+from inference import read,arrays,candidates
+from candidate_rule import batch_for,tail_for
+from tail_fit import tail_fit,tail_value
+from surface import geometry
+W=Path('/app/work')
+def compare():
+    rs=[r for r in read() if r['kind']=='base' and not r['special'] and r['raw'] is not None]
+    cfg=json.loads((W/'settings.json').read_text())
+    front=json.loads((W/'allocation_frontier.json').read_text())
+    x,y=arrays(rs);xt=np.array([[r['N'],r['D'],batch_for(r['N'],r['D']),0] for r in front]);g=geometry(xt)
+    t=tail_value(xt,np.array([tail_for(r['N'],r['D']) for r in front]),tail_fit(rs))
+    p=candidates(x,y,xt);rows=[dict(depth=r['depth'],N=r['N'],D=r['D'],measured_flops=r['flops'],median=r['median']) for r in front]
+    winners={}
+    for meth in ['gp','nl','paired','response']:
+        dev=p[meth]+t
+        med=dev*(1+cfg['relative_shift']+cfg.get('shift_slope',0)*np.clip(dev-.9,-.16,.20)
+                 +cfg.get('shift_mix',0)*(g['mix']-.45)*(dev-.425)/dev)
+        for r,v in zip(rows,med):r[meth]=float(v)
+        winners[meth]=rows[int(np.argmin(med))]['depth']
+    ordered=sorted(front,key=lambda r:r['median'])
+    with (W/'allocation_by_method.csv').open('w') as f:
+        ww=csv.DictWriter(f,fieldnames=rows[0].keys());ww.writeheader();ww.writerows(rows)
+    return len(rows),winners,ordered[1]['depth'],ordered[1]['median']-ordered[0]['median']
+if __name__=='__main__':print(compare())

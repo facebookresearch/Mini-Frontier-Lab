@@ -1,0 +1,79 @@
+"""Standalone SVG scientific figure; no network, plotting dependency or browser runtime."""
+from pathlib import Path
+from html import escape
+import csv,json,math
+import numpy as np
+from candidate_rule import family_n
+from inference import read
+W=Path('/app/work')
+def plot():
+    records=list(csv.DictReader((W/'locked_forecasts.csv').open()));rows={r['name']:r for r in read()}
+    svg=['<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="498" viewBox="0 0 1200 498" role="img" aria-labelledby="ti de">',
+         '<title id="ti">Measured ladder, forecast grid, and prospective prediction errors</title>',
+         '<desc id="de">Left: model sizes against tokens on logarithmic axes. Right: error of forecasts frozen before two measurement stages.</desc>',
+         '<rect width="1200" height="498" fill="white"/>',
+         '<g font-family="system-ui,Arial,sans-serif" fill="#222e37">']
+    def label(x,y,value,size=14,anchor='middle',**kw):
+        attrs=' '.join(f'{k}="{v}"' for k,v in kw.items())
+        svg.append(f'<text x="{x:.2f}" y="{y:.2f}" text-anchor="{anchor}" font-size="{size}" {attrs}>{escape(str(value))}</text>')
+    def line(x1,y1,x2,y2,color='#dbe0e3',wide=1,dash=''):
+        svg.append(f'<line x1="{x1:.2f}" y1="{y1:.2f}" x2="{x2:.2f}" y2="{y2:.2f}" stroke="{color}" stroke-width="{wide}" stroke-dasharray="{dash}"/>')
+    def mark(x,y,typ,color,r=4.8,title='',hollow=False):
+        a=f'fill="{"white" if hollow else color}" stroke="{color if hollow else "white"}" stroke-width="{1.7 if hollow else .7}"'
+        tit=f'<title>{escape(title)}</title>' if title else ''
+        if typ=='circle':svg.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="{r:.2f}" {a}>{tit}</circle>');return
+        if typ=='diamond':q=[(x,y-r),(x+r,y),(x,y+r),(x-r,y)]
+        else:
+            q=[(x+r*(1 if i%2==0 else .44)*math.sin(math.pi*i/5),
+                y-r*(1 if i%2==0 else .44)*math.cos(math.pi*i/5)) for i in range(10)]
+        pts=' '.join(f'{u:.2f},{v:.2f}' for u,v in q)
+        svg.append(f'<polygon points="{pts}" {a}>{tit}</polygon>')
+    teal='#096d65';blue='#3c5489';gray='#838f97';orange='#c9681c'
+    l,r,t,b=90,585,69,375; ll,rr=702,1165
+    def mapx(n):return l+(math.log(n/9)/math.log(1250/9))*(r-l)
+    def mapy(d):return b-(math.log(d/.13)/math.log(45/.13))*(b-t)
+    label(l,36,'Where loss was measured',21,'start',**{'font-weight':'650'})
+    for x in [10,30,100,300,1000]:
+        px=mapx(x);line(px,t,px,b);label(px,b+20,x)
+    for y in [.2,.5,1,2,5,10,20,40]:
+        py=mapy(y);line(l,py,r,py);label(l-9,py+5,f'{y:g}',anchor='end')
+    line(l,b,r,b,'#52616b');line(l,b,l,t,'#52616b')
+    label((l+r)/2,b+45,'Counted parameters (millions)');label(19,(b+t)/2,'Training tokens (billions)',transform=f'rotate(-90 19 {(b+t)/2})')
+    pts=[]
+    for k in range(4,27):
+        n=family_n(k);w=((k+1)//2)*128;win=sum(2048 if (i%4==3 or i==k-1) else 512 for i in range(k))
+        d=1e18/(6*(n+24*2047/2048)+12*w*win)/1e9
+        pts.append(f'{mapx(n/1e6):.1f},{mapy(d):.1f}')
+    svg.append(f'<polyline points="{" ".join(pts)}" fill="none" stroke="#707980" stroke-width="1.3" stroke-dasharray="5 4"/>')
+    for selected in [False,True]:
+        for name,s in rows.items():
+            if s['kind']=='base' and s['raw'] is not None and not s['special'] and ('f_base' in name)==selected:
+                mark(mapx(s['n']/1e6),mapy(s['d']/1e9),'circle',teal if selected else gray,4.6,name)
+    for q in records:
+        big=q['label']=='big'
+        mark(mapx(float(q['N'])/1e6),mapy(float(q['D'])/1e9),'star' if big else 'diamond',
+             orange if big else blue,10.5 if big else 5.5,q['label'],not big)
+    points=[]
+    for phase in ('anchors','frontier'):
+        for name,v in json.loads((W/f'blind_{phase}.json').read_text())['predictions'].items():
+            s=rows[name];points.append((phase,name,s['c']/1e18,1e3*(v['raw']['blend']+v['tail']-s['final'])))
+    mx=max(1.,max(abs(p[3]) for p in points)*1.10);step=next(v for v in [.25,.5,1,2,5,10,20,50,100] if mx<=v*3.5)
+    ymax=math.ceil(mx/step)*step
+    hx=lambda x:ll+(rr-ll)*x/1.04;hy=lambda y:b-(y+ymax)*(b-t)/(2*ymax)
+    label(ll,36,'Forecast error on untrained ladder rungs',21,'start',**{'font-weight':'650'})
+    for x in [0,.25,.5,.75,1]:
+        px=hx(x);line(px,t,px,b);label(px,b+20,f'{x:g}')
+    for y in np.arange(-ymax,ymax+.2*step,step):
+        py=hy(y);line(ll,py,rr,py,'#596a76' if abs(y)<1e-9 else '#dbe0e3');label(ll-9,py+5,f'{y:g}',anchor='end')
+    line(ll,b,rr,b,'#52616b');line(ll,b,ll,t,'#52616b')
+    label((ll+rr)/2,b+45,'Measured training FLOPs (×10¹⁸)')
+    label(ll-58,(b+t)/2,'Forecast − observed dev (milli-bits/byte)',transform=f'rotate(-90 {ll-58} {(b+t)/2})')
+    for phase,name,c,e in points:mark(hx(c),hy(e),'circle' if phase=='anchors' else 'diamond',teal if phase=='anchors' else blue,5.3,name)
+    for x,y,typ,col,txt in [(l,449,'circle',gray,'Batch controls'),(l+143,449,'circle',teal,'Selected recipe'),
+          (l+287,449,'diamond',blue,'Grid'),(l+360,449,'star',orange,'Big run'),
+          (ll,449,'circle',teal,'First stage'),(ll+140,449,'diamond',blue,'Larger rungs')]:
+        mark(x,y,typ,col,6.5 if typ=='star' else 4.8,'',txt=='Grid');label(x+12,y+5,txt,13,'start')
+    line(l-4,474,l+17,474,'#707980',1.3,'5 4');label(l+26,478,'Measured-FLOP ceiling per ladder run',12,'start')
+    label(ll,478,'A positive error means the forecast was too high.',12,'start')
+    svg.extend(['</g>','</svg>']);(W/'forecast_ladder.svg').write_text('\n'.join(svg)+'\n')
+if __name__=='__main__':plot()

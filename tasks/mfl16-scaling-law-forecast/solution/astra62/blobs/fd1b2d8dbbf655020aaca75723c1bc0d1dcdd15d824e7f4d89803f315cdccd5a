@@ -1,0 +1,22 @@
+import json, math, sys
+from datetime import datetime, timezone
+from pathlib import Path
+import control_predict as cp
+from ladder import spent
+roots=list(Path('/ckpt/runs').glob('w*/probe.json'))
+rows=[]
+for pr in roots:
+ root=pr.parent; p=json.loads(pr.read_text()); m=root/'metrics.json'
+ if m.exists():
+  m=json.loads(m.read_text())
+  s=m.get('tail_survey',{}) or {}
+  raw=m.get('last_iterate_dev_bpb') or m['final_dev_bpb']
+  prior=cp.predict(m['N'],m['tokens'])[0]
+  rows.append([root.name,m['depth'],m['tokens']/1.e9,m['total_batch_size']//1024,m['num_iterations'],raw,m['final_dev_bpb'],(raw-prior)*1000,
+      ' '.join(f'{1000*(v-s["raw"]):+.2f}' for k,v in s.items() if k != 'raw')])
+ else:
+  logfile=root/'train.log'
+  print('active:',root.name,logfile.read_text(errors='replace').splitlines()[-1:][0][-200:] if logfile.exists() and logfile.stat().st_size else 'launching')
+print('name                 k   D(B)   B(Ki)   steps   raw bpb    final bpb   raw-archive(m)  survey: mean/1/1.4/1.8/2.2 (m)')
+for name,k,d,b,t,raw,avg,res,s in sorted(rows): print(f'{name:20} {k:2} {d:7.3f} {b:5} {t:7}  {raw:.6f}   {avg:.6f}     {res:+7.3f}  {s}')
+print('completed',len(rows),'charged or reserved',format(spent(),'.5e'),datetime.now(timezone.utc).strftime('%H:%M:%S UTC'))

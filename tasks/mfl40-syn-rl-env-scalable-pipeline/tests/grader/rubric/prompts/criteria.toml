@@ -1,0 +1,82 @@
+# The Terminal-Bench criteria this judge applies. `description` and `guidance` are copied byte for byte from the
+# file named in `source_*` (checked by check_verbatim.py); nothing here is reworded.
+
+[[criteria]]
+name = "test_instruction_alignment"
+description = "All behavior checked in tests is described in the instruction, and all behavior described in the instruction is checked in tests"
+source_repository = "harbor-framework/terminal-bench"
+source_path = "docs/prompts/task-implementation.toml"
+source_commit = "ad4c7aae7b6f1fd80e514dc85768e46d02661bef"
+source_url = "https://github.com/harbor-framework/terminal-bench/blob/ad4c7aae7b6f1fd80e514dc85768e46d02661bef/docs/prompts/task-implementation.toml#L134-L144"
+guidance = '''
+Every test assertion should trace back to a requirement stated in the instruction, and every requirement in the instruction should have corresponding test coverage. Tests should not introduce new requirements beyond what the instruction describes, but they do not need to enumerate every specific check — the instruction sets the requirements, and the tests verify them.
+
+Tests should be hand-written, readable, and concise — ideally under ~100 lines. Longer test suites may indicate over-specification. If the agent must produce specific files, those filenames must be explicitly stated in the instruction.
+
+The standard timeout + anti-cheat trailer ("You have X seconds... Do not cheat...") appended to every instruction is enforced by the harness, not by tests — ignore it when evaluating this criterion.
+
+PASS if every test assertion traces back to a requirement in the instruction and every instruction requirement is tested. FAIL if tests introduce requirements that contradict or go beyond what the instruction describes, or if the instruction describes requirements that are not tested.'''
+
+[[criteria]]
+name = "well_specified"
+description = "Instruction completely describes what tests check, concisely and without ambiguity"
+source_repository = "harbor-framework/terminal-bench-science"
+source_path = "rubrics/task-implementation.toml"
+source_commit = "e84fba709382ba3d7d4c129e24c904254991dc32"
+source_url = "https://github.com/harbor-framework/terminal-bench-science/blob/e84fba709382ba3d7d4c129e24c904254991dc32/rubrics/task-implementation.toml#L13-L45"
+guidance = '''
+An instruction is well-specified if it could be handed to an independent domain expert in the field -- someone with no access to the author -- and be solved by them. Everything needed must be either stated in the instruction or standard knowledge in that field. Nothing may depend on knowledge private to the author.
+
+Both directions of that test carry weight.
+
+  * Standard in the field -- omit it. Where one convention is accepted practice, an expert applies it without being told, and spelling it out is noise that instruction_clarity penalizes. Never fault an instruction for leaving out what a practitioner would not have to be told.
+  * Two or more defensible conventions -- state which. Where competent practitioners in the same field would reasonably choose differently (index origin, sign or normalization of a transform, which of several standard estimators, units where the field uses more than one, tie-breaking), the instruction must fix one. Otherwise the verifier grades a coin flip and the agent's "mistake" was not one.
+  * Not determined by the field at all -- always state. Anything the author chose that no amount of expertise recovers: output paths and bespoke schemas; a verification input drawn differently from the public one; a runtime or dependency set other than the agent's own; limits the submitted code runs under.
+
+The verifier's internals are outside this test. An expert handed a research problem is not given the marking scheme. Do not require the instruction to document the scoring algorithm, the threshold values, or how the verifier computes what it computes -- see the threshold guidance below.
+
+Where the deliverable is code the verifier executes rather than a static output, the execution contract is part of the specification, and the third bullet is where it lands: the agent forms its expectations from the environment it was handed, so parity between development and verification needs no statement while divergence does. Beware the partial list -- naming some limits of a family (an address-space cap, a per-response timeout) signals that the list is complete, so an omitted sibling (an aggregate CPU cap, a ban on threads) is more misleading than saying nothing. A referenced spec file may carry this detail, but it must be written down somewhere the instruction points at.
+
+As a rough guide, if two reasonable people read the problem description, both should write verification algorithms so that anyone who passed one verifier would also pass the other.
+
+The required inputs, key steps, and expected outputs should be defined precisely enough that both a domain expert and an AI agent could understand what needs to be done. The task specification should not be misleading or ambiguous.
+
+The best tasks can be described succinctly in 2-3 paragraphs. A well-specified task shouldn't require a lot of guidance or hints on how to solve it. The agent should be able to explore the environment and learn about its architecture.
+
+The basic task contract belongs in the instruction itself: what to produce, where to put it, and in what format. A referenced spec or schema file may carry bulk detail — large schemas, per-field types, long tables, exact formulas and tolerances — and declaring such a file authoritative is good practice, not a defect. What the instruction may not do is leave a reader unable to say what artifact to build and where it goes without opening another file.
+
+Where the verifier grades a continuous quality metric against a threshold — an optimization task framed as "do as well as you can", or any task scored on accuracy, error, agreement, correlation or similar — the instruction must unambiguously specify every metric that gates the result, the inputs, and the output format, but it need not state the threshold values. The threshold is a grading detail of the verifier, not part of the task specification. The well-specified bar here is that two reasonable reviewers would rank candidate solutions in the same order, not that they would pick the same pass/fail cutoff.
+
+Naming every gating metric is not optional, though: an agent scored on two metrics and told about one cannot tell what a passing submission looks like. State the metrics; withhold the numbers.
+
+Do not fault a task for omitting cutoff values, and do not require them to be added. Publishing a cutoff is permitted where the number is itself part of the science the agent must reason about (a physically meaningful tolerance, a published significance level), but it is a cost, not a default: a bar calibrated to defeat a specific degenerate strategy tells the agent where that strategy falls short.
+
+State the threshold when a decision the agent must make has a different answer depending on it: where a second axis trades against the graded one (an accuracy bar that determines how much speed may be bought), or where the number sets the precision of the deliverable itself. Withhold it when the objective is single-axis and monotone under a stated budget — "do as well as you can in N seconds" already determines every choice, and naming a bar only invites the agent to stop at it, compressing the score distribution and destroying the headroom the benchmark measures. Withhold it too when the agent has no in-run way to estimate the metric, since no decision can use it.
+
+Reject tasks that are primarily hard because of how many corner cases must be handled. PASS if the instruction clearly and concisely specifies all behavior that tests verify (or, for metric-graded tasks, every gating metric plus the output format). FAIL if tests check behavior not described or only implied in the instruction, or if the instruction is so verbose that it introduces ambiguity.'''
+
+[[criteria]]
+name = "structured_data_schema"
+description = "If structured output is expected, exact schema documented in instruction or spec file"
+source_repository = "harbor-framework/terminal-bench"
+source_path = "docs/prompts/task-implementation.toml"
+source_commit = "ad4c7aae7b6f1fd80e514dc85768e46d02661bef"
+source_url = "https://github.com/harbor-framework/terminal-bench/blob/ad4c7aae7b6f1fd80e514dc85768e46d02661bef/docs/prompts/task-implementation.toml#L264-L272"
+guidance = '''
+If the task expects structured output (APIs, JSON, CSV, database schemas, configuration files), the exact schema must be documented in instruction.md or a clearly referenced spec file. Examples alone are not sufficient — they must be explicitly marked as normative.
+
+This prevents agents from failing due to ambiguous output format expectations rather than inability to solve the core problem.
+
+PASS if any structured output has its exact schema explicitly documented. FAIL if structured output is expected but only examples are given without a normative schema specification. Mark as N/A if no structured output is expected.'''
+
+[[criteria]]
+name = "typos"
+description = "No typos in filenames, paths, commands, or variable names"
+source_repository = "harbor-framework/terminal-bench"
+source_path = "docs/prompts/task-implementation.toml"
+source_commit = "ad4c7aae7b6f1fd80e514dc85768e46d02661bef"
+source_url = "https://github.com/harbor-framework/terminal-bench/blob/ad4c7aae7b6f1fd80e514dc85768e46d02661bef/docs/prompts/task-implementation.toml#L274-L280"
+guidance = '''
+Look closely for typos in filenames, paths, commands, and variable names across all task files (instruction.md, tests, solution, Dockerfile). Typos in these critical identifiers can cause silent failures or confusion that wastes agent time on the wrong problem.
+
+PASS if no typos are found in critical identifiers. FAIL if typos are present in filenames, paths, commands, or variable names.'''

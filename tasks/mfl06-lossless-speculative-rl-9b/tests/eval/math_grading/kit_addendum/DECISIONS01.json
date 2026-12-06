@@ -1,0 +1,14 @@
+{
+ "schema": "fp8_grader.tb4_kit_decisions/v1",
+ "created_utc": "2026-10-25T11:38:47.849739+00:00",
+ "kit": "grading_kit_tb4_v1 (KIT_MANIFEST sha 1cfc5c1d...)",
+ "task_design_decisions_2026_10_25": {
+  "panels": "option (b): the verifier image build fetches AIME 2025/26, AIME 2024 dev and HMMT Feb 2025/26 from the pinned public sources and verifies every item against reference/PANEL_MANIFEST.json (rules: PANEL_FETCH_SPEC01.json, checked: all three panel files rebuild byte-identically from the pinned files). The task repo carries fetch scripts and hashes, never answer files.",
+  "speculative_quality_gate": "the paired HMMT difference (candidate minus control, symbolic) is read as the POINT ESTIMATE above -0.05; the lower 95% bound is reported beside it. Also for the blind trial gate 4.",
+  "scoring": "frozen protocol stays: exact string match after normalization; integers are not compared by value; the integer-equivalence count is a diagnostic only.",
+  "review": "the kit README's four acceptance checks are adopted; Daytona re-grades outside the noise band mean the bars are re-measured on that stack."
+ },
+ "files": {
+  "PANEL_FETCH_SPEC01.json": "7c5b25fc231ffe0354440148c10bf354fe8556c72757260f1a5362412a56fb3c"
+ }
+}

@@ -1,0 +1,1 @@
+ls -t /tmp/lab/manual-codefix/*/*/measured.json | head -4; cat /var/log/rsi/research/FINAL-MEASUREMENTS.md | rg 'TOTAL|Folders|folders;' | cut -c1-300; ls -l /tmp/lab/lineage-review | head -5; cat /tmp/lab/lineage-review/*/*.error 2>/dev/null | head -c 200

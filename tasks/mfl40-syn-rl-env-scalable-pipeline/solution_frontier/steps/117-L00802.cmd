@@ -1,0 +1,1 @@
+date -u; tail -3 /tmp/lab/logs/jqmod; tail -3 /tmp/lab/logs/psmod; ls /tmp/lab/raw | wc -l; ls /tmp/lab/studies/*/out/run/*/result.json | wc -l; cat /var/log/rsi/research/MEASUREMENTS.md | tail -8; ls /tmp/lab/confirm | wc -l

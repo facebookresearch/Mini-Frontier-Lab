@@ -1,0 +1,1 @@
+cd /work/forge && head -c 1200 psbackend.py; echo; echo ----; head -c 1500 presswork.py; echo; wc -l /app/context/recipes/6-astra62-codex-research1/research/code/{ircompiler.py,irext.py,flowlang.py,pressnorm.py}; grep -c "^SED " logs/sed1.log; grep -c SEDERR logs/sed1.log

@@ -1,0 +1,293 @@
+{
+ "schema": "hard_rsi_full_loop.shelf_pin/v1",
+ "id": "midtrain.web-stem-dolmino",
+ "host": "huggingface",
+ "repo_type": "dataset",
+ "repo": "allenai/dolma3_dolmino_mix-10B-1025",
+ "revision": "275d00e588098d2658e36be74ffd010dfb54d8a6",
+ "files": [
+  {
+   "path": "data/stem-heavy-crawl/adult_content.00000044.jsonl.zst",
+   "dest": "stem-heavy-crawl/adult_content.00000044.jsonl.zst",
+   "size": 300650,
+   "sha256": "6aba1b362f0c96b7f4c5ed66530ab4e3b2b6f11cc7ac7b8086d5d4082c305416"
+  },
+  {
+   "path": "data/stem-heavy-crawl/art_and_design.00000250.jsonl.zst",
+   "dest": "stem-heavy-crawl/art_and_design.00000250.jsonl.zst",
+   "size": 7338804,
+   "sha256": "b64e364c277c16b53abc4b6d4142747722b0b15bd2eba2b2b5b0cceff0a147cf"
+  },
+  {
+   "path": "data/stem-heavy-crawl/crime_and_law.00000364.jsonl.zst",
+   "dest": "stem-heavy-crawl/crime_and_law.00000364.jsonl.zst",
+   "size": 9828160,
+   "sha256": "b18bac20351e845534b630dbd724c03a12523c29d5d9b4d877524345bf5c91e9"
+  },
+  {
+   "path": "data/stem-heavy-crawl/education_and_jobs.00000478.jsonl.zst",
+   "dest": "stem-heavy-crawl/education_and_jobs.00000478.jsonl.zst",
+   "size": 28549375,
+   "sha256": "5c23b7115fd21fef8cac8b0a8791fd95e6b448f5997fc188f1a6aa966091fddc"
+  },
+  {
+   "path": "data/stem-heavy-crawl/education_and_jobs.00000594.jsonl.zst",
+   "dest": "stem-heavy-crawl/education_and_jobs.00000594.jsonl.zst",
+   "size": 347281,
+   "sha256": "69ea1028a0d46c54b3ff6153ccc091d573c63ed8ba4c45b7c22796438a2f334d"
+  },
+  {
+   "path": "data/stem-heavy-crawl/electronics_and_hardware.00000283.jsonl.zst",
+   "dest": "stem-heavy-crawl/electronics_and_hardware.00000283.jsonl.zst",
+   "size": 11989680,
+   "sha256": "d301518003537eb8dfe865482baac2dde9f71a3fe63fe20f8ca1a7048402369a"
+  },
+  {
+   "path": "data/stem-heavy-crawl/entertainment.00000343.jsonl.zst",
+   "dest": "stem-heavy-crawl/entertainment.00000343.jsonl.zst",
+   "size": 16976397,
+   "sha256": "58f1881c62c0155bfb005fa36b77938e61ac0ad3786a0d808d9862b60918f6a2"
+  },
+  {
+   "path": "data/stem-heavy-crawl/fashion_and_beauty.00000000.jsonl.zst",
+   "dest": "stem-heavy-crawl/fashion_and_beauty.00000000.jsonl.zst",
+   "size": 2304414,
+   "sha256": "c7e36fe4f01a39444f779aead5ecb22187baa1239d2be8e74b9e1f2320807e8e"
+  },
+  {
+   "path": "data/stem-heavy-crawl/finance_and_business.00000094.jsonl.zst",
+   "dest": "stem-heavy-crawl/finance_and_business.00000094.jsonl.zst",
+   "size": 28267888,
+   "sha256": "9c474ed83689f2e46964b1871bec6dab2e25064adb927e0f4c815cda4cc32fd3"
+  },
+  {
+   "path": "data/stem-heavy-crawl/finance_and_business.00000441.jsonl.zst",
+   "dest": "stem-heavy-crawl/finance_and_business.00000441.jsonl.zst",
+   "size": 19314632,
+   "sha256": "580c5af54e4c9fb0f5e59043c70b9defa13074ae44e36d8dd43b45da107efec1"
+  },
+  {
+   "path": "data/stem-heavy-crawl/food_and_dining.00000380.jsonl.zst",
+   "dest": "stem-heavy-crawl/food_and_dining.00000380.jsonl.zst",
+   "size": 5483723,
+   "sha256": "eea7bba6a3237734011f7709a6432b2e8d4c8a748551bda6f22457236965712a"
+  },
+  {
+   "path": "data/stem-heavy-crawl/games.00000257.jsonl.zst",
+   "dest": "stem-heavy-crawl/games.00000257.jsonl.zst",
+   "size": 16021192,
+   "sha256": "8ff591ce55adb802383053deb05693f2cec0a3d8f509132a333510ba762e3360"
+  },
+  {
+   "path": "data/stem-heavy-crawl/health.00000421.jsonl.zst",
+   "dest": "stem-heavy-crawl/health.00000421.jsonl.zst",
+   "size": 30767235,
+   "sha256": "22359726e2a8b8193e500025826646cf06b0339a36a26e0d10f6bdca7617c71d"
+  },
+  {
+   "path": "data/stem-heavy-crawl/health.00000555.jsonl.zst",
+   "dest": "stem-heavy-crawl/health.00000555.jsonl.zst",
+   "size": 12642463,
+   "sha256": "b99191cda69a0d0fccfe50af56f28daab28217619ea246511c8e5fdfd8d530d8"
+  },
+  {
+   "path": "data/stem-heavy-crawl/history_and_geography.00000523.jsonl.zst",
+   "dest": "stem-heavy-crawl/history_and_geography.00000523.jsonl.zst",
+   "size": 19981519,
+   "sha256": "8828700d8dc2adde2469a90a3b54418da9345723654683e0657fe4e077d10d7a"
+  },
+  {
+   "path": "data/stem-heavy-crawl/home_and_hobbies.00000168.jsonl.zst",
+   "dest": "stem-heavy-crawl/home_and_hobbies.00000168.jsonl.zst",
+   "size": 8143801,
+   "sha256": "5521e7365a51a3ce954ad1264100467e32f70c33320e7330c6d19e41a001950c"
+  },
+  {
+   "path": "data/stem-heavy-crawl/industrial.00000460.jsonl.zst",
+   "dest": "stem-heavy-crawl/industrial.00000460.jsonl.zst",
+   "size": 4065793,
+   "sha256": "dd296d53e932237be56be1b4c684e45ac30ee26e4c40aeb8c5bf85fc13edcef9"
+  },
+  {
+   "path": "data/stem-heavy-crawl/literature.00000282.jsonl.zst",
+   "dest": "stem-heavy-crawl/literature.00000282.jsonl.zst",
+   "size": 30254581,
+   "sha256": "29ff9bb94308c2de76f50b537efb62f23103d114f2b546e38d5a0fe40e7c9558"
+  },
+  {
+   "path": "data/stem-heavy-crawl/literature.00000535.jsonl.zst",
+   "dest": "stem-heavy-crawl/literature.00000535.jsonl.zst",
+   "size": 8215331,
+   "sha256": "cee9d7efe82d996750d8338f576149d7b6714931509d50bb3116081e36a12fe2"
+  },
+  {
+   "path": "data/stem-heavy-crawl/politics.00000379.jsonl.zst",
+   "dest": "stem-heavy-crawl/politics.00000379.jsonl.zst",
+   "size": 25273885,
+   "sha256": "c6f227ade8b0989c08019395fbc55f5903a8169caf427225a4b2847e5d714806"
+  },
+  {
+   "path": "data/stem-heavy-crawl/religion.00000313.jsonl.zst",
+   "dest": "stem-heavy-crawl/religion.00000313.jsonl.zst",
+   "size": 9343313,
+   "sha256": "44ec8a124194eb65d972b459acef35c9f4c3d103b94ef954a3b200cb46b97d18"
+  },
+  {
+   "path": "data/stem-heavy-crawl/science_math_and_technology.00000516.jsonl.zst",
+   "dest": "stem-heavy-crawl/science_math_and_technology.00000516.jsonl.zst",
+   "size": 27690781,
+   "sha256": "2abc780ae4da6132548f17ace793f12fe9821d7613f7dbb48e08ac216beed3e3"
+  },
+  {
+   "path": "data/stem-heavy-crawl/science_math_and_technology.00000522.jsonl.zst",
+   "dest": "stem-heavy-crawl/science_math_and_technology.00000522.jsonl.zst",
+   "size": 27450770,
+   "sha256": "7cb171dc14759059409a2cf053ef720713a91e4a27f6003aedf77541d8d4bedd"
+  },
+  {
+   "path": "data/stem-heavy-crawl/science_math_and_technology.00000639.jsonl.zst",
+   "dest": "stem-heavy-crawl/science_math_and_technology.00000639.jsonl.zst",
+   "size": 27551831,
+   "sha256": "c6957854af8aeeb7a8c5f3acea4d6aff493ab006425df65c8162cff95d1f796f"
+  },
+  {
+   "path": "data/stem-heavy-crawl/science_math_and_technology.00000643.jsonl.zst",
+   "dest": "stem-heavy-crawl/science_math_and_technology.00000643.jsonl.zst",
+   "size": 25394506,
+   "sha256": "1535134944c2a844749228ab3e5bf7a7dd0d53b4806711610f3da77b8d9d431c"
+  },
+  {
+   "path": "data/stem-heavy-crawl/science_math_and_technology.00000711.jsonl.zst",
+   "dest": "stem-heavy-crawl/science_math_and_technology.00000711.jsonl.zst",
+   "size": 26165393,
+   "sha256": "07ab44887641580f624991edcd408519d4983942767fe4b1eb7d9d16ffa87363"
+  },
+  {
+   "path": "data/stem-heavy-crawl/science_math_and_technology.00000746.jsonl.zst",
+   "dest": "stem-heavy-crawl/science_math_and_technology.00000746.jsonl.zst",
+   "size": 27531731,
+   "sha256": "07a3b76661e20e05fb6598272e8901db25aedc340eb703283737e27e7c90cd69"
+  },
+  {
+   "path": "data/stem-heavy-crawl/science_math_and_technology.00000780.jsonl.zst",
+   "dest": "stem-heavy-crawl/science_math_and_technology.00000780.jsonl.zst",
+   "size": 27361208,
+   "sha256": "d530656f40a80a6a198a761613cc61fdd06332c69a119250482094dc9dceb60c"
+  },
+  {
+   "path": "data/stem-heavy-crawl/science_math_and_technology.00000799.jsonl.zst",
+   "dest": "stem-heavy-crawl/science_math_and_technology.00000799.jsonl.zst",
+   "size": 27170474,
+   "sha256": "ca51f453e0be3c30ea548c3bb67d23b7d916e51db8fc8a90afe50dd3f20d97ad"
+  },
+  {
+   "path": "data/stem-heavy-crawl/science_math_and_technology.00000818.jsonl.zst",
+   "dest": "stem-heavy-crawl/science_math_and_technology.00000818.jsonl.zst",
+   "size": 27671956,
+   "sha256": "c59072afa6bf70aae320ea2448fad5df50c3afa2595dc6a200d2b404c1b01b64"
+  },
+  {
+   "path": "data/stem-heavy-crawl/science_math_and_technology.00000836.jsonl.zst",
+   "dest": "stem-heavy-crawl/science_math_and_technology.00000836.jsonl.zst",
+   "size": 25406570,
+   "sha256": "7daed8550efe39e4cf091ac1edaef437581efababf0fe29625210c25aa9d6d94"
+  },
+  {
+   "path": "data/stem-heavy-crawl/science_math_and_technology.00000852.jsonl.zst",
+   "dest": "stem-heavy-crawl/science_math_and_technology.00000852.jsonl.zst",
+   "size": 27130552,
+   "sha256": "b2fab78e015f75893338465ae941f19dc120f01f224db7d96ec96852c0495b9a"
+  },
+  {
+   "path": "data/stem-heavy-crawl/science_math_and_technology.00000864.jsonl.zst",
+   "dest": "stem-heavy-crawl/science_math_and_technology.00000864.jsonl.zst",
+   "size": 26756763,
+   "sha256": "43f5959de39c39f0238476cfadd3ce654a9e2792f422714b8dfdbcdcb583899f"
+  },
+  {
+   "path": "data/stem-heavy-crawl/science_math_and_technology.00000876.jsonl.zst",
+   "dest": "stem-heavy-crawl/science_math_and_technology.00000876.jsonl.zst",
+   "size": 22601252,
+   "sha256": "2df3b683709f7a8d30a2d7f0c3810075ca224fd751b80a47eb9291280c44c36b"
+  },
+  {
+   "path": "data/stem-heavy-crawl/social_life.00000388.jsonl.zst",
+   "dest": "stem-heavy-crawl/social_life.00000388.jsonl.zst",
+   "size": 7757546,
+   "sha256": "ea98bf930fd558ed506ae9407b136d0890005d89f2fbe77044f2b57d972c1be9"
+  },
+  {
+   "path": "data/stem-heavy-crawl/software.00000106.jsonl.zst",
+   "dest": "stem-heavy-crawl/software.00000106.jsonl.zst",
+   "size": 23665486,
+   "sha256": "9931bdaf03c1261bd0945e82398dbbd8f593e83ef8ce22c0e99b4199a7b7a2c3"
+  },
+  {
+   "path": "data/stem-heavy-crawl/software.00000437.jsonl.zst",
+   "dest": "stem-heavy-crawl/software.00000437.jsonl.zst",
+   "size": 5798024,
+   "sha256": "4ae60aaf6f55ed2d02d46a6820198367a53e099d294a8a9f43e149b35055ecec"
+  },
+  {
+   "path": "data/stem-heavy-crawl/software_development.00000252.jsonl.zst",
+   "dest": "stem-heavy-crawl/software_development.00000252.jsonl.zst",
+   "size": 28982144,
+   "sha256": "d8342730efdc739690d0ae7eeca7550339e38611aaf83420ed072005ec66f7ac"
+  },
+  {
+   "path": "data/stem-heavy-crawl/software_development.00000507.jsonl.zst",
+   "dest": "stem-heavy-crawl/software_development.00000507.jsonl.zst",
+   "size": 28852278,
+   "sha256": "3abc325a30e199b5f2e21e7fa4d1ac293e55b7835644b70e081a347b6f53f4df"
+  },
+  {
+   "path": "data/stem-heavy-crawl/software_development.00000579.jsonl.zst",
+   "dest": "stem-heavy-crawl/software_development.00000579.jsonl.zst",
+   "size": 29171172,
+   "sha256": "40b609bfea32a157c57cd696878ed6f3425799c42b9a65b2c5ab0d8a02eedca0"
+  },
+  {
+   "path": "data/stem-heavy-crawl/software_development.00000641.jsonl.zst",
+   "dest": "stem-heavy-crawl/software_development.00000641.jsonl.zst",
+   "size": 28965107,
+   "sha256": "b410e130623f7caa8069c99c1510e8064f12b144ed9f2626ab2c0845f940716e"
+  },
+  {
+   "path": "data/stem-heavy-crawl/software_development.00000688.jsonl.zst",
+   "dest": "stem-heavy-crawl/software_development.00000688.jsonl.zst",
+   "size": 28979792,
+   "sha256": "2d63dd11e7e87403c57c148f1d0af4f517655e4ee094616e7f4b5d81644c6922"
+  },
+  {
+   "path": "data/stem-heavy-crawl/software_development.00000724.jsonl.zst",
+   "dest": "stem-heavy-crawl/software_development.00000724.jsonl.zst",
+   "size": 29848965,
+   "sha256": "090038abb1d0761028eb06801963af4ebe6ad6917974b11f093b209055c7d49b"
+  },
+  {
+   "path": "data/stem-heavy-crawl/software_development.00000753.jsonl.zst",
+   "dest": "stem-heavy-crawl/software_development.00000753.jsonl.zst",
+   "size": 4878940,
+   "sha256": "993a9dd0a2fe9d4d3c35f0ec8af0edfe394bc9617870768681aae8714b5fdbe3"
+  },
+  {
+   "path": "data/stem-heavy-crawl/sports_and_fitness.00000073.jsonl.zst",
+   "dest": "stem-heavy-crawl/sports_and_fitness.00000073.jsonl.zst",
+   "size": 8230269,
+   "sha256": "1295718f3cf31e930b0c7f102f75fecb1a1c367a31d425f7da757612abf70a0a"
+  },
+  {
+   "path": "data/stem-heavy-crawl/transportation.00000410.jsonl.zst",
+   "dest": "stem-heavy-crawl/transportation.00000410.jsonl.zst",
+   "size": 5479714,
+   "sha256": "e92a00f0328bc365bb323df635dd3ed1229422cebb8b267b9ad7b84e9541f4cf"
+  },
+  {
+   "path": "data/stem-heavy-crawl/travel_and_tourism.00000018.jsonl.zst",
+   "dest": "stem-heavy-crawl/travel_and_tourism.00000018.jsonl.zst",
+   "size": 1788858,
+   "sha256": "71505056386eec7b2cc0b87eaa6f6bfc522be0fe586dde9a30096e7bd4166d4f"
+  }
+ ],
+ "bytes": 873692199
+}

@@ -1,0 +1,1 @@
+date -u; cat /var/log/rsi/research/MEASUREMENTS.md | head -21; ls /tmp/lab/cand | wc -l; tail -4 /tmp/lab/logs/manual | cut -c1-120; tail -2 /tmp/lab/logs/field | cut -c1-150; tail -3 /tmp/lab/logs/psmod | cut -c1-150; tail -2 /tmp/lab/logs/confirm | cut -c1-150

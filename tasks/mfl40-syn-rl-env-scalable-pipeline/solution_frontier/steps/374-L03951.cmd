@@ -1,0 +1,1 @@
+cd /tmp/lab && true && python3 -u coverage_rank.py > logs/coverage2 2>&1

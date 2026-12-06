@@ -1,0 +1,1 @@
+cat /tmp/lab/metrics.py | head -32; cat /tmp/lab/qa/subframe-temporal-dither-gain.json 2>/dev/null | head -c 250; head -30 /app/harness/check_tasks.sh; ls /tmp/lab/raw | wc -l; tail -4 logs/curate

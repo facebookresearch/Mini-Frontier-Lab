@@ -1,0 +1,20 @@
+"""Check the loaded, trained model on CPU with an unchanged prefix and different suffixes."""
+import sys, torch
+sys.path.insert(0,'/app/work/train')
+from nanochat.checkpoint_manager import build_model,find_last_step
+torch.set_num_threads(2)
+root='/ckpt/runs/w08_r12'
+with torch.inference_mode():
+    model,_,_=build_model(root,find_last_step(root),torch.device('cpu'),'eval')
+    g=torch.Generator().manual_seed(190)
+    x=torch.randint(32768,(2,35),generator=g); y=x.clone()
+    y[:,17:]=torch.randint(32768,(2,18),generator=g)
+    a=model(x); b=model(y); c=model(x)
+    prefix=(a[:,:17]-b[:,:17]).abs().max().item()
+    suffix=(a[:,17:]-b[:,17:]).abs().max().item()
+    repeat=(a-c).abs().max().item()
+    truth=torch.nn.functional.cross_entropy(a.reshape(-1,32768),y.ravel())
+    err=abs(model(x,y).item()-truth.item())
+    assert prefix<1e-6 and suffix>.1 and repeat==0.0 and err<1e-6,(prefix,suffix,repeat,err)
+    assert model(x[:,:1]).shape==(2,1,32768)
+    print('PASS: max change to prefix',prefix,'; suffix response',suffix,'; repeated-call difference',repeat,'; loss vs cross_entropy',err)

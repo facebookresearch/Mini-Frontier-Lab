@@ -1,0 +1,1 @@
+date -u; wc -l /tmp/lab/logs/{admit,pack,curate,sample,author}; ls /tmp/lab/ad*; ls /tmp/lab/err | head -4; ls /app/output/tasks | head; ls /tmp/lab/studies; tail -n 5 /tmp/lab/logs/pack; ls /run/rsi-agent

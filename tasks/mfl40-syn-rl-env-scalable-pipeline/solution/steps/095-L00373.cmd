@@ -1,0 +1,1 @@
+cd /work/forge && sleep 60; tail -3 logs/adm_ps1.log | cut -c1-300; grep -c "^SPEC " logs/spec2.log; grep -c "^SPECERR" logs/spec2.log; curl -s localhost:8002/metrics | grep -E "num_requests_(running|waiting)\{"; ls cand | wc -l; date

@@ -1,0 +1,1 @@
+cat /tmp/lab/evidence_ledger.py | head -50; rg -n 'mkdir|path|def m' /tmp/lab/split_legacy.py | head -16; ls /tmp/lab/repo-drafts | head -4; rg -n 'frozen|06:' /var/log/rsi/research/NOTES.md | tail -4 | cut -c1-154

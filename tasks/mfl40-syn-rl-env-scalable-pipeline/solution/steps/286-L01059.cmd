@@ -1,0 +1,1 @@
+cd /work/forge && python3 mk4b.py && timeout 100 python3 mkreport.py 2>&1 | tail -n 3; ./copycode.sh 2>&1 | tail -n 2; ls -la /var/log/rsi/research/ | head -12; du -sh /var/log/rsi/research; grep -c REAUD logs/reaud3.log; date -u +%H:%M:%S

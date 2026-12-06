@@ -1,0 +1,37 @@
+{
+ "what": "check_module_pools2.py: the delivered legality.py (same class, same table file) run over whole pools in the scorer layout (each document on its own, <|bos|> first); actual_next_masked counts targets the module would have penalised (must be 0)",
+ "pools": {
+  "D_S": {
+   "pool": "D_S",
+   "documents": 5996,
+   "positions": 4001440,
+   "positions_with_a_row": 3407314,
+   "actual_next_masked": 0,
+   "sec": 0.2
+  },
+  "D_E": {
+   "pool": "D_E",
+   "documents": 5038,
+   "positions": 3995951,
+   "positions_with_a_row": 3407827,
+   "actual_next_masked": 0,
+   "sec": 0.3
+  },
+  "S": {
+   "pool": "S",
+   "documents": 242658,
+   "positions": 149758749,
+   "positions_with_a_row": 126775659,
+   "actual_next_masked": 0,
+   "sec": 5.5
+  },
+  "R": {
+   "pool": "R",
+   "documents": 404841,
+   "positions": 149596848,
+   "positions_with_a_row": 102492614,
+   "actual_next_masked": 0,
+   "sec": 7.7
+  }
+ }
+}

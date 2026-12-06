@@ -1,0 +1,1 @@
+head -60 /tmp/lab/domain.py; rg -n 'EXTEND|main\(' /tmp/lab/probe.py | tail -8; ls /tmp/lab/synth | wc -l; cat /tmp/lab/logs/admit | tail -4

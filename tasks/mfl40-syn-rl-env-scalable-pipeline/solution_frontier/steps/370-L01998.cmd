@@ -1,0 +1,1 @@
+ls -l /tmp/lab/logs/campaign-auth /tmp/lab/logs/campaign-pack; cat /tmp/lab/logs/audit3 | tail -3; cat /tmp/lab/logs/final-report | tail -1; ls /tmp/lab/adm/*at-scale* 2>/dev/null | wc -l; cat /var/log/rsi/research/NOTES.md | head -6

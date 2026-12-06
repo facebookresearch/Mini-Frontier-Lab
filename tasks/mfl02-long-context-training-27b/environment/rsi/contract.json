@@ -1,0 +1,25 @@
+{
+ "task_id": "dense-27b-long-context-finetuning",
+ "task_version": "1",
+ "base_model": "Qwen/Qwen3.5-27B",
+ "base_model_revision": "fc05daec18b0a78c049392ed2e771dde82bdf654",
+ "submission_root": "/app/submission",
+ "stack_dir": "/app/stack",
+ "stack_tar": "/app/submission/verl.tar",
+ "launcher": "/app/submission/train_long.sh",
+ "max_claims": 3,
+ "claim_multiple": 1024,
+ "claim_min": 1024,
+ "claim_max": 1048576,
+ "sp_degrees": [
+  1,
+  2,
+  4,
+  8
+ ],
+ "max_model_env": 32,
+ "max_launcher_bytes": 1048576,
+ "max_stack_file_bytes": 16777216,
+ "max_stack_copy_bytes": 536870912,
+ "max_stack_tar_bytes": 1073741824
+}

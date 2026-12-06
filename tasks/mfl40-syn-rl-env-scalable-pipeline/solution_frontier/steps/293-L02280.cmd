@@ -1,0 +1,1 @@
+python3 -u synth_pack.py >> logs/synth-pack 2>&1

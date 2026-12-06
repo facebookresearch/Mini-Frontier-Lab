@@ -1,0 +1,34 @@
+hydra:
+  searchpath:
+    - file://verl/trainer/config
+
+defaults:
+  - ppo_trainer
+  - _self_
+
+data:
+  gen_batch_size: ${data.train_batch_size}
+
+reward:
+  reward_manager:
+    name: dapo
+  reward_kwargs:
+    overlong_buffer_cfg:
+      enable: False # We try to avoid forgetting to set enable
+      len: 0
+      penalty_factor: 0.0
+      log: False
+    max_resp_len: null
+    # Count a reply as correct only if it closes its reasoning block (</think>) and the scoring "Answer:" line is
+    # in the visible part after it (see verl/experimental/reward_loop/reward_manager/dapo.py).
+    answer_after_think: False
+
+algorithm:
+  filter_groups:
+    _target_: verl.trainer.config.FilterGroupsConfig
+    enable: False # We try to avoid forgetting to set enable
+    metric: null # acc / score / seq_reward / seq_final_reward / ...
+    max_num_gen_batches: 0 # Non-positive values mean no upper limit
+
+trainer:
+  project_name: verl-dapo

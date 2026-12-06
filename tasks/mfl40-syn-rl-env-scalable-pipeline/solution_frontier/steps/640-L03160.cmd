@@ -1,0 +1,1 @@
+cat /tmp/lab/artifact_transfer.py; ls -t /tmp/lab/logs/curate* | head -1 | xargs tail -8; cat /sys/fs/cgroup/memory.current; cat /sys/fs/cgroup/memory.events; curl -s http://127.0.0.1:8001/metrics | rg '^vllm:(kv_cache_usage_perc|num_requests_running|num_requests_waiting)\{'

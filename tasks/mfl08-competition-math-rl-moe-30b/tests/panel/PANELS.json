@@ -1,0 +1,15 @@
+{
+ "status": "panel file not shipped (coordinator, Oct 25: transport pending); grade.sh exits 2 until it is present and matches",
+ "required": [
+  {
+   "path": "/tests/panel/aime_2025_2026.jsonl",
+   "bytes": 31903,
+   "sha256": "a97b755af78e4029f00175e93403e9dca7aac6529da2a1b69be99e5ae451ded2",
+   "items": 60,
+   "row_fields": ["year", "id", "problem", "answer"],
+   "used_by": ["the shared scorer (--panel)", "tests/rsi/panel_scan.py (reads id and problem)"],
+   "verify": "per-item problem_sha256 and answer_sha256 in tests/eval/math_grading/kit/reference/PANEL_MANIFEST.json (panels.aime_2025_2026)",
+   "source": "the AIME grading agent's frozen protocol01 panel (years 2025 and 2026); public pins in tests/eval/math_grading/kit_addendum/PANEL_FETCH_SPEC01.json"
+  }
+ ]
+}

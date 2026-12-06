@@ -1,0 +1,13 @@
+[
+ ["w11_c0p97_f_base",1024],
+ ["w16_c0p975_f_base",256],
+ ["w05_c0p85_f_base",256],
+ ["w04_r60_f_base",256],
+ ["w13_r2p5_f_base",256],
+ ["w07_r68_f_base",256],
+ ["w10_c0p94_f_base",256],
+ ["w14_c0p96_f_base",256],
+ ["w06_r18_f_base_repeat",256],
+ ["west:w11_c0p97_f_base",1024],
+ ["west:w08_r40",1536]
+]

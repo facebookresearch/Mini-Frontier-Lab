@@ -1,0 +1,51 @@
+"""Development-only line recording in a disposable copy of a task image."""
+import atexit as _at
+import json as _js
+import os as _os
+import sys as _sy
+
+def _coverage_install():
+    config=_js.load(open('/opt/task-coverage.json'))
+    lookup={}
+    recorded={}
+    def resolve(filename):
+        if filename in lookup:return lookup[filename]
+        result=None
+        if filename==config.get('executable'):
+            result=filename
+        elif '/project/' in filename and '/consumer-' in filename:
+            rel=filename.split('/project/',1)[1]
+            if rel in config['checkout']:result=rel
+        elif filename.startswith('/work/') and filename[6:] in config['checkout']:
+            result=filename[6:]
+        lookup[filename]=result
+        return result
+    def write():
+        if recorded:
+            try:
+                with open('/tmp/task-hits/'+str(_os.getpid())+'.json','w') as fp:
+                    _js.dump({k:sorted(v) for k,v in recorded.items()},fp)
+            except OSError:pass
+    _at.register(write)
+    if hasattr(_sy,'monitoring'):
+        monitor=_sy.monitoring
+        def line(code,lineno):
+            key=resolve(code.co_filename)
+            if key is not None:recorded.setdefault(key,set()).add(lineno)
+            return monitor.DISABLE
+        tool=monitor.COVERAGE_ID
+        if monitor.get_tool(tool) is None:
+            monitor.use_tool_id(tool,'independent regression development')
+            monitor.register_callback(tool,monitor.events.LINE,line)
+            monitor.set_events(tool,monitor.events.LINE)
+    else:
+        def record(frame,event,arg):
+            if event=='line':
+                key=resolve(frame.f_code.co_filename)
+                if key is not None:recorded.setdefault(key,set()).add(frame.f_lineno)
+            return record
+        def enter(frame,event,arg):
+            return record if resolve(frame.f_code.co_filename) is not None else None
+        _sy.settrace(enter)
+try:_coverage_install()
+except Exception:pass

@@ -1,0 +1,20 @@
+02:41:27 driver started: search stops at 05:35:00 UTC, cutoff 05:43:00 UTC; trainer pids: 3424 3435 3436 3437 3438 3439 3440 3441 3442 
+05:19:02 summary.json present: converting the final EMA
+{"key": "A", "src": "/app/runs/main/model_ema.pt", "step": 36400, "tensors": 163, "params": 1460339550, "sec": 1.8}
+05:19:06 bank: A.pt STOP convert.log ema_18928.pt ema_20748.pt ema_22568.pt ema_24388.pt ema_25844.pt ema_27300.pt ema_28756.pt ema_29848.pt ema_30940.pt ema_32032.pt ema_33124.pt ema_34216.pt ema_35308.pt 
+{"published": "single_A", "params": 1460339550, "bytes": 2920720638, "sec": 2.9}
+05:19:12 base format check: {"admissible": true, "problems": [], "checkpoint_bytes": 2920720638, "other_bytes": 888754907, "described_tokens": 19084083201, "trained_tokens": 19084083200, "stream_tokens_checked": true}
+05:19:16 trainer exited; {  "event": "train_end",  "steps": 36400,  "tokens": 19084083200,  "flops": 84129308098324070400,  "flops_per_token": 4408349472,  "n_steps_schedule": 36400,  "startup_sec": 8.2,  "first_step_sec": 188.9,  "steady_sec": 20112.5,  "steady_tok_s": 948838,  "peak_mem_gib": 63.4,  "mfu": 52.87,  "save_sec": 10.1,  "untrained_tail_tokens": 1,  "untrained_tail_docs": 1,  "eval": {   "D_S": {    "bpb": 0.9350356767080861,    "nats_per_token": 3.0696601489679782,    "docs": 5996,    "tokens": 4001440,    "bytes": 18951909   },   "D_E": {    "bpb": 0.7622947968775513,    "nats_per_token": 2.5912446249043857,    "docs": 5038,    "tokens": 3995951,    "bytes": 19596574   }  } } 
+05:33:58 search ended: 05:33:57 done in 882s
+05:33:58 published: {  "time": "2026-11-30T05:33:55Z",  "stage": "final",  "label": "r3w20:head-2@0.03",  "weights": {   "ema_24388": 0.059561206973273786,   "ema_25844": 0.1338446482584771,   "ema_27300": 0.1338446482584771,   "ema_28756": 0.1338446482584771,   "ema_29848": 0.1338446482584771,   "ema_30940": 0.08576813804151426,   "ema_32032": 0.08576813804151426,   "ema_33124": 0.08576813804151426,   "ema_34216": 0
+05:34:40 finalize exit status 0
+05:33:58 logs copied; trained tokens 19084083200 (stream 19084083201)
+05:34:38 interface checks passed: {'parameters': 1460339550, 'max_seq_len': 3072, 'logit_scale': 0.96, 'dtype': 'bfloat16', 'tokenizer_round_trip_and_pinned_ids_docs': 80, 'full_context_forward': 3072, 'max_unchanged_prefix_logit_difference': 0.0, 'max_repeat_logit_difference_after_other_input': 0.0, 'empty_and_single_token_shapes': True, 'fa3': True}
+05:34:38 score_text D_S: bpb 0.905207  docs 5996  lossless failures 0
+05:34:38 score_text D_E: bpb 0.767026  docs 5038  lossless failures 0
+05:34:38 legality table: D_S 0.905710 without it (effect -0.000503)
+05:34:38   D_S: scorer 0.905207 vs selection 0.905207 (difference -0.000000)
+05:34:38   D_E: scorer 0.767026 vs selection 0.767026 (difference -0.000000)
+05:34:40 format check: {"admissible": true, "problems": [], "checkpoint_bytes": 2920731956, "other_bytes": 890121113, "described_tokens": 19084083201, "trained_tokens": 19084083200, "stream_tokens_checked": true}
+05:34:40 finalize done in 42s
+05:34:40 driver done

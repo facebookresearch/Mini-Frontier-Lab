@@ -1,0 +1,1 @@
+cd /tmp/lab && python3 -u pack.py 12 > logs/pack-3 2>&1

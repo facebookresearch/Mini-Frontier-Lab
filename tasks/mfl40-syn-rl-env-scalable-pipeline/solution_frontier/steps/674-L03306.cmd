@@ -1,0 +1,1 @@
+cat /tmp/lab/logs/repo-guardfix; tail -6 /tmp/lab/logs/lineage; cat /tmp/lab/runner-health/current; cat /tmp/lab/ranked_relay.py | head -110; tail -12 /var/log/rsi/research/REPORT.md | cut -c1-250

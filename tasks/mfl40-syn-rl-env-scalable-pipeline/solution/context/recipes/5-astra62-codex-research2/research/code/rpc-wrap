@@ -1,0 +1,9 @@
+
+if __name__ == '__main__':
+    import json,sys
+    opening=json.loads(sys.stdin.readline())
+    def ask(q):
+        print(json.dumps({'query':q},allow_nan=False),flush=True)
+        return json.loads(sys.stdin.readline())['reply']
+    result=solve(opening['header'],opening['budget'],ask)
+    print(json.dumps({'answer':result},allow_nan=False),flush=True)

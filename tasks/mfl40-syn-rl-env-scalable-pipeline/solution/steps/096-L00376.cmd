@@ -1,0 +1,1 @@
+cd /work/forge && true; sleep 1; ps aux | grep -E "sedlane|pslane|finalize.py|admit.py" | grep -v grep | awk '{print $2, $12, $13, $14, $15, $16}'; grep -c "^SED " logs/sed2.log; cat logs/adm_ps1.log | tail -3 | cut -c1-300; ls adm | tail -3

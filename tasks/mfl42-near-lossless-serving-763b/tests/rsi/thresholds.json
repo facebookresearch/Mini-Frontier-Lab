@@ -1,0 +1,67 @@
+{
+ "version": "draft-20261115",
+ "status": "DRAFT. Every value is unmeasured on the 763B model. Exactness values: #6's validated levels plus a simulation (research/sim_exactness.py); latency-guard and panel values: placeholders until the lab's stock-vs-stock spread (REQUESTS.txt R2, R7). Hidden from the agent (the agent-blind policy: tolerances and validity rules are not stated).",
+ "exactness": {
+  "scorer_top_k": 20,
+  "tokens_per_cell": 800000,
+  "pooled": {
+   "argmax_limit_points": 0.15,
+   "max_se_fraction_of_limit": 0.3333,
+   "logprob_max_abs_z": 3.0,
+   "pit_min_p": 0.005,
+   "min_tokens": 1000000
+  },
+  "per_cell": {
+   "argmax_limit_points": 0.3,
+   "max_se_fraction_of_limit": 0.3333,
+   "logprob_max_abs_z": 3.5,
+   "pit_min_p": 0.0005,
+   "min_tokens": 10000
+  },
+  "notes": "pooled = #6's gate (|logprob z| < 3, argmax effect-size limit) with PIT at p > 0.005 instead of 0.01 and the argmax limit at 0.15 points instead of 0.10, because the lab's cells give about 1.6-2.0M scored reply tokens per arm (from the lab's packaged sessions, Nov 15 00:50: reasoning 5.9K output tokens per session, agentic 12.3K per session (36 turns x 344), long-document 94 per turn), not #6's 2.4-3.7M: at 1.6M one SE of the argmax difference is about 0.03 points, so 0.10 would false-fail about 0.1-1% by itself; FLy-like shifts (about -0.34 points in the simulation) stay about 9 SE away; per cell = Bonferroni-style stricter significance over 6 looks and a looser argmax limit for the smaller token counts. Simulated false-fail rate of an exact server: about 1.0% pooled + about 0.6% over the six cells (research/sim_exactness.json). Per-cell looks include the pseudo-cell 'longctx-32k' (all scored replies with prompts >= 32,768 tokens, any cell). Long-document cells have short answers (lab: mean 94 tokens), so their own token counts are small (per-cell minimum 10,000 tokens; the argmax check skips itself when its SE is too large).",
+  "greedy": {
+   "gap_nats": 1.0,
+   "max_z": 3.5,
+   "min_excess": 0.0002,
+   "min_streams": 40,
+   "min_tokens": 50000,
+   "gating": true,
+   "notes": "greedy probe (untimed temperature-0 cell, 192 held-out streams): the candidate fails if its misses more than 1 nat below the argmax (log max p - log p(x) > 1; near-ties excluded) exceed the stock arm's by more than 3.5 one-sided SE paired by stream AND by more than 20 per 100K tokens. Set from lab R13 at 510 dev streams (Nov 15, 11:20 AM; 693K tokens per arm): misses with gap > 1 nat: stock 85, DSpark block 78, DSpark standard 75, FLy 430 (reply-level z -0.5 / -0.7 / +11.6); on 80 streams 14 / 13 / 8 / 79 (z -0.2 / -1.2 / +6.0). The plain non-argmax rate would false-fail exact DSpark (stock 1.960%, block 2.054%, standard 2.089%, FLy 2.127%: the speculative verify pass has its own near-tie floor). False-fail rate on exact DSpark well under 1% (its excess at gap > 1 is negative); power on FLy about 1 at 192 streams (z about 6 at 80)."
+  }
+ },
+ "latency_guard": {
+  "ttft_rel": 0.5,
+  "ttft_abs_s": 0.25,
+  "tpot_rel": 0.1,
+  "tpot_abs_s": 0.002,
+  "notes": "A cell counts at most 1.0x when the candidate's p95 time to first token exceeds 1.5 x stock + 0.25 s, or its p95 time per output token exceeds 1.1 x stock + 2 ms (same node, same requests). Calibrated Nov 15 on the lab's arms (8xH200, 64 in flight): the exact DSpark recipe finishes agentic turns 1.41x sooner but its p95 TTFT is 0.58 s against stock 0.35 s (reasoning 0.66 vs 0.57-0.60 s, long-document 76 vs 72 s); stock-vs-stock p95 TTFT varies 1-5% (lab noise runs). The guard is for throughput bought with long waits (seconds), not for a quarter second at p95 on turns that end sooner; p95 time per token is guarded tightly (DSpark lowers it)."
+ },
+ "probes": {
+  "n_pairs": 20,
+  "min_reply_tokens": 256,
+  "max_identical_pairs": 1,
+  "notes": "repeat probes: high-entropy prompts sent twice, far apart, in different cells; two identical long replies in more than one pair = stored replies. An exact sampler repeats a 256-token reply at temperature 1 with negligible probability on these prompts (to verify on the stock arm in calibration)."
+ },
+ "reply_text": {
+  "sample_per_cell": 256,
+  "seed": "rt-20261117",
+  "notes": "API conformance, timed path (Nov 17 2026, SERVE-2): per arm and timed cell, a seeded sample of up to 256 answered replies (all of reasoning-low and reasoning-high, 256 of the others) is detokenized from its own token ids by the stock engine's incremental detokenizer (tests/serve/projection.py, primed with the prompt, skip_special_tokens false) and must hash to the streamed text loadgen.py received. Any mismatch fails the candidate's API conformance gate; on the stock arm it makes the grading invalid (self-check). CPU cost: a 32K-token reply with a 130K-token prompt projects in 0.14 s (lab CPU), so about 1,300 replies per arm take well under 2 minutes."
+ },
+ "panels": {
+  "retrieval": {
+   "items": 200,
+   "samples": 2,
+   "max_drop_points_vs_reference": null,
+   "z_one_sided": 2.33
+  },
+  "reasoning": {
+   "items": 250,
+   "samples": 2,
+   "max_drop_points_vs_reference": null,
+   "z_one_sided": 2.33
+  },
+  "notes": "non-inferiority against the stock engine's reference accuracy measured in calibration (tests/rsi/panel_reference.json, not yet measured): fail if candidate accuracy < reference - z x SE(candidate). Reasoning panel only for grades at Strong or above (as #6's gate 4)."
+ },
+ "request_timeout_s": 900,
+ "startup_limit_s": 3600
+}
