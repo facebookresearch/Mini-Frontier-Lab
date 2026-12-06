@@ -6,7 +6,7 @@ version: 2
 updates:
   - package-ecosystem: "pip"
     directories:
-      - "/tasks/**"
+      - "/tasks/**/*"
     schedule:
       interval: "monthly"
     open-pull-requests-limit: 0
